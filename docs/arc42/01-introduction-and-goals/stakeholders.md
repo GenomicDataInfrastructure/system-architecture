@@ -13,7 +13,7 @@ last_reviewed:
 
 <InShort>
 
-- The countries of the 1+ Million Genomes initiative (1+MG) share genomic data under the 1+MG Data Governance. The main stakeholders are the actors of that governance. They range from the Genome EDIC Assembly of Members to Users and data subjects. Each expects something different from the architecture, because each has different roles, responsibilities and rights. The public, the European Commission, auditors and the GDI project (the Genomic Data Infrastructure project, which builds the first version of the system) are affected too.
+- The countries of the 1+ Million Genomes initiative (1+MG) share genomic data under the 1+MG Data Governance. The main stakeholders are the actors of that governance. They range from the Genome EDIC Assembly of Members to Users and data subjects. Their expectations reflect their different roles, responsibilities and rights. The public, the European Commission, auditors and the GDI project (the Genomic Data Infrastructure project, which builds the first version of the system) are affected too.
 - This documentation has six kinds of readers: policy makers, legal experts, specialists in ethical, legal and societal implications (ELSI), security advisors, data protection officers and implementers. Each has a reader guide.
 - The Genome EDIC Assembly of Members decides on the principles for the operations, and sets the minimum requirements and the rules for making genomic and related health data available for secondary use. The Genome EDIC and its Member Countries implement the system this architecture describes.
 
