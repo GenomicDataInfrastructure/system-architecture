@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Governance links open the site's own PDF viewer (pdf.js) at the section heading, in every browser, also with the Adobe Acrobat extension (decision D-045).
+
 ### Added
 
 - The Word export follows the GDI deliverable template: its header and footer (logos and funding line), page layout, fonts and colours, a project table and a log of changes before the table of contents, and links to other sites as footnotes (`scripts/export-docx-reference.docx`, `scripts/export-docx.mjs`). To keep it short: a link to a page or section that is in the document becomes a Word cross-reference (a jump to its heading); glossary links and links to pages outside the document keep only their text; governance and source references are small and grey, and adjacent governance references are merged ("DG VII.2.3, VII.2.4"); each table column gets a width that follows its text. After a reader test: *How to review* gives the reviewer's pages, three questions to check, the deadline and the contact (`--due`, `--contact`) and asks for "no comments" when there are none; acronym meanings no longer nest brackets or repeat a spelled-out term, and none are added inside the glossary's quoted definitions; the glossary's acronym table is generated; sentences about how the website works are dropped; each page shows only its reviewers.
