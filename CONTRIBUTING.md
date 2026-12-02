@@ -11,10 +11,10 @@ This architecture is written by a taskforce. Every change goes through a pull re
 | Who is responsible for a page | `owner` in the page's front matter, and the owner named in the issue's *Review assignment*; the owner is an assignee of the issue |
 | Who must review it | `reviewers` in the front matter, by name and affiliation, as the architecture lead assigned them (decision D-029); reviewers with a GitHub account are requested on the pull request |
 | Where the page stands | `status` in the front matter: `placeholder` → `draft` → `in-review` → `approved` |
-| When it was last reviewed | `last_reviewed` in the front matter (set in the wave's close-out pull request) |
+| When it was last reviewed | `last_reviewed` in the front matter (set in the close-out commit of the page's pull request) |
 | Who changed what, and when | Git history; each page shows its last author and date at the bottom |
-| Who approved a page, and when | Approvals of the wave's close-out pull request on GitHub (timestamped) |
-| Who contributed | `CONTRIBUTORS.md`, by wave, and a `Co-authored-by:` line for each reviewer in the wave's merge commit (decision D-040) |
+| Who approved a page, and when | Approvals of the page's pull request on GitHub (timestamped) |
+| Who contributed | `CONTRIBUTORS.md`, and a `Co-authored-by:` line for each reviewer in the page's merge commit (decision D-040) |
 | Which version readers see | Tagged releases (`v0.1`, `v0.2`, … `v1.0`) |
 
 The *Document status* page of the site (`docs/appendix/document-status.md`) lists all pages with their owner, reviewers and status. It is generated from the front matter.
@@ -50,7 +50,7 @@ The full step-by-step version, with who does what and when each step is done, is
    - the content, citing governance sections with `<GovRef id="VII.2.3" />` and other sources with `<Cite id="gdi-d3.4" />`.
 3. **Ask for review.** Set `status: in-review`, open a pull request that says `Closes #<issue number>`, and fill in the checklist. Request the reviewers listed in `reviewers` who have a GitHub account on the pull request; the others review a Word export ([Review rounds](https://genomicdatainfrastructure.github.io/system-architecture/handbook/drafting-roles#review-rounds)). Add a `needs-dpo`, `needs-security`, `needs-legal` or `needs-elsi` label to the issue when a specialist must review.
 4. **Review.** Reviewers read the page in the **preview** of the pull request: a rendered copy of the whole site at `https://genomicdatainfrastructure.github.io/system-architecture/pr-<number>/`, linked in a comment on the pull request and updated on every push (see [Previews and publication](#previews-and-publication)). Reviewers comment in the pull request. When satisfied, the reviewer says so on the pull request.
-5. **Approve and merge.** After the last review round, the architecture lead opens a close-out pull request into the wave's branch: it sets `status: approved` and `last_reviewed`, and adds the wave's owner and reviewers to `CONTRIBUTORS.md`. The reviewers approve it on GitHub. Then the wave's pull request is merged into `main`, with a `Co-authored-by:` line for each reviewer in the merge commit ([choreography](https://genomicdatainfrastructure.github.io/system-architecture/handbook/choreography), step 10; decision D-040). `main` accepts a pull request once it has at least one approval and CI passes. Merging closes the issue.
+5. **Approve and merge.** Each page has its own pull request into `main` (decision D-042). After the last review round, the architecture lead adds a close-out commit: it sets `status: approved` and `last_reviewed`, and adds the page's owner and reviewers to `CONTRIBUTORS.md`. The reviewers approve the pull request on GitHub. Then it is merged into `main`, with a `Co-authored-by:` line for each reviewer in the merge commit ([choreography](https://genomicdatainfrastructure.github.io/system-architecture/handbook/choreography), step 10; decision D-040). `main` accepts a pull request once it has at least one approval and CI passes. Merging closes the issue.
 
 ## Writing rules
 
@@ -78,6 +78,7 @@ Every issue title starts with its main label in square brackets, `[label] Title`
 | A risk (chapter 11) | `[risk] <title>` | `risk`, `chapter-11` | *Risk* |
 | An action point from a taskforce meeting | `[action] <title>` | `action` | *Action point* |
 | A question from a reader | `[reader-question] <title>` | `reader-question` | *Reader question* |
+| A review task: one reviewer, one page, one round | `[review] <page>, <round>: <reviewer>` | `review` | *Review task* |
 
 ## Page issues
 
@@ -89,6 +90,7 @@ Every page has one GitHub issue, titled `[page] <page title>`. Its labels give t
 | The pages you review or own | `is:issue is:open label:page assignee:@me` |
 | Open action points from taskforce meetings | `is:issue is:open label:action` |
 | Open points and risks | `is:issue is:open label:open-point,risk` |
+| Your review tasks | `is:issue is:open label:review assignee:@me` |
 | The pages of a wave | `is:issue is:open label:page label:wave-1` |
 | The pages of a chapter | `is:issue label:page label:chapter-06` |
 | The pages of a responsible party | `is:issue label:page label:scope-national` |
