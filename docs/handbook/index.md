@@ -42,7 +42,8 @@ The [Document status](/appendix/document-status) and [Writing order](/handbook/w
 
 ## Meetings and decisions {#meetings}
 
-- **The GDI Architecture Taskforce meeting** takes place once a month, in the monthly slot of GDI Pillar II, from 14:00 to 15:00 CET. The first one is on 4 November 2026. It reviews the status of the taskforce; it is for discussing and unblocking, not for approving pages.
+- **The GDI Architecture Taskforce meeting** takes place once a month, in the monthly slot of GDI Pillar II, from 14:00 to 15:00 CET. The first one was on 4 November 2026; from January 2027 it is held on the date of the Pillar II meeting. It reviews the status of the taskforce; it is for discussing and unblocking, not for approving pages.
+- **The taskforce reports to Pillar II:** the architecture lead gives the taskforce's status at the Pillar II meeting (decision D-044).
 - **The agenda** is shared with its links two working days before: status per wave, pull requests ready for a decision, proposed ADRs, open questions, actions.
 - **Minutes** of every taskforce meeting go into one rolling minutes document, kept by the architecture lead and shared with the taskforce after each meeting. Participants add their names to its attendance: meetings sent to the mailing list don't record who attended. Each action point becomes an issue with the label `action` (decision D-032).
 - **The meeting invitation** carries a standing agenda and links to the important documents:
@@ -54,5 +55,6 @@ The [Document status](/appendix/document-status) and [Writing order](/handbook/w
   5. Action points and next meeting
 
   The links: the rolling minutes and the meeting folder (Google Drive), the [taskforce board](https://github.com/orgs/GenomicDataInfrastructure/projects/12), the [open action points](https://github.com/GenomicDataInfrastructure/system-architecture/issues?q=is%3Aissue+is%3Aopen+label%3Aaction), the pull requests, and [your pages to review](https://github.com/GenomicDataInfrastructure/system-architecture/issues?q=is%3Aissue+is%3Aopen+label%3Apage+assignee%3A%40me).
-- **Pages are approved in pull requests,** by their reviewers: in the close-out pull request of each wave, which also adds them to `CONTRIBUTORS.md` ([page choreography](/handbook/choreography), step 10).
+- **Pages are approved in pull requests,** by their reviewers: one pull request per page, whose close-out commit also adds them to `CONTRIBUTORS.md` ([page choreography](/handbook/choreography), step 10).
+- **Review tasks:** each reviewer has one `[review]` issue per page and round, on the [task backlog](https://github.com/orgs/GenomicDataInfrastructure/projects/12/views/4) of the taskforce board, next to the action points (decision D-043).
 - **Architecture decisions** are recommended by the taskforce as ADRs. The GDI Management Board reviews them at its cross-pillar meetings ([page recipes](/handbook/recipes#architecture-decision-record); decision D-030).
