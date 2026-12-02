@@ -14,17 +14,17 @@ last_reviewed:
 
 <InShort>
 
-- Terms from the governance are quoted word for word.
-- Where the architecture adds a term, it is marked "architecture term". Summaries of the governance are marked "summary", and terms from the GDPR and the EHDS "legal term".
+- Terms from the 1+MG Data Governance master document are quoted word for word.
+- Summaries of the governance are marked "summary". Where the architecture adds a term, it is marked "architecture term". Terms from the GDPR and the EHDS are marked "legal term".
 - Acronyms are listed at the end.
 
 </InShort>
 
-This glossary follows the 1+MG Data Governance master document, version 2025-12, published as the annex of <Acronym id="GDI" /> D2.4 <Cite id="dg" />. On these pages, "the governance" means this document. The Genome EDIC Secondary Use Framework is the set of rules it defines, once the Genome EDIC Assembly of Members adopts them <GovRef id="III" />.
+This glossary follows the 1+MG Data Governance master document, version 2025-12, published as the annex of <Acronym id="GDI" /> D2.4 <Cite id="dg" />. On these pages, "the governance" means this document. The Genome EDIC Secondary Use Framework is the set of rules it defines, once the Genome EDIC Assembly of Members <GovRef id="III" /> adopts them.
 
 ## Terms from the governance
 
-The definitions below are quoted word for word from the governance, <GovRef id="III" long />. Words in square brackets are in the original, except "[catalogue]", which we added where a word is missing. If the governance changes a definition, update it here. The terms are in alphabetical order, ignoring the prefixes "1+MG" and "Genome EDIC". On other pages, the first mention of each term links to its entry here.
+The definitions below are quoted word for word from the governance, <GovRef id="III" long />. Words in square brackets are in the original, except "[catalogue]" in the definition of [externally governed datasets](#externally-governed-datasets), which we added where a word is missing. Text in italics after a definition is a note by the architecture taskforce, not part of the governance. If the governance changes a definition, the definition on this page is updated to match. The terms are in alphabetical order, ignoring the prefixes "1+MG" and "Genome EDIC". On other pages, the first mention of each term links to its entry here.
 
 ### Genome EDIC Assembly of Members
 
@@ -120,6 +120,8 @@ _"1+MG Member Countries" here means Genome EDIC Member Countries. The 1+MG NCP i
 
 Entities established in a Genome EDIC Member Country that is contributing to the operations under the Genome EDIC Secondary Use Framework
 
+_It is the entities that contribute to the operations: read "that are contributing". The definition is quoted as the governance writes it._
+
 ### Genome EDIC Secondary Use Framework (EDIC-SUF)
 
 Rules and requirements for data inclusion, data access management and decision and data use specifying the responsibilities of the various actors over the data life cycle as defined in the data governance and adopted by the Genome EDIC Assembly of Members
@@ -140,7 +142,7 @@ _The definitions write "User organisation"; the sections of the governance, and 
 
 ## Types of use
 
-The governance names four types of use, in its scope of secondary use <GovRef id="II.3" />, but doesn't define them among its definitions. The entries below summarise them in our own words. The system serves these four types of use only. _Summary._
+The governance names four types of use, in its scope of secondary use <GovRef id="II.3" />, but doesn't define them among its definitions. The entries below summarise them in our own words. These are the types of use the system serves. _Summary._
 
 ### Research
 
@@ -148,11 +150,11 @@ Scientific research that aims to understand diseases better, or to develop new p
 
 ### Policy development
 
-Use of the data to give governments and public authorities information for policies that improve the health system, such as access to care, its delivery, cost and reimbursement. It is expected to be limited to statistics <GovRef id="II.3" />. _Summary._
+Use of the data to give governments and public authorities information for policies that improve the health system, such as access to care, its delivery, cost and reimbursement. The data processing for policy development is expected to be limited to statistics <GovRef id="II.3" />. _Summary._
 
 ### Quality management in healthcare
 
-Use of the data by a healthcare provider, or a service provider on its behalf, to compare its own diagnoses or treatments with others, and find how to improve them, for groups of patients rather than one patient <GovRef id="II.3" />. _Summary._
+Use of the data by a healthcare provider, or a service provider on its behalf, to benchmark its own practices against others or identify evidence on best practices, all with the aim of improving its own healthcare provision, for groups of patients rather than one patient <GovRef id="II.3" />. _Summary._
 
 ### Healthcare reuse
 
@@ -164,7 +166,7 @@ The governance uses these terms but doesn't define them in its list of definitio
 
 ### Central, national and local level
 
-Where an IT environment runs, as in the definition of the 1+MG IT infrastructure provider <GovRef id="III" />. The deployment view (chapter 7) uses these levels. A level is not a responsible party: a 1+MG Data Host, for example, belongs to the Member Country and runs at local level. _Summary._
+Where an IT environment runs, as in the definition of the 1+MG IT infrastructure provider <GovRef id="III" />. The deployment view ([chapter 7](/deployment)) uses these levels. A level is not a responsible party: a 1+MG Data Host, for example, belongs to the Member Country and runs at local level. _Summary._
 
 ### Data use agreement
 
@@ -194,6 +196,8 @@ A protected IT environment where Users analyse the data without being able to do
 
 A search over the individual records held in the system, which returns to the User only the number of records that match the criteria <GovRef id="VII.2.3" />. It processes personal data, under the joint controllership of the User Organisation and the controller for the disclosure <GovRef id="VII.1.3" />. See [5.2.7](/building-blocks/member-country/subject-level-discovery). _Summary._
 
+_The governance uses "subject-level". Genome of Europe now says "individual-level data" for the same kind of data; this documentation keeps the governance's term._
+
 ## Architecture terms
 
 The governance doesn't use these terms. The architecture adds them to say who is responsible for what, and to name parts of its design that the pages use often. [3.1 Business context](/context/business#responsible-parties-and-the-system-boundary) explains the responsible parties in more depth, with a diagram of which actor belongs to which. Two actors are not tied to one responsible party. A 1+MG IT infrastructure provider can work for the Genome EDIC or for a Member Country, at central, national or local level. Data subjects are the people the data are about. They are other actors: they have rights, not responsibilities, in the system, and its rules exist to protect them. The responsible party and the other actor come first; the other terms follow in alphabetical order.
@@ -206,7 +210,7 @@ One of the three parties that answer for a part of the system:
 - each **Genome EDIC Member Country**: its 1+MG NCP, 1+MG Data Holders, 1+MG Data Providers, 1+MG Data Hosts, Local DACs and other Genome EDIC national entities, and the building blocks they run. The Member Country decides which organisations take these roles;
 - each **User Organisation**, for itself and for the Users acting on its behalf: its registration, the onboarding and offboarding of its Users, its access requests and the use of the data.
 
-Chapter 5 has one section per responsible party. _Architecture term._
+[Chapter 5](/building-blocks) has one section per responsible party. _Architecture term._
 
 ### Other actor
 
