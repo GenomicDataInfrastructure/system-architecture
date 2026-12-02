@@ -42,7 +42,7 @@ The [Document status](/appendix/document-status) and [Writing order](/handbook/w
 
 ## Meetings and decisions {#meetings}
 
-- **The GDI Architecture Taskforce meeting** takes place once a month, in the monthly slot of GDI Pillar II, from 14:00 to 15:00 CET. The first one was on 4 November 2026; from January 2027 it is held on the date of the Pillar II meeting. It reviews the status of the taskforce; it is for discussing and unblocking, not for approving pages.
+- **The GDI Architecture Taskforce meeting** takes place once a month, in the monthly slot of GDI Pillar II, from 14:00 to 15:00 CET. The first one was on 4 November 2026. The January 2027 meeting is postponed to avoid the holidays; its date, still to be set, is the same as that of the Pillar II meeting, which is postponed too. It reviews the status of the taskforce; it is for discussing and unblocking, not for approving pages.
 - **The taskforce reports to Pillar II:** the architecture lead gives the taskforce's status at the Pillar II meeting (decision D-044).
 - **The agenda** is shared with its links two working days before: status per wave, pull requests ready for a decision, proposed ADRs, open questions, actions.
 - **Minutes** of every taskforce meeting go into one rolling minutes document, kept by the architecture lead and shared with the taskforce after each meeting. Participants add their names to its attendance: meetings sent to the mailing list don't record who attended. Each action point becomes an issue with the label `action` (decision D-032).
