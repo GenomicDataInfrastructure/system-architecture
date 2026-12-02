@@ -12,22 +12,28 @@ Pages are drafted with AI assistance, wave by wave, and reviewed by people (deci
 ## How a wave runs
 
 1. **Sources.** The architecture lead adds the documents for the wave to the shared source collection. The source librarian looks for missing deliverables and lists what each page needs.
-2. **Draft.** The writer drafts every page of the wave on one branch, following the [page choreography](/handbook/choreography) (steps 4 to 8) and the [recipe](/handbook/recipes) for each page.
+2. **Draft.** The writer drafts every page of the wave, each on its own branch (`page/<slug>`), following the [page choreography](/handbook/choreography) (steps 4 to 8) and the [recipe](/handbook/recipes) for each page.
 3. **Review by the roles below.** The reviewers, the specialists the page's `audience` calls for, and the reader test run at the same time. Each returns a list of findings.
 4. **Fix.** The writer answers every finding: fixed, or declined with a reason. Disagreements go to the architecture lead.
-5. **Pull request.** One pull request per wave (wave 4: one per responsible party). The page `status` becomes `in-review`. The pull request says that the pages were drafted with AI assistance, which roles reviewed them, and what is still open.
+5. **Pull requests.** One pull request per page, into `main` (decision D-042). Changes that several pages of the wave need, such as chapter 11 entries, sources, acronyms or glossary terms, go first in one groundwork pull request, which changes no page under review. The page `status` becomes `in-review`. Each pull request says that the page was drafted with AI assistance, which roles reviewed it, and what is still open.
 6. **Human review, in rounds.** Taskforce reviewers and specialists review one fixed version of the pages, on the pull request or in a Word document, using the [review checklists](/handbook/review-checklists). The writer changes the pages again only when every reviewer has answered (see [Review rounds](#review-rounds)). Steps 4 to 6 repeat until a reviewer approves.
 
 ## Review rounds {#review-rounds}
 
 A review round lets every reviewer comment on the same text, and gives the writer all comments at once (decision D-028).
 
-1. **Open the round on one version.** When the pages are ready, the architecture lead names the version under review: one commit on the wave's branch. A comment on the pull request opens the round ("Round 2 opened on version c45c887"). The pull request description lists the reviewers of each page, by name and affiliation, with the link to the page's preview; reviewers with a GitHub account are requested on the pull request. Each reviewer reviews the pages assigned to them (decision D-029). The Word export of the round shows the same version, and each page's reviewers, on every page.
-2. **The pages are frozen during the round.** Nobody changes the wave's pages on the branch until the round closes. A problem found on another page goes to that page's issue. Merging `main` into the branch is allowed if it doesn't change the wave's pages.
+1. **Open the round on one version.** When a page is ready, the architecture lead names the version under review: one commit on the page's branch. A comment on the page's pull request opens the round ("Round 2 opened on version c45c887"), with the review date. The pull request description lists the page's reviewers, by name and affiliation, with the link to its preview; reviewers with a GitHub account are requested on the pull request (decision D-029). Each reviewer gets a **review task**: one `[review]` issue per reviewer, per page, per round, a sub-issue of the page issue, assigned to them, with the review date as due date, on the task backlog of the [taskforce board](https://github.com/orgs/GenomicDataInfrastructure/projects/12/views/4). The task of a reviewer without GitHub is assigned to the architecture lead, who sends them the Word export. A task is closed when its reviewer has answered (decision D-043).
+2. **The page is frozen during the round.** Nobody changes the page on its branch until the round closes. A problem found on another page goes to that page's issue. Merging `main` into the branch is allowed if it doesn't change the page.
 3. **Reviewers comment** on the pull request or in the Word document ([below](#reviewing-in-word)), within 5 working days ([choreography](/handbook/choreography), step 9).
-4. **The round has a review date, and closes when it has passed.** The comment that opens the round gives the date. Every reviewer answers by then: with comments, an approval, or "no comments". "Every reviewer" means the reviewers named in the front matter of the wave's pages, specialists included; each answers for their own pages. If a reviewer hasn't answered by the review date, the architecture lead decides whether to wait or to close the round without them, and says so on the pull request. The architecture lead may move the review date; the opening comment then says so.
+4. **The round has a review date, and closes when it has passed.** The comment that opens the round gives the date. Every reviewer answers by then: with comments, an approval, or "no comments". "Every reviewer" means the reviewers named in the page's front matter, specialists included: those with an open review task. If a reviewer hasn't answered by the review date, the architecture lead decides whether to wait or to close the round without them, and says so on the pull request. The architecture lead may move the review date; the opening comment then says so.
 5. **Only after the review date does the writer react,** even if every reviewer answered earlier, so that a late reviewer still reads the same text and nobody reads a half-fixed page (decision D-033). The writer answers all comments of the round together: fixed, recorded as an open point in chapter 11, or declined with a reason. A comment on the pull request closes the round with every comment, its reviewer, what happened to it, and the commit that handles it.
 6. **The next round starts from the new version.** Human review has two rounds at most; after that, the architecture lead decides ([choreography](/handbook/choreography), step 9).
+   - **One draft pull request per theme,** into the page's branch. Comments that touch the same question form a theme. Each pull request quotes, with a link, the comments it answers, and has one commit. The architecture lead reviews it before it is merged, with a merge commit.
+   - **A reply in every thread** once its theme is merged: what changed, with a link to the commit, or why not.
+   - **No rewriting after review.** Changes reviewers have seen are never amended or force-pushed: a correction is a new commit.
+   - **The reviewers of each page** are those who answered in the round. A reviewer who didn't answer is taken off the page's `reviewers`, and comes back on it when they review in a later round. A page left with no reviewer gets one from the architecture lead.
+   - The round may close at the taskforce meeting, so that what is still open is settled there.
+7. **A close-out ends the page's review.** After the last round, a close-out commit on the page's branch sets the page to approved and adds its owner and reviewers to `CONTRIBUTORS.md`; the reviewers approve the page's pull request on GitHub ([choreography](/handbook/choreography), step 10; decisions D-040, D-042).
 
 ## Reviewing in Word or Google Docs {#reviewing-in-word}
 
@@ -71,7 +77,7 @@ The governance and legal reviews use the most capable model because their errors
 ### Writer {#writer}
 
 - **Reads:** the source lists, the recipe, `AGENTS.md`, the neighbouring pages, and chapter 11.
-- **Does:** drafts the pages. Follows the writing rules in `AGENTS.md`: front matter, *In short* box, `<GovRef>` and `<Cite>`, glossary and acronym links, interfaces first, the target state with what the GDI MVP already delivers, diagrams in draw.io, open points in chapter 11. Summarises sources in its own words. Sets `owner` to the person responsible for the page, never to an agent. Runs `npm run check` and `npm run build`.
+- **Does:** drafts the pages. Follows the writing rules in `AGENTS.md`: front matter, *In short* box, `<GovRef>` and `<Cite>`, glossary and acronym links, interfaces first, the target state only (decision D-039), diagrams in draw.io, open points in chapter 11. Summarises sources in its own words. Sets `owner` to the person responsible for the page, never to an agent. Runs `npm run check` and `npm run build`.
 - **Returns:** the drafted pages, and an answer to each finding.
 
 ### Architecture reviewer {#architecture-reviewer}
@@ -121,7 +127,7 @@ A role that finds nothing says so.
 
 ## Rules for AI-assisted drafting
 
-- A person is the `owner` of every page and answers for it. Only a human reviewer sets `status: approved`.
+- A person is the `owner` of every page and answers for it. Only human reviewers approve a page: they approve the page's pull request after its close-out commit (decisions D-040, D-042).
 - Every claim is traceable to a cited source. An agent that can't find a source for a claim marks it as an open point instead of guessing.
 - The source collection is kept outside the repository. Pages cite the public record (Zenodo or official URL), never a local file. Drafts and internal documents in the collection are background only, unless the taskforce agrees to cite them.
 - Sources are summarised in our own words. Only definitions and short passages are quoted, with attribution.

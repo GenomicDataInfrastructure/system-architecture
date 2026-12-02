@@ -20,3 +20,28 @@ path = ["static/governance/gdi-d2.4-framework-for-data-governance.pdf"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 GDI project, authors of GDI D2.4 Framework for data governance (https://doi.org/10.5281/zenodo.19096953)"
 SPDX-License-Identifier = "CC-BY-4.0"
+
+# pdf.js viewer (Mozilla, https://github.com/mozilla/pdf.js, release v6.5.438), used to open the governance PDF at a section.
+[[annotations]]
+path = ["static/pdfjs/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Mozilla Foundation and pdf.js contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["static/pdfjs/web/iccs/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "NONE"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["static/pdfjs/web/wasm/qcms_bg.wasm", "static/pdfjs/web/wasm/LICENSE_QCMS", "static/pdfjs/web/wasm/LICENSE_PDFJS_QCMS"]
+precedence = "override"
+SPDX-FileCopyrightText = "2009-2024 Mozilla Corporation; 1998-2007 Marti Maria"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["static/pdfjs/web/governance-options.js"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 GDI system architecture taskforce contributors"
+SPDX-License-Identifier = "Apache-2.0"

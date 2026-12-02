@@ -123,6 +123,7 @@ If you use an AI assistant, give it `AGENTS.md`, the page file, and the sources 
 - [ ] Every question in the scope note is answered, or explicitly moved to another page.
 - [ ] `governance_refs` lists every governance section the page implements.
 - [ ] **Fits arc42:** the page covers what arc42 asks for its section, or the pull request says why not.
+- [ ] Other chapters are named by chapter, linked to their overview, and no page links to a single page of another chapter or to an ADR (decision D-038); `npm run check` shows no warning for the page.
 - [ ] Every responsible party, actor and governance term matches the glossary. Its first mention on the page links to its glossary entry, and the first use of each acronym is linked with `<Acronym>`.
 - [ ] Open points, risks and technical debt are marked on the page, each linked to its entry in chapter 11, and each entry names its issue.
 - [ ] `npm run check` and `npm run build` pass. You checked the page in the local preview (`npm start`).
@@ -135,7 +136,7 @@ If you use an AI assistant, give it `AGENTS.md`, the page file, and the sources 
 **Who:** the owner starts it; the reviewers and specialists do it.
 
 1. Set `status: in-review`, mark the pull request *Ready for review*, and change `Refs` to `Closes #<issue number>`.
-2. Request the reviewers on the pull request: those named in `reviewers` who have a GitHub account. The architecture lead sends the others a Word export ([review rounds](/handbook/drafting-roles#review-rounds)).
+2. Request the reviewers on the pull request: those named in `reviewers` who have a GitHub account. Open one review task per reviewer (`[review]` issue, *Review task* template). The architecture lead sends the others a Word export ([review rounds](/handbook/drafting-roles#review-rounds); decision D-043).
 3. Reviewers read the page in the pull request's preview (the link is in the preview comment), or in a Word export of the same version if they don't use GitHub, use the [review checklists](/handbook/review-checklists), and comment within **5 working days**.
 4. When the round's review date has passed, the owner answers every comment: either changes the text, or explains why not. Not before, even if every reviewer has already answered: the page doesn't change while reviewers may still be reading it ([review rounds](/handbook/drafting-roles#review-rounds); decision D-033).
 5. **Two review rounds at most.** If owner and reviewer still disagree, the architecture lead decides. A disagreement the review doesn't settle is recorded as an open point in [chapter 11](/risks); it becomes an ADR only if its answer changes the architecture (decision D-034).
@@ -144,12 +145,13 @@ If you use an AI assistant, give it `AGENTS.md`, the page file, and the sources 
 
 ## 10. Approve and merge
 
-**Who:** a reviewer.
+**Who:** the architecture lead adds the close-out commit; the reviewers approve the page's pull request.
 
-1. On the pull request branch, set `status: approved` and `last_reviewed: <today>`, and commit.
-2. Approve the pull request. Once CI passes, merge it. This closes the issue.
+1. After the last review round of the page, the architecture lead adds a **close-out commit** to the page's branch. It changes no text. It sets `status: approved` and `last_reviewed: <date>`, and adds the page's owner and reviewers to `CONTRIBUTORS.md`.
+2. The page's reviewers **approve its pull request** on GitHub. This is their approval of the page, with its date. A reviewer who doesn't use GitHub approves by e-mail, and the architecture lead says so on the pull request. Each approval closes the reviewer's review task.
+3. The architecture lead merges the page's pull request into `main`, with a merge commit that has a `Co-authored-by:` line for each reviewer of the page (decisions D-040, D-042). This closes the page issue.
 
-**Done when:** the pull request is merged. The page shows *Approved* on the site.
+**Done when:** the page's pull request is merged. The page shows *Approved* on the site, and its reviewers are in `CONTRIBUTORS.md`.
 
 ## 11. Follow-up
 
