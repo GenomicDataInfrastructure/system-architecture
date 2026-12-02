@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Governance links open the site's own PDF viewer (pdf.js) at the section heading, in every browser, also with the Adobe Acrobat extension (decision D-045).
+
 ### Added
 
 - Review tasks (decision D-043): one `[review]` issue per reviewer, page and round, label `review`, *Review task* template; the taskforce board's view 4 is now the task backlog (action points and review tasks).

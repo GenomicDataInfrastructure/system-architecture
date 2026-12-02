@@ -11,8 +11,8 @@ const byId = new Map<string, Section>(
 
 /**
  * Cite a section of the 1+MG Data Governance master document (published as the annex of GDI D2.4).
- * Always by section number, never by page. The link opens the published PDF at the page where the
- * section starts (decision D-035); the traceability page lists which pages implement each section.
+ * Always by section number, never by page. The link opens the published PDF, in the site's own viewer,
+ * at the section heading (decisions D-035, D-045); the traceability page lists which pages implement each section.
  * Usage: <GovRef id="VII.2.3" />  or  <GovRef id="VII.2.3" long />
  */
 export default function GovRef({id, long = false}: {id: string; long?: boolean}) {
@@ -35,13 +35,18 @@ export function govSection(id: string): Section | undefined {
   return byId.get(id);
 }
 
-/** Path to the section in the site's copy of the published PDF, or to its traceability row if its page is not known. Pass it through useBaseUrl. */
+/**
+ * Path to the section in the site's copy of the published PDF, opened in the site's own PDF viewer
+ * (pdf.js, in static/pdfjs), or to its traceability row if its page is not known. Pass it through
+ * useBaseUrl. The viewer is a web page, so browser extensions that take over PDF links, such as
+ * Adobe Acrobat's, which drops #page, don't intercept it; and it honours both #page and #nameddest,
+ * so the reader lands on the section heading in every browser.
+ */
 export function govHref(id: string): string {
   const section = byId.get(id);
   if (!section?.pdf_page) return `/appendix/traceability#${govAnchor(id)}`;
-  // nameddest jumps to the heading in viewers that support it (Edge, Firefox); Chrome ignores it and uses page.
-  // PDF viewers outside the browser (Adobe Acrobat and its Chrome extension, macOS Preview) may ignore both;
-  // the tooltip then gives the page to go to.
   const dest = section.pdf_dest ? `&nameddest=${section.pdf_dest}` : '';
-  return `${governance.pdf_url}#page=${section.pdf_page}${dest}`;
+  // The file is given relative to the viewer (static/pdfjs/web/), so it works under any baseUrl.
+  const file = encodeURIComponent(`../..${governance.pdf_url}`);
+  return `/pdfjs/web/viewer.html?file=${file}#page=${section.pdf_page}${dest}`;
 }
