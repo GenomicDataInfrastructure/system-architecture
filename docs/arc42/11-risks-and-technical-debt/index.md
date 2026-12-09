@@ -22,6 +22,7 @@ governance_refs:
   - "VI.1.5"
   - "VI.3.1"
   - "VI.3.2"
+  - "VI.4.1"
   - "VI.4.4"
   - "VII.1.3"
   - "VII.2.1"
@@ -71,7 +72,7 @@ The governance is a "living document" <Cite id="dg" />. In these sections, it sa
 
 #### Accreditation of 1+MG IT infrastructure providers {#accreditation}
 
-- **What is open:** the IT infrastructure of a [1+MG IT infrastructure provider](/glossary#1mg-it-infrastructure-provider) must be accredited for service provision in the [Genome EDIC](/glossary#genome-edic). The details are still to be defined, jointly with 1+MG Working Group 5 and <Acronym id="GDI" /> Pillar II <GovRef id="III" />. The governance already asks that each provider is audited by an external body against the minimum requirements of the Genome EDIC CC, and/or works towards certification (ISO 27001, NIST or similar), and that an SPE that pools data from other Member Countries is certified <GovRef id="V.1.3" />. How accreditation relates to them is not settled. Nor does the governance say whether working towards certification, without an external audit, is enough. Nor does it say how the minimum requirements of the Genome EDIC CC relate to ISO 27001 and similar standards: whether they repeat its controls, or only add what it doesn't cover.
+- **What is open:** the IT infrastructure of a [1+MG IT infrastructure provider](/glossary#1mg-it-infrastructure-provider) must be accredited for service provision in the [Genome EDIC](/glossary#genome-edic). The details are still to be defined, jointly with 1+MG Working Group 5 and <Acronym id="GDI" /> Pillar II <GovRef id="III" />. The governance already asks that each provider is audited by an external body against the minimum requirements of the Genome EDIC CC, and/or works towards certification (ISO 27001, NIST or similar), and that an SPE that pools data from other Member Countries is certified <GovRef id="V.1.3" />. How accreditation relates to them is not settled. Nor does the governance say whether working towards certification, without an external audit, is enough. Nor does it say how the minimum requirements of the Genome EDIC CC relate to ISO 27001 and similar standards: whether they repeat its controls, or only add what it doesn't cover. Nor does it say who checks that SPEs meet the EHDS requirements for authorised participants <GovRef id="VIII.3.3" />. It says only that the Genome EDIC CC must consider the requirements for EHDS participation <GovRef id="V.1.2" />, and that compatibility of technical requirements "will have to be ensured" <GovRef id="V.1.3" />.
 - **Why it matters:** the coherent federation of the infrastructures of the Member Countries rests on it, and it decides which services a provider may run.
 - **Tracked in:** [issue #93](https://github.com/GenomicDataInfrastructure/system-architecture/issues/93).
 
@@ -192,6 +193,12 @@ The governance doesn't answer these questions, but the architecture needs an ans
 - **What is open:** the 1+MG DAC takes into account a national veto on [1+MG cohort datasets](/concepts/dataset-types), "where applicable" <GovRef id="VII.5.1" />. The governance says who may veto: [1+MG Data Providers](/glossary#1mg-data-provider) and/or [Local DACs](/glossary#local-dac), as the Member Country determines, within 10 working days and with a justification <GovRef id="VII.4.7" />. The 1+MG DAC then seeks consensus, if needed with a national mediation body. Without consensus, the data concerned are not released <GovRef id="VII.5.1" /> <GovRef id="VII.5.2" />. It doesn't say in which cases a veto applies, what counts as an insufficient justification, or how silence is treated. This is to be detailed in [6.2.4 Review and decision](/runtime/access/review-and-decision).
 - **Why it matters:** access request management must collect and record vetoes, and the 1+MG DAC must be able to mediate them <GovRef id="VII.5.1" />.
 - **Tracked in:** [issue #104](https://github.com/GenomicDataInfrastructure/system-architecture/issues/104).
+
+#### Whether a Member Country may add requirements beyond the common minimum requirements {#national-extra-requirements}
+
+- **What is open:** the governance sets the same minimum requirements for all SPEs, "to provide a coherent service" <GovRef id="VIII.3.3" />. It lets the 1+MG requirements be more stringent than the EHDS <GovRef id="V.1.3" />; this concerns the common 1+MG rules, not national ones. It lets a Genome EDIC Member Country keep its data to federated use only <GovRef id="VIII.3.4" />. It doesn't say whether a Member Country may require more than the common minimum requirements from SPEs and other components, or whether it must accept SPEs accredited in other Member Countries (see [Accreditation of 1+MG IT infrastructure providers](#accreditation) and [Who decides on pooling for 1+MG compliant datasets](#pooling-decision)). For making data available, it asks Member Countries to strive to modify unnecessarily restrictive national conditions <GovRef id="VI.4.1" />.
+- **Why it matters:** national extras would break the common interfaces and the coherent service, and Users would meet different rules per country. Where 1+MG or national rules go further than the EHDS, a User refused under them may ask a health data access body for the same source data held by the 1+MG Data Provider <GovRef id="III" /> <GovRef id="VI.1.3" />.
+- **Tracked in:** [issue #235](https://github.com/GenomicDataInfrastructure/system-architecture/issues/235).
 
 #### Whether one dataset can be of more than one type {#dataset-multiple-types}
 

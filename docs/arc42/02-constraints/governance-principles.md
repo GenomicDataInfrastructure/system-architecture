@@ -7,15 +7,15 @@ reviewers: ["Rob Hooft (Health-RI)", "Dylan Spalding (CSC)"]
 status: in-review
 wave: 1
 audience: [policy, legal, elsi, security, dpo, implementer]
-governance_refs: ["I", "II.1", "II.2", "II.3", "II.4", "III", "V.1.1", "V.1.2", "V.1.3", "V.1.4", "V.2.1", "V.2.2", "V.2.4", "V.2.6", "V.2.7", "VI.1.1", "VI.2.2", "VI.4.3", "VI.4.4", "VII.2.1", "VII.3.1", "VII.4.1", "VII.4.2", "VII.4.3", "VII.4.7", "VII.5.1", "VII.5.5", "VII.5.6", "VIII.2.1", "VIII.2.2", "VIII.3.1", "VIII.3.2", "VIII.3.3", "VIII.3.4", "VIII.8.1", "VIII.8.2"]
+governance_refs: ["I", "II.1", "II.2", "II.3", "II.4", "III", "V.1.1", "V.1.2", "V.1.3", "V.1.4", "V.2.1", "V.2.2", "V.2.4", "V.2.6", "V.2.7", "VI.1.1", "VI.2.2", "VI.4.3", "VI.4.4", "VII.2.1", "VII.3.1", "VII.4.1", "VII.4.2", "VII.4.3", "VII.4.7", "VII.5.1", "VII.5.4", "VII.5.5", "VII.5.6", "VIII.2.1", "VIII.2.2", "VIII.3.1", "VIII.3.2", "VIII.3.3", "VIII.3.4", "VIII.8.1", "VIII.8.2"]
 last_reviewed:
 ---
 
 <InShort>
 
 - The governance sets eight principles in three groups. Compliant: GDPR-compliant, secure and EHDS-proof (fitting the European Health Data Space). Flexible and scalable: continuous improvement, implementation freedom and scalable. Homogeneous data that remains federated: virtual cohort (the data behave, as far as possible, as one single cohort for Users) and federated.
-- Each principle puts constraints on the design. Because the system is federated, Users never download personal data. They analyse the data in secure processing environments, where possible in the Member Country where the data are. Because of implementation freedom, each Member Country chooses how to build its part, as long as it meets the common requirements and provides the common functions.
-- Implementation freedom has limits. Each Member Country chooses how to implement the system, as long as it meets the common requirements and provides the common functions. Homogeneity towards Users stays the guiding principle: common interfaces and minimum requirements keep the system the same for Users.
+- Because the system is federated, Users never download personal data. They analyse the data in secure processing environments, where possible in the Member Country where the data are. Because of implementation freedom, each Member Country chooses how to build its part, as long as it meets the common requirements and provides the common functions.
+- Each Member Country chooses how to implement the system, as long as it meets the common requirements and provides the common functions. Homogeneity towards Users stays the guiding principle: common interfaces and minimum requirements keep the system the same for Users.
 
 </InShort>
 
@@ -23,9 +23,9 @@ last_reviewed:
 
 The <Acronym id="1+MG" /> Data Governance names eight principles, in three groups <GovRef id="II.2" />. The governance derives them from the 1+MG Declaration, which the countries of the 1+ Million Genomes initiative signed, and adds principles that let the system grow to large amounts of data and many [Users](/glossary#user). This page treats them as constraints on the [Genome EDIC](/glossary#genome-edic) system: every design must respect them.
 
-This page states the constraints. [Chapter 5](/building-blocks) to [chapter 8](/concepts) show how the system meets them. For example, the Genome EDIC CC must have IT infrastructure that automatically stores every access request, request assessment and decision-making step <GovRef id="VII.5.5" />.
+This page states the constraints. [Chapter 5](/building-blocks) to [chapter 8](/concepts) show how the system meets them.
 
-The table says what each principle requires from the design, and where it comes from in the governance. It gives the main consequences of each principle, not all of them. The governance sets principles. The responsible working groups and committees still have to turn them into concrete rules and technical requirements <GovRef id="II.1" /> (see below). The sections below give the design rules, each with the governance section it comes from.
+The table below describes what each data governance principle requires from the design. It gives the main consequences of each principle. The responsible working groups and committees still have to turn the principles into concrete rules and technical requirements <GovRef id="II.1" /> (see below).
 
 | Principle | What it means for the design | Source |
 |---|---|---|
@@ -42,7 +42,7 @@ The table says what each principle requires from the design, and where it comes 
 
 ### GDPR-compliant
 
-The infrastructure should comply with the General Data Protection Regulation (<Acronym id="GDPR" />) by design, follow recognised ethical standards, and make it easy for data subjects to exercise their rights <GovRef id="II.2" />. The GDPR itself requires data protection by design and by default (Art. 25) <Cite id="gdpr" />.
+The infrastructure must comply with the General Data Protection Regulation (<Acronym id="GDPR" />) by design and by default (Art. 25) <Cite id="gdpr" />. The governance adds that it should do so in accordance with recognised ethical standards, and make it easy for data subjects to exercise their rights <GovRef id="II.2" />.
 
 - **Data protection by design and by default in every component.** The [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) adopts technical and organisational measures for data protection by design and by default that apply to all actors in, contributing to or involved in the 1+MG infrastructure, organisations and Users alike <GovRef id="VI.1.1" /> <GovRef id="I" />. The [Genome EDIC Central Coordination (Genome EDIC CC)](/glossary#genome-edic-central-coordination-genome-edic-cc) drives tools built this way <GovRef id="V.1.2" />. See [chapter 8](/concepts).
 - **A controller for every phase.** Each phase of the data lifecycle has its own controller or controllers, each with its own legal basis <GovRef id="II.1" />. See [chapter 8](/concepts).
@@ -68,14 +68,14 @@ Reporting a suspected breach to other SPE providers, and keeping a record of bar
 
 ### EHDS-proof
 
-The system should fit seamlessly into the EHDS, and add what the EHDS alone can't do <GovRef id="II.2" /> <Cite id="ehds" />.
+It should be possible to integrate the system seamlessly into the EHDS, staying compatible with it while adding functionality that the EHDS alone can't provide <GovRef id="II.2" /> <Cite id="ehds" />.
 
-- **Metadata that fit the EU dataset catalogue.** The <Acronym id="ELSI" /> metadata models, which describe for each dataset the consent and the uses allowed, must allow integration into the EHDS data catalogue, and may go beyond it <GovRef id="VI.1.1" />. See [chapter 8](/concepts).
+- **Metadata that fit the EU dataset catalogue.** The <Acronym id="ELSI" /> metadata models, which describe for each dataset the consent and the uses allowed, must allow integration into the EHDS data catalogue, and may go beyond it <GovRef id="VI.1.1" />. The central data catalogue must be interoperable with the EU dataset catalogue of the EHDS, and should comprise at least the same information <GovRef id="VII.2.1" />. See [chapter 8](/concepts).
 - **An access request form that fits the EHDS form.** The form of the 1+MG User Portal must integrate into the central EHDS data access request form, and may ask for more <GovRef id="VII.3.1" />.
-- **SPEs that meet the EHDS rules.** SPEs should be compatible with the EHDS requirements for SPEs and for authorised participants in HealthData@EU (EHDS Art. 73 and Art. 75(6); see [2.1](/constraints/legal)) <GovRef id="VIII.3.3" />. They can then also serve health data access bodies (<Acronym id="HDAB">HDABs</Acronym>) <GovRef id="VIII.3.2" />.
+- **SPEs that meet the EHDS rules.** SPEs should be compatible with the EHDS requirements for SPEs and for authorised participants in HealthData@EU (EHDS Art. 73 and Art. 75(6); see [2.1](/constraints/legal)) <GovRef id="VIII.3.3" />. 1+MG SPEs should also be suited to serve as SPEs for [health data access bodies](/glossary#health-data-access-body) (<Acronym id="HDAB">HDABs</Acronym>) <GovRef id="VIII.3.2" /> <GovRef id="VIII.3.3" />.
 - **Policies that consider the EHDS implementing acts.** The Assembly of Members should consider the compatibility of its policies with the implementing acts under the EHDS <GovRef id="V.1.1" />, among them the draft HealthData@EU implementing act (EHDS Art. 75(12)) <Cite id="hdeu-ia-draft" /> and the act on SPE requirements (EHDS Art. 73(5)). The Genome EDIC CC must consider the requirements for taking part in the EHDS <GovRef id="V.1.2" />. See [chapter 8](/concepts).
-- **A data use agreement, not a data permit.** The Genome EDIC is not a health data access body, and can't issue EHDS data permits (EHDS Art. 68) <Cite id="ehds" />. Under the 1+MG data governance, the access decision is taken per type of dataset ([chapter 8](/concepts)). Access then rests on a data use agreement, issued by the Genome EDIC CC <GovRef id="VII.5.5" />, and a data processing agreement <GovRef id="VIII.2.1" />. Who signs the data use agreement for 1+MG compliant datasets is still open (see below). See [chapter 6](/runtime).
-- **Stricter than the EHDS where 1+MG needs it.** According to the governance, the 1+MG rules may go further than the EHDS. The 1+MG rules prefer federation to pooling data in the SPE provided by the European Commission under the EHDS. The EHDS asks for an audit of the SPE (EHDS Art. 73(3)); 1+MG asks for an audit by an external body, or a certification <GovRef id="V.1.3" />.
+- **A data use agreement, not a data permit.** The Genome EDIC is not a health data access body, and can't issue EHDS data permits (EHDS Art. 68) <Cite id="ehds" />. Under the 1+MG data governance, the type of use decides whether a formal access decision is needed: healthcare reuse needs none for each request, because approval is given once, when the User Organisation is vetted, and each request gets a plausibility check <GovRef id="VII.4.3" /> <GovRef id="VII.5.4" />. For the other types of use, the type of dataset defines who takes the decision ([chapter 8](/concepts)). Access then rests on a data use agreement, issued by the Genome EDIC CC <GovRef id="VII.5.5" />, and a data processing agreement <GovRef id="VIII.2.1" />. Who signs the data use agreement for 1+MG compliant datasets is still open (see below). See [chapter 6](/runtime).
+- **Stricter than the EHDS where 1+MG needs it.** According to the governance, the 1+MG rules may go further than the EHDS. The 1+MG rules prefer federation to pooling data in the SPE provided by the European Commission under the EHDS. The EHDS asks health data access bodies to have SPEs audited regularly, including by third parties (EHDS Art. 73(3)). 1+MG asks every 1+MG IT infrastructure provider for, at minimum, an audit by an external body and/or working towards certification, and certification for an SPE that pools data from other Member Countries <GovRef id="V.1.3" />. Whether a Member Country may require more than the common minimum requirements is still open (see below).
 
 ## Flexible and scalable
 
@@ -91,7 +91,6 @@ Member Countries keep defining the scope, conditions, minimum requirements and w
 
 Member Countries choose how they fit the infrastructure into their national infrastructure, as long as they meet the requirements and implement the common functions <GovRef id="II.2" />. The governance gives national implementation as much flexibility as possible, while the system stays homogeneous for the User <GovRef id="I" />.
 
-- **Interfaces first.** Each component is described by its function, interfaces and standards. The [reference implementation](/glossary#reference-implementation) is named: the <Acronym id="GDI" /> Starter Kit component for the national level, or the GDI central service for the Genome EDIC <Cite id="gdi-starter-kit" />. A Member Country may use other tools that meet the same interfaces. See [chapter 4](/solution-strategy).
 - **Each country distributes the national roles.** One organisation can hold several roles <GovRef id="III" />, and countries should be as free as possible in how they share tasks <GovRef id="VIII.3.3" />. Where one organisation holds several roles, the Member Country mitigates conflicts of interest: for example, a [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) that checks compliance must not assess its own IT infrastructure <GovRef id="V.1.4" />. Each Member Country records its choices in its [national implementation profile](/appendix/national-profile-template). See [chapter 3](/context).
 - **Some choices are national by design.** For example, whether data may be pooled for research <GovRef id="VIII.3.4" />, or who reviews access requests for [1+MG cohort datasets](/glossary#1mg-cohort-datasets) <GovRef id="VII.4.7" />. Who decides on pooling for [1+MG compliant datasets](/glossary#1mg-compliant-datasets) is still open (see below). The system must support every option the governance allows, and show Users which one applies.
 - **Common minimum requirements, checked by audit or certification.** The freedom ends where the common requirements start. All SPEs meet the same minimum requirements <GovRef id="VIII.3.3" />, and national entities are audited against them by an external body, and/or work towards certification <GovRef id="V.1.2" /> <GovRef id="V.1.3" />.
@@ -141,6 +140,7 @@ Some principles limit each other. The architecture handles them as follows.
 - **Who signs the data use agreement for 1+MG compliant datasets:** whether the Genome EDIC is mandated to sign on behalf of the 1+MG Data Holders <GovRef id="VII.5.5" />. See [chapter 11](/risks#data-use-agreement-signatory).
 - **How 1+MG IT infrastructure providers are accredited** is still to be defined <GovRef id="III" />. See [chapter 11](/risks#accreditation).
 - **Who is controller or processor in each phase.** Two roles are still open: that of 1+MG IT infrastructure providers in the use phase <GovRef id="VIII.2.1" /> <GovRef id="VIII.3.3" />, and whether the Genome EDIC is joint controller with the 1+MG Data Holder. See [chapter 11](/risks#it-provider-role) and [chapter 11](/risks#joint-controllership).
+- **Whether a Member Country may add requirements** beyond the common minimum requirements, for SPEs and other components <GovRef id="VIII.3.3" />. See [chapter 11](/risks#national-extra-requirements).
 - **Who confirms each year that access is still needed,** and what happens when the confirmation is missed <GovRef id="VIII.3.1" />. See [chapter 11](/risks#yearly-access-confirmation).
 - **"Stable dataset" may be renamed.** A later version of the governance may speak of "passing a point of no return" instead of a "need for a stable dataset". This page follows the published version <GovRef id="V.2.7" />. See [chapter 11](/risks#stable-dataset-term).
 - **Penalties for breaches of the data use agreement** "will be worked out as part of the EDIC contractual and procedural framework" <GovRef id="VIII.3.2" />. See [chapter 11](/risks#penalties).
