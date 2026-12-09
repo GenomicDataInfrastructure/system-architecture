@@ -29,12 +29,14 @@ governance_refs:
   - "VII.2.3"
   - "VII.3.1"
   - "VII.3.3"
+  - "VII.3.5"
   - "VII.4.3"
   - "VII.4.7"
   - "VII.5.1"
   - "VII.5.2"
   - "VII.5.3"
   - "VII.5.5"
+  - "VIII.1.2"
   - "VIII.2.1"
   - "VIII.2.2"
   - "VIII.3.1"
@@ -69,8 +71,8 @@ The governance is a "living document" <Cite id="dg" />. In these sections, it sa
 
 #### Accreditation of 1+MG IT infrastructure providers {#accreditation}
 
-- **What is open:** the IT infrastructure of a [1+MG IT infrastructure provider](/glossary#1mg-it-infrastructure-provider) must be accredited for service provision in the [Genome EDIC](/glossary#genome-edic). The details are still to be defined, jointly with 1+MG Working Group 5 and <Acronym id="GDI" /> Pillar II <GovRef id="III" />. The governance already asks that each provider is audited by an external body against the minimum requirements of the Genome EDIC CC, and/or works towards certification (ISO 27001, NIST or similar), and that an SPE that pools data from other Member Countries is certified <GovRef id="V.1.3" />. How accreditation relates to them is not settled. Nor does the governance say whether working towards certification, without an external audit, is enough.
-- **Why it matters:** trust between the nodes of the federation rests on it, and it decides which services a provider may run.
+- **What is open:** the IT infrastructure of a [1+MG IT infrastructure provider](/glossary#1mg-it-infrastructure-provider) must be accredited for service provision in the [Genome EDIC](/glossary#genome-edic). The details are still to be defined, jointly with 1+MG Working Group 5 and <Acronym id="GDI" /> Pillar II <GovRef id="III" />. The governance already asks that each provider is audited by an external body against the minimum requirements of the Genome EDIC CC, and/or works towards certification (ISO 27001, NIST or similar), and that an SPE that pools data from other Member Countries is certified <GovRef id="V.1.3" />. How accreditation relates to them is not settled. Nor does the governance say whether working towards certification, without an external audit, is enough. Nor does it say how the minimum requirements of the Genome EDIC CC relate to ISO 27001 and similar standards: whether they repeat its controls, or only add what it doesn't cover.
+- **Why it matters:** the coherent federation of the infrastructures of the Member Countries rests on it, and it decides which services a provider may run.
 - **Tracked in:** [issue #93](https://github.com/GenomicDataInfrastructure/system-architecture/issues/93).
 
 #### Checking that a User is a licensed healthcare professional {#healthcare-professional-check}
@@ -90,6 +92,12 @@ The governance is a "living document" <Cite id="dg" />. In these sections, it sa
 - **What is open:** the legal basis for a User to return incidental findings to a [data subject](/glossary#data-subject) is "not entirely ensured yet". It is to be discussed with the data protection authorities <GovRef id="VIII.11.1" />. The system reaches only the entity mandated nationally to inform data subjects <GovRef id="VIII.11.2" />; the governance doesn't predetermine how findings then flow to the data subject, and leaves the national communication chain to each country <GovRef id="VIII.11.3" /> <GovRef id="VIII.11.4" />.
 - **Why it matters:** it decides whether, and how, the system supports returning findings, and which national body receives them.
 - **Tracked in:** [issue #103](https://github.com/GenomicDataInfrastructure/system-architecture/issues/103).
+
+#### Penalties for breaches of the data use agreement {#penalties}
+
+- **What is open:** the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) has the power to revoke access legally if the conditions of the [data use agreement](/glossary#data-use-agreement) were violated, and to prohibit future access by the User and/or the User Organisation for a period that depends on the infringement. The details on potential penalties "will be worked out as part of the EDIC contractual and procedural framework" <GovRef id="VIII.3.2" />.
+- **Why it matters:** access management and the data use agreement must carry the penalties, and the SPE providers must know when a bar applies. See also [Sharing reports of suspected breaches and bars of Users](#revocation-sharing).
+- **Tracked in:** [issue #232](https://github.com/GenomicDataInfrastructure/system-architecture/issues/232).
 
 #### Repeated consent or objection for healthcare reuse and clinical trials {#repeated-consent}
 
@@ -209,6 +217,12 @@ The governance doesn't answer these questions, but the architecture needs an ans
 - **Why it matters:** the type decides who takes the access decision, and who is controller for it.
 - **Tracked in:** [issue #85](https://github.com/GenomicDataInfrastructure/system-architecture/issues/85).
 
+#### Who confirms each year that access is still needed {#yearly-access-confirmation}
+
+- **What is open:** [Users](/glossary#user) must agree to an access scheme that requires a yearly confirmation that access is still needed <GovRef id="VIII.3.1" />. The governance doesn't say who confirms (the User, the [User Organisation](/glossary#user-organisation), or both), through which tool, or what happens when the confirmation is missed: a [sleeping period](/glossary#sleeping-period), suspension or revocation. The User Organisation confirms each access request <GovRef id="VII.3.5" />, and the 1+MG User Portal handles requests for sleeping periods <GovRef id="VIII.3.2" />. Sleeping periods and reconfirmation don't apply under the <Acronym id="EHDS" /> <GovRef id="VIII.3.1" />.
+- **Why it matters:** it is a step in the access lifecycle, and it decides what the access management tools do when no one confirms.
+- **Tracked in:** [issue #230](https://github.com/GenomicDataInfrastructure/system-architecture/issues/230).
+
 #### Who sets and checks the inclusion criteria for externally governed datasets {#external-inclusion-criteria}
 
 - **What is open:** [externally governed datasets](/concepts/dataset-types) "should meet certain inclusion criteria on quality and ELSI" to be listed in the catalogue <GovRef id="III" />. Listing a dataset is the Genome EDIC CC's decision, as it runs the catalogue <GovRef id="VII.2.1" />, but the governance doesn't define the criteria, or say who sets and checks them, or who removes a listing. Nor is it clear whether Genome of Europe data, which GDI frames as primary use <Cite id="gdi-d3.4" />, fit them.
@@ -236,6 +250,18 @@ Work outside this architecture that it depends on.
 - **What is open:** under the European Health Data Space (<Acronym id="EHDS" />), the requirements for health data access applications are still under discussion. The European Commission will set them in implementing decisions <GovRef id="VII.3.3" />. The access request form of the [1+MG User Portal](/building-blocks/genome-edic/user-portal-and-catalogue) must integrate into the EHDS form <GovRef id="VII.3.1" />.
 - **Why it matters:** the 1+MG access request form may have to change when these requirements are set. Under the EHDS, applications for data from authorised participants in HealthData@EU are forwarded to them automatically (EHDS Art. 67(3)); this applies to the Genome EDIC only once it is an authorised participant (EHDS Art. 75(4)) <Cite id="ehds" />.
 - **Tracked in:** [issue #106](https://github.com/GenomicDataInfrastructure/system-architecture/issues/106).
+
+#### Implementation rules and technical requirements from the working groups and committees {#implementation-rules}
+
+- **What is open:** the governance sets principles and recommendations. Turning them into concrete implementation rules, technical requirements, and risk and quality management measures has to be worked out by the responsible working groups and committees <GovRef id="II.1" />. Detailed requirements for the IT infrastructure, for example, are to come from a separate characterisation of data protection by design and by default <GovRef id="VIII.1.2" />. The data and metadata models are one part of this ([Data and metadata models from 1+MG Working Group 3](#data-models)).
+- **Why it matters:** the architecture can state the constraints, but not yet the concrete rules each component must meet.
+- **Tracked in:** [issue #229](https://github.com/GenomicDataInfrastructure/system-architecture/issues/229).
+
+#### Stable dataset in a later version of the governance {#stable-dataset-term}
+
+- **What is open:** 1+MG has said in the architecture taskforce that a later version of the governance may speak of "passing a point of no return" instead of a "need for a stable dataset". The published version already asks Users to say early "the point at which" their data use no longer allows data subjects to exercise their rights <GovRef id="V.2.7" />. The pages follow the published version. This is not the "no return" flag for [incidental findings](/glossary#incidental-findings) <GovRef id="VIII.11.2" />.
+- **Why it matters:** the term shapes how dataset versioning and the limits on data subjects' rights are described.
+- **Tracked in:** [issue #231](https://github.com/GenomicDataInfrastructure/system-architecture/issues/231).
 
 #### The draft HealthData@EU implementing act {#healthdata-eu-act}
 
@@ -270,10 +296,10 @@ A risk is something that could go wrong and harm the system or its users: for ex
 
 #### Member Countries not ready in time, or finding the common requirements too costly {#national-readiness}
 
-- **What could happen:** the governance asks every Member Country for SPEs that meet common minimum requirements <GovRef id="VIII.3.3" />, external audit and/or certification of every node <GovRef id="V.1.3" />, a certified SPE if it allows pooling <GovRef id="VIII.3.4" />, and data kept available for reproducibility <GovRef id="VIII.8.1" />. A country may find this too costly, or not be ready in time ([2.2](/constraints/governance-principles#what-the-principles-cost)).
+- **What could happen:** the governance asks every Member Country for SPEs that meet common minimum requirements <GovRef id="VIII.3.3" />, external audit and/or certification of every 1+MG IT infrastructure provider <GovRef id="V.1.3" />, a certified SPE if it allows pooling <GovRef id="VIII.3.4" />, and data kept available for reproducibility <GovRef id="VIII.8.1" />. A country may find this too costly, or not be ready in time ([chapter 4](/solution-strategy)).
 - **Probability:** medium.
 - **Impact:** medium: the country joins late or offers fewer data, and Users see an uneven federation.
-- **Mitigation:** a reference implementation for national nodes, shared SPEs where a country allows it, and a national implementation profile that shows each country what it still needs.
+- **Mitigation:** a reference implementation for the national level, shared SPEs where a country allows it, and a national implementation profile that shows each country what it still needs.
 - **Owner:** to be named by the architecture taskforce.
 - **Tracked in:** [issue #161](https://github.com/GenomicDataInfrastructure/system-architecture/issues/161).
 
@@ -285,6 +311,15 @@ A risk is something that could go wrong and harm the system or its users: for ex
 - **Mitigation:** the security review of each import by the 1+MG IT infrastructure provider <GovRef id="VIII.3.1" />; output control ([8.8](/concepts/output-control)); the requirements for crossing trust boundaries ([What each crossing of a trust boundary requires](#trust-boundary-requirements)).
 - **Owner:** to be named by the architecture taskforce.
 - **Tracked in:** [issue #162](https://github.com/GenomicDataInfrastructure/system-architecture/issues/162).
+
+#### Sharing reports of suspected breaches and bars of Users {#revocation-sharing}
+
+- **What could happen:** a 1+MG SPE provider that suspects a breach by a User informs the Genome EDIC CC and the other affected SPE providers <GovRef id="VIII.3.3" />, and the Genome EDIC CC can bar a User from future access <GovRef id="VIII.3.2" />. Reporting suspected breaches and keeping a record of barred Users is processing of personal data about Users. It may need a data protection impact assessment and, if high risk remains, prior consultation of the supervisory authority (GDPR Art. 35, 36) <Cite id="gdpr" />.
+- **Probability:** medium.
+- **Impact:** medium: the reporting and barring processes are delayed, or must change, before the system can use them.
+- **Mitigation:** a DPIA for this processing; settle who is controller ([Role of 1+MG IT infrastructure providers in the use phase](#it-provider-role)) and how a bar reaches each SPE ([How Users are authenticated and authorised](#identity-and-authorisation)). See also [Penalties for breaches of the data use agreement](#penalties).
+- **Owner:** to be named by the architecture taskforce.
+- **Tracked in:** [issue #233](https://github.com/GenomicDataInfrastructure/system-architecture/issues/233).
 
 #### All sign-in depends on one identity federation {#identity-federation-dependency}
 
