@@ -135,19 +135,6 @@ Some principles limit each other. The architecture handles them as follows.
 - **GDPR-compliant, and reproducibility.** A data subject's right to rectification or erasure can conflict with stable, archived datasets. The governance handles this with limits the GDPR allows <GovRef id="V.2.1" />, information to data subjects in advance <GovRef id="V.2.2" />, and versioning <GovRef id="V.2.6" /> <GovRef id="V.2.7" />. See [chapter 8](/concepts).
 - **EHDS-proof, and stricter 1+MG rules.** Components meet the EHDS interfaces and the stricter 1+MG requirements at the same time <GovRef id="V.1.3" />. Some EHDS requirements are still a draft (see below).
 
-### What the principles cost
-
-Some principles bring work and cost for every Member Country and operator:
-
-- **SPEs in every Member Country.** As Users can't download personal data, each Member Country provides SPEs that meet the common minimum requirements <GovRef id="VIII.3.3" />.
-- **External audit or certification of every node.** Each 1+MG IT infrastructure provider is audited by an external body and/or works towards certification <GovRef id="V.1.3" />.
-- **A certified SPE for pooling.** A country that allows its data to be pooled for research needs a certified SPE <GovRef id="V.1.3" /> <GovRef id="VIII.3.4" />.
-- **Data kept available for reproducibility.** For research and healthcare reuse, the data must stay available so that analyses can be run again <GovRef id="VIII.8.1" /> <GovRef id="VIII.8.2" />.
-
-:::caution[Risk]
-A Member Country may find these efforts too costly, or not be ready in time, and join late or offer fewer data. See [chapter 11](/risks#national-readiness).
-:::
-
 :::caution[Open points]
 - **Who decides on pooling for 1+MG compliant datasets.** The recommendation lets each Member Country choose. Its justification says that for 1+MG compliant datasets the decision now rests with each [1+MG Data Holder](/glossary#1mg-data-holder), and that it could be taken at country level instead, to reduce complexity <GovRef id="VIII.3.4" />. See [chapter 11](/risks#pooling-decision).
 - **When 1+MG data may be processed in the SPE of the European Commission,** "where applicable" <GovRef id="VIII.2.2" />. See [chapter 11](/risks#commission-spe).

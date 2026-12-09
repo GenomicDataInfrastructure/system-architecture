@@ -296,7 +296,7 @@ A risk is something that could go wrong and harm the system or its users: for ex
 
 #### Member Countries not ready in time, or finding the common requirements too costly {#national-readiness}
 
-- **What could happen:** the governance asks every Member Country for SPEs that meet common minimum requirements <GovRef id="VIII.3.3" />, external audit and/or certification of every 1+MG IT infrastructure provider <GovRef id="V.1.3" />, a certified SPE if it allows pooling <GovRef id="VIII.3.4" />, and data kept available for reproducibility <GovRef id="VIII.8.1" />. A country may find this too costly, or not be ready in time ([2.2](/constraints/governance-principles#what-the-principles-cost)).
+- **What could happen:** the governance asks every Member Country for SPEs that meet common minimum requirements <GovRef id="VIII.3.3" />, external audit and/or certification of every 1+MG IT infrastructure provider <GovRef id="V.1.3" />, a certified SPE if it allows pooling <GovRef id="VIII.3.4" />, and data kept available for reproducibility <GovRef id="VIII.8.1" />. A country may find this too costly, or not be ready in time ([chapter 4](/solution-strategy)).
 - **Probability:** medium.
 - **Impact:** medium: the country joins late or offers fewer data, and Users see an uneven federation.
 - **Mitigation:** a reference implementation for the national level, shared SPEs where a country allows it, and a national implementation profile that shows each country what it still needs.
