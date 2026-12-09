@@ -7,7 +7,7 @@ reviewers: ["Rob Hooft (Health-RI)", "Dylan Spalding (CSC)"]
 status: in-review
 wave: 1
 audience: [policy, legal, elsi, security, dpo, implementer]
-governance_refs: ["I", "II.1", "II.2", "II.3", "II.4", "III", "V.1.1", "V.1.2", "V.1.3", "V.1.4", "V.2.1", "V.2.2", "V.2.4", "V.2.6", "V.2.7", "VI.1.1", "VI.2.2", "VI.3.2", "VI.4.2", "VI.4.3", "VI.4.4", "VII.2.1", "VII.3.1", "VII.4.1", "VII.4.2", "VII.4.3", "VII.4.7", "VII.5.1", "VII.5.4", "VII.5.5", "VII.5.6", "VIII.2.1", "VIII.2.2", "VIII.3.1", "VIII.3.2", "VIII.3.3", "VIII.3.4", "VIII.8.1", "VIII.8.2", "VIII.8.4"]
+governance_refs: ["I", "II.1", "II.2", "II.3", "II.4", "III", "V.1.1", "V.1.2", "V.1.3", "V.1.4", "V.2.1", "V.2.2", "V.2.4", "V.2.6", "V.2.7", "VI.1.1", "VI.1.2", "VI.2.2", "VI.3.2", "VI.3.3", "VI.4.2", "VI.4.3", "VI.4.4", "VII.2.1", "VII.3.1", "VII.4.1", "VII.4.2", "VII.4.3", "VII.4.7", "VII.5.1", "VII.5.4", "VII.5.5", "VII.5.6", "VIII.2.1", "VIII.2.2", "VIII.3.1", "VIII.3.2", "VIII.3.3", "VIII.3.4", "VIII.8.1", "VIII.8.2", "VIII.8.4"]
 last_reviewed:
 ---
 
@@ -34,8 +34,8 @@ The table below describes what each data governance principle requires from the 
 | [EHDS-proof](#ehds-proof) | Metadata, access request forms and secure processing environments (<Acronym id="SPE">SPEs</Acronym>) that fit the European Health Data Space (<Acronym id="EHDS" />), so that the system can connect to [HealthData@EU](/glossary#healthdataeu). | <GovRef id="II.2" />, <GovRef id="V.1.1" /> |
 | [Continuous improvement](#continuous-improvement) | Member Countries keep refining the scope, conditions, minimum requirements and workflows. For research and healthcare reuse, analyses must still run with the same software up to 10 years after a project, so the system stays backward-compatible. | <GovRef id="II.2" />, <GovRef id="II.1" />, <GovRef id="VIII.8.4" /> |
 | [Implementation freedom](#implementation-freedom) | Common requirements and common functions. Each [Genome EDIC Member Country](/glossary#genome-edic-member-country) chooses its tools, and which organisation takes which role. | <GovRef id="II.2" />, <GovRef id="I" /> |
-| [Scalable](#scalable) | Tasks done once, centrally, where that is more efficient. One access request for all data. Automated checks. | <GovRef id="II.2" />, <GovRef id="VII.3.1" /> |
-| [Virtual cohort](#virtual-cohort) | Common data models, one catalogue and one procedure, so that the data look like one cohort to the User. | <GovRef id="II.2" />, <GovRef id="VI.1.1" /> |
+| [Scalable](#scalable) | Tasks done once, centrally, where that is more efficient. One access request form for all 1+MG data. Structured requests and harmonised, machine-readable ELSI metadata. | <GovRef id="II.2" />, <GovRef id="I" />, <GovRef id="VII.3.1" />, <GovRef id="VI.1.1" /> |
+| [Virtual cohort](#virtual-cohort) | Common data models, one catalogue and one portal, so that, as far as possible, the data behave as one cohort for the User. | <GovRef id="II.2" />, <GovRef id="VI.1.1" />, <GovRef id="VII.2.1" />, <GovRef id="VII.3.1" /> |
 | [Federated](#federated) | Personal data are held by [1+MG Data Hosts](/glossary#1mg-data-host). They are analysed in 1+MG SPEs, where possible in the Member Country where the data are. Users can download only non-personal results. For research, a Member Country may also allow data streaming or temporary data pooling, where the purpose can't be achieved otherwise. | <GovRef id="II.2" />, <GovRef id="VIII.2.2" />, <GovRef id="VIII.3.3" />, <GovRef id="VIII.3.4" /> |
 
 ## Compliant
@@ -99,10 +99,11 @@ Member Countries choose how they fit the infrastructure into their national infr
 
 Implementations and procedures should scale to large data volumes and many Users <GovRef id="II.2" />.
 
-- **Do centrally what every country would otherwise repeat.** The Genome EDIC CC takes on tasks that are more efficient at central level <GovRef id="I" />, such as running the central data catalogue and managing access requests.
-- **One access request for all data.** One request covers all data available in the Genome EDIC, with a form per type of use, and the portal catches obvious mistakes before submission <GovRef id="VII.3.1" />.
-- **Machine-readable descriptions.** ELSI metadata are harmonised and machine-readable <GovRef id="VI.1.1" />, so that discovery and checks can be automated.
-- **Compute and storage that scale.** SPEs should plan for high-performance computing <GovRef id="VIII.3.3" />. For research and healthcare reuse, archiving should avoid keeping several copies of datasets derived from the same data <GovRef id="VIII.8.2" />. During a sleeping period, data can move to cold storage, which is cheaper but slower to access <GovRef id="VIII.3.1" />.
+- **Do centrally what every country would otherwise repeat.** The Genome EDIC CC takes on tasks that are more efficient at central level <GovRef id="I" />, such as the central data catalogue <GovRef id="VII.2.1" />, the 1+MG User Portal for access requests <GovRef id="VII.3.1" /> and a central initial review <GovRef id="VII.4.1" />. The data themselves remain in the countries <GovRef id="I" />.
+- **One access request form for all 1+MG data.** The 1+MG User Portal captures access requests in "a single access request form for the entire data available in the Genome EDIC", specific to each type of use <GovRef id="VII.3.1" />. [Externally governed datasets](/glossary#externally-governed-datasets) are listed in the central data catalogue, labelled as external <GovRef id="VII.2.1" />. The Genome EDIC takes no responsibility for their access requests. Users apply directly to the 1+MG Data Provider, outside the [Genome EDIC Secondary Use Framework](/glossary#genome-edic-secondary-use-framework-edic-suf), or through the EU dataset catalogue where the data are made available under the EHDS <GovRef id="VII.3.1" />.
+- **Structured requests and IT support.** Structured information in access requests is "vital for scalability", and the governance strongly recommends IT support so that the Genome EDIC can scale <GovRef id="VII.3.1" />.
+- **Metadata that machines can read.** The Assembly of Members adopts minimum ELSI metadata models that allow a harmonised, machine-readable description of the data, the Users and the types of use <GovRef id="VI.1.1" />. ELSI metadata help to automate or semi-automate workflows <GovRef id="VI.1.2" />. Member Countries should help 1+MG Data Providers generate metadata automatically, so that little is captured by hand <GovRef id="VI.3.3" />.
+- **Compute and storage that scale.** 1+MG SPE providers should plan for high-performance computing, to attract Users <GovRef id="VIII.3.3" />. For research and healthcare reuse, the archiving strategies of the Genome EDIC CC and the Genome EDIC national entities must strive to avoid storing several copies of datasets derived from the same core data <GovRef id="VIII.8.2" />. During a sleeping period the data are not accessible, and could be kept in cheaper cold storage where that is more cost-effective <GovRef id="VIII.3.1" />.
 
 ## Homogeneous data that remains federated
 
@@ -110,10 +111,10 @@ Implementations and procedures should scale to large data volumes and many Users
 
 The data should behave, as much as possible, as one single cohort <GovRef id="II.2" />.
 
-- **Common data models.** 1+MG Working Group 3 defines the data models, ontologies (shared vocabularies) and metadata models <GovRef id="II.1" />. The Assembly of Members adopts them, with quality labels <GovRef id="VI.1.1" />. 1+MG Data Providers transform their data into these models <GovRef id="VI.2.2" />. The 1+MG NCP checks that they do, before the data are made available <GovRef id="VI.4.4" />. See [chapter 5](/building-blocks) and [chapter 8](/concepts).
-- **One catalogue, one portal, one procedure.** Users find all data in one central data catalogue <GovRef id="VII.2.1" /> and start from the 1+MG User Portal, whatever the country or the type of dataset. For 1+MG data they apply there; for [externally governed datasets](/glossary#externally-governed-datasets) the portal sends them to the dataset's own procedure <GovRef id="VII.3.1" />.
+- **Common data models.** 1+MG Working Group 3 determines the data and metadata models <GovRef id="II.1" />. The Assembly of Members adopts them, with ontologies (shared vocabularies) and quality labels <GovRef id="VI.1.1" />. 1+MG Data Providers transform their data into these models <GovRef id="VI.2.2" />. The 1+MG NCP checks that they do, before the data are made available <GovRef id="VI.4.4" />. See [chapter 5](/building-blocks) and [chapter 8](/concepts).
+- **One catalogue and one portal.** Users find all data in one central data catalogue, offered through the 1+MG User Portal, whatever the country or the type of dataset <GovRef id="VII.2.1" />. The procedure differs per type of use and per type of dataset <GovRef id="II.1" /> <GovRef id="VII.3.1" />, and national and local review workflows may differ <GovRef id="VI.3.2" />. For externally governed datasets, Users apply outside the Genome EDIC Secondary Use Framework (see [Scalable](#scalable)) <GovRef id="VII.3.1" />.
 - **Analysis across countries.** SPEs should allow efficient analysis of data from several 1+MG Data Providers and Member Countries, ideally federated across the national SPEs <GovRef id="VIII.3.3" />.
-- **Fair access.** Every User of the same type of use goes through the same procedure. Refusals are justified, and there is a redress procedure <GovRef id="VI.4.3" /> <GovRef id="VII.5.6" />.
+- **Fair access.** The Genome EDIC Secondary Use Framework sets conditions of procedural fairness, such as justified refusals and appeals <GovRef id="VI.4.3" />. The Assembly of Members implements a right to redress for User Organisations <GovRef id="VII.5.6" />.
 
 ### Federated
 
