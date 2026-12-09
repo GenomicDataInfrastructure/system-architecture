@@ -14,8 +14,8 @@ last_reviewed:
 <InShort>
 
 - The governance sets eight principles in three groups. Compliant: GDPR-compliant, secure and EHDS-proof (fitting the European Health Data Space). Flexible and scalable: continuous improvement, implementation freedom and scalable. Homogeneous data that remains federated: virtual cohort (the data behave, as far as possible, as one single cohort for Users) and federated.
-- Each principle puts constraints on the design. Because the system is federated, Users never download personal data. They analyse the data in secure processing environments, where possible in the Member Country where the data are. Because of implementation freedom, each Member Country chooses how to build its part, as long as it meets the common requirements and provides the common functions.
-- Implementation freedom has limits. Each Member Country chooses how to implement the system, as long as it meets the common requirements and provides the common functions. Homogeneity towards Users stays the guiding principle: common interfaces and minimum requirements keep the system the same for Users.
+- Because the system is federated, Users never download personal data. They analyse the data in secure processing environments, where possible in the Member Country where the data are. Because of implementation freedom, each Member Country chooses how to build its part, as long as it meets the common requirements and provides the common functions.
+- Each Member Country chooses how to implement the system, as long as it meets the common requirements and provides the common functions. Homogeneity towards Users stays the guiding principle: common interfaces and minimum requirements keep the system the same for Users.
 
 </InShort>
 
@@ -23,9 +23,9 @@ last_reviewed:
 
 The <Acronym id="1+MG" /> Data Governance names eight principles, in three groups <GovRef id="II.2" />. The governance derives them from the 1+MG Declaration, which the countries of the 1+ Million Genomes initiative signed, and adds principles that let the system grow to large amounts of data and many [Users](/glossary#user). This page treats them as constraints on the [Genome EDIC](/glossary#genome-edic) system: every design must respect them.
 
-This page states the constraints. [Chapter 5](/building-blocks) to [chapter 8](/concepts) show how the system meets them. For example, the Genome EDIC CC must have IT infrastructure that automatically stores every access request, request assessment and decision-making step <GovRef id="VII.5.5" />.
+This page states the constraints. [Chapter 5](/building-blocks) to [chapter 8](/concepts) show how the system meets them.
 
-The table says what each principle requires from the design, and where it comes from in the governance. It gives the main consequences of each principle, not all of them. The governance sets principles. The responsible working groups and committees still have to turn them into concrete rules and technical requirements <GovRef id="II.1" /> (see below). The sections below give the design rules, each with the governance section it comes from.
+The table below describes what each data governance principle requires from the design. It gives the main consequences of each principle. The responsible working groups and committees still have to turn the principles into concrete rules and technical requirements <GovRef id="II.1" /> (see below).
 
 | Principle | What it means for the design | Source |
 |---|---|---|
@@ -42,7 +42,7 @@ The table says what each principle requires from the design, and where it comes 
 
 ### GDPR-compliant
 
-The infrastructure should comply with the General Data Protection Regulation (<Acronym id="GDPR" />) by design, follow recognised ethical standards, and make it easy for data subjects to exercise their rights <GovRef id="II.2" />. The GDPR itself requires data protection by design and by default (Art. 25) <Cite id="gdpr" />.
+The infrastructure must comply with the General Data Protection Regulation (<Acronym id="GDPR" />) by design and by default (Art. 25) <Cite id="gdpr" />. The governance adds that it should do so in accordance with recognised ethical standards, and make it easy for data subjects to exercise their rights <GovRef id="II.2" />.
 
 - **Data protection by design and by default in every component.** The [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) adopts technical and organisational measures for data protection by design and by default that apply to all actors in, contributing to or involved in the 1+MG infrastructure, organisations and Users alike <GovRef id="VI.1.1" /> <GovRef id="I" />. The [Genome EDIC Central Coordination (Genome EDIC CC)](/glossary#genome-edic-central-coordination-genome-edic-cc) drives tools built this way <GovRef id="V.1.2" />. See [chapter 8](/concepts).
 - **A controller for every phase.** Each phase of the data lifecycle has its own controller or controllers, each with its own legal basis <GovRef id="II.1" />. See [chapter 8](/concepts).
@@ -91,7 +91,6 @@ Member Countries keep defining the scope, conditions, minimum requirements and w
 
 Member Countries choose how they fit the infrastructure into their national infrastructure, as long as they meet the requirements and implement the common functions <GovRef id="II.2" />. The governance gives national implementation as much flexibility as possible, while the system stays homogeneous for the User <GovRef id="I" />.
 
-- **Interfaces first.** Each component is described by its function, interfaces and standards. The [reference implementation](/glossary#reference-implementation) is named: the <Acronym id="GDI" /> Starter Kit component for the national level, or the GDI central service for the Genome EDIC <Cite id="gdi-starter-kit" />. A Member Country may use other tools that meet the same interfaces. See [chapter 4](/solution-strategy).
 - **Each country distributes the national roles.** One organisation can hold several roles <GovRef id="III" />, and countries should be as free as possible in how they share tasks <GovRef id="VIII.3.3" />. Where one organisation holds several roles, the Member Country mitigates conflicts of interest: for example, a [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) that checks compliance must not assess its own IT infrastructure <GovRef id="V.1.4" />. Each Member Country records its choices in its [national implementation profile](/appendix/national-profile-template). See [chapter 3](/context).
 - **Some choices are national by design.** For example, whether data may be pooled for research <GovRef id="VIII.3.4" />, or who reviews access requests for [1+MG cohort datasets](/glossary#1mg-cohort-datasets) <GovRef id="VII.4.7" />. Who decides on pooling for [1+MG compliant datasets](/glossary#1mg-compliant-datasets) is still open (see below). The system must support every option the governance allows, and show Users which one applies.
 - **Common minimum requirements, checked by audit or certification.** The freedom ends where the common requirements start. All SPEs meet the same minimum requirements <GovRef id="VIII.3.3" />, and national entities are audited against them by an external body, and/or work towards certification <GovRef id="V.1.2" /> <GovRef id="V.1.3" />.
