@@ -23,6 +23,7 @@ governance_refs:
   - "VI.3.1"
   - "VI.3.2"
   - "VI.4.1"
+  - "VI.4.2"
   - "VI.4.4"
   - "VII.1.3"
   - "VII.2.1"
@@ -160,7 +161,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
 #### Metadata standard and federation of the catalogues {#catalogue-metadata}
 
-- **What is open:** the Genome EDIC CC gives the metadata models and standards, and runs the central data catalogue <GovRef id="VI.3.1" />. 1+MG Data Providers document their data <GovRef id="VI.3.2" />, and the 1+MG NCP checks them and sends the metadata to the central catalogue <GovRef id="VI.4.4" />, which must be interoperable with the EU dataset catalogue <GovRef id="VII.2.1" />. Which standard and profile describe datasets (for example HealthDCAT-AP), how national catalogues feed the central one, and how a dataset's type is recorded in its metadata are not set yet.
+- **What is open:** the Genome EDIC CC gives the metadata models and standards, and runs the central data catalogue <GovRef id="VI.3.1" />. 1+MG Data Providers document their data <GovRef id="VI.3.2" />, and the 1+MG NCP checks them and sends the metadata to the central catalogue <GovRef id="VI.4.4" />, which must be interoperable with the EU dataset catalogue <GovRef id="VII.2.1" />. Which standard and profile describe datasets (for example HealthDCAT-AP), how national catalogues feed the central one, and how a dataset's type is recorded in its metadata are not set yet. Nor does the governance say where the authoritative copy of a dataset's metadata is kept, or whether the central data catalogue stores the metadata or harvests them: it says only that the Genome EDIC CC publishes them after the 1+MG NCP's compliance confirmation <GovRef id="VI.4.2" />, and names the FAIR Data Point as an example of how they are transmitted <GovRef id="VI.4.4" />.
 - **Why it matters:** every national catalogue must feed one central catalogue, and through it HealthData@EU. See also [The Starter Kit FAIR Data Point uses its own metadata schemas](#starter-kit-fdp-schemas).
 - **Tracked in:** [issue #155](https://github.com/GenomicDataInfrastructure/system-architecture/issues/155).
 
