@@ -13,9 +13,9 @@ last_reviewed:
 
 <InShort>
 
-- The governance sets eight principles in three groups: compliant (GDPR-compliant, secure, EHDS-proof, that is, fitting the European Health Data Space), flexible and scalable (continuous improvement, implementation freedom, scalable), and homogeneous data that remains federated (virtual cohort, where the data look like one dataset to Users, and federated).
-- Each principle limits the design. For example, Users never download personal data, analyses run in secure processing environments, which as a rule are in the country where the data are, and no Member Country has to use one specific product.
-- Where principles pull in different directions, common interfaces and minimum requirements keep the system the same for Users, while each Member Country chooses how to implement them.
+- The governance sets eight principles in three groups. Compliant: GDPR-compliant, secure and EHDS-proof (fitting the European Health Data Space). Flexible and scalable: continuous improvement, implementation freedom and scalable. Homogeneous data that remains federated: virtual cohort (the data behave, as far as possible, as one single cohort for Users) and federated.
+- Each principle puts constraints on the design. Because the system is federated, Users never download personal data. They analyse the data in secure processing environments, where possible in the Member Country where the data are. Because of implementation freedom, each Member Country chooses how to build its part, as long as it meets the common requirements and provides the common functions.
+- Implementation freedom has limits. Each Member Country chooses how to implement the system, as long as it meets the common requirements and provides the common functions. Homogeneity towards Users stays the guiding principle: common interfaces and minimum requirements keep the system the same for Users.
 
 </InShort>
 
@@ -23,18 +23,18 @@ last_reviewed:
 
 The <Acronym id="1+MG" /> Data Governance names eight principles, in three groups <GovRef id="II.2" />. The governance derives them from the 1+MG Declaration, which the countries of the 1+ Million Genomes initiative signed, and adds principles that let the system grow to large amounts of data and many [Users](/glossary#user). This page treats them as constraints on the [Genome EDIC](/glossary#genome-edic) system: every design must respect them.
 
-The table says what each principle requires from the design, which designs it rules out, and where it comes from in the governance. The sections below give the design rules, each with the governance section it comes from.
+The table says what each principle requires from the design, and where it comes from in the governance. It gives the main consequences of each principle, not all of them. The governance sets principles. The responsible working groups and committees still have to turn them into concrete rules and technical requirements <GovRef id="II.1" /> (see below). The sections below give the design rules, each with the governance section it comes from.
 
-| Principle | What it means for the design | What it rules out | Source |
-|---|---|---|---|
-| [GDPR-compliant](#gdpr-compliant) | Data protection by design and by default in every component. A controller for every processing step. Access only for the four types of use. Tools that let [data subjects](/glossary#data-subject) exercise their rights. | Processing without a named controller. Access for a purpose outside the four types of use. Access to more data, or for longer, than the [data use agreement](/glossary#data-use-agreement) allows. | <GovRef id="II.2" />, <GovRef id="II.3" />, <GovRef id="V.2.1" /> |
-| [Secure](#secure) | Common security requirements for every node of the federation, checked by an external audit and/or a certification, so that the nodes can trust each other. | A node that is neither audited by an external body against the common requirements, nor working towards a certification. Access by a person whose identity and link to a [User Organisation](/glossary#user-organisation) are not verified. | <GovRef id="II.2" />, <GovRef id="V.1.3" /> |
-| [EHDS-proof](#ehds-proof) | Metadata, access request forms and secure processing environments (<Acronym id="SPE">SPEs</Acronym>) that fit the European Health Data Space (<Acronym id="EHDS" />), so that the system can connect to [HealthData@EU](/glossary#healthdataeu). | Formats and interfaces that only work inside 1+MG. | <GovRef id="II.2" />, <GovRef id="V.1.1" /> |
-| [Continuous improvement](#continuous-improvement) | Rules, data models and minimum requirements change over time. Components treat them as versioned inputs. | One version of the rules or models built into the components. | <GovRef id="II.2" />, <GovRef id="II.1" /> |
-| [Implementation freedom](#implementation-freedom) | Common interfaces and minimum requirements. Each [Genome EDIC Member Country](/glossary#genome-edic-member-country) chooses its tools, and which organisation takes which role. | Requiring one product, or one kind of organisation, for a national role. | <GovRef id="II.2" />, <GovRef id="I" /> |
-| [Scalable](#scalable) | Tasks done once, centrally, where that is more efficient. One access request for all data. Automated checks. | Procedures where the User must repeat the same work for each country or dataset. | <GovRef id="II.2" />, <GovRef id="VII.3.1" /> |
-| [Virtual cohort](#virtual-cohort) | Common data models, one catalogue and one procedure, so that the data look like one cohort to the User. | Country-specific formats or procedures that the User has to deal with. | <GovRef id="II.2" />, <GovRef id="VI.1.1" /> |
-| [Federated](#federated) | Personal data stay with [1+MG Data Hosts](/glossary#1mg-data-host) and are analysed in 1+MG SPEs, as a rule in their country. Only non-personal results leave the SPE. | Users downloading personal data. A permanent central copy of all data. | <GovRef id="II.2" />, <GovRef id="VIII.2.2" />, <GovRef id="VIII.3.4" /> |
+| Principle | What it means for the design | Source |
+|---|---|---|
+| [GDPR-compliant](#gdpr-compliant) | Data protection by design and by default in every component. A controller for every processing step. Access only for the four types of use. Tools that let [data subjects](/glossary#data-subject) exercise their rights. | <GovRef id="II.2" />, <GovRef id="II.3" />, <GovRef id="V.2.1" /> |
+| [Secure](#secure) | Common minimum requirements, security included, set by the Genome EDIC CC and implemented by every Genome EDIC national entity. Each 1+MG IT infrastructure provider is, at minimum, audited against them by an external body and/or works towards a certification. Together, the infrastructures of the Member Countries form one coherent federation. | <GovRef id="II.2" />, <GovRef id="V.1.2" />, <GovRef id="V.1.3" /> |
+| [EHDS-proof](#ehds-proof) | Metadata, access request forms and secure processing environments (<Acronym id="SPE">SPEs</Acronym>) that fit the European Health Data Space (<Acronym id="EHDS" />), so that the system can connect to [HealthData@EU](/glossary#healthdataeu). | <GovRef id="II.2" />, <GovRef id="V.1.1" /> |
+| [Continuous improvement](#continuous-improvement) | Rules, data models and minimum requirements change over time. Components treat them as versioned inputs. | <GovRef id="II.2" />, <GovRef id="II.1" /> |
+| [Implementation freedom](#implementation-freedom) | Common interfaces and minimum requirements. Each [Genome EDIC Member Country](/glossary#genome-edic-member-country) chooses its tools, and which organisation takes which role. | <GovRef id="II.2" />, <GovRef id="I" /> |
+| [Scalable](#scalable) | Tasks done once, centrally, where that is more efficient. One access request for all data. Automated checks. | <GovRef id="II.2" />, <GovRef id="VII.3.1" /> |
+| [Virtual cohort](#virtual-cohort) | Common data models, one catalogue and one procedure, so that the data look like one cohort to the User. | <GovRef id="II.2" />, <GovRef id="VI.1.1" /> |
+| [Federated](#federated) | Personal data are held by [1+MG Data Hosts](/glossary#1mg-data-host). They are analysed in 1+MG SPEs, where possible in the Member Country where the data are. Users can download only non-personal results. For research, a Member Country may also allow data streaming or temporary data pooling, where the purpose can't be achieved otherwise. | <GovRef id="II.2" />, <GovRef id="VIII.2.2" />, <GovRef id="VIII.3.3" />, <GovRef id="VIII.3.4" /> |
 
 ## Compliant
 
@@ -112,7 +112,7 @@ The data should behave, as much as possible, as one single cohort <GovRef id="II
 
 ### Federated
 
-Personal data are held in a federated IT infrastructure. Users can only download non-personal results of analysis or aggregation <GovRef id="II.2" />. As a rule, the data remain in the countries <GovRef id="I" />.
+Personal data are held in a federated IT infrastructure. Users can only download non-personal results of analysis or aggregation <GovRef id="II.2" />. The governance follows the principle that the data remain in the countries <GovRef id="I" />. SPEs are provided at national level, so that the data stay in their Member Country where possible <GovRef id="VIII.3.3" />. The governance doesn't foresee a permanent copy of all data in one place: where a Member Country allows pooling, it is temporary and for research only <GovRef id="VIII.3.4" />.
 
 - **Analysis runs in a 1+MG SPE** or, where applicable, in the SPE provided by the European Commission under the EHDS <GovRef id="VIII.2.2" />. When that applies is open (see below). No download is possible, so each Member Country provides SPEs, and they all meet the same minimum requirements <GovRef id="VIII.3.3" />. See [chapter 5](/building-blocks) and [chapter 6](/runtime).
 - **Only non-personal results leave the SPE.** Users must not export personal data <GovRef id="VIII.2.2" />. See [chapter 8](/concepts).
@@ -147,6 +147,7 @@ A Member Country may find these efforts too costly, or not be ready in time, and
 - **When 1+MG data may be processed in the SPE of the European Commission,** "where applicable" <GovRef id="VIII.2.2" />. See [chapter 11](/risks#commission-spe).
 - **Who signs the data use agreement for 1+MG compliant datasets:** whether the Genome EDIC is mandated to sign on behalf of the 1+MG Data Holders <GovRef id="VII.5.5" />. See [chapter 11](/risks#data-use-agreement-signatory).
 - **How 1+MG IT infrastructure providers are accredited** is still to be defined <GovRef id="III" />. See [chapter 11](/risks#accreditation).
+- **Concrete rules and technical requirements** still have to be worked out by the responsible working groups and committees <GovRef id="II.1" />. See [chapter 11](/risks#implementation-rules).
 - **The data and metadata models** are not part of the governance: 1+MG Working Group 3 defines them, and the Assembly of Members adopts them <GovRef id="II.1" /> <GovRef id="VI.1.1" />. See [chapter 11](/risks#data-models).
 - **The HealthData@EU implementing act is still a draft** <Cite id="hdeu-ia-draft" />, so the EHDS requirements for connecting to HealthData@EU may still change; the implementing act on SPE requirements (EHDS Art. 73(5)) is not published yet either. See [chapter 11](/risks#healthdata-eu-act).
 :::

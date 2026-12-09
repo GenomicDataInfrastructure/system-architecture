@@ -35,6 +35,7 @@ governance_refs:
   - "VII.5.2"
   - "VII.5.3"
   - "VII.5.5"
+  - "VIII.1.2"
   - "VIII.2.1"
   - "VIII.2.2"
   - "VIII.3.1"
@@ -236,6 +237,12 @@ Work outside this architecture that it depends on.
 - **What is open:** under the European Health Data Space (<Acronym id="EHDS" />), the requirements for health data access applications are still under discussion. The European Commission will set them in implementing decisions <GovRef id="VII.3.3" />. The access request form of the [1+MG User Portal](/building-blocks/genome-edic/user-portal-and-catalogue) must integrate into the EHDS form <GovRef id="VII.3.1" />.
 - **Why it matters:** the 1+MG access request form may have to change when these requirements are set. Under the EHDS, applications for data from authorised participants in HealthData@EU are forwarded to them automatically (EHDS Art. 67(3)); this applies to the Genome EDIC only once it is an authorised participant (EHDS Art. 75(4)) <Cite id="ehds" />.
 - **Tracked in:** [issue #106](https://github.com/GenomicDataInfrastructure/system-architecture/issues/106).
+
+#### Implementation rules and technical requirements from the working groups and committees {#implementation-rules}
+
+- **What is open:** the governance sets principles and recommendations. Turning them into concrete implementation rules, technical requirements, and risk and quality management measures has to be worked out by the responsible working groups and committees <GovRef id="II.1" />. Detailed requirements for the IT infrastructure, for example, are to come from a separate characterisation of data protection by design and by default <GovRef id="VIII.1.2" />. The data and metadata models are one part of this ([Data and metadata models from 1+MG Working Group 3](#data-models)).
+- **Why it matters:** the architecture can state the constraints, but not yet the concrete rules each component must meet.
+- **Tracked in:** [issue #229](https://github.com/GenomicDataInfrastructure/system-architecture/issues/229).
 
 #### The draft HealthData@EU implementing act {#healthdata-eu-act}
 
