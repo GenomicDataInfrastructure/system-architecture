@@ -29,6 +29,7 @@ governance_refs:
   - "VII.2.3"
   - "VII.3.1"
   - "VII.3.3"
+  - "VII.3.5"
   - "VII.4.3"
   - "VII.4.7"
   - "VII.5.1"
@@ -210,6 +211,12 @@ The governance doesn't answer these questions, but the architecture needs an ans
 - **Why it matters:** the type decides who takes the access decision, and who is controller for it.
 - **Tracked in:** [issue #85](https://github.com/GenomicDataInfrastructure/system-architecture/issues/85).
 
+#### Who confirms each year that access is still needed {#yearly-access-confirmation}
+
+- **What is open:** [Users](/glossary#user) must agree to an access scheme that requires a yearly confirmation that access is still needed <GovRef id="VIII.3.1" />. The governance doesn't say who confirms (the User, the [User Organisation](/glossary#user-organisation), or both), through which tool, or what happens when the confirmation is missed: a [sleeping period](/glossary#sleeping-period), suspension or revocation. The User Organisation confirms each access request <GovRef id="VII.3.5" />, and the 1+MG User Portal handles requests for sleeping periods <GovRef id="VIII.3.2" />. Sleeping periods and reconfirmation don't apply under the <Acronym id="EHDS" /> <GovRef id="VIII.3.1" />.
+- **Why it matters:** it is a step in the access lifecycle, and it decides what the access management tools do when no one confirms.
+- **Tracked in:** [issue #230](https://github.com/GenomicDataInfrastructure/system-architecture/issues/230).
+
 #### Who sets and checks the inclusion criteria for externally governed datasets {#external-inclusion-criteria}
 
 - **What is open:** [externally governed datasets](/concepts/dataset-types) "should meet certain inclusion criteria on quality and ELSI" to be listed in the catalogue <GovRef id="III" />. Listing a dataset is the Genome EDIC CC's decision, as it runs the catalogue <GovRef id="VII.2.1" />, but the governance doesn't define the criteria, or say who sets and checks them, or who removes a listing. Nor is it clear whether Genome of Europe data, which GDI frames as primary use <Cite id="gdi-d3.4" />, fit them.
@@ -243,6 +250,12 @@ Work outside this architecture that it depends on.
 - **What is open:** the governance sets principles and recommendations. Turning them into concrete implementation rules, technical requirements, and risk and quality management measures has to be worked out by the responsible working groups and committees <GovRef id="II.1" />. Detailed requirements for the IT infrastructure, for example, are to come from a separate characterisation of data protection by design and by default <GovRef id="VIII.1.2" />. The data and metadata models are one part of this ([Data and metadata models from 1+MG Working Group 3](#data-models)).
 - **Why it matters:** the architecture can state the constraints, but not yet the concrete rules each component must meet.
 - **Tracked in:** [issue #229](https://github.com/GenomicDataInfrastructure/system-architecture/issues/229).
+
+#### Stable dataset in a later version of the governance {#stable-dataset-term}
+
+- **What is open:** 1+MG has said in the architecture taskforce that a later version of the governance may speak of "passing a point of no return" instead of a "need for a stable dataset". The published version already asks Users to say early "the point at which" their data use no longer allows data subjects to exercise their rights <GovRef id="V.2.7" />. The pages follow the published version. This is not the "no return" flag for [incidental findings](/glossary#incidental-findings) <GovRef id="VIII.11.2" />.
+- **Why it matters:** the term shapes how dataset versioning and the limits on data subjects' rights are described.
+- **Tracked in:** [issue #231](https://github.com/GenomicDataInfrastructure/system-architecture/issues/231).
 
 #### The draft HealthData@EU implementing act {#healthdata-eu-act}
 
