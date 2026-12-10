@@ -11,6 +11,7 @@ audience: [policy, legal, elsi, security, dpo, implementer]
 governance_refs:
   - "I"
   - "II.1"
+  - "II.2"
   - "II.4"
   - "III"
   - "V.1.1"
@@ -89,6 +90,13 @@ The governance is a "living document" <Cite id="dg" />. In these sections, it sa
 - **Why it matters:** it decides whether data from such countries can ever follow the 1+MG paths, and so what the catalogue and access request management must support for them.
 - **Tracked in:** [issue #134](https://github.com/GenomicDataInfrastructure/system-architecture/issues/134).
 
+#### How HDABs deal with the privacy risk of linking external data {#hdab-linkage-risk}
+
+- **What is open:** Users may bring data obtained through [health data access bodies](/glossary#health-data-access-body) (<Acronym id="HDAB">HDABs</Acronym>) into a 1+MG SPE <GovRef id="VIII.3.1" />. Linking external data can increase the risk to the privacy of data subjects. The governance says that it is "not (yet) clear how HDABs deal with increased risks to the privacy of data subjects when linking in external data", and that this "will have to be explored jointly" <GovRef id="VIII.3.1" /> <GovRef id="VIII.3.3" />.
+- **Why it matters:** the import into SPEs, and the measures against linkage risk, must work for data from HDABs too, under the EHDS rules.
+- **How it will be explored:** the architecture proposes to align the risk assessment of data and tools brought into 1+MG SPEs with the subgroup on SPEs of the EHDS Community of Practice <Cite id="tehdas2-d7.4" />, the Member States' HDAB grantees <Cite id="eosc-entrust-ehds-workshop" />, and the implementers of 1+MG SPEs. This is the architecture's proposal; the governance names no partners.
+- **Tracked in:** [issue #240](https://github.com/GenomicDataInfrastructure/system-architecture/issues/240).
+
 #### Legal basis and route for returning incidental findings {#incidental-findings}
 
 - **What is open:** the legal basis for a User to return incidental findings to a [data subject](/glossary#data-subject) is "not entirely ensured yet". It is to be discussed with the data protection authorities <GovRef id="VIII.11.1" />. The system reaches only the entity mandated nationally to inform data subjects <GovRef id="VIII.11.2" />; the governance doesn't predetermine how findings then flow to the data subject, and leaves the national communication chain to each country <GovRef id="VIII.11.3" /> <GovRef id="VIII.11.4" />.
@@ -109,8 +117,8 @@ The governance is a "living document" <Cite id="dg" />. In these sections, it sa
 
 #### Returning enriched or improved personal data {#enriched-data-return}
 
-- **What is open:** Users may return enriched or improved data to the 1+MG Data Providers, if the lawfulness of the transfer can be established. For personal data, the governance calls this "only a hypothetical assumption" so far <GovRef id="VIII.9.1" />.
-- **Why it matters:** it decides whether the system needs a route that brings personal data back from a User's SPE to a 1+MG Data Provider, and under which controller.
+- **What is open:** Users must transfer enriched or improved data to the Genome EDIC or the 1+MG Data Holders, if the lawfulness of the transfer can be established. For personal data, the governance calls this "only a hypothetical assumption" so far <GovRef id="VIII.9.1" />.
+- **Why it matters:** it decides whether the system needs a route that brings personal data back from a User's SPE to the Genome EDIC or a 1+MG Data Holder, and under which controller.
 - **Tracked in:** [issue #135](https://github.com/GenomicDataInfrastructure/system-architecture/issues/135).
 
 #### Review time for healthcare reuse {#healthcare-review-time}
@@ -201,6 +209,12 @@ The governance doesn't answer these questions, but the architecture needs an ans
 - **Why it matters:** national extras would break the common interfaces and the coherent service, and Users would meet different rules per country. Where 1+MG or national rules go further than the EHDS, a User refused under them may ask a health data access body for the same source data held by the 1+MG Data Provider <GovRef id="III" /> <GovRef id="VI.1.3" />.
 - **Tracked in:** [issue #235](https://github.com/GenomicDataInfrastructure/system-architecture/issues/235).
 
+#### Whether a Member Country may use an SPE run in another Member Country {#spe-in-another-country}
+
+- **What is open:** a Genome EDIC Member Country must have the relevant 1+MG IT infrastructure locally, or have access to it <GovRef id="III" />. The governance also says that the operation of a secure IT infrastructure must be provided in the country <GovRef id="I" />, and that data are supposed to remain in the Member Country where possible <GovRef id="VIII.3.3" />. For research, a Member Country that chooses federated use only keeps its data with the national 1+MG SPE provider or providers <GovRef id="VIII.3.4" />. It doesn't say whether the SPE that a Member Country provides may be run in another Member Country, for example where countries collaborate on IT infrastructure.
+- **Why it matters:** small Member Countries may not run an SPE of their own. An SPE in another country holds data from outside that country, which may make it fall under the certification required for SPEs that pool data from other Member Countries <GovRef id="V.1.3" />. See also [Whether a Member Country may add requirements beyond the common minimum requirements](#national-extra-requirements) and [Accreditation of 1+MG IT infrastructure providers](#accreditation).
+- **Tracked in:** [issue #228](https://github.com/GenomicDataInfrastructure/system-architecture/issues/228).
+
 #### Whether one dataset can be of more than one type {#dataset-multiple-types}
 
 - **What is open:** for example, whether part of a dataset can be disclosed as 1+MG compliant data and part as 1+MG cohort data. The governance doesn't say.
@@ -224,6 +238,12 @@ The governance doesn't answer these questions, but the architecture needs an ans
 - **What is open:** for the access decision, the governance describes two scenarios: a decision at national level, for 1+MG compliant datasets, or by the Genome EDIC, for 1+MG cohort datasets <GovRef id="II.1" />. Who chooses between them is settled in part: each Genome EDIC Member Country decides on "a national strategy for the responsibility of downstream data disclosure" and nominates, where applicable, the 1+MG Data Holders in the country <GovRef id="VI.1.3" />. It does so before any data are included, because the choice becomes part of the consent for inclusion <GovRef id="VI.1.3" /> <GovRef id="VI.1.5" />. The governance doesn't say at which level the choice is made: for the whole country, per [1+MG Data Provider](/glossary#1mg-data-provider), or per dataset. Nor does it say whether "where applicable" lets a country nominate no 1+MG Data Holder and make all its data available as 1+MG cohort data. The architecture reads this as the Member Country choosing between the two 1+MG types.
 - **Why it matters:** the type decides who takes the access decision, and who is controller for it.
 - **Tracked in:** [issue #85](https://github.com/GenomicDataInfrastructure/system-architecture/issues/85).
+
+#### Who checks outputs before they leave an SPE {#output-control-actor}
+
+- **What is open:** Users can only download non-personal results of analysis or aggregation <GovRef id="II.2" />. The technical and organisational measures of 1+MG IT infrastructure providers include reducing the identifiability of tabular data <GovRef id="V.1.3" />. The governance doesn't say who checks outputs before they leave an SPE, by which rules, or how when results from several SPEs or 1+MG Data Hosts are combined. For subject-level data discovery, it asks that the DPIA considers that results returned to the User could aggregate information obtained across several 1+MG Data Hosts <GovRef id="VII.2.2" />. It notes that a federated SPE may require some alignment between SPE providers, organised by the Genome EDIC CC <GovRef id="VIII.3.2" />.
+- **Why it matters:** checks made SPE by SPE can fail both ways. Each part can pass while the combination reveals more. Or each SPE suppresses a small count, while the combined count would be safe to release. Output control ([chapter 8](/concepts)) and the use phase ([chapter 6](/runtime)) must cover combined results, and name who checks them.
+- **Tracked in:** [issue #239](https://github.com/GenomicDataInfrastructure/system-architecture/issues/239).
 
 #### Who confirms each year that access is still needed {#yearly-access-confirmation}
 
@@ -316,7 +336,7 @@ A risk is something that could go wrong and harm the system or its users: for ex
 - **What could happen:** Users import their own data and software into an SPE, and data from health data access bodies and providers of externally governed datasets <GovRef id="VIII.3.1" />. An import may carry malicious code, or data the User may not hold or link <GovRef id="VIII.2.2" />.
 - **Probability:** medium.
 - **Impact:** high: a breach of confidentiality, or easier identification of data subjects after linkage.
-- **Mitigation:** the security review of each import by the 1+MG IT infrastructure provider <GovRef id="VIII.3.1" />; output control ([8.8](/concepts/output-control)); the requirements for crossing trust boundaries ([What each crossing of a trust boundary requires](#trust-boundary-requirements)).
+- **Mitigation:** the security review of each import by the 1+MG IT infrastructure provider <GovRef id="VIII.3.1" />, with its risk assessment aligned with the subgroup on SPEs of the EHDS Community of Practice, the HDAB grantees and the implementers of 1+MG SPEs ([How HDABs deal with the privacy risk of linking external data](#hdab-linkage-risk)); output control ([8.8](/concepts/output-control)); the requirements for crossing trust boundaries ([What each crossing of a trust boundary requires](#trust-boundary-requirements)).
 - **Owner:** to be named by the architecture taskforce.
 - **Tracked in:** [issue #162](https://github.com/GenomicDataInfrastructure/system-architecture/issues/162).
 
