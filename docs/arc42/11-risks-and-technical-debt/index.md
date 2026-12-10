@@ -94,6 +94,7 @@ The governance is a "living document" <Cite id="dg" />. In these sections, it sa
 
 - **What is open:** Users may bring data obtained through [health data access bodies](/glossary#health-data-access-body) (<Acronym id="HDAB">HDABs</Acronym>) into a 1+MG SPE <GovRef id="VIII.3.1" />. Linking external data can increase the risk to the privacy of data subjects. The governance says that it is "not (yet) clear how HDABs deal with increased risks to the privacy of data subjects when linking in external data", and that this "will have to be explored jointly" <GovRef id="VIII.3.1" /> <GovRef id="VIII.3.3" />.
 - **Why it matters:** the import into SPEs, and the measures against linkage risk, must work for data from HDABs too, under the EHDS rules.
+- **How it will be explored:** the architecture proposes to align the risk assessment of data and tools brought into 1+MG SPEs with the subgroup on SPEs of the EHDS Community of Practice <Cite id="tehdas2-d7.4" />, the Member States' HDAB grantees <Cite id="eosc-entrust-ehds-workshop" />, and the implementers of 1+MG SPEs. This is the architecture's proposal; the governance names no partners.
 - **Tracked in:** [issue #240](https://github.com/GenomicDataInfrastructure/system-architecture/issues/240).
 
 #### Legal basis and route for returning incidental findings {#incidental-findings}
@@ -335,7 +336,7 @@ A risk is something that could go wrong and harm the system or its users: for ex
 - **What could happen:** Users import their own data and software into an SPE, and data from health data access bodies and providers of externally governed datasets <GovRef id="VIII.3.1" />. An import may carry malicious code, or data the User may not hold or link <GovRef id="VIII.2.2" />.
 - **Probability:** medium.
 - **Impact:** high: a breach of confidentiality, or easier identification of data subjects after linkage.
-- **Mitigation:** the security review of each import by the 1+MG IT infrastructure provider <GovRef id="VIII.3.1" />; output control ([8.8](/concepts/output-control)); the requirements for crossing trust boundaries ([What each crossing of a trust boundary requires](#trust-boundary-requirements)).
+- **Mitigation:** the security review of each import by the 1+MG IT infrastructure provider <GovRef id="VIII.3.1" />, with its risk assessment aligned with the subgroup on SPEs of the EHDS Community of Practice, the HDAB grantees and the implementers of 1+MG SPEs ([How HDABs deal with the privacy risk of linking external data](#hdab-linkage-risk)); output control ([8.8](/concepts/output-control)); the requirements for crossing trust boundaries ([What each crossing of a trust boundary requires](#trust-boundary-requirements)).
 - **Owner:** to be named by the architecture taskforce.
 - **Tracked in:** [issue #162](https://github.com/GenomicDataInfrastructure/system-architecture/issues/162).
 
