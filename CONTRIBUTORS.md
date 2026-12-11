@@ -10,3 +10,8 @@ Only people who reviewed a page are listed as its reviewers. The full history of
 
 - **Owner:** Bruno Pacheco (LNDS)
 - **Reviewers:** Griet De Clercq (VIB), Daniel Ciurea (ICDG), Rob Hooft (Health-RI)
+
+### [2.2 Governance principles](https://genomicdatainfrastructure.github.io/system-architecture/constraints/governance-principles)
+
+- **Owner:** Bruno Pacheco (LNDS)
+- **Reviewers:** Rob Hooft (Health-RI), Dylan Spalding (CSC)
