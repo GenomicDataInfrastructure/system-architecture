@@ -106,11 +106,13 @@ Example scenario: *"A User runs a subject-level query (stimulus) against the nat
 
 **Headings:** one table per page: *constraint · source (legal act, governance section, standard) · consequence for the architecture*.
 
-Example row: *"Personal data may not be downloaded by Users" · <GovRef id="II.2" /> (federated principle) · "Every analysis runs in an SPE. Only non-personal results leave it (see 8.8)."*
+Example row: *"Personal data may not be downloaded by Users" · <GovRef id="II.2" /> (federated principle) · "Personal data are analysed only in an SPE; Users can download only non-personal results."*
+
+**Constraints only** (decision D-046): say what the design must respect and cite its source, not how the architecture meets it. Mechanisms, components and our own rules go to chapters 4 to 8; note moved text on the page issue of the page that will hold it. Where the source leaves a point open, say so and link the chapter 11 entry.
 
 **arc42:** anything that limits the freedom of design, implementation or the development process, as a table with explanations (docs.arc42.org/section-2). Types: organisational and political, technical, and conventions (FAQ C-2-2). Say what each constraint costs or rules out (tip 2-2): that is the *consequence* column.
 
-**Avoid:** explaining the law. One line per constraint, with a link to the source.
+**Avoid:** explaining the law; describing the solution. One line per constraint, with a link to the source.
 
 ## Context
 
