@@ -16,6 +16,11 @@ Only people who reviewed a page are listed as its reviewers. The full history of
 - **Owner:** Bruno Pacheco (LNDS)
 - **Reviewers:** Rob Hooft (Health-RI), Dylan Spalding (CSC)
 
+### [3.1 Business context](https://genomicdatainfrastructure.github.io/system-architecture/context/business)
+
+- **Owner:** Bruno Pacheco (LNDS)
+- **Reviewers:** Kjell Petersen (UiB), Dylan Spalding (CSC), Rob Hooft (Health-RI)
+
 ### [12. Glossary](https://genomicdatainfrastructure.github.io/system-architecture/glossary)
 
 - **Owner:** Bruno Pacheco (LNDS)
