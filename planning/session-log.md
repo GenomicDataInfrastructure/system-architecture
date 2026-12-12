@@ -2,6 +2,14 @@
 
 Newest first. Keep each entry to a few lines: what was done, what is next, where things are.
 
+## 2026-12-12 — Wave 1 closed out: 1.3, 2.2, 3.1 and the glossary approved (B. Pacheco with Claude)
+- D-046 recorded (#242): chapter 2 states constraints only; the constraints recipe in the handbook follows it.
+- #133 (wave 1) merged into `main` on 11 December, after all 167 review threads were resolved. The split into page pull requests (#202) was no longer needed and is closed; wave 2 (#150) now targets `main`; the `wave-1` branch is deleted.
+- Close-outs (D-040, D-042), each setting `status: approved` and `last_reviewed` and adding the page to `CONTRIBUTORS.md` (created in #243): 1.3 (#243) and 2.2 (#244) merged on 11 December, 3.1 (#245) on 12 December; the glossary (#246) is open, waiting for Griet De Clercq and Daniel Ciurea (#220, #221).
+- D-047 (in #246): 3.1 and the glossary close without a review round 3; the glossary is then updated along the way, like chapter 11. The round 3 review tasks #217 to #221 became approval tasks.
+- #243, #244 and #245 were merged without reviewer approvals on GitHub and without `Co-authored-by:` lines, so the approval and credit that D-040 asks for are not recorded in Git; `CONTRIBUTORS.md` lists the reviewers. Review tasks #212 to #219 were closed by the merges.
+- Next: record how the reviewers of 1.3, 2.2 and 3.1 approved (comment on each pull request, or approval by e-mail as D-040 allows); merge #246 with its `Co-authored-by:` lines; wave 2 (#150) and its page pull requests (#211).
+
 ## 2026-12-10 — 2.2: all 51 round 3 comments answered (B. Pacheco with Claude)
 - All 51 open round 3 comments on 2.2 (Rob Hooft, Dylan Spalding) decided one by one in seven batches, and answered in five pull requests into `wave-1`: #234 (items 1–22, 51), #236 (23–29, 34, 35, and the architecture lead's review of #234), #237 (30–33, 36), #238 (37–43), #241 (44–50). Every thread has a reply with its commit and is resolved; no 2.2 thread on #133 is open. Decisions per item in `~/Documents/gdi-system-architecture/reviews/wave1-round3/22-open-comments.md`.
 - How: each batch was drafted, then checked against the governance (2025-12) by the governance reviewer role before the architecture lead decided. Fable 5.2 needs usage credits, so the checks ran on Opus 5.5, high effort; the role files still name Fable (D-026). The checks caught errors in the drafts and in text no reviewer had raised (for example the audit actor in *Implementation freedom*, "Fair access", "temporary and for research only").
