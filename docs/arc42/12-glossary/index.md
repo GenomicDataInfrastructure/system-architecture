@@ -5,11 +5,11 @@ slug: /glossary
 sidebar_position: 12
 owner: "Bruno Pacheco (LNDS)"
 reviewers: ["Griet De Clercq (VIB)", "Daniel Ciurea (ICDG)"]
-status: in-review
+status: approved
 wave: 1
 audience: [policy, legal, elsi, security, dpo, implementer]
 governance_refs: ["I", "II.2", "II.3", "II.4", "III", "V.1.3", "V.2.4", "VI.1.1", "VI.4.6", "VII.1.3", "VII.2.1", "VII.2.3", "VII.3.1", "VII.4.6", "VII.4.7", "VII.5.4", "VII.5.5", "VII.5.6", "VIII.2.2", "VIII.3.3", "VIII.3.4", "VIII.11.1", "VIII.11.2"]
-last_reviewed:
+last_reviewed: 2026-12-12
 ---
 
 <InShort>
