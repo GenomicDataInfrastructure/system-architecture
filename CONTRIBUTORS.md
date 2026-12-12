@@ -15,3 +15,8 @@ Only people who reviewed a page are listed as its reviewers. The full history of
 
 - **Owner:** Bruno Pacheco (LNDS)
 - **Reviewers:** Rob Hooft (Health-RI), Dylan Spalding (CSC)
+
+### [12. Glossary](https://genomicdatainfrastructure.github.io/system-architecture/glossary)
+
+- **Owner:** Bruno Pacheco (LNDS)
+- **Reviewers:** Griet De Clercq (VIB), Daniel Ciurea (ICDG)
