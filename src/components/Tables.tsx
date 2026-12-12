@@ -28,7 +28,8 @@ type Section = {
   printed_as?: string;
   actor?: string;
   applies_to?: string[];
-  scopes?: string[];
+  parties?: string[];
+  pdf_page?: number;
 };
 
 const PAGES = pages as Page[];
@@ -69,9 +70,9 @@ function AppliesTo({qualifiers}: {qualifiers?: string[]}) {
   );
 }
 
-const SCOPE_LABEL: Record<string, string> = {
-  european: 'European',
-  national: 'National',
+const PARTY_LABEL: Record<string, string> = {
+  'genome-edic': 'Genome EDIC',
+  'member-country': 'Member Country',
   'user-organisation': 'User Organisation',
 };
 
@@ -110,7 +111,7 @@ export function TraceabilityMatrix() {
             <th>DG section</th>
             <th>Title</th>
             <th>Applies to</th>
-            <th>Scope</th>
+            <th>Responsible party</th>
             <th>Implemented in</th>
           </tr>
         </thead>
@@ -121,7 +122,7 @@ export function TraceabilityMatrix() {
             return (
               <tr key={s.id} id={govAnchor(s.id)} className={`trace-level-${s.level}`}>
                 <td className="nowrap">
-                  <Link href={withBaseUrl(govHref(s.id))} target="_blank" rel="noopener" title={`Open section ${s.id} in the published document`}>{s.id}</Link>
+                  <Link href={withBaseUrl(govHref(s.id))} target="_blank" rel="noopener" title={`Open section ${s.id} in the published document${s.pdf_page ? `, page ${s.pdf_page} of the PDF` : ''}`}>{s.id}</Link>
                 </td>
                 <td>
                   {s.title.replace(QUALIFIERS, '').trim()}
@@ -130,7 +131,7 @@ export function TraceabilityMatrix() {
                 <td>
                   <AppliesTo qualifiers={s.applies_to} />
                 </td>
-                <td>{(s.scopes ?? []).map((x) => SCOPE_LABEL[x] ?? x).join(', ')}</td>
+                <td>{(s.parties ?? []).map((x) => PARTY_LABEL[x] ?? x).join(', ')}</td>
                 <td>
                   {impl.map((p, i) => (
                     <span key={p.slug} className={hasContent(p) ? undefined : 'muted'}>

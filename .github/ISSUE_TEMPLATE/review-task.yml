@@ -1,0 +1,38 @@
+name: Review task
+description: One reviewer, one page, one review round
+title: "[review] <page>, <round>: <reviewer>"
+labels: ["review"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Page title, its page issue and its pull request (e.g. 3.1 Business context, #11, #<pull request>)
+    validations:
+      required: true
+  - type: input
+    id: reviewer
+    attributes:
+      label: Reviewer
+      description: Name (Institution), and "specialist" where it applies. Assign the issue to them; to the architecture lead if they don't use GitHub.
+    validations:
+      required: true
+  - type: dropdown
+    id: round
+    attributes:
+      label: Review
+      options: [Round 1, Round 2, Round 3, Approval]
+    validations:
+      required: true
+  - type: input
+    id: due
+    attributes:
+      label: Review date
+      description: YYYY-MM-DD, as in the comment that opens the round. Also set *Due* on the taskforce board.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What to do
+      value: Add this task as a sub-issue of the page issue. Read the page in the pull request's preview (or in the Word export), use the review checklists, and comment on the pull request. Mark each comment *must fix* or *nice to have*. "No comments" is an answer too. Close this task when you have answered.

@@ -16,9 +16,10 @@ Comment in the pull request. Suggest concrete wording where you can (GitHub's *s
 - [ ] **Correct:** every claim matches its source; the governance references point to the right sections.
 - [ ] **Complete:** every question in the page's scope note is answered, or moved to another page with an issue.
 - [ ] **Traceable:** `governance_refs` lists every governance section the page implements, and the page cites them where they apply.
-- [ ] **Consistent:** scopes, actors and terms match the glossary and neighbouring pages. The page doesn't contradict an approved page or an ADR.
+- [ ] **Consistent:** responsible parties, actors and terms match the glossary and neighbouring pages. The page doesn't contradict an approved page or an ADR.
 - [ ] **Both axes covered:** where the page's content differs per type of use or per type of dataset (1+MG compliant, 1+MG cohort, externally governed), it says so. Nothing assumes a single path.
-- [ ] **Readable:** a non-specialist understands the *In short* box. Sentences are short. The first mention of each glossary term links to its glossary entry (or to the concept page that explains it), and the first use of each acronym is linked with `<Acronym>`. Diagrams have a sentence saying what they show.
+- [ ] **Cross-references:** other parts of the architecture are named by chapter, with a link to the chapter overview; no links to single pages of other chapters, nor to ADRs; claims cite their source (decision D-038).
+- [ ] **Readable:** a non-specialist understands the *In short* box. Sentences are short. The first mention of each glossary term links to its glossary entry, and the first use of each acronym is linked with `<Acronym>`. Diagrams have a sentence saying what they show.
 - [ ] **Diagrams:** each follows the [diagram rules](/handbook/diagrams): the notation is right and named in the legend, the section and the *Last edited* date are up to date, the alt text says what the diagram shows, and it reads well in dark mode and on a phone.
 - [ ] **Fits arc42:** the page covers what arc42 asks for its section (see the [recipe](/handbook/recipes)), or the pull request explains the departure.
 - [ ] **Honest about gaps:** open points, risks and technical debt are marked on the page and linked to their entry in chapter 11, which names the issue. New points have their entry in this pull request. Nothing undecided is presented as decided.
@@ -37,7 +38,7 @@ Comment in the pull request. Suggest concrete wording where you can (GitHub's *s
 
 ## Security advisor (`needs-security`)
 
-- [ ] Trust boundaries between scopes are clear, and each crossing is authenticated and encrypted.
+- [ ] Trust boundaries between responsible parties, and between operators, are clear, and each crossing is authenticated and encrypted.
 - [ ] Authentication and authorisation of natural persons and organisations are described, or linked to 8.4.
 - [ ] Logging, monitoring and incident handling are covered, or linked to 8.5 and 6.5.
 - [ ] Security requirements are measurable (link to chapter 10 scenarios).
@@ -48,7 +49,7 @@ Comment in the pull request. Suggest concrete wording where you can (GitHub's *s
 
 - [ ] Every legal act cited is correct, and its status (adopted or draft) is stated.
 - [ ] Responsibilities match the governance and the legal acts. No actor gets a task that the law gives to another.
-- [ ] Access decisions are attributed to the right actor: the 1+MG Data Holder for 1+MG compliant data, the Genome EDIC for 1+MG cohort data ([ADR-0002](/decisions/0002-disclosure-paths-per-dataset)).
+- [ ] Access decisions are attributed to the right actor: the 1+MG Data Holder for 1+MG compliant data, the Genome EDIC CC for 1+MG cohort data (decision on behalf of the Genome EDIC, the controller).
 - [ ] Contracts and agreements (terms of use, data use agreement, data processing agreements) are named where they apply.
 - [ ] Draft or undecided legal points are marked as such.
 
