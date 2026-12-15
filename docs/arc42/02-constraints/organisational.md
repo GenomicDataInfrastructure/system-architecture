@@ -8,6 +8,7 @@ status: draft
 wave: 2
 audience: [policy, legal, implementer]
 governance_refs: ["I", "II.1", "III", "V.1.1", "V.1.2", "V.1.3", "V.1.4", "V.2.1", "V.2.4", "VI.1.1", "VI.1.3", "VI.4.1", "VI.4.6", "VII.1.4", "VII.4.7", "VII.5.2", "VII.5.6", "VIII.3.4", "VIII.8.3"]
+open_points: [identity-link-interfaces, healthcare-professional-check, dataset-type-choice, accreditation, gdi-end-gap]
 last_reviewed:
 ---
 
@@ -71,6 +72,4 @@ How 1+MG IT infrastructure providers are accredited, how accreditation relates t
 
 A country can assess its readiness for genomic medicine with the B1MG maturity level model <Cite id="b1mg-d5.1" />. It measures maturity, not the obligations above.
 
-:::caution[Risk]
-<Acronym id="GDI" /> may end before the Genome EDIC is operational. See [chapter 11](/risks#gdi-end-gap).
-:::
+<Acronym id="GDI" /> may end before the Genome EDIC is operational ([chapter 11](/risks#gdi-end-gap)).
