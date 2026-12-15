@@ -16,7 +16,6 @@ last_reviewed:
 
 - This page lists the essential requirements on the system, in a short "shall" form, grouped by phase of the data lifecycle: bringing data in (inclusion), finding and requesting them (access), and analysing them (use), plus the requirements of the European Health Data Space.
 - The complete list is on the *Requirements* page, in the appendix. Each row here points to the section it comes from, and to the chapter that describes it in detail.
-- Duties of organisations stay in the governance; this page says what the system must do to support them.
 
 </InShort>
 
@@ -87,7 +86,3 @@ These apply to the Genome EDIC only once it is an [authorised participant in Hea
 | REQ-EH-1 | Where the Genome EDIC is an authorised participant, the system shall connect to HealthData@EU and meet its requirements and technical specifications. | EHDS Art. 75(6) <Cite id="ehds" />; the draft implementing act under Art. 75(12) <Cite id="hdeu-ia-draft" /> | connection to HealthData@EU ([chapter 8](/concepts)); how the system connects is open ([chapter 11](/risks#healthdata-eu-connection)) |
 | REQ-EH-2 | Where the Genome EDIC is an authorised participant, the system shall publish its dataset catalogue, so that the EU dataset catalogue can connect to it. | EHDS Art. 79 <Cite id="ehds" /> | metadata ([chapter 8](/concepts)) |
 | REQ-EH-3 | Where the Genome EDIC is an authorised participant, the system shall receive the health data access applications forwarded automatically through HealthData@EU. | EHDS Art. 67(3) <Cite id="ehds" /> | connection to HealthData@EU ([chapter 8](/concepts)) |
-
-## Retired identifiers
-
-Retired IDs, never reused: REQ-IN-4 (merged into REQ-AC-2); REQ-IN-6 (data stay with 1+MG Data Hosts: [chapter 2](/constraints), [chapter 5](/building-blocks)); REQ-AC-6 (healthcare reuse fast track: [chapter 6](/runtime)); REQ-US-2 (the Genome EDIC as processor: [chapter 8](/concepts)); REQ-US-4 (yearly reconfirmation and sleeping period: chapters 6 and 8); REQ-US-6 (questions to the treating healthcare professional: chapter 6); REQ-US-7 (archiving: chapter 6); REQ-US-8 (merged into REQ-AC-8); REQ-US-9 (incidental findings: chapter 6); REQ-US-10 (intellectual property: chapter 6); REQ-US-12 (recruitment of data subjects: chapter 6); REQ-EH-4 (SPEs that serve health data access bodies: chapters 5 and 8). REQ-AC-7, REQ-US-3 and REQ-US-5 were split into a and b.
