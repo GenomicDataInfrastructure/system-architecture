@@ -7,8 +7,8 @@ reviewers: ["Kjell Petersen (UiB)", "Iulia Maria Sabau (ICDG)"]
 status: draft
 wave: 2
 audience: [policy, legal, implementer]
-governance_refs: ["I", "II.1", "III", "V.1.1", "V.1.2", "V.1.3", "V.1.4", "V.2.1", "V.2.4", "VI.1.1", "VI.1.3", "VI.4.1", "VI.4.6", "VII.1.4", "VII.4.7", "VII.5.2", "VII.5.6", "VIII.3.4", "VIII.8.3"]
-open_points: [identity-link-interfaces, healthcare-professional-check, dataset-type-choice, accreditation, gdi-end-gap]
+governance_refs: ["I", "II.1", "III", "V.1.1", "V.1.2", "V.1.3", "V.1.4", "V.2.1", "V.2.2", "V.2.4", "VI.1.1", "VI.1.3", "VI.4.1", "VI.4.6", "VII.1.4", "VII.4.7", "VII.5.2", "VII.5.6", "VIII.3.4", "VIII.8.3"]
+open_points: [identity-link-interfaces, healthcare-professional-check, dataset-type-choice, accreditation]
 last_reviewed:
 ---
 
@@ -22,19 +22,19 @@ last_reviewed:
 
 ## What each Member Country must put in place
 
-The governance makes each country's government responsible for having the national structures, people and tools in place <GovRef id="I" />. The table lists what a [Genome EDIC Member Country](/glossary#genome-edic-member-country) must provide, and what that means for the design. Each country records how it meets these constraints in its [national implementation profile](/glossary#national-implementation-profile) ([template](/appendix/national-profile-template)).
+The governance makes each country's government responsible for having the national structures, people and tools in place <GovRef id="I" />. The table lists what a [Genome EDIC Member Country](/glossary#genome-edic-member-country) must provide, and what the source requires of the design or rules out. This page states the constraints; [chapter 5](/building-blocks) to [chapter 8](/concepts) show how the system meets them. Each country records how it meets these constraints in its [national implementation profile](/glossary#national-implementation-profile) ([template](/appendix/national-profile-template)).
 
 | Constraint | Source | Consequence for the architecture |
 |---|---|---|
-| A [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp), mandated by the Member Country, as the national point of contact. | <GovRef id="III" /> | Every country has one national point of contact for the Genome EDIC, the 1+MG NCP, with its node and national catalogue ([chapter 5](/building-blocks)). |
-| [1+MG IT infrastructure](/glossary#1mg-it-infrastructure-provider), in the country or with access to it. The provider's IT infrastructure must be accredited. | <GovRef id="III" /> | A country can host its own nodes and secure processing environments (<Acronym id="SPE">SPEs</Acronym>), or use another provider's. The national deployment patterns ([chapter 7](/deployment)) allow both. |
-| Enough resources, expertise and infrastructure to carry out the national tasks. Expertise in genomic and health data and in secure IT must be available in the country. | <GovRef id="V.1.4" /> <GovRef id="I" /> | The national components can't assume central staff. Each must be operable by the country's own team. |
-| Conflicts of interest are mitigated. A 1+MG NCP that confirms compliance must not assess its own work. A [1+MG Data Holder](/glossary#1mg-data-holder) may have a conflict if it is also an IT infrastructure provider. It may also have one if it is a [1+MG Data Provider](/glossary#1mg-data-provider) that does research with the same data. | <GovRef id="V.1.4" /> | One organisation may hold several roles <GovRef id="III" />, so the national roles stay separate in the design: each role has its own building block and its own access rights, even where one organisation runs them. |
-| Tools to inform [data subjects](/glossary#data-subject) and to let them exercise their rights, ideally a national information portal. | <GovRef id="V.2.4" /> <GovRef id="I" /> | Data subject services are national, with interfaces to the central information database ([chapter 5](/building-blocks)). |
-| National IT that reliably links the identity of a data subject to their [key-coded identifiers](/glossary#key-coded-identifier). Genomic and clinical data are stored separately, ideally with different key-coded identifiers. | <GovRef id="VI.4.1" /> <GovRef id="VII.5.2" /> | The link is a national service. Where it sits is a national choice; its interfaces are open ([chapter 11](/risks#identity-link-interfaces)). [Chapter 8](/concepts) describes identifiers and linkage. |
-| A way to vet healthcare organisations and licensed healthcare professionals, for healthcare reuse. | <GovRef id="VII.1.4" /> | The identity and access services must be able to query a national source. How is still open ([chapter 11](/risks#healthcare-professional-check)). |
-| A mediation body for disagreements between the [1+MG DAC](/glossary#1mg-dac) and a [Local DAC](/glossary#local-dac), and a yearly review of the quality of access reviews. | <GovRef id="VII.5.2" /> | Access request management records the opinions, deadlines and outcomes that mediation and the yearly review need ([chapter 5](/building-blocks)). |
-| Acceptance that data used for research stay archived for a period after the analysis (for example 10 years), even if the country later withdraws them. | <GovRef id="VIII.8.3" /> | Archives outlive a country's withdrawal ([chapter 6](/runtime)). |
+| A [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp), mandated by the Member Country, as the national point of contact. | <GovRef id="III" /> | Every country has one national point of contact for the Genome EDIC: the 1+MG NCP. |
+| [1+MG IT infrastructure](/glossary#1mg-it-infrastructure-provider), in the country or with access to it. The provider's IT infrastructure must be accredited. | <GovRef id="III" /> | A country must have 1+MG IT infrastructure locally or have access to it; both are allowed. |
+| Enough resources, expertise and infrastructure to carry out the national tasks. Expertise in genomic and health data and in secure IT must be available in the country. | <GovRef id="V.1.4" /> <GovRef id="I" /> | The national tasks rest on the country's own resources and expertise. The design can't assume central staff to carry them out. |
+| Conflicts of interest are mitigated. A 1+MG NCP that confirms compliance must not assess its own work. A [1+MG Data Holder](/glossary#1mg-data-holder) may have a conflict if it is also an IT infrastructure provider. It may also have one if it is a [1+MG Data Provider](/glossary#1mg-data-provider) that does research with the same data. | <GovRef id="V.1.4" /> | One organisation may hold several roles <GovRef id="III" />. Where it does, the conflicts of interest between those roles must be mitigated. |
+| Tools to inform [data subjects](/glossary#data-subject) and to let them exercise their rights, ideally a national information portal. | <GovRef id="V.2.4" /> <GovRef id="I" /> | Information and rights services for data subjects are national; where a country can't serve its data subjects, the Genome EDIC should offer its own information portal, as an exception <GovRef id="V.2.2" />. The Genome EDIC CC provides the interfaces between them and the central information database <GovRef id="V.2.2" />. |
+| National IT that reliably links the identity of a data subject to their [key-coded identifiers](/glossary#key-coded-identifier). Genomic and clinical data are stored separately, ideally with different key-coded identifiers. | <GovRef id="VI.4.1" /> <GovRef id="VII.5.2" /> | The link is national. Where it sits is a national choice; its interfaces are open ([chapter 11](/risks#identity-link-interfaces)). |
+| A way to vet healthcare organisations and licensed healthcare professionals, for healthcare reuse. | <GovRef id="VII.1.4" /> | The status of a healthcare organisation or licensed healthcare professional, acting under medical secrecy, must be verifiable when a User seeks access for healthcare reuse. How it is verified is still open ([chapter 11](/risks#healthcare-professional-check)). |
+| A mediation body for disagreements between the [1+MG DAC](/glossary#1mg-dac) and a [Local DAC](/glossary#local-dac), and a yearly review of the quality of access reviews. | <GovRef id="VII.5.2" /> | The opinions on an access request, and the accuracy and timeframe of each review, must be available to the mediation body and to the yearly review. |
+| Acceptance that data used for research stay archived for a period after the analysis (for example 10 years), even if the country later withdraws them. | <GovRef id="VIII.8.3" /> | A country's withdrawal of data does not end the archiving of data already used in research projects. |
 | The country keeps national conditions for making data available as simple as possible, and ideally provides a legal basis for it under the Genome EDIC Secondary Use Framework, the rules of the 1+MG Data Governance. | <GovRef id="VI.4.1" /> | The legal basis can differ per country. Its consequences are in [2.1](/constraints/legal) and [chapter 8](/concepts). |
 
 ## Who decides what
@@ -58,18 +58,12 @@ These obligations apply to the [Genome EDIC national entities](/glossary#genome-
 | Obligation | Applies to | Source |
 |---|---|---|
 | Implement the minimum requirements for audit and certification that the Genome EDIC CC sets. The Genome EDIC CC also checks adherence by other means than audits. | National entities: 1+MG NCPs, IT infrastructure providers, 1+MG Data Holders and others | <GovRef id="V.1.2" /> |
-| At minimum, an audit by an external body against those requirements, and/or work towards certification, such as ISO 27001, or alignment with a NIST framework or similar. Local standard operating procedures. | Every 1+MG IT infrastructure provider | <GovRef id="V.1.3" /> |
-| Certification. | An SPE that pools data from other Member Countries | <GovRef id="V.1.3" /> |
+| At minimum, an audit by an external body against those requirements, and/or work towards certification, such as ISO 27001, or alignment with a NIST framework or similar. | Every 1+MG IT infrastructure provider | <GovRef id="V.1.3" /> |
+| Certification. | A 1+MG IT infrastructure provider that provides a secure processing environment (<Acronym id="SPE" />) used to temporarily pool data from other Member Countries, where the intended data use isn't feasible in a federated way | <GovRef id="V.1.3" /> |
 | Accreditation for service provision in the [Genome EDIC](/glossary#genome-edic). The details are still to be defined. | The IT infrastructure of every 1+MG IT infrastructure provider | <GovRef id="III" /> |
 
-For the design, this means that every node must produce the evidence an auditor needs: logs, configuration, procedures and test results ([chapter 8](/concepts)). B1MG+ has proposed a risk management framework that each entity of the federation adapts <Cite id="b1mgplus-d2.9" />, and acceptance criteria for central and local nodes <Cite id="b1mgplus-d2.10" />.
+Every 1+MG IT infrastructure provider must also document its local operations, including local standard operating procedures and risk management practices, and provide information for the compliance controls of the Genome EDIC <GovRef id="V.1.3" />.
 
 :::caution[Open point]
 How 1+MG IT infrastructure providers are accredited, how accreditation relates to audit and certification, and whether working towards certification without an external audit is enough. See [chapter 11](/risks#accreditation).
 :::
-
-## Readiness and the transition from GDI
-
-A country can assess its readiness for genomic medicine with the B1MG maturity level model <Cite id="b1mg-d5.1" />. It measures maturity, not the obligations above.
-
-<Acronym id="GDI" /> may end before the Genome EDIC is operational ([chapter 11](/risks#gdi-end-gap)).
