@@ -8,6 +8,7 @@ status: draft
 wave: 2
 audience: [legal, elsi, security, dpo, implementer]
 governance_refs: ["II.1", "II.2", "III", "V.1.1", "V.1.2", "V.1.3", "V.2.1", "V.2.2", "V.2.4", "V.2.5", "V.2.6", "V.2.7", "VI.1.1", "VI.1.5", "VI.4.1", "VI.4.6", "VII.1.3", "VII.2.2", "VII.2.3", "VII.2.4", "VII.3.1", "VII.4.2", "VII.5.3", "VII.5.4", "VII.5.5", "VIII.1.2", "VIII.2.1", "VIII.2.2", "VIII.3.1", "VIII.3.3", "VIII.3.4", "VIII.5.1", "VIII.5.3", "VIII.8.4", "VIII.11.2", "VIII.11.4"]
+open_points: [identity-and-authorisation, trust-boundary-requirements, unassigned-roles, joint-controllership, it-provider-role, accreditation, discovery-filter-list, commission-spe, national-information-flow, repeated-consent, incidental-findings]
 last_reviewed:
 ---
 
@@ -97,7 +98,7 @@ A DPIA is always the duty of the controller responsible for the processing <GovR
 | DPIA | Who performs it | When | Governance |
 |---|---|---|---|
 | Inclusion of data subjects | The [1+MG Data Provider](/glossary#1mg-data-provider) | Before any data subject is included | <GovRef id="VI.1.5" /> |
-| Subject-level data discovery | The [1+MG Data Holder](/glossary#1mg-data-holder), or, for 1+MG cohort datasets, the [Genome EDIC](/glossary#genome-edic) through the Genome EDIC CC. The Genome EDIC may prepare it for the 1+MG Data Holder where it is joint controller. The DPIA must consider that results can aggregate data from several 1+MG Data Hosts. The joint-controller arrangement in the terms of use says how the [User Organisation](/glossary#user-organisation) relies on it <GovRef id="VII.1.3" />. | Before the service starts, with regular updates | <GovRef id="VII.2.2" /> |
+| Subject-level data discovery | The [1+MG Data Holder](/glossary#1mg-data-holder), or, for 1+MG cohort datasets, the [Genome EDIC](/glossary#genome-edic) through the Genome EDIC CC. The Genome EDIC may prepare it for the 1+MG Data Holder where it is joint controller ([chapter 11](/risks#joint-controllership)). The DPIA must consider that results can aggregate data from several 1+MG Data Hosts. The joint-controller arrangement in the terms of use says how the [User Organisation](/glossary#user-organisation) relies on it <GovRef id="VII.1.3" />. | Before the service starts, with regular updates | <GovRef id="VII.2.2" /> |
 | Disclosure of 1+MG compliant datasets | The 1+MG Data Holder, supported by the Genome EDIC CC | A principal DPIA with regular updates and prior consultation before the first access, plus a specific DPIA for a disclosure with high risk | <GovRef id="VII.5.4" /> <GovRef id="VII.5.5" /> |
 | Disclosure of 1+MG cohort datasets | The Genome EDIC, through the Genome EDIC CC | With prior consultation, before the first access | <GovRef id="VII.5.5" /> |
 | The information portal components and the consent app (the tool through which data subjects give or withdraw consent) that the Genome EDIC CC provides | The Genome EDIC CC. Who is controller of each national information portal is not assigned ([chapter 11](/risks#unassigned-roles)). | With regular updates | <GovRef id="VII.5.5" /> |
@@ -126,13 +127,4 @@ Everywhere. Each building block in [chapter 5](/building-blocks) lists the perso
 - **Earlier 1+MG work:** the 1+MG requirements for IT infrastructure were derived stage by stage from a data protection by design and by default approach <Cite id="b1mg-dpbdd-it" />. Because they pre-date the 2025-12 governance, we use them for the IT requirements, and take the roles from the governance.
 - **<Acronym id="EHDS" />, for comparison:** SPEs used under the EHDS keep access logs for at least one year, and only non-personal data can be downloaded from them (EHDS Art. 73) <Cite id="ehds" />.
 
-:::caution[Open points]
-- Whether the Genome EDIC is joint controller with the 1+MG Data Holder, and so may prepare the DPIA for subject-level discovery on its behalf; [8.2](/concepts/roles) proposes it. See [chapter 11](/risks#joint-controllership).
-- Whether 1+MG IT infrastructure providers are processors or controllers for the TOMs in the use phase. See [chapter 11](/risks#it-provider-role).
-- How 1+MG IT infrastructure providers are accredited. See [chapter 11](/risks#accreditation).
-- Whether the filter list of subject-level discovery is public. See [chapter 11](/risks#discovery-filter-list).
-- When 1+MG data may be processed in the SPE of the European Commission. See [chapter 11](/risks#commission-spe).
-- Who informs data subjects after an access decision. See [chapter 11](/risks#national-information-flow).
-- Whether healthcare reuse and recruitment into clinical trials need new consent. See [chapter 11](/risks#repeated-consent).
-- The legal basis for Users to report incidental findings, and the national route. See [chapter 11](/risks#incidental-findings).
-:::
+Some governance points behind these measures are still open, among them the GDPR role and the accreditation of 1+MG IT infrastructure providers, consent for healthcare reuse, and the route for incidental findings.
