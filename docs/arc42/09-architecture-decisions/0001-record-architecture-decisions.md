@@ -8,6 +8,7 @@ status: draft
 wave: 2
 audience: [implementer, policy]
 governance_refs: ["I", "II.1", "II.2", "V.1.2"]
+open_points: [adr-review-flow]
 last_reviewed:
 ---
 
