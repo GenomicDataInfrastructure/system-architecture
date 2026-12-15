@@ -64,14 +64,14 @@ toc_max_heading_level: 4
 <InShort>
 
 - This page lists what is still open: points the governance itself leaves open, questions it doesn't answer, and outside work the architecture depends on. It also records the risks and the technical debt of the architecture.
-- Other pages mark each open point, risk or piece of technical debt in a box, and link to its entry here. Each entry says what is open, why it matters, and where it is tracked.
+- Each entry says what is open, why it matters, and where it is tracked. The page that will hold the answer marks the point in a box; other pages that depend on it list it in their header. The table at the end shows which pages depend on which entry.
 - Risks and technical debt are added as they are found. This page is completed in writing wave 6.
 
 </InShort>
 
 ## Open points and open questions {#open-points}
 
-Every page that depends on an open point marks it in an *Open point* box, and links to its entry below. When a point is settled, its entry is removed and the pages that link to it are updated.
+The page that will hold the answer to an open point marks it in an *Open point* box, and links to its entry below. Other pages that depend on it list it in their header, and link to it only where a sentence depends on it. When a point is settled, its entry is removed and the pages that depend on it are updated: the [table at the end](#pages-per-entry) lists them.
 
 ### Open in the governance {#open-in-the-governance}
 
@@ -403,3 +403,9 @@ _None recorded yet._ Technical debt is a shortcut taken on purpose, which must b
 :::note[To be completed in wave 6]
 The owner of this page reviews the risks and technical debt in writing wave 6, and adds national readiness and the risks of the dependencies above. Sources to start from: <Cite id="gdi-d3.4" />.
 :::
+
+## Pages that depend on each entry {#pages-per-entry}
+
+Generated from the header of each page. When an entry is settled, check these pages.
+
+<OpenPointPages />
