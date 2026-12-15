@@ -231,7 +231,7 @@ Use the [ADR template](/decisions/template). One decision per ADR. Keep it under
 
 ## Risks and technical debt
 
-Chapter 11 is the one place that lists what is not decided yet, what could go wrong, and what we owe (decision D-023). Every pull request that raises such a point adds its entry here, and the page marks the point in a box that links to the entry.
+Chapter 11 is the one place that lists what is not decided yet, what could go wrong, and what we owe (decision D-023). Every pull request that raises such a point adds its entry here. The page that owns the answer marks the point in a box that links to the entry; every page that depends on it lists it in `open_points` (decision D-048).
 
 **Headings:**
 
@@ -255,7 +255,7 @@ Chapter 11 is the one place that lists what is not decided yet, what could go wr
 
 For a **risk**, use *What could happen*, *Probability* (low, medium or high), *Impact* (low, medium or high), *Mitigation*, *Owner* and *Tracked in*. For **technical debt**, use *What we owe*, *Why we took it*, *Impact* and *How to pay it back*, and *Tracked in*.
 
-On the page that raises the point, link each point to its entry:
+On the page that owns the answer (the page whose content changes when the point is settled), mark the point in a box that links to its entry:
 
 ```md
 :::caution[Open point]
@@ -263,11 +263,20 @@ The governance doesn't say who chooses the type of a dataset. See [chapter 11](/
 :::
 ```
 
+On every page that depends on the point, the owner included, list it in the front matter:
+
+```yaml
+open_points: [dataset-type-choice]
+```
+
+The metadata box shows the list, and chapter 11 shows, for each entry, the pages that list it. Other pages don't repeat the box: they link to the entry inline only where a sentence depends on it.
+
 **Rules:**
 
+- One box per point, on the page that owns the answer. `npm run check` warns when a point is boxed on more than one page, and when a page links to an entry it doesn't list in `open_points`.
 - Only the chapter 11 entry links to the GitHub issue; pages link to the entry.
 - Add every governance section an entry cites to `governance_refs` of chapter 11, one per line.
-- When a point is settled (an ADR, a new governance version, or a finished piece of work), remove its entry and update the pages that link to it. `npm run check` and `npm run build` fail while a page still links to a removed entry.
+- When a point is settled (an ADR, a new governance version, or a finished piece of work), remove its entry, and update the pages that the table at the end of chapter 11 lists for it. `npm run check` and `npm run build` fail while a page still links to a removed entry.
 - If two pull requests add entries at the same place, Git reports a conflict: keep both entries.
 
 ## Reference pages

@@ -5,6 +5,7 @@ import governance from '@site/src/data/governance.json';
 import sources from '@site/src/data/sources.json';
 import pages from '@site/src/data/pages.json';
 import waves from '@site/src/data/waves.json';
+import risks from '@site/src/data/risks.json';
 import {AUDIENCES, STATUSES, govAnchor} from './vocab';
 import {govHref} from './GovRef';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
@@ -19,6 +20,7 @@ type Page = {
   wave?: number;
   audience?: string[];
   governance_refs?: string[];
+  open_points?: string[];
   last_reviewed?: string;
 };
 type Section = {
@@ -305,5 +307,51 @@ export function WritingOrder() {
         );
       })}
     </>
+  );
+}
+
+type Entry = {id: string; title: string; kind: string};
+
+/**
+ * For each entry of chapter 11, the pages that list it in their front matter (`open_points`,
+ * decision D-048). When an entry is settled, these are the pages to check.
+ */
+export function OpenPointPages() {
+  const entries = risks as Entry[];
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th>Entry</th>
+          <th>Kind</th>
+          <th>Pages that depend on it</th>
+        </tr>
+      </thead>
+      <tbody>
+        {entries.map((e) => {
+          const deps = PAGES.filter((p) => (p.open_points ?? []).includes(e.id));
+          return (
+            <tr key={e.id}>
+              <td>
+                <Link to={`#${e.id}`}>{e.title}</Link>
+              </td>
+              <td className="nowrap">{e.kind}</td>
+              <td>
+                {deps.length === 0 ? (
+                  <span className="muted">none listed yet</span>
+                ) : (
+                  deps.map((p, i) => (
+                    <span key={p.slug}>
+                      {i > 0 && ', '}
+                      <Link to={p.slug}>{p.title}</Link>
+                    </span>
+                  ))
+                )}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }

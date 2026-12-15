@@ -13,6 +13,7 @@ import matter from 'gray-matter';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = path.join(ROOT, 'docs');
 const OUT = path.join(ROOT, 'src/data/pages.json');
+const RISKS_OUT = path.join(ROOT, 'src/data/risks.json');
 const DIAGRAMS = path.join(ROOT, 'static/diagrams');
 const ACRONYMS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/acronyms.json'), 'utf8')).acronyms.map((a) => a.id));
 const governance = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/governance.json'), 'utf8'));
@@ -28,8 +29,21 @@ const govIds = new Set(governance.sections.map((s) => s.id));
 
 // Chapter 11 holds the open points, risks and technical debt (decision D-023). Its anchors are the
 // explicit heading ids ({#id}); pages link to them, and boxes that mark these points must do so.
+// The entries are the level-4 headings; the level-2 heading above each says its kind. They are written
+// to src/data/risks.json for the page metadata box and the table of pages per entry (decision D-048).
 const RISKS_PAGE = path.join(DOCS, 'arc42/11-risks-and-technical-debt/index.md');
-const RISKS_ANCHORS = new Set([...fs.readFileSync(RISKS_PAGE, 'utf8').matchAll(/^#+ .*\{#([a-z0-9-]+)\}\s*$/gm)].map((m) => m[1]));
+const RISKS_TEXT = fs.readFileSync(RISKS_PAGE, 'utf8');
+const RISKS_ANCHORS = new Set([...RISKS_TEXT.matchAll(/^#+ .*\{#([a-z0-9-]+)\}\s*$/gm)].map((m) => m[1]));
+const KINDS = {'open-points': 'Open point', risks: 'Risk', 'technical-debt': 'Technical debt'};
+const ENTRIES = [];
+{
+  let kind = '';
+  for (const m of RISKS_TEXT.matchAll(/^(##|####) (.+?)\s*\{#([a-z0-9-]+)\}\s*$/gm)) {
+    if (m[1] === '##') kind = KINDS[m[3]] ?? '';
+    else ENTRIES.push({id: m[3], title: m[2].trim(), kind});
+  }
+}
+const ENTRY_IDS = new Set(ENTRIES.map((e) => e.id));
 const REGISTER_BOX = /^:::(?:caution|warning|note)\[(Open points?|Risks?|Technical debt)\]([\s\S]*?)^:::/gm;
 const check = process.argv.includes('--check');
 
@@ -69,6 +83,7 @@ function checkDiagram(rel, data, src) {
 }
 const pages = [];
 const crossRefs = []; // links per page, for the cross-reference rule (decision D-038)
+const boxedOn = new Map(); // chapter 11 entry -> pages that mark it in a box (decision D-048)
 
 for (const file of walk(DOCS).sort()) {
   const rel = path.relative(ROOT, file);
@@ -84,6 +99,7 @@ for (const file of walk(DOCS).sort()) {
     if (!RISKS_ANCHORS.has(m[1])) errors.push(`${rel}: links to /risks#${m[1]}, which is not an entry in chapter 11`);
   }
   for (const m of prose.matchAll(REGISTER_BOX)) {
+    for (const l of m[2].matchAll(/\]\(\/risks#([^)\s]+)\)/g)) boxedOn.set(l[1], [...new Set([...(boxedOn.get(l[1]) ?? []), rel])]);
     const items = m[2].split('\n').filter((l) => /^\s*[-*] /.test(l));
     const unlinked = (items.length ? items : [m[2]]).filter((t) => !/\]\(\/risks#[^)]+\)/.test(t));
     for (const t of unlinked) {
@@ -106,6 +122,16 @@ for (const file of walk(DOCS).sort()) {
   }
   for (const a of data.audience ?? []) {
     if (!AUDIENCES.includes(a)) errors.push(`${rel}: audience "${a}" is not one of ${AUDIENCES.join(', ')}`);
+  }
+  // Open points (decision D-048): the page lists the chapter 11 entries it depends on, and links
+  // inline only to entries in that list.
+  const openPoints = (data.open_points ?? []).map(String);
+  for (const id of openPoints) {
+    if (!ENTRY_IDS.has(id)) errors.push(`${rel}: open_points "${id}" is not an entry in chapter 11`);
+  }
+  if (data.slug !== '/risks' && rel.startsWith('docs/arc42/') && (data.status ?? 'placeholder') !== 'placeholder') {
+    const missing = [...new Set([...prose.matchAll(/\]\(\/risks#([^)\s]+)\)/g)].map((m) => m[1]).filter((id) => ENTRY_IDS.has(id) && !openPoints.includes(id)))];
+    if (missing.length) warnings.push(`${rel}: links to chapter 11 entries not listed in open_points: ${missing.join(', ')} (decision D-048)`);
   }
   for (const r of data.governance_refs ?? []) {
     if (!govIds.has(String(r))) errors.push(`${rel}: governance_refs "${r}" is not a section of the governance document`);
@@ -133,6 +159,7 @@ for (const file of walk(DOCS).sort()) {
     wave: Number(data.wave ?? 0),
     audience: data.audience ?? [],
     governance_refs: (data.governance_refs ?? []).map(String),
+    open_points: openPoints,
     last_reviewed: data.last_reviewed ? new Date(data.last_reviewed).toISOString().slice(0, 10) : '',
   });
 }
@@ -157,6 +184,12 @@ for (const p of crossRefs) {
   }
 }
 
+// Boxes (decision D-048): a point is marked in a box only on the page that owns its answer, the page
+// whose content changes when the point is settled. Other pages list it in open_points.
+for (const [id, files] of boxedOn) {
+  if (files.length > 1) warnings.push(`chapter 11 entry "${id}" is marked in a box on ${files.length} pages (${files.join(', ')}); keep the box only on the page that owns the answer, and list it in open_points elsewhere (decision D-048)`);
+}
+
 // Credit (decision D-040): the owner and the reviewers of every approved page are listed in
 // CONTRIBUTORS.md, which the close-out pull request of each wave updates. Names are matched without
 // the affiliation in brackets.
@@ -173,6 +206,7 @@ if (approved.length) {
 }
 
 fs.writeFileSync(OUT, JSON.stringify(pages, null, 1) + '\n');
+fs.writeFileSync(RISKS_OUT, JSON.stringify(ENTRIES, null, 1) + '\n');
 console.log(`collect-page-meta: ${pages.length} pages written to ${path.relative(ROOT, OUT)}`);
 
 for (const w of warnings) console.warn(`WARNING ${w}`);

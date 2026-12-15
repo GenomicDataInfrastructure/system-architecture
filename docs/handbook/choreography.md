@@ -108,7 +108,7 @@ Early feedback on the outline is cheaper than rewriting a finished page.
 - **Start with the diagram or the table,** then explain it. Readers look at the picture first.
 - **Cite as you go.** Each claim that comes from the governance gets `<GovRef id="…" />`, and each claim from another source gets `<Cite id="…" />`. List every governance section you implement in `governance_refs`.
 - **Name the responsible party and the actor** for every component and every step.
-- **Say what is not decided,** and what could go wrong. Record each open point, risk or piece of technical debt as an entry in [chapter 11](/risks), in this pull request, with its issue ([recipe](/handbook/recipes#risks-and-technical-debt)). On the page, mark it in a `:::caution[Open point]`, `:::caution[Risk]` or `:::caution[Technical debt]` box that links to its entry (decision D-023).
+- **Say what is not decided,** and what could go wrong. Record each open point, risk or piece of technical debt as an entry in [chapter 11](/risks), in this pull request, with its issue ([recipe](/handbook/recipes#risks-and-technical-debt)). List every entry the page depends on in `open_points`. Mark a point in a `:::caution[Open point]`, `:::caution[Risk]` or `:::caution[Technical debt]` box only if this page owns its answer; elsewhere, link to the entry inline only where a sentence depends on it (decisions D-023, D-048).
 - **Link, don't repeat.** If another page explains something, link to it.
 
 If you use an AI assistant, give it `AGENTS.md`, the page file, and the sources you gathered. Check every claim and every citation it produces against the source. You remain the author.
