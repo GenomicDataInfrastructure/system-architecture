@@ -8,6 +8,7 @@ status: draft
 wave: 2
 audience: [policy, legal, security, dpo]
 governance_refs: ["II.4", "III", "V.1.1", "V.1.2", "V.1.3", "V.2.1", "V.2.2", "V.2.6", "VI.1.2", "VI.1.3", "VI.1.4", "VI.4.1", "VII.2.1", "VIII.2.1", "VIII.3.2", "VIII.3.3"]
+open_points: [healthdata-eu-connection, healthdata-eu-act, catalogue-metadata, nis2-applicability, genome-edic-operational, ehds-access-applications]
 last_reviewed:
 ---
 
@@ -56,10 +57,6 @@ Other EU acts, such as the Cyber Resilience Act, the Data Governance Act, the Da
 ## When the Genome EDIC is operational
 
 Other pages call the Genome EDIC **operational** once it is set up and able to sign agreements and act as controller or processor, with its Genome EDIC CC and 1+MG DAC at work.
-
-:::caution[Open point]
-Until the Genome EDIC is operational, the system offers only externally governed datasets. See [chapter 11](/risks#genome-edic-operational).
-:::
 
 ## What the EHDS means for the Genome EDIC
 
