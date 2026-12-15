@@ -16,11 +16,11 @@ Newest first. Keep each entry to a few lines: what was done, what is next, where
   - 8.2 (#259): the 1+MG IT infrastructure provider is one role at central, national or local level (III); as 1+MG Data Host a processor (VI.4.6); its other roles are open.
   - 4 (#257): Kjell Petersen's points: no order between 1+MG compliant and 1+MG cohort datasets; a Member Country may start with externally governed datasets only (VII.2.1, II.4, III).
   - 2.1 (#254) and 2.3 (#255): D-046 applied. The legal review corrected four rows of 2.1 that stated duties the articles don't impose (Art. 89, Art. 19, HealthData@EU and the public catalogue only for an authorised participant) and the NIS2 scope (Art. 6(35)).
+- Before review round 1, also done: the 8.2 agreement diagram names the responsible parties (#259, `7b56f2a6`); the HealthData@EU implementing act (Art. 75(12)) is confirmed still a draft (architecture lead); the text that D-046 moved out of 2.1 and 2.3 is noted on the issues of the pages that will hold it: #15 (5), #18 (5.1.2), #23 (5.2.1), #26 (5.2.4), #34 (6.5), #47 (6.3.7), #51 (7.2), #56 (8.3), #64 (8.11).
+- After a restart, SSH to GitHub fails (key not loaded); pushes go over HTTPS with the `gh` login.
 - Next: open the human review round of wave 2 per page (review tasks, D-043). Still to do:
-  - 8.2 diagram (`8.2-agreements.drawio.svg`): labels still say "European scope", "National scope", "User Organisation scope" and "either scope" (D-036); the alt text is already updated. Needs the draw.io app (architecture lead).
-  - Check that the HealthData@EU implementing act (Art. 75(12)) is still a draft; the legal reviewer could not reach the Have your say page on 15 December.
-  - D-046: note the text moved out of 2.1 and 2.3 on the issues of the pages that will hold it (chapters 4 to 8): the EHDS national implementation profile, other security incidents, the 1+MG NCP node and catalogue, building blocks per role, access request records for mediation, national deployment patterns, archiving after withdrawal, audit evidence, the B1MG+ risk framework and acceptance criteria, the B1MG maturity model.
   - Put the section anchors above back, once the pages they point to are merged.
+  - Rename the chapter 5 page issues that still say "scope" (#16 5.1, #22 5.2, #81 5.3), as D-036 asked.
 
 ## 2026-12-12 — Wave 1 closed out: 1.3, 2.2, 3.1 and the glossary approved (B. Pacheco with Claude)
 - D-046 recorded (#242): chapter 2 states constraints only; the constraints recipe in the handbook follows it.
