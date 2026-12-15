@@ -5,7 +5,7 @@ slug: /appendix/requirements
 owner: "Anupam Choudhary (LNDS)"
 reviewers: []
 status: draft
-wave: 3
+wave: 2
 audience: [implementer, policy, legal, dpo, security]
 governance_refs: ["II.2", "V.1.3", "V.2.2", "V.2.6", "VI.1.1", "VI.1.3", "VI.1.5", "VI.2.2", "VI.3.2", "VI.4.1", "VI.4.4", "VI.4.5", "VII.1.2", "VII.1.3", "VII.1.4", "VII.2.1", "VII.2.3", "VII.2.4", "VII.3.1", "VII.3.2", "VII.4.3", "VII.4.4", "VII.4.6", "VII.4.7", "VII.5.1", "VII.5.3", "VII.5.4", "VII.5.5", "VIII.1.2", "VIII.2.1", "VIII.2.2", "VIII.3.3", "VIII.3.4"]
 open_points: [identity-link-interfaces, healthcare-professional-check, catalogue-metadata, healthdata-eu-connection]
