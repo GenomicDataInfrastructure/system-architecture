@@ -88,6 +88,8 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 
 *Shall* is mandatory, *should* recommended (only where the governance itself says "should"), *may* optional. Duties of organisations stay in the governance and in 3.3: write what the system must do to support them, and leave out duties with no consequence for the system. Leave procedural detail (stages, committee rules) to the chapter 6 scenario the row links to, and deadlines and other thresholds to chapter 10, as quality scenarios. Every row cites its source (`<GovRef>`, or the EHDS article); quote a short fragment where the exact words carry the meaning.
 
+**The complete list** is the appendix page *Requirements* (decision D-049); 1.1 links it as the complete reference, and its rows keep their identifiers there.
+
 **Requirement IDs:** `REQ-<phase>-<n>`, where the phase is `IN` (inclusion), `AC` (access), `US` (use) or `EH` (from the EHDS): for example REQ-AC-4. A row that is reworded keeps its ID. A new requirement gets the next number in its phase. A removed row's ID is retired and never reused; the retired IDs are listed in one line at the end of the page, with where their content went. A split row gets suffixes (REQ-AC-7a, REQ-AC-7b) only if both parts stay. Other pages cite requirements by ID, for example in the *governance requirements* of a building block.
 
 **1.3 headings:** a table *stakeholder · role in the governance · what they expect from the architecture · where the page answers it*. Then how to contact each group, and what readers need from the documentation.
@@ -119,11 +121,13 @@ Example scenario: *"A User runs a subject-level query (stimulus) against the nat
 
 **Headings:** one table per page: *constraint · source (legal act, governance section, standard) · consequence for the architecture*.
 
-Example row: *"Personal data may not be downloaded by Users" · <GovRef id="II.2" /> (federated principle) · "Every analysis runs in an SPE. Only non-personal results leave it (see 8.8)."*
+Example row: *"Personal data may not be downloaded by Users" · <GovRef id="II.2" /> (federated principle) · "Personal data are analysed only in an SPE; Users can download only non-personal results."*
+
+**Constraints only** (decision D-046): say what the design must respect and cite its source, not how the architecture meets it. Mechanisms, components and our own rules go to chapters 4 to 8; note moved text on the page issue of the page that will hold it. Where the source leaves a point open, say so and link the chapter 11 entry.
 
 **arc42:** anything that limits the freedom of design, implementation or the development process, as a table with explanations (docs.arc42.org/section-2). Types: organisational and political, technical, and conventions (FAQ C-2-2). Say what each constraint costs or rules out (tip 2-2): that is the *consequence* column.
 
-**Avoid:** explaining the law. One line per constraint, with a link to the source.
+**Avoid:** explaining the law; describing the solution. One line per constraint, with a link to the source.
 
 ## Context
 
@@ -231,7 +235,7 @@ Use the [ADR template](/decisions/template). One decision per ADR. Keep it under
 
 ## Risks and technical debt
 
-Chapter 11 is the one place that lists what is not decided yet, what could go wrong, and what we owe (decision D-023). Every pull request that raises such a point adds its entry here, and the page marks the point in a box that links to the entry.
+Chapter 11 is the one place that lists what is not decided yet, what could go wrong, and what we owe (decision D-023). Every pull request that raises such a point adds its entry here. The page that owns the answer marks the point in a box that links to the entry; every page that depends on it lists it in `open_points` (decision D-048).
 
 **Headings:**
 
@@ -255,7 +259,7 @@ Chapter 11 is the one place that lists what is not decided yet, what could go wr
 
 For a **risk**, use *What could happen*, *Probability* (low, medium or high), *Impact* (low, medium or high), *Mitigation*, *Owner* and *Tracked in*. For **technical debt**, use *What we owe*, *Why we took it*, *Impact* and *How to pay it back*, and *Tracked in*.
 
-On the page that raises the point, link each point to its entry:
+On the page that owns the answer (the page whose content changes when the point is settled), mark the point in a box that links to its entry:
 
 ```md
 :::caution[Open point]
@@ -263,11 +267,20 @@ The governance doesn't say who chooses the type of a dataset. See [chapter 11](/
 :::
 ```
 
+On every page that depends on the point, the owner included, list it in the front matter:
+
+```yaml
+open_points: [dataset-type-choice]
+```
+
+The metadata box shows the list, and chapter 11 shows, for each entry, the pages that list it. Other pages don't repeat the box: they link to the entry inline only where a sentence depends on it.
+
 **Rules:**
 
+- One box per point, on the page that owns the answer. `npm run check` warns when a point is boxed on more than one page, and when a page links to an entry it doesn't list in `open_points`.
 - Only the chapter 11 entry links to the GitHub issue; pages link to the entry.
 - Add every governance section an entry cites to `governance_refs` of chapter 11, one per line.
-- When a point is settled (an ADR, a new governance version, or a finished piece of work), remove its entry and update the pages that link to it. `npm run check` and `npm run build` fail while a page still links to a removed entry.
+- When a point is settled (an ADR, a new governance version, or a finished piece of work), remove its entry, and update the pages that the table at the end of chapter 11 lists for it. `npm run check` and `npm run build` fail while a page still links to a removed entry.
 - If two pull requests add entries at the same place, Git reports a conflict: keep both entries.
 
 ## Reference pages

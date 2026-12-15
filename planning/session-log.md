@@ -2,6 +2,26 @@
 
 Newest first. Keep each entry to a few lines: what was done, what is next, where things are.
 
+## 2026-12-15 — Wave 2: groundwork, decisions applied, split into page pull requests (B. Pacheco with Claude)
+- `main` merged into `wave-2` twice (wave 1 as approved, then the groundwork). Groundwork #248 merged: chapter 11 entries #146 to #149 and `adr-review-flow`, 16 candidate sources, acronyms, recipe ID schemes, ADR template. `architecture-adoption` stays retired (#113).
+- D-036 to D-039 and "no decision numbers" applied to all 12 wave 2 pages on `wave-2` (`5782938b`): responsible parties, no 3.3, chapter-level links, ADR links → chapter 11 entries, no "what GDI already delivers"; 2.1 "The Genome EDIC today" → "When the Genome EDIC is operational"; chapter 4 keeps its step strategy (chapter 11 `genome-edic-operational` refers to it). Check and build pass.
+- Found on the way: 8.12 no longer puts the SPE "in the Member Country" (II.1 doesn't say it); row 2 of the 8.2 agreements table reworded.
+- Split prepared: 12 page branches from `main` (`page-1-introduction` … `page-adr-0001`), each building on its own. To make that possible, eight links to sections of other wave 2 pages point to the page for now: 1.1 → chapter 1 `#what-is-outside-the-governance`; 8.1 → chapter 4 `#data-protection-by-design-and-by-default` and 8.2 `#joint-controllership`; 8.12 → 8.2 `#joint-controllership` (3×) and `#the-chain-of-agreements`; 8.2 → 8.1 `#the-defaults` and `#support-for-data-protection-impact-assessments`.
+- Page pull requests opened as drafts: #249 (8.12), #250 (1), #251 (1.1), #252 (1.2), #253 (2), #254 (2.1), #255 (2.3), #256 (3), #257 (4), #258 (8.1), #259 (8.2), #260 (ADR-0001).
+- Decided D-048 (refines D-023): open points are boxed only on the page that owns the answer; each page lists the chapter 11 entries it depends on in `open_points` (shown in the metadata box; chapter 11 ends with a generated table of pages per entry); `npm run check` warns on unlisted links and on a point boxed on more than one page. Groundwork merged in #261; applied to the wave 2 page branches (chapter 4 from 9 boxes to 3; 1.1, 1.2 and 8.1 have none left). The approved wave 1 pages (1.3, 2.2, 3.1, glossary) give warnings until they are next edited.
+- #150 closed with pointers to the page pull requests; #211 done. `wave-2` is kept for reference. Pushes over SSH (port 22) timed out on 15 December; they went over HTTPS with the `gh` login.
+- Pre-review fixes, each checked by the governance reviewer and, for 2.1 and 2.3, the legal reviewer (on Opus 5.5: the role files name Fable 5.2, which needs usage credits):
+  - #263 merged: D-046 recorded (it was committed on `session-log-1210`, `8caa435a`, after #242 was merged, so it and its constraints recipe never reached `main`); two facts removed under D-039 moved to chapter 11 (`accreditation`, `gdi-ms13`; `genome-edic-operational`, `gdi-d4.4`); `MVP` removed from `acronyms.json`.
+  - 8.12 (#249): the Genome EDIC CC decides for 1+MG cohort datasets (VII.5.5, VII.4.7); externally governed datasets are listed in the catalogue (VII.2.1, III) and handled in the SPE like the User's own data (VIII.3.1); chapter 11 `external-inclusion-criteria` no longer says the listing is the Genome EDIC CC's decision.
+  - 8.2 (#259): the 1+MG IT infrastructure provider is one role at central, national or local level (III); as 1+MG Data Host a processor (VI.4.6); its other roles are open.
+  - 4 (#257): Kjell Petersen's points: no order between 1+MG compliant and 1+MG cohort datasets; a Member Country may start with externally governed datasets only (VII.2.1, II.4, III).
+  - 2.1 (#254) and 2.3 (#255): D-046 applied. The legal review corrected four rows of 2.1 that stated duties the articles don't impose (Art. 89, Art. 19, HealthData@EU and the public catalogue only for an authorised participant) and the NIS2 scope (Art. 6(35)).
+- Before review round 1, also done: the 8.2 agreement diagram names the responsible parties (#259, `7b56f2a6`); the HealthData@EU implementing act (Art. 75(12)) is confirmed still a draft (architecture lead); the text that D-046 moved out of 2.1 and 2.3 is noted on the issues of the pages that will hold it: #15 (5), #18 (5.1.2), #23 (5.2.1), #26 (5.2.4), #34 (6.5), #47 (6.3.7), #51 (7.2), #56 (8.3), #64 (8.11).
+- After a restart, SSH to GitHub fails (key not loaded); pushes go over HTTPS with the `gh` login.
+- Next: open the human review round of wave 2 per page (review tasks, D-043). Still to do:
+  - Put the section anchors above back, once the pages they point to are merged.
+  - Rename the chapter 5 page issues that still say "scope" (#16 5.1, #22 5.2, #81 5.3), as D-036 asked.
+
 ## 2026-12-12 — Wave 1 closed out: 1.3, 2.2, 3.1 and the glossary approved (B. Pacheco with Claude)
 - D-046 recorded (#242): chapter 2 states constraints only; the constraints recipe in the handbook follows it.
 - #133 (wave 1) merged into `main` on 11 December, after all 167 review threads were resolved. The split into page pull requests (#202) was no longer needed and is closed; wave 2 (#150) now targets `main`; the `wave-1` branch is deleted.
