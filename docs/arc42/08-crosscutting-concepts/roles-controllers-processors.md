@@ -8,6 +8,7 @@ status: draft
 wave: 2
 audience: [legal, dpo, implementer]
 governance_refs: ["II.1", "III", "V.1.3", "V.2.2", "V.2.4", "V.2.5", "VI.1.2", "VI.1.4", "VI.1.5", "VI.2.3", "VI.3.3", "VI.4.4", "VI.4.5", "VI.4.6", "VII.1.1", "VII.1.2", "VII.1.3", "VII.2.2", "VII.2.3", "VII.3.1", "VII.4.3", "VII.4.7", "VII.5.3", "VII.5.4", "VII.5.5", "VIII.1.2", "VIII.2.1", "VIII.2.2", "VIII.3.1", "VIII.3.2", "VIII.3.3", "VIII.4.3", "VIII.5.1", "VIII.5.2", "VIII.8.3"]
+open_points: [national-information-flow, unassigned-roles, data-use-agreement-signatory, joint-controllership, it-provider-role, genome-edic-operational]
 last_reviewed:
 ---
 
@@ -174,6 +175,4 @@ Whether 1+MG IT infrastructure providers are only sub-processors in the use phas
 - **EHDS:** controllership in the EHDS (Art. 74); joint controllers and the Commission as processor in HealthData@EU and in the Commission's SPE (Art. 75(9), 75(10)). The responsibilities of controllers and processors in HealthData@EU will be set by the implementing act under Art. 75(12), still a draft <Cite id="ehds" /> <Cite id="hdeu-ia-draft" />.
 - **Expert input:** B1MG+, an EU-funded project that supports the 1+MG initiative, held an expert workshop on roles under the GDPR <Cite id="b1mgplus-ms17" />. It informs the proposals on joint controllership and on the role of SPE providers above; it is not a decision of the Genome EDIC.
 
-:::caution[Open point]
-Until the Genome EDIC is operational, who is controller and processor for the central services and the SPEs is not decided. See [chapter 11](/risks#genome-edic-operational).
-:::
+Until the Genome EDIC is operational, who is controller and processor for the central services and the SPEs is not decided ([chapter 11](/risks#genome-edic-operational)).
