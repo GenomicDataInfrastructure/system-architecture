@@ -8,6 +8,7 @@ status: draft
 wave: 2
 audience: [policy, legal, elsi, security, dpo, implementer]
 governance_refs: ["I", "II.2", "II.3", "V.1.1", "V.1.3", "V.2.4", "VI.1.1", "VII.2.3", "VII.3.1", "VII.5.1", "VII.5.3", "VII.5.5", "VIII.3.3", "VIII.3.4"]
+open_points: [identity-and-authorisation, trust-boundary-requirements, catalogue-metadata, healthdata-eu-connection, accreditation]
 last_reviewed:
 ---
 
@@ -34,9 +35,7 @@ Each goal has an identifier, QG-1 to QG-4, which also gives its priority: QG-1 c
 
 The goals are architecture goals, not project goals. How many genomes are made available, or by when, is not a quality goal.
 
-:::caution[Open point]
-How 1+MG IT infrastructure providers are accredited, and how accreditation relates to audit and certification, is still to be defined. See [chapter 11](/risks#accreditation).
-:::
+How 1+MG IT infrastructure providers are accredited, and how accreditation relates to audit and certification, is still to be defined ([chapter 11](/risks#accreditation)).
 
 ## When goals conflict
 
