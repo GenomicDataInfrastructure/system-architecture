@@ -8,8 +8,8 @@ reviewers: ["Dylan Spalding (CSC)", "Rob Hooft (Health-RI)"]
 status: draft
 wave: 2
 audience: [policy, legal, elsi, security, dpo, implementer]
-governance_refs: ["I", "II.1", "II.2", "III", "V.1.2", "V.1.3", "V.2.4", "VI.1.1", "VI.1.5", "VI.4.1", "VI.4.6", "VII.1.1", "VII.1.2", "VII.2.1", "VII.2.3", "VII.3.1", "VII.5.5", "VIII.1.2", "VIII.2.1", "VIII.2.2", "VIII.3.1", "VIII.3.3", "VIII.3.4", "VIII.5.1", "VIII.5.3", "VIII.11.2"]
-open_points: [identity-link-interfaces, dataset-type-choice, genome-edic-operational, healthdata-eu-connection, pooling-decision, commission-spe, it-provider-role, central-services-integrity, data-models, trust-boundary-requirements, accreditation, joint-controllership, external-inclusion-criteria, gdi-end-gap, healthdata-eu-act]
+governance_refs: ["I", "II.1", "II.2", "III", "V.1.2", "V.1.3", "V.2.4", "VI.1.1", "VI.1.5", "VI.4.1", "VI.4.6", "VII.1.1", "VII.1.2", "VII.2.1", "VII.2.3", "VII.3.1", "VII.5.5", "VIII.1.2", "VIII.2.1", "VIII.2.2", "VIII.3.1", "VIII.3.3", "VIII.3.4", "VIII.5.1", "VIII.5.3", "VIII.11.2", "II.4"]
+open_points: [identity-link-interfaces, dataset-type-choice, genome-edic-operational, healthdata-eu-connection, pooling-decision, commission-spe, it-provider-role, central-services-integrity, data-models, trust-boundary-requirements, accreditation, joint-controllership, external-inclusion-criteria, non-member-country-data, gdi-end-gap, healthdata-eu-act]
 last_reviewed:
 ---
 
@@ -117,17 +117,19 @@ Data models, metadata models, access request forms and minimum requirements will
 
 ## Responsibility follows the lifecycle and the type of dataset
 
-The three [responsible parties](/glossary#responsible-party) (the Genome EDIC, the Genome EDIC Member Country and the User Organisation) are defined by responsibility, not by where servers run ([chapter 3](/context)). Each phase of the lifecycle has its own controller or controllers, with its own legal basis <GovRef id="II.1" />. The type of each dataset decides who takes the access decision: a 1+MG Data Holder in the country, or the Genome EDIC. The system supports all three types of dataset ([chapter 8](/concepts)), and each Member Country chooses between the two 1+MG types for its datasets; the level of the choice is still open ([chapter 11](/risks#dataset-type-choice)).
+The three [responsible parties](/glossary#responsible-party) (the Genome EDIC, the [Genome EDIC Member Country](/glossary#genome-edic-member-country) and the User Organisation) are defined by responsibility, not by where servers run ([chapter 3](/context)). Each phase of the lifecycle has its own controller or controllers, with its own legal basis <GovRef id="II.1" />. The type of each dataset decides who takes the access decision: a 1+MG Data Holder in the country, or the Genome EDIC. The system supports all three types of dataset ([chapter 8](/concepts)), and each Member Country chooses between the two 1+MG types for its datasets; the level of the choice is still open ([chapter 11](/risks#dataset-type-choice)).
 
 **Why:** responsibility in the Genome EDIC doesn't follow the system boundary. For 1+MG cohort datasets, for example, the Genome EDIC decides on access, but the data stay with a 1+MG Data Host in the country. Designing by responsibility makes every processing step traceable to a controller ([chapter 8](/concepts)).
 
 ## Build in steps
 
-The system starts with externally governed datasets, and adds 1+MG compliant and then 1+MG cohort datasets once the Genome EDIC is operational. Every catalogue entry states its type from the first step, so that each step adds a way to access data without changing what Users do.
+The system starts with externally governed datasets, and adds 1+MG compliant and 1+MG cohort datasets once the Genome EDIC is operational. Every catalogue entry states its type from the first step, so that each step adds a way to access data without changing what Users do.
 
 In the first step, the datasets follow their own governance, not the 1+MG Data Governance. The catalogue labels them as external <GovRef id="VII.2.1" />, and the 1+MG safeguards for purposes and for informing data subjects apply from the second step. Who sets and checks their quality and ELSI inclusion criteria is open ([chapter 11](/risks#external-inclusion-criteria)).
 
-**Why:** the paths for 1+MG compliant and 1+MG cohort datasets need an operational Genome EDIC. Building in steps gives access to some data before then, and keeps the later steps compatible.
+Each Genome EDIC Member Country may also start by offering only externally governed datasets, until it is ready to offer 1+MG compliant or 1+MG cohort datasets. The governance introduced the listing of such datasets because, in a country, data providers may not be willing or able to follow the 1+MG Data Governance, and no 1+MG Data Holder may be available to take over the responsibility <GovRef id="VII.2.1" />. 1+MG compliant and 1+MG cohort data come only from Genome EDIC Member Countries, and 1+MG Data Providers must be based in one <GovRef id="II.4" /> <GovRef id="III" />. Data from other countries can only be listed as externally governed; whether they can ever follow the 1+MG paths is open ([chapter 11](/risks#non-member-country-data)).
+
+**Why:** the paths for 1+MG compliant and 1+MG cohort datasets both need an operational Genome EDIC. Building in steps gives access to some data before then, and keeps the later steps compatible.
 
 :::caution[Open point]
 Until the Genome EDIC is operational, who runs the central services, and who is controller and processor for them, is not decided. See [chapter 11](/risks#genome-edic-operational).
