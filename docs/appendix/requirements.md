@@ -2,35 +2,83 @@
 title: "Requirements"
 sidebar_position: 2
 slug: /appendix/requirements
-owner: TBD
+owner: "Bruno Pacheco (LNDS)"
 reviewers: []
-status: placeholder
+status: draft
 wave: 3
 audience: [implementer, policy, legal, dpo, security]
-governance_refs: []
+governance_refs: ["II.2", "V.1.3", "V.2.2", "V.2.6", "VI.1.1", "VI.1.3", "VI.1.5", "VI.2.2", "VI.3.2", "VI.4.1", "VI.4.4", "VI.4.5", "VII.1.2", "VII.1.3", "VII.1.4", "VII.2.1", "VII.2.3", "VII.2.4", "VII.3.1", "VII.3.2", "VII.4.3", "VII.4.4", "VII.4.6", "VII.4.7", "VII.5.1", "VII.5.3", "VII.5.4", "VII.5.5", "VIII.1.2", "VIII.2.1", "VIII.2.2", "VIII.3.3", "VIII.3.4"]
+open_points: [identity-link-interfaces, healthcare-professional-check, catalogue-metadata, healthdata-eu-connection]
 last_reviewed:
 ---
 
 <InShort>
 
-- _To be written: three plain-language bullets that answer the questions below._
+- This page is meant to hold the complete list of requirements on the Genome EDIC system, in a short "shall" form, grouped by phase of the data lifecycle, plus the requirements of the European Health Data Space.
+- It starts from the requirements of 1.1, which keep their identifiers. The other responsibilities of the governance are still to be added.
+- Each row points to the section it comes from, and to the chapter that describes it in detail.
 
 </InShort>
 
-## What this page must answer
-
-- What is the complete list of requirements on the Genome EDIC system? Every responsibility of the 1+MG Data Governance that the system must support (chapters V to VIII, following the overview tables of governance section I), and the EHDS requirements that apply to it.
-- For each requirement: its identifier, in the scheme of 1.1 (`REQ-IN-n`, `REQ-AC-n`, `REQ-US-n`, `REQ-EH-n`; the requirements of 1.1 keep their identifiers here), the requirement in "shall" form with the system as subject, the actor it supports, the phase, the types of use and types of dataset it applies to, and its source section.
-- Which requirements are the duty of an organisation rather than of the system, and what the system must do to support each of them.
-
-Write the requirements in our own words: the governance is quoted only for definitions and short passages (decision D-016). Where a requirement reads differently from the section it cites, the section prevails.
-
-## Sources to start from
-
-- The governance: <Cite id="dg" />, sections V to VIII and the overview tables of section I (numbered IV here).
-- The EHDS: <Cite id="ehds" />, and the draft HealthData@EU implementing act <Cite id="hdeu-ia-draft" />.
-- The [traceability page](/appendix/traceability), which lists every governance section and the pages that implement it.
-
-:::note[Placeholder]
-This page has no content yet. The owner replaces this note and the questions above with the content.
+:::note[To be completed]
+This page holds the requirements of 1.1 so far. Still to be added: every other responsibility in chapters V to VIII of the governance that the system must support, following the overview tables of governance section I, and, for duties of organisations, what the system must do to support them.
 :::
+
+## How to read this page
+
+The requirements come from the 1+MG Data Governance <Cite id="dg" /> and the European Health Data Space (<Acronym id="EHDS" />) <Cite id="ehds" />. Where a row reads differently from the section it cites, the section prevails, and the difference is a defect to report. [1.1](/introduction/requirements) gives the extract that shapes the architecture; its rows keep their identifiers here.
+
+Each row is one requirement on the system:
+
+- **shall**: mandatory;
+- **should**: recommended, used only where the governance itself says "should";
+- **may**: optional.
+
+Each row has an identifier, so that other pages can refer to it. The column *Type of use* follows the governance, which marks rules that apply only to some types of use. Deadlines and other thresholds are left to [chapter 10](/quality), as quality scenarios. The lifecycle scenarios of [chapter 6](/runtime) give the steps.
+
+## Data inclusion
+
+| ID | Requirement | Type of use | Source | Detail |
+|---|---|---|---|---|
+| REQ-IN-1 | The system shall let [1+MG Data Providers](/glossary#1mg-data-provider) transform each dataset into the common data models, and describe it with the scientific metadata (including the quality label) and the minimum <Acronym id="ELSI" /> metadata models that the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) adopts. | All | <GovRef id="VI.1.1" /> <GovRef id="VI.2.2" /> <GovRef id="VI.3.2" /> | data inclusion ([chapter 6](/runtime)); metadata models ([chapter 8](/concepts)) |
+| REQ-IN-2 | The system shall record, for each dataset, the type its [Genome EDIC Member Country](/glossary#genome-edic-member-country) chose, and publish in the catalogue with whom access applications for it are shared. | All | <GovRef id="VI.1.3" /> <GovRef id="VI.4.4" /> <GovRef id="VI.4.5" /> | types of dataset ([chapter 8](/concepts)) |
+| REQ-IN-3 | The system shall record each [data subject](/glossary#data-subject)'s consent preferences and objections as ELSI metadata, "available alongside the data to be queried". | All | <GovRef id="VI.1.5" /> | data inclusion ([chapter 6](/runtime)); consent ([chapter 8](/concepts)) |
+| REQ-IN-5 | The system shall hold personal data under [key-coded identifiers](/glossary#key-coded-identifier), new to the Genome EDIC, instead of direct identifiers. It should store genomic data apart from clinical, phenotypic and demographic data, ideally under a different key-coded identifier. | All | <GovRef id="VI.4.1" /> | key-coded identifiers ([chapter 8](/concepts)); the interfaces to the link between identity and key-coded identifiers are open ([chapter 11](/risks#identity-link-interfaces)) |
+## Data access
+
+| ID | Requirement | Type of use | Source | Detail |
+|---|---|---|---|---|
+| REQ-AC-1 | The system shall keep a registry of [User Organisations](/glossary#user-organisation) and their Users, through which the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) vets each organisation before any subject-level data discovery or access request. | All | <GovRef id="VII.1.2" /> <GovRef id="VII.1.3" /> | registration of the User Organisation ([chapter 6](/runtime)) |
+| REQ-AC-2 | The system shall offer one central data catalogue of all datasets, built from the metadata that the [1+MG NCPs](/glossary#1mg-national-coordination-point-1mg-ncp) send after checking each dataset, in which externally governed datasets are "clearly labelled as external". Subject-level discovery shall be launchable from the catalogue, and each dataset should come with a mock (synthetic) version. | All | <GovRef id="VI.4.4" /> <GovRef id="VI.3.2" /> <GovRef id="VII.2.1" /> | data inclusion and discovery ([chapter 6](/runtime)) |
+| REQ-AC-3 | Where a User has stated the purpose and the search criteria and agreed to the terms of use for discovery, the system shall return the number of matching records, counted only over the data available for that purpose as the ELSI metadata record it, log each search and flag suspicious searches. | Research, policy development, <Acronym id="QM" /> | <GovRef id="VI.1.5" /> <GovRef id="VII.2.1" /> <GovRef id="VII.2.3" /> <GovRef id="VII.2.4" /> | discovery ([chapter 6](/runtime)); output control ([chapter 8](/concepts)) |
+| REQ-AC-4 | The system shall accept one access request for all data in the Genome EDIC, on a form specific to each type of use that integrates into the EHDS access request form. | All | <GovRef id="VII.3.1" /> | the access request ([chapter 6](/runtime)) |
+| REQ-AC-5 | When an access request is submitted, the system shall route it to the [1+MG DAC](/glossary#1mg-dac) and, through the 1+MG NCP, to the national reviewers of each dataset, and record their opinions and vetoes. | Research, policy development, QM | <GovRef id="VII.3.1" /> <GovRef id="VII.3.2" /> <GovRef id="VII.4.4" /> <GovRef id="VII.4.6" /> <GovRef id="VII.4.7" /> <GovRef id="VII.5.1" /> | review and decision ([chapter 6](/runtime)); deadlines: a quality scenario in chapter 10 |
+| REQ-AC-7a | When an access request is decided, the system shall record the decision, notify the User and the User Organisation (with the reasons for a refusal), and "automatically store" every step of the request. | All | <GovRef id="VII.5.4" /> <GovRef id="VII.5.5" /> | review and decision ([chapter 6](/runtime)) |
+| REQ-AC-7b | When an access request is approved, the system shall produce one [data use agreement](/glossary#data-use-agreement) covering all data sources, which the Genome EDIC CC issues. | All | <GovRef id="VII.5.5" /> <GovRef id="VIII.2.1" /> | the data use agreement ([chapter 6](/runtime)) |
+| REQ-AC-8 | When an access request is approved, the system shall pass the project information captured in the request, including a lay summary, to the national information chain, so that data subjects are informed and can consent or object where needed. | All (informing after the decision: research except recruitment into clinical studies, policy development, QM) | <GovRef id="VIII.1.2" /> <GovRef id="V.2.2" /> <GovRef id="VII.5.3" /> | transparency ([chapter 6](/runtime)); timing: a quality scenario in chapter 10 |
+
+For healthcare reuse, there is no formal access decision per request: access rests on the framework data use agreement of the User Organisation <GovRef id="VII.1.3" /> <GovRef id="VII.5.4" />. The request is still checked by two people <GovRef id="VII.4.3" />, the User Portal offers a staged request that asks for more detailed information step by step <GovRef id="VII.3.1" />, and the system must be able to check in real time that the User is a licensed healthcare professional, or staff under medical secrecy, authorised under that agreement <GovRef id="VII.1.3" /> <GovRef id="VII.1.4" /> ([chapter 11](/risks#healthcare-professional-check)). [chapter 6](/runtime) describes the fast track.
+## Data use
+
+| ID | Requirement | Type of use | Source | Detail |
+|---|---|---|---|---|
+| REQ-US-1 | The system shall let Users analyse personal data only in a 1+MG secure processing environment (<Acronym id="SPE" />), or where applicable in the SPE of the European Commission, and download only non-personal results. | All | <GovRef id="II.2" /> <GovRef id="VIII.2.2" /> | processing in the SPE ([chapter 6](/runtime)); output control ([chapter 8](/concepts)) |
+| REQ-US-3a | The system shall make available in the SPE, to authorised Users, only the data that the data use agreement covers. | All | <GovRef id="VIII.3.3" /> | processing in the SPE ([chapter 6](/runtime)) |
+| REQ-US-3b | When a breach of purpose limitation or confidentiality by a User is suspected, the system shall let the SPE provider revoke that User's access at once, and inform the Genome EDIC CC and, where applicable, the other 1+MG SPE providers concerned; it should do so automatically. | All | <GovRef id="VIII.3.3" /> | security incidents ([chapter 6](/runtime)) |
+| REQ-US-5a | Where the choice recorded for the dataset allows it, and the purpose cannot be achieved in a federated way, the system shall support data streaming or temporary [pooling](/glossary#pooling) in a certified SPE; otherwise the data stay federated. | Research only | <GovRef id="VIII.3.4" /> <GovRef id="V.1.3" /> | processing in the SPE ([chapter 6](/runtime)) |
+| REQ-US-5b | The system shall show, as ELSI metadata in each dataset description, whether the data may be streamed or pooled. | Research only | <GovRef id="VIII.3.4" /> | metadata ([chapter 8](/concepts)); the metadata standard of the catalogues is open ([chapter 11](/risks#catalogue-metadata)) |
+| REQ-US-11 | The system shall publish regular aggregate statistics on access, and a register of access requests and approvals. | All | <GovRef id="VII.5.5" /> | transparency ([chapter 6](/runtime)) |
+| REQ-US-13 | When a data subject exercises a right that changes the data, the system shall create a new version of the dataset and tell the Users concerned. | All | <GovRef id="V.2.2" /> <GovRef id="V.2.6" /> | data subject rights ([chapter 6](/runtime)); dataset versioning ([chapter 8](/concepts)) |
+## Requirements from the EHDS
+
+These apply to the Genome EDIC only once it is an [authorised participant in HealthData@EU](/glossary#authorised-participant-in-healthdataeu) (EHDS Art. 75(4)) <Cite id="ehds" />. [Chapter 2](/constraints) gives the legal frame, and [chapter 8](/concepts) the design.
+
+| ID | Requirement | Source | Detail |
+|---|---|---|---|
+| REQ-EH-1 | Where the Genome EDIC is an authorised participant, the system shall connect to HealthData@EU and meet its requirements and technical specifications. | EHDS Art. 75(6) <Cite id="ehds" />; the draft implementing act under Art. 75(12) <Cite id="hdeu-ia-draft" /> | connection to HealthData@EU ([chapter 8](/concepts)); how the system connects is open ([chapter 11](/risks#healthdata-eu-connection)) |
+| REQ-EH-2 | Where the Genome EDIC is an authorised participant, the system shall publish its dataset catalogue, so that the EU dataset catalogue can connect to it. | EHDS Art. 79 <Cite id="ehds" /> | metadata ([chapter 8](/concepts)) |
+| REQ-EH-3 | Where the Genome EDIC is an authorised participant, the system shall receive the health data access applications forwarded automatically through HealthData@EU. | EHDS Art. 67(3) <Cite id="ehds" /> | connection to HealthData@EU ([chapter 8](/concepts)) |
+
+## Retired identifiers
+
+Retired IDs, never reused: REQ-IN-4 (merged into REQ-AC-2); REQ-IN-6 (data stay with 1+MG Data Hosts: [chapter 2](/constraints), [chapter 5](/building-blocks)); REQ-AC-6 (healthcare reuse fast track: [chapter 6](/runtime)); REQ-US-2 (the Genome EDIC as processor: [chapter 8](/concepts)); REQ-US-4 (yearly reconfirmation and sleeping period: chapters 6 and 8); REQ-US-6 (questions to the treating healthcare professional: chapter 6); REQ-US-7 (archiving: chapter 6); REQ-US-8 (merged into REQ-AC-8); REQ-US-9 (incidental findings: chapter 6); REQ-US-10 (intellectual property: chapter 6); REQ-US-12 (recruitment of data subjects: chapter 6); REQ-EH-4 (SPEs that serve health data access bodies: chapters 5 and 8). REQ-AC-7, REQ-US-3 and REQ-US-5 were split into a and b.
