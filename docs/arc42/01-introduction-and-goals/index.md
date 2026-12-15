@@ -9,6 +9,7 @@ status: draft
 wave: 2
 audience: [policy, legal, elsi, security, dpo, implementer]
 governance_refs: ["I", "II.1", "II.2", "II.3", "II.4", "III", "V.2.4", "VII.3.1", "VII.5.4", "VII.5.5", "VIII.1.2", "VIII.5.1", "VIII.5.3"]
+open_points: [genome-edic-operational, gdi-end-gap, genome-of-europe-governance, non-member-country-data, third-country-users]
 last_reviewed:
 ---
 
@@ -41,13 +42,7 @@ The governance knows three types of dataset ([chapter 8](/concepts)), and the ty
 - for **[1+MG cohort datasets](/glossary#1mg-cohort-datasets)**, the Genome EDIC decides <GovRef id="VII.5.5" />;
 - **[externally governed datasets](/glossary#externally-governed-datasets)** can be found in the catalogue, but access follows the dataset's own rules, not the 1+MG Data Governance <GovRef id="VII.3.1" />.
 
-:::caution[Open point]
-Access to 1+MG compliant and 1+MG cohort datasets needs an operational Genome EDIC; until then, the system offers only externally governed datasets. See [chapter 11](/risks#genome-edic-operational).
-:::
-
-:::caution[Risk]
-The Genomic Data Infrastructure (<Acronym id="GDI" />) project, which builds the first version of the system, ends in March 2027 <Cite id="gdi-d4.4" />, possibly before the Genome EDIC is operational. See [chapter 11](/risks#gdi-end-gap).
-:::
+Access to 1+MG compliant and 1+MG cohort datasets needs an operational Genome EDIC; until then, the system offers only externally governed datasets ([chapter 11](/risks#genome-edic-operational)). The Genomic Data Infrastructure (<Acronym id="GDI" />) project, which builds the first version of the system, ends in March 2027 <Cite id="gdi-d4.4" />, possibly before the Genome EDIC is operational.
 
 ## Four types of use
 
@@ -66,12 +61,8 @@ The governance says what it doesn't cover <GovRef id="II.4" />. "Not covered by 
 
 - **Data that are not about individual people,** such as reference genomes (standard sequences used for comparison) and pre-computed statistics like allele frequencies (how often each variant of a gene occurs in a population). A separate data governance is expected from the Genome of Europe project, a European project that collects genomes of people across Europe as reference data. The system still offers such data for discovery from the first step of implementation ([chapter 4](/solution-strategy)). How access to them is governed is open ([chapter 11](/risks#genome-of-europe-governance)).
 - **Screening for secondary findings:** a deliberate search of the data for people who could benefit from a treatment. The 1+MG ELSI Working Group didn't recommend making data available for it, and some members of the 1+MG Special Group explicitly rejected it <GovRef id="II.4" />. It can only happen under national healthcare law, on national datasets, outside the system: the system offers no type of use or request form for it. It differs from [incidental findings](/glossary#incidental-findings), which are in scope.
-- **Users and organisations from countries outside the EU and EEA ("third countries").** The 1+MG initiative is open to them in principle, subject to suitable safeguards and a thorough risk assessment, but this governance doesn't consider them yet <GovRef id="II.4" />. Until it does, the architecture proposes that organisations from third countries are not registered for the 1+MG data. Externally governed datasets follow their own rules.
+- **Users and organisations from countries outside the EU and EEA ("third countries").** The 1+MG initiative is open to them in principle, subject to suitable safeguards and a thorough risk assessment, but this governance doesn't consider them yet <GovRef id="II.4" />. Until it does, the architecture proposes that organisations from third countries are not registered for the 1+MG data ([chapter 11](/risks#third-country-users)). Externally governed datasets follow their own rules.
 - **Data from countries that are not members of the Genome EDIC.** Models for such data "could be considered", if the Member Countries decide so. Until then, the architecture reads them as externally governed datasets. See [chapter 11](/risks#non-member-country-data).
-
-:::caution[Open point]
-What the system does for Users and User Organisations from third countries is not decided; the default above is a proposal. See [chapter 11](/risks#third-country-users).
-:::
 
 ## Pages in this chapter
 
