@@ -22,7 +22,7 @@ last_reviewed:
 
 ## How to read this page
 
-The requirements come from the 1+MG Data Governance <Cite id="dg" /> and the European Health Data Space (<Acronym id="EHDS" />) <Cite id="ehds" />. This page lists the ones that shape the architecture. Where a row reads differently from the section it cites, the section prevails, and the difference is a defect to report.
+The requirements come from the 1+MG Data Governance <Cite id="dg" /> and the European Health Data Space (<Acronym id="EHDS" />) <Cite id="ehds" />. This page is an extract: it lists the ones that shape the architecture, and refers to these documents for the rest, as arc42 asks of this section <Cite id="arc42" />. The [traceability page](/appendix/traceability) lists every section of the governance and the pages that implement it. Where a row reads differently from the section it cites, the section prevails, and the difference is a defect to report.
 
 Each row is one requirement on the system:
 
@@ -32,21 +32,21 @@ Each row is one requirement on the system:
 
 Each row has an identifier, so that other pages can refer to it. The column *Type of use* follows the governance, which marks rules that apply only to some types of use. Deadlines and other thresholds are left to [chapter 10](/quality), as quality scenarios. The lifecycle scenarios of [chapter 6](/runtime) give the steps; many of them are still being written.
 
-## The most important requirements
+## The major functions
 
-The system serves the goals described in [chapter 1](/introduction). Five requirements matter most, because the rest depend on them:
+The system serves the goals described in [chapter 1](/introduction). Five functions matter most, because the rest depend on them:
 
-1. **One catalogue for all datasets, and one access request for all 1+MG data,** whatever the country or the type of dataset ([chapter 8](/concepts)); externally governed datasets are listed, but follow their own access procedure (REQ-AC-2, REQ-AC-4).
-2. **Analysis only in a secure processing environment** (<Acronym id="SPE" />), with no download of personal data (REQ-US-1).
-3. **Access only for the four types of use** <GovRef id="II.3" />, each with its own request form (REQ-AC-4).
-4. **The access decision follows the type of dataset**: the system routes each request to those who decide on each dataset, and records the decision (REQ-IN-2, REQ-AC-5, REQ-AC-7a).
-5. **Common data and metadata models**, so that data from many countries can be found and analysed together (REQ-IN-1).
+1. **Find data and apply once.** Users can find every dataset, whatever the country or the type of dataset ([chapter 8](/concepts)), and request access to all the 1+MG data they need with one request. Externally governed datasets can be found too, but follow their own access procedure (REQ-AC-2, REQ-AC-4).
+2. **Analyse without taking personal data out.** Users analyse personal data only in a secure processing environment (<Acronym id="SPE" />), and can download only non-personal results (REQ-US-1).
+3. **Request access for one of four types of use** <GovRef id="II.3" />, each with its own request form (REQ-AC-4).
+4. **Get a decision from those who decide on each dataset.** The system routes each request according to the type of dataset, and records each decision (REQ-IN-2, REQ-AC-5, REQ-AC-7a).
+5. **Analyse data from many countries together,** because each [1+MG Data Provider](/glossary#1mg-data-provider) transforms and describes its data with the common data and metadata models (REQ-IN-1).
 
 ## Data inclusion
 
 | ID | Requirement | Type of use | Source | Detail |
 |---|---|---|---|---|
-| REQ-IN-1 | The system shall let [1+MG Data Providers](/glossary#1mg-data-provider) transform each dataset into the common data models, and describe it with the scientific metadata (including the quality label) and the minimum <Acronym id="ELSI" /> metadata models that the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) adopts. | All | <GovRef id="VI.1.1" /> <GovRef id="VI.2.2" /> <GovRef id="VI.3.2" /> | data inclusion ([chapter 6](/runtime)); metadata models ([chapter 8](/concepts)) |
+| REQ-IN-1 | The system shall let 1+MG Data Providers transform each dataset into the common data models, and describe it with the scientific metadata (including the quality label) and the minimum <Acronym id="ELSI" /> metadata models that the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) adopts. | All | <GovRef id="VI.1.1" /> <GovRef id="VI.2.2" /> <GovRef id="VI.3.2" /> | data inclusion ([chapter 6](/runtime)); metadata models ([chapter 8](/concepts)) |
 | REQ-IN-2 | The system shall record, for each dataset, the type its [Genome EDIC Member Country](/glossary#genome-edic-member-country) chose, and publish in the catalogue with whom access applications for it are shared. | All | <GovRef id="VI.1.3" /> <GovRef id="VI.4.4" /> <GovRef id="VI.4.5" /> | types of dataset ([chapter 8](/concepts)) |
 | REQ-IN-3 | The system shall record each [data subject](/glossary#data-subject)'s consent preferences and objections as ELSI metadata, "available alongside the data to be queried". | All | <GovRef id="VI.1.5" /> | data inclusion ([chapter 6](/runtime)); consent ([chapter 8](/concepts)) |
 | REQ-IN-5 | The system shall hold personal data under [key-coded identifiers](/glossary#key-coded-identifier), new to the Genome EDIC, instead of direct identifiers. It should store genomic data apart from clinical, phenotypic and demographic data, ideally under a different key-coded identifier. | All | <GovRef id="VI.4.1" /> | key-coded identifiers ([chapter 8](/concepts)); the interfaces to the link between identity and key-coded identifiers are open ([chapter 11](/risks#identity-link-interfaces)) |
