@@ -2,6 +2,24 @@
 
 Newest first. Keep each entry to a few lines: what was done, what is next, where things are.
 
+## 2026-12-15 — Wave 2: groundwork, decisions applied, split into page pull requests (B. Pacheco with Claude)
+- `main` merged into `wave-2` twice (wave 1 as approved, then the groundwork). Groundwork #248 merged: chapter 11 entries #146 to #149 and `adr-review-flow`, 16 candidate sources, acronyms, recipe ID schemes, ADR template. `architecture-adoption` stays retired (#113).
+- D-036 to D-039 and "no decision numbers" applied to all 12 wave 2 pages on `wave-2` (`5782938b`): responsible parties, no 3.3, chapter-level links, ADR links → chapter 11 entries, no "what GDI already delivers"; 2.1 "The Genome EDIC today" → "When the Genome EDIC is operational"; chapter 4 keeps its step strategy (chapter 11 `genome-edic-operational` refers to it). Check and build pass.
+- Found on the way: 8.12 no longer puts the SPE "in the Member Country" (II.1 doesn't say it); row 2 of the 8.2 agreements table reworded.
+- Split prepared: 12 page branches from `main` (`page-1-introduction` … `page-adr-0001`), each building on its own. To make that possible, eight links to sections of other wave 2 pages point to the page for now: 1.1 → chapter 1 `#what-is-outside-the-governance`; 8.1 → chapter 4 `#data-protection-by-design-and-by-default` and 8.2 `#joint-controllership`; 8.12 → 8.2 `#joint-controllership` (3×) and `#the-chain-of-agreements`; 8.2 → 8.1 `#the-defaults` and `#support-for-data-protection-impact-assessments`.
+- Page pull requests opened as drafts: #249 (8.12), #250 (1), #251 (1.1), #252 (1.2), #253 (2), #254 (2.1), #255 (2.3), #256 (3), #257 (4), #258 (8.1), #259 (8.2), #260 (ADR-0001).
+- Decided D-048 (refines D-023): open points are boxed only on the page that owns the answer; each page lists the chapter 11 entries it depends on in `open_points` (shown in the metadata box; chapter 11 ends with a generated table of pages per entry); `npm run check` warns on unlisted links and on a point boxed on more than one page. Groundwork merged in #261; applied to the wave 2 page branches (chapter 4 from 9 boxes to 3; 1.1, 1.2 and 8.1 have none left). The approved wave 1 pages (1.3, 2.2, 3.1, glossary) give warnings until they are next edited.
+- #150 closed with pointers to the page pull requests; #211 done. `wave-2` is kept for reference. Pushes over SSH (port 22) timed out on 15 December; they went over HTTPS with the `gh` login.
+- Next: open the human review round of wave 2 per page (review tasks, D-043). Still to do:
+  - Put the section anchors above back, once the pages they point to are merged.
+  - 8.2 diagram (`8.2-agreements.drawio.svg`): labels still say "European scope", "National scope", "User Organisation scope" and "either scope" (D-036); the alt text is already updated. Needs the draw.io app.
+  - D-046 is missing from `planning/decisions.md` (it jumps from D-045 to D-047); #242 changed only the session log.
+  - Chapter 11 may take two facts removed under D-039: GDI's compliance framework and postponed first assessment (`gdi-ms13`, for `accreditation`), and "the prospective Genome EDIC" (GDI D4.4, for `genome-edic-operational`).
+  - `MVP` is no longer used in any page; remove it from `acronyms.json` or use it.
+  - 8.2 doesn't yet say that the 1+MG IT infrastructure provider covers three jobs (central services, a 1+MG SPE, local IT infrastructure for a 1+MG Data Host), as 3.1 does (wave 1 follow-up on #150).
+  - D-046 on 2.1 and 2.3: explanatory parts that are not constraints (2.1 "What the EHDS means for the Genome EDIC" and "Other EU acts"; 2.3 "Readiness and the transition from GDI" and the B1MG+ sentence in the audit section).
+  - Other wave 1 follow-ups on #150 (23 November), section 2: chapter 4 takes Kjell Petersen's two points on build in steps; 8.12 inclusion, use and "the Genome EDIC CC decides" for 1+MG cohort datasets.
+
 ## 2026-12-12 — Wave 1 closed out: 1.3, 2.2, 3.1 and the glossary approved (B. Pacheco with Claude)
 - D-046 recorded (#242): chapter 2 states constraints only; the constraints recipe in the handbook follows it.
 - #133 (wave 1) merged into `main` on 11 December, after all 167 review threads were resolved. The split into page pull requests (#202) was no longer needed and is closed; wave 2 (#150) now targets `main`; the `wave-1` branch is deleted.
