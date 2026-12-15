@@ -2,7 +2,7 @@
 title: "Requirements"
 sidebar_position: 2
 slug: /appendix/requirements
-owner: "Bruno Pacheco (LNDS)"
+owner: "Anupam Choudhary (LNDS)"
 reviewers: []
 status: draft
 wave: 3
