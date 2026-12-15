@@ -9,6 +9,7 @@ status: draft
 wave: 2
 audience: [policy, legal, elsi, security, dpo, implementer]
 governance_refs: ["I", "II.1", "II.2", "III", "V.1.2", "V.1.3", "V.2.4", "VI.1.1", "VI.1.5", "VI.4.1", "VI.4.6", "VII.1.1", "VII.1.2", "VII.2.1", "VII.2.3", "VII.3.1", "VII.5.5", "VIII.1.2", "VIII.2.1", "VIII.2.2", "VIII.3.1", "VIII.3.3", "VIII.3.4", "VIII.5.1", "VIII.5.3", "VIII.11.2"]
+open_points: [identity-link-interfaces, dataset-type-choice, genome-edic-operational, healthdata-eu-connection, pooling-decision, commission-spe, it-provider-role, central-services-integrity, data-models, trust-boundary-requirements, accreditation, joint-controllership, external-inclusion-criteria, gdi-end-gap, healthdata-eu-act]
 last_reviewed:
 ---
 
@@ -62,11 +63,7 @@ The governance provides for a few other exits, each controlled and logged: repor
 
 **Why:** it is the strongest single safeguard against misuse and re-identification, and it lets one set of SPE controls protect every dataset.
 
-**A consequence for the roles:** because all analysis happens in SPEs that the Genome EDIC sets the rules for, the [Genome EDIC](/glossary#genome-edic) can act as processor for the User Organisation, under one data processing agreement, with the SPE providers as sub-processors <GovRef id="VIII.2.1" />. The governance chose this so that the User Organisation doesn't carry the responsibility for the federated SPE system <GovRef id="VIII.2.1" />.
-
-:::caution[Open point]
-Whether SPE providers are only sub-processors, or also controllers for their own platform processing; [chapter 8](/concepts) proposes the split. See [chapter 11](/risks#it-provider-role).
-:::
+**A consequence for the roles:** because all analysis happens in SPEs that the Genome EDIC sets the rules for, the [Genome EDIC](/glossary#genome-edic) can act as processor for the User Organisation, under one data processing agreement, with the SPE providers as sub-processors <GovRef id="VIII.2.1" />. The governance chose this so that the User Organisation doesn't carry the responsibility for the federated SPE system <GovRef id="VIII.2.1" />. Whether SPE providers are also controllers for their own platform processing is open ([chapter 11](/risks#it-provider-role)); [chapter 8](/concepts) proposes the split.
 
 ## Data protection by design and by default
 
@@ -92,21 +89,13 @@ The Genome EDIC CC is the one-stop shop for [Users](/glossary#user), and does ce
 
 **Why:** without it, a User would have to register, apply and wait in each country. Central tasks are done once, however many countries join. The GDI project compared central, partly decentralised and fully decentralised access request management, and dropped the fully decentralised option, because it doesn't give Users the harmonised interface the governance requires (GDI D3.4, section 4.4) <Cite id="gdi-d3.4" />. Each country can still run a local tool behind the central one.
 
-**What we gave up:** the central services become a point every country relies on. They hold no data about data subjects, but the integrity of their access decisions and registrations is critical: a 1+MG Data Host releases data on the basis of the data use agreement the Genome EDIC CC issues <GovRef id="VIII.3.3" /> <GovRef id="VII.5.5" /> ([chapter 8](/concepts)).
-
-:::caution[Risk]
-A tampered or wrong central access decision or registration could lead national nodes to release data. See [chapter 11](/risks#central-services-integrity).
-:::
+**What we gave up:** the central services become a point every country relies on. They hold no data about data subjects, but the integrity of their access decisions and registrations is critical ([chapter 11](/risks#central-services-integrity)): a 1+MG Data Host releases data on the basis of the data use agreement the Genome EDIC CC issues <GovRef id="VIII.3.3" /> <GovRef id="VII.5.5" /> ([chapter 8](/concepts)).
 
 ## Common models
 
-The Genome EDIC Assembly of Members adopts the data models, the metadata models and the <Acronym id="ELSI" /> metadata models for all countries <GovRef id="VI.1.1" />. Every 1+MG Data Provider transforms its data into them before inclusion.
+The Genome EDIC Assembly of Members adopts the data models, the metadata models and the <Acronym id="ELSI" /> metadata models for all countries <GovRef id="VI.1.1" />. Every 1+MG Data Provider transforms its data into them before inclusion. The models themselves are defined outside this architecture ([chapter 11](/risks#data-models)).
 
 **Why:** a virtual cohort, where the data behave as one dataset, is only possible if every country describes and structures its data the same way <GovRef id="II.2" />. Machine-readable ELSI metadata also let the system check automatically which uses each dataset and each data subject's consent allow, so that discovery and release include only records whose data subjects allow the stated use <GovRef id="VI.1.5" /> <GovRef id="VII.2.3" />.
-
-:::caution[Open point]
-The data and metadata models are defined outside this architecture. See [chapter 11](/risks#data-models).
-:::
 
 ## Interfaces first, with a reference implementation
 
@@ -116,13 +105,9 @@ Each component is described first by its function, interfaces and standards: tha
 
 ## Trust through common minimum requirements
 
-Every node of the federation meets the same minimum requirements, set by the Genome EDIC CC. Each 1+MG IT infrastructure provider is audited by an external body against them, and/or works towards certification; an SPE that pools data from other Member Countries must be certified <GovRef id="V.1.2" /> <GovRef id="V.1.3" />.
+Every node of the federation meets the same minimum requirements, set by the Genome EDIC CC. Each 1+MG IT infrastructure provider is audited by an external body against them, and/or works towards certification; an SPE that pools data from other Member Countries must be certified <GovRef id="V.1.2" /> <GovRef id="V.1.3" />. How 1+MG IT infrastructure providers are accredited is still to be defined ([chapter 11](/risks#accreditation)).
 
 **Why:** the nodes are run by different organisations in different countries. Users, 1+MG Data Holders and other nodes can only rely on a node they don't run if it is checked against the same rules. Audit doesn't replace checks at run time: every crossing of a [trust boundary](/glossary#trust-boundary) between nodes run by different organisations is still authenticated and encrypted ([chapter 3](/context), [chapter 8](/concepts)); what each crossing requires is open ([chapter 11](/risks#trust-boundary-requirements)).
-
-:::caution[Open point]
-How 1+MG IT infrastructure providers are accredited is still to be defined. See [chapter 11](/risks#accreditation).
-:::
 
 ## Versioned rules and models
 
@@ -136,21 +121,16 @@ The three [responsible parties](/glossary#responsible-party) (the Genome EDIC, t
 
 **Why:** responsibility in the Genome EDIC doesn't follow the system boundary. For 1+MG cohort datasets, for example, the Genome EDIC decides on access, but the data stay with a 1+MG Data Host in the country. Designing by responsibility makes every processing step traceable to a controller ([chapter 8](/concepts)).
 
-:::caution[Open point]
-Whether the Genome EDIC is joint controller with the 1+MG Data Holder for 1+MG compliant datasets; [chapter 8](/concepts) proposes that it is. See [chapter 11](/risks#joint-controllership).
-:::
-
 ## Build in steps
 
 The system starts with externally governed datasets, and adds 1+MG compliant and then 1+MG cohort datasets once the Genome EDIC is operational. Every catalogue entry states its type from the first step, so that each step adds a way to access data without changing what Users do.
 
-In the first step, the datasets follow their own governance, not the 1+MG Data Governance. The catalogue labels them as external <GovRef id="VII.2.1" />, and the 1+MG safeguards for purposes and for informing data subjects apply from the second step.
+In the first step, the datasets follow their own governance, not the 1+MG Data Governance. The catalogue labels them as external <GovRef id="VII.2.1" />, and the 1+MG safeguards for purposes and for informing data subjects apply from the second step. Who sets and checks their quality and ELSI inclusion criteria is open ([chapter 11](/risks#external-inclusion-criteria)).
 
-**Why:** the paths for 1+MG compliant and 1+MG cohort datasets need an operational Genome EDIC ([chapter 11](/risks#genome-edic-operational)). Building in steps gives access to some data before then, and keeps the later steps compatible.
+**Why:** the paths for 1+MG compliant and 1+MG cohort datasets need an operational Genome EDIC. Building in steps gives access to some data before then, and keeps the later steps compatible.
 
-:::caution[Open points]
-- Until the Genome EDIC is operational, who runs the central services, and who is controller and processor for them, is not decided. See [chapter 11](/risks#genome-edic-operational).
-- Who sets and checks the quality and ELSI inclusion criteria for externally governed datasets. See [chapter 11](/risks#external-inclusion-criteria).
+:::caution[Open point]
+Until the Genome EDIC is operational, who runs the central services, and who is controller and processor for them, is not decided. See [chapter 11](/risks#genome-edic-operational).
 :::
 
 :::caution[Risk]
@@ -159,12 +139,8 @@ GDI may end before the Genome EDIC is operational. See [chapter 11](/risks#gdi-e
 
 ## Fit with the EHDS
 
-The system is designed so that the Genome EDIC can become an authorised participant in HealthData@EU (EHDS Art. 75(4)) <Cite id="ehds" />: its metadata can be integrated into the EU dataset catalogue <GovRef id="VI.1.1" />, its access request form integrates into the EHDS form <GovRef id="VII.3.1" />, and its SPEs should meet the EHDS requirements, so that they can also serve health data access bodies <GovRef id="VIII.3.3" />. The HealthData@EU requirements apply to the Genome EDIC only once it is an authorised participant. The Commission connects an authorised participant by implementing decision (Art. 75(13)), under the conditions and compliance checks of the implementing act under Art. 75(12)(b), still a draft <Cite id="hdeu-ia-draft" />. Separately, the EHDS applies to 1+MG Data Providers and 1+MG Data Holders that are health data holders in any case, from 26 March 2029 (genomic data from 26 March 2031).
+The system is designed so that the Genome EDIC can become an authorised participant in HealthData@EU (EHDS Art. 75(4)) <Cite id="ehds" />: its metadata can be integrated into the EU dataset catalogue <GovRef id="VI.1.1" />, its access request form integrates into the EHDS form <GovRef id="VII.3.1" />, and its SPEs should meet the EHDS requirements, so that they can also serve health data access bodies <GovRef id="VIII.3.3" />. The HealthData@EU requirements apply to the Genome EDIC only once it is an authorised participant. The Commission connects an authorised participant by implementing decision (Art. 75(13)), under the conditions and compliance checks of the implementing act under Art. 75(12)(b), still a draft <Cite id="hdeu-ia-draft" /> ([chapter 11](/risks#healthdata-eu-act)). Separately, the EHDS applies to 1+MG Data Providers and 1+MG Data Holders that are health data holders in any case, from 26 March 2029 (genomic data from 26 March 2031).
 
 The Genome EDIC is not a health data access body. It issues data use agreements, not data permits, and its rules can be stricter than the EHDS where 1+MG needs it ([chapter 2](/constraints)).
 
 **Why:** fitting the EHDS from the start avoids building formats and interfaces that only work inside 1+MG <GovRef id="II.2" />. Waiting for the final EHDS rules before designing would leave the system without an architecture until 2029.
-
-:::caution[Open point]
-The HealthData@EU implementing act is still a draft. See [chapter 11](/risks#healthdata-eu-act).
-:::
