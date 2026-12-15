@@ -10,15 +10,17 @@ Newest first. Keep each entry to a few lines: what was done, what is next, where
 - Page pull requests opened as drafts: #249 (8.12), #250 (1), #251 (1.1), #252 (1.2), #253 (2), #254 (2.1), #255 (2.3), #256 (3), #257 (4), #258 (8.1), #259 (8.2), #260 (ADR-0001).
 - Decided D-048 (refines D-023): open points are boxed only on the page that owns the answer; each page lists the chapter 11 entries it depends on in `open_points` (shown in the metadata box; chapter 11 ends with a generated table of pages per entry); `npm run check` warns on unlisted links and on a point boxed on more than one page. Groundwork merged in #261; applied to the wave 2 page branches (chapter 4 from 9 boxes to 3; 1.1, 1.2 and 8.1 have none left). The approved wave 1 pages (1.3, 2.2, 3.1, glossary) give warnings until they are next edited.
 - #150 closed with pointers to the page pull requests; #211 done. `wave-2` is kept for reference. Pushes over SSH (port 22) timed out on 15 December; they went over HTTPS with the `gh` login.
+- Pre-review fixes, each checked by the governance reviewer and, for 2.1 and 2.3, the legal reviewer (on Opus 5.5: the role files name Fable 5.2, which needs usage credits):
+  - #263 merged: D-046 recorded (it was committed on `session-log-1210`, `8caa435a`, after #242 was merged, so it and its constraints recipe never reached `main`); two facts removed under D-039 moved to chapter 11 (`accreditation`, `gdi-ms13`; `genome-edic-operational`, `gdi-d4.4`); `MVP` removed from `acronyms.json`.
+  - 8.12 (#249): the Genome EDIC CC decides for 1+MG cohort datasets (VII.5.5, VII.4.7); externally governed datasets are listed in the catalogue (VII.2.1, III) and handled in the SPE like the User's own data (VIII.3.1); chapter 11 `external-inclusion-criteria` no longer says the listing is the Genome EDIC CC's decision.
+  - 8.2 (#259): the 1+MG IT infrastructure provider is one role at central, national or local level (III); as 1+MG Data Host a processor (VI.4.6); its other roles are open.
+  - 4 (#257): Kjell Petersen's points: no order between 1+MG compliant and 1+MG cohort datasets; a Member Country may start with externally governed datasets only (VII.2.1, II.4, III).
+  - 2.1 (#254) and 2.3 (#255): D-046 applied. The legal review corrected four rows of 2.1 that stated duties the articles don't impose (Art. 89, Art. 19, HealthData@EU and the public catalogue only for an authorised participant) and the NIS2 scope (Art. 6(35)).
 - Next: open the human review round of wave 2 per page (review tasks, D-043). Still to do:
+  - 8.2 diagram (`8.2-agreements.drawio.svg`): labels still say "European scope", "National scope", "User Organisation scope" and "either scope" (D-036); the alt text is already updated. Needs the draw.io app (architecture lead).
+  - Check that the HealthData@EU implementing act (Art. 75(12)) is still a draft; the legal reviewer could not reach the Have your say page on 15 December.
+  - D-046: note the text moved out of 2.1 and 2.3 on the issues of the pages that will hold it (chapters 4 to 8): the EHDS national implementation profile, other security incidents, the 1+MG NCP node and catalogue, building blocks per role, access request records for mediation, national deployment patterns, archiving after withdrawal, audit evidence, the B1MG+ risk framework and acceptance criteria, the B1MG maturity model.
   - Put the section anchors above back, once the pages they point to are merged.
-  - 8.2 diagram (`8.2-agreements.drawio.svg`): labels still say "European scope", "National scope", "User Organisation scope" and "either scope" (D-036); the alt text is already updated. Needs the draw.io app.
-  - D-046 is missing from `planning/decisions.md` (it jumps from D-045 to D-047); #242 changed only the session log.
-  - Chapter 11 may take two facts removed under D-039: GDI's compliance framework and postponed first assessment (`gdi-ms13`, for `accreditation`), and "the prospective Genome EDIC" (GDI D4.4, for `genome-edic-operational`).
-  - `MVP` is no longer used in any page; remove it from `acronyms.json` or use it.
-  - 8.2 doesn't yet say that the 1+MG IT infrastructure provider covers three jobs (central services, a 1+MG SPE, local IT infrastructure for a 1+MG Data Host), as 3.1 does (wave 1 follow-up on #150).
-  - D-046 on 2.1 and 2.3: explanatory parts that are not constraints (2.1 "What the EHDS means for the Genome EDIC" and "Other EU acts"; 2.3 "Readiness and the transition from GDI" and the B1MG+ sentence in the audit section).
-  - Other wave 1 follow-ups on #150 (23 November), section 2: chapter 4 takes Kjell Petersen's two points on build in steps; 8.12 inclusion, use and "the Genome EDIC CC decides" for 1+MG cohort datasets.
 
 ## 2026-12-12 — Wave 1 closed out: 1.3, 2.2, 3.1 and the glossary approved (B. Pacheco with Claude)
 - D-046 recorded (#242): chapter 2 states constraints only; the constraints recipe in the handbook follows it.
