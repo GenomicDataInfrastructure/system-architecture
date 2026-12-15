@@ -23,7 +23,7 @@ last_reviewed:
 ## Pages in this chapter
 
 - [2.1 Legal and regulatory constraints](/constraints/legal): which laws apply, such as the <Acronym id="GDPR" />, the <Acronym id="EHDS" /> and NIS2, and what each requires from the architecture.
-- [2.2 Governance principles](/constraints/governance-principles): what the eight principles of the [1+MG Data Governance](/glossary#1mg-data-governance), the rules the 1+ Million Genomes countries agreed for sharing genomic data, require from the design, and what they rule out.
+- [2.2 Governance principles](/constraints/governance-principles): what the eight principles of the 1+MG Data Governance, the rules the 1+ Million Genomes countries agreed for sharing genomic data, require from the design, and what they rule out.
 - [2.3 Organisational constraints](/constraints/organisational): what each [Genome EDIC Member Country](/glossary#genome-edic-member-country) must put in place, including the audit and certification of IT infrastructure providers, and what the [Genome EDIC](/glossary#genome-edic) decides for all countries.
 - [2.4 Technical constraints](/constraints/technical): which technical constraints, such as mandatory standards, limit the design.
 
@@ -43,4 +43,4 @@ The writing conventions, in short:
 
 - **Terms:** governance terms are used word for word and linked to the [glossary](/glossary) on first mention; the glossary marks architecture terms, legal terms and summaries ([self-check](/handbook/choreography#8-self-check)).
 - **Diagrams:** a standard notation for structure (C4), one for runtime steps (UML sequence diagrams), or another where it explains better, named in each diagram's legend ([Diagrams](/handbook/diagrams)).
-- **Architecture decisions:** recorded as architecture decision records (<Acronym id="ADR">ADRs</Acronym>) in [chapter 9](/decisions), as [ADR-0001](/decisions/0001-record-architecture-decisions) proposes, with the [ADR template](/decisions/template).
+- **Architecture decisions:** open questions and risks are recorded first, in [chapter 11](/risks). An architecture decision record (<Acronym id="ADR" />) is written in [chapter 9](/decisions) only when the answer changes the architecture, as [ADR-0001](/decisions/0001-record-architecture-decisions) proposes, with the [ADR template](/decisions/template).
