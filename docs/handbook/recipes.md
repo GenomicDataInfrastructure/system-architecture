@@ -88,6 +88,8 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 
 *Shall* is mandatory, *should* recommended (only where the governance itself says "should"), *may* optional. Duties of organisations stay in the governance and in 3.3: write what the system must do to support them, and leave out duties with no consequence for the system. Leave procedural detail (stages, committee rules) to the chapter 6 scenario the row links to, and deadlines and other thresholds to chapter 10, as quality scenarios. Every row cites its source (`<GovRef>`, or the EHDS article); quote a short fragment where the exact words carry the meaning.
 
+**The complete list** is the appendix page *Requirements* (decision D-049); 1.1 links it as the complete reference, and its rows keep their identifiers there.
+
 **Requirement IDs:** `REQ-<phase>-<n>`, where the phase is `IN` (inclusion), `AC` (access), `US` (use) or `EH` (from the EHDS): for example REQ-AC-4. A row that is reworded keeps its ID. A new requirement gets the next number in its phase. A removed row's ID is retired and never reused; the retired IDs are listed in one line at the end of the page, with where their content went. A split row gets suffixes (REQ-AC-7a, REQ-AC-7b) only if both parts stay. Other pages cite requirements by ID, for example in the *governance requirements* of a building block.
 
 **1.3 headings:** a table *stakeholder · role in the governance · what they expect from the architecture · where the page answers it*. Then how to contact each group, and what readers need from the documentation.
