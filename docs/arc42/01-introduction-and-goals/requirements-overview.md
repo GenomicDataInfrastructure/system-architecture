@@ -8,6 +8,7 @@ status: draft
 wave: 2
 audience: [policy, legal, elsi, implementer]
 governance_refs: ["II.2", "II.3", "II.4", "V.1.3", "V.2.2", "V.2.6", "VI.1.1", "VI.1.3", "VI.1.5", "VI.2.2", "VI.3.2", "VI.4.1", "VI.4.4", "VI.4.5", "VII.1.2", "VII.1.3", "VII.1.4", "VII.2.1", "VII.2.3", "VII.2.4", "VII.3.1", "VII.3.2", "VII.4.3", "VII.4.4", "VII.4.6", "VII.4.7", "VII.5.1", "VII.5.3", "VII.5.4", "VII.5.5", "VIII.1.2", "VIII.2.1", "VIII.2.2", "VIII.3.3", "VIII.3.4"]
+open_points: [identity-link-interfaces, healthcare-professional-check, national-information-flow, data-use-agreement-signatory, repeated-consent, catalogue-metadata, commission-spe, pooling-decision, healthdata-eu-connection, ehds-access-applications, healthdata-eu-act, genome-edic-operational]
 last_reviewed:
 ---
 
@@ -65,12 +66,7 @@ The system serves the goals described in [chapter 1](/introduction). Five requir
 
 For healthcare reuse, there is no formal access decision per request: access rests on the framework data use agreement of the User Organisation <GovRef id="VII.1.3" /> <GovRef id="VII.5.4" />. The request is still checked by two people <GovRef id="VII.4.3" />, the User Portal offers a staged request that asks for more detailed information step by step <GovRef id="VII.3.1" />, and the system must be able to check in real time that the User is a licensed healthcare professional, or staff under medical secrecy, authorised under that agreement <GovRef id="VII.1.3" /> <GovRef id="VII.1.4" /> ([chapter 11](/risks#healthcare-professional-check)). [chapter 6](/runtime) describes the fast track.
 
-:::caution[Open points]
-- Who informs data subjects after an access decision: the 1+MG NCP, or another national body. See [chapter 11](/risks#national-information-flow).
-- Who signs the data use agreement for 1+MG compliant datasets. See [chapter 11](/risks#data-use-agreement-signatory).
-- Whether healthcare reuse and recruitment into clinical trials need new consent, or a new chance to object. See [chapter 11](/risks#repeated-consent).
-- How the status of a licensed healthcare professional is checked. See [chapter 11](/risks#healthcare-professional-check).
-:::
+Still open: who informs data subjects after an access decision (the 1+MG NCP, or another national body), who signs the data use agreement for 1+MG compliant datasets, and whether healthcare reuse and recruitment into clinical trials need new consent, or a new chance to object.
 
 ## Data use
 
@@ -84,10 +80,7 @@ For healthcare reuse, there is no formal access decision per request: access res
 | REQ-US-11 | The system shall publish regular aggregate statistics on access, and a register of access requests and approvals. | All | <GovRef id="VII.5.5" /> | transparency ([chapter 6](/runtime)) |
 | REQ-US-13 | When a data subject exercises a right that changes the data, the system shall create a new version of the dataset and tell the Users concerned. | All | <GovRef id="V.2.2" /> <GovRef id="V.2.6" /> | data subject rights ([chapter 6](/runtime)); dataset versioning ([chapter 8](/concepts)) |
 
-:::caution[Open points]
-- When 1+MG data may be processed in the SPE of the European Commission. See [chapter 11](/risks#commission-spe).
-- Who decides on pooling for 1+MG compliant datasets. See [chapter 11](/risks#pooling-decision).
-:::
+Still open: when 1+MG data may be processed in the SPE of the European Commission, and who decides on pooling for 1+MG compliant datasets.
 
 ## Requirements from the EHDS
 
@@ -99,10 +92,7 @@ These apply to the Genome EDIC only once it is an [authorised participant in Hea
 | REQ-EH-2 | Where the Genome EDIC is an authorised participant, the system shall publish its dataset catalogue, so that the EU dataset catalogue can connect to it. | EHDS Art. 79 <Cite id="ehds" /> | metadata ([chapter 8](/concepts)) |
 | REQ-EH-3 | Where the Genome EDIC is an authorised participant, the system shall receive the health data access applications forwarded automatically through HealthData@EU. | EHDS Art. 67(3) <Cite id="ehds" /> | connection to HealthData@EU ([chapter 8](/concepts)) |
 
-:::caution[Open points]
-- The EHDS requirements for health data access applications are still under discussion. See [chapter 11](/risks#ehds-access-applications).
-- The HealthData@EU implementing act is still a draft. See [chapter 11](/risks#healthdata-eu-act).
-:::
+The EHDS requirements for health data access applications are still under discussion, and the HealthData@EU implementing act is still a draft.
 
 ## What the system need not do
 
