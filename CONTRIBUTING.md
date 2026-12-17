@@ -94,7 +94,7 @@ Every page has one GitHub issue, titled `[page] <page title>`. Its labels give t
 | Your review tasks | `is:issue is:open label:review assignee:@me` |
 | The pages of a wave | `is:issue is:open label:page label:wave-1` |
 | The pages of a chapter | `is:issue label:page label:chapter-06` |
-| The pages of a responsible party | `is:issue label:page label:scope-national` |
+| The pages of a responsible party | `is:issue label:page label:party-member-country` |
 | Pages waiting for a DPO review | `is:issue is:open label:needs-dpo` |
 
 The issue's assignees are the owner and the reviewers of the page; its *Review assignment* section says who is who (decision D-032). The [taskforce board](https://github.com/orgs/GenomicDataInfrastructure/projects/12) shows the pages of the active waves, the pull requests and the action points.
