@@ -82,8 +82,7 @@ function scopeKey(rel) {
   // The responsible party of a chapter 5 page: the Genome EDIC, the Member Country or the
   // User Organisation (decision D-036).
   const m = rel.match(/05-building-block-view\/(genome-edic|member-country|user-organisation)\//);
-  // Label names keep the older words: scope-european, scope-national, scope-user-organisation.
-  return m ? {'genome-edic': 'european', 'member-country': 'national', 'user-organisation': 'user-organisation'}[m[1]] : null;
+  return m ? m[1] : null;
 }
 
 /** Anchor of the page recipe in docs/handbook/recipes.md that fits this page. */
@@ -152,9 +151,9 @@ function labels() {
     ['page', '1f5f8b', 'Write, review or update a page of the architecture'],
     ['documentation', '0075ca', 'Documentation work'],
     ['reader-question', 'd4c5f9', 'A question the documentation does not answer yet'],
-    ['scope-european', 'bfdadc', 'Responsible party: the Genome EDIC'],
-    ['scope-national', 'c2e0c6', 'Responsible party: the Genome EDIC Member Country'],
-    ['scope-user-organisation', 'fef2c0', 'Responsible party: the User Organisation and its Users'],
+    ['party-genome-edic', 'bfdadc', 'Responsible party: the Genome EDIC'],
+    ['party-member-country', 'c2e0c6', 'Responsible party: the Genome EDIC Member Country'],
+    ['party-user-organisation', 'fef2c0', 'Responsible party: the User Organisation and its Users'],
     ['needs-dpo', 'e99695', 'Needs review by a data protection officer'],
     ['needs-security', 'e99695', 'Needs review by a security advisor'],
     ['needs-legal', 'e99695', 'Needs review by a legal expert'],
@@ -242,7 +241,7 @@ function issues() {
       }
       continue;
     }
-    const labelList = ['page', chapter && `chapter-${chapter}`, scope && `scope-${scope}`, waveLabel].filter(Boolean).join(',');
+    const labelList = ['page', chapter && `chapter-${chapter}`, scope && `party-${scope}`, waveLabel].filter(Boolean).join(',');
     const url = gh(['issue', 'create', '--repo', REPO, '--title', title, '--label', labelList, '--body-file', '-'], {
       input: issueBody(page),
     });
