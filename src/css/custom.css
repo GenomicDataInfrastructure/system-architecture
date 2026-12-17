@@ -132,3 +132,26 @@
 main [id] {
   scroll-margin-top: calc(var(--ifm-navbar-height) + 0.5rem);
 }
+
+/* Tables generated from src/data/*.yaml (decision D-051): many columns, so a smaller font. */
+.requirements-table,
+.scenario-table {
+  font-size: 0.82rem;
+}
+.requirements-table td,
+.scenario-table td {
+  vertical-align: top;
+}
+
+/* Page metadata box: long lists of governance sections or open points are folded (PageMeta.tsx). */
+.page-meta__details {
+  margin-top: 0.35rem;
+}
+.page-meta__details > summary {
+  cursor: pointer;
+}
+.page-meta__list {
+  margin: 0;
+  padding-left: 1.2rem;
+  flex-basis: 100%;
+}
