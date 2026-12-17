@@ -6,7 +6,7 @@ slug: /quality
 owner: TBD
 reviewers: []
 status: draft
-wave: 6
+wave: 2
 audience: [policy, security, implementer]
 governance_refs: ["I", "II.2", "V.1.1", "V.1.2", "V.1.3", "VII.5.1"]
 open_points: [healthdata-eu-act, quality-targets]
