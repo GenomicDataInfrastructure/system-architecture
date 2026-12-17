@@ -476,7 +476,7 @@ A risk is something that could go wrong and harm the system or its users: for ex
 
 #### Integrity of the central services {#central-services-integrity}
 
-- **What could happen:** a wrong or tampered access decision, data use agreement or registration in the central services leads national nodes to release data to someone who has no right to them. A 1+MG Data Host releases data on the basis of the data use agreement that the Genome EDIC CC issues <GovRef id="VII.5.5" /> <GovRef id="VIII.3.3" />, and every country relies on the central services ([4. Solution strategy](/solution-strategy)).
+- **What could happen:** a wrong or tampered access decision, data use agreement or registration in the central services leads national nodes to release data to someone who has no right to them. A 1+MG Data Host releases data on the basis of the data use agreement that the Genome EDIC CC issues <GovRef id="VII.5.5" /> <GovRef id="VIII.3.3" />, and every country relies on the central services ([4. Solution strategy](/solution-strategy#one-stop-shop-for-users)).
 - **Probability:** low.
 - **Impact:** high: personal data from several countries could be disclosed without a valid decision.
 - **Mitigation:** national nodes check that a decision or registration is authentic and current before they release data; every exchange between operators is authenticated and encrypted; central decisions are logged and auditable. To be designed in [8.3](/concepts/security) and in the trust-boundaries decision of wave 3.
