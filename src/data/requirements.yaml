@@ -54,7 +54,7 @@ requirements:
 
   - id: REQ-IN-9
     heading: Data inclusion > Conditions for inclusion and the type of dataset
-    requirement: The system shall record, for each 1+MG Data Provider, that it has signed the agreement provided by the Genome EDIC CC and, where applicable, the agreement of the 1+MG NCP, and shall accept datasets for inclusion only from 1+MG Data Providers for which this is recorded.
+    requirement: The system shall record, for each 1+MG Data Provider, that it has signed the agreement provided by the Genome EDIC CC and, where applicable, the 1+MG NCP, and shall accept datasets for inclusion only from 1+MG Data Providers for which this is recorded.
     actor: [1+MG Data Provider, Genome EDIC CC]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -78,7 +78,7 @@ requirements:
 
   - id: REQ-IN-11
     heading: Data inclusion > Conditions for inclusion and the type of dataset
-    requirement: When a dataset is proposed for inclusion, the system shall record that a positive ethics assessment by a competent ethics body covers the inclusion, whether the 1+MG Data Provider obtained it or it was obtained at an overarching level.
+    requirement: When a dataset is proposed for inclusion, the system shall record that a positive ethics assessment by a relevant ethics body in the country of the 1+MG Data Provider covers the inclusion, whether the 1+MG Data Provider obtained it from a competent ethics body or it was obtained at an overarching level.
     actor: [1+MG Data Provider]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -108,7 +108,7 @@ requirements:
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG User Portal and central data catalogue, 1+MG NCP node and national catalogue]
     sources: {governance: [VI.1.3, VI.4.4, VI.4.5]}
-    detail: types of dataset
+    detail: types of dataset; the level at which the type is chosen is open
     chapters: [concepts]
     open_points: [dataset-type-choice, dataset-multiple-types, joint-controllership]
 
@@ -122,6 +122,30 @@ requirements:
     sources: {governance: [VI.4.4, VI.4.5]}
     detail: 'types of dataset; who sees an access application before submission; overlaps REQ-IN-2 until PR #251 is decided'
     chapters: [concepts, runtime]
+    open_points: []
+
+  - id: REQ-IN-42
+    heading: Data inclusion > Conditions for inclusion and the type of dataset
+    requirement: The system shall record, for each 1+MG Data Provider, the country in which it is based, and shall accept datasets for inclusion as 1+MG compliant datasets or 1+MG cohort datasets only from 1+MG Data Providers based in a Genome EDIC Member Country.
+    actor: [1+MG Data Provider, 1+MG NCP]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [1+MG NCP node and national catalogue]
+    sources: {governance: [II.4, III]}
+    detail: the data inclusion steps; types of dataset
+    chapters: [runtime, concepts]
+    open_points: [non-member-country-data]
+
+  - id: REQ-IN-43
+    heading: Data inclusion > Conditions for inclusion and the type of dataset
+    requirement: 'The system shall let each 1+MG NCP give the 1+MG Data Providers of its country the information and consent, opt-in and opt-out clauses of the Genome EDIC in the relevant languages for the country, any additional clauses specific to the country, and information on the national legal and ethical framework for data inclusion: the possible legal basis and its conditions, where the ethics assessment is performed or whether the 1+MG Data Provider obtains it, and the legislation on data from deceased people.'
+    actor: [1+MG NCP]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [1+MG NCP node and national catalogue]
+    sources: {governance: [VI.1.4]}
+    detail: the data inclusion steps (national guidance)
+    chapters: [runtime]
     open_points: []
 
   - id: REQ-IN-15
@@ -150,7 +174,7 @@ requirements:
 
   - id: REQ-IN-16
     heading: Data inclusion > Harmonisation and metadata
-    requirement: Where a Genome EDIC Member Country tasks a national entity (the 1+MG NCP, a 1+MG Data Host or another entity) with supporting data inclusion, the system may let that entity transform data and create or adapt metadata on behalf of the 1+MG Data Provider.
+    requirement: Where a Genome EDIC Member Country tasks a national entity (the 1+MG NCP, a 1+MG Data Host or another entity) with supporting data inclusion, the system may let that entity support the 1+MG Data Provider in transforming data and in creating or adapting metadata.
     actor: [Genome EDIC Member Country, 1+MG NCP, 1+MG IT infrastructure provider]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -162,7 +186,7 @@ requirements:
 
   - id: REQ-IN-17
     heading: Data inclusion > Harmonisation and metadata
-    requirement: The system shall make available from one central place the information on the 1+MG minimum datasets, the data models, the metadata models and standards, and the quality labels accepted for inclusion into the Genome EDIC Secondary Use Framework, so that 1+MG Data Providers and 1+MG NCPs can obtain them.
+    requirement: The system shall make available from one central place the information on the 1+MG minimum datasets, the data models, the metadata models and standards, and the quality labels accepted for inclusion into the Genome EDIC Secondary Use Framework, so that 1+MG Data Providers and 1+MG NCPs can obtain them. It shall offer with this information written instructions for processing data into the data models, cleaning data, collecting or transforming existing metadata and controlling quality. The information shall be documented in English.
     actor: [Genome EDIC CC]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -174,7 +198,7 @@ requirements:
 
   - id: REQ-IN-18
     heading: Data inclusion > Harmonisation and metadata
-    requirement: Where applicable, the system shall offer 1+MG Data Providers tools to transform and clean their data into the adopted data models, to collect existing metadata or transform them into the adopted metadata models, and to control quality, so that the data can meet the inclusion criteria.
+    requirement: Where applicable, the system shall offer 1+MG Data Providers tools to transform and clean their data into the adopted data models, to collect existing metadata or transform them into the adopted metadata models, and to control quality, so that the data can meet the inclusion criteria. The tools shall be documented in English.
     actor: [Genome EDIC CC, 1+MG Data Provider]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -198,7 +222,7 @@ requirements:
 
   - id: REQ-IN-20
     heading: Data inclusion > Harmonisation and metadata
-    requirement: The system shall let 1+MG Data Providers record, as ELSI metadata of each dataset, its special access and use conditions, the information on incidental findings to be returned, and any special procedure that may influence the data access review.
+    requirement: The system shall let 1+MG Data Providers record, as ELSI metadata of each dataset, its special access and use conditions and the information on incidental findings to be returned, and document any special procedures to be maintained that may influence the data access review process.
     actor: [1+MG Data Provider]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -234,7 +258,7 @@ requirements:
 
   - id: REQ-IN-23
     heading: Data inclusion > Harmonisation and metadata
-    requirement: The system shall let each 1+MG NCP give the 1+MG Data Providers of its country guidance, checklists and tools for ascertaining and recording additional data-specific access and use conditions, such as national legal or ethics requirements.
+    requirement: The system shall let each 1+MG NCP give the 1+MG Data Providers of its country guidance and relevant tools, such as checklists and software, on how to ascertain and communicate additional data-specific access and use conditions, for example checklists on national legal or ethics requirements.
     actor: [1+MG NCP]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -259,11 +283,11 @@ requirements:
   - id: REQ-IN-39
     heading: Data inclusion > Harmonisation and metadata
     requirement: Where a dataset carries a data quality and utility label, the system shall show the label in the dataset description as a graphic with a scale that describes the data quality and the conditions of use of the dataset.
-    actor: [Genome EDIC CC, User]
+    actor: [1+MG Data Provider, Genome EDIC CC]
     type_of_use: All
     type_of_dataset: All
     building_block: [1+MG User Portal and central data catalogue]
-    sources: {governance: [VI.3.1, VI.3.2], ehds: [Art. 2(2)(z), Art. 2(2)(aa)]}
+    sources: {governance: [VI.3.1, VI.3.2], ehds: [Art. 2(2)(z), Art. 2(2)(aa), Art. 78(6), recital 84]}
     detail: metadata and the quality label
     chapters: [concepts]
     open_points: [catalogue-metadata, ehds-quality-label]
@@ -282,15 +306,39 @@ requirements:
 
   - id: REQ-IN-41
     heading: Data inclusion > Harmonisation and metadata
-    requirement: The system shall record when data are added to a dataset, when they are made available after an access approval, and when data are merged with, added to or linked to a dataset, so that the dataset's quality and utility label can report these elements.
+    requirement: Where a dataset carries a data quality and utility label, the system shall record when data were collected and when they were added to the dataset, how long it takes to provide data after an access approval, and when data are merged with or added to the dataset or the dataset is linked with other datasets, so that the label can report these elements.
     actor: [1+MG Data Provider]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data transformation and documentation, 1+MG compliant local IT infrastructure (Data Host)]
-    sources: {governance: [V.2.6], ehds: [Art. 78(3)(e), Art. 78(3)(f)]}
-    detail: dataset versioning; time to provide data
+    sources: {governance: [VI.3.1, VI.3.2], ehds: [Art. 78(3)(e), Art. 78(3)(f)]}
+    detail: data modifications (merging, adding, links with other datasets); time to provide data
     chapters: [concepts, quality]
+    open_points: [ehds-quality-label]
+
+  - id: REQ-IN-44
+    heading: Data inclusion > Harmonisation and metadata
+    requirement: The system may let 1+MG Data Providers send EU-level questions on the infrastructure to the Genome EDIC CC, and let the Genome EDIC CC answer them.
+    actor: [Genome EDIC CC, 1+MG Data Provider]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: []
+    sources: {governance: [III]}
+    detail: support for 1+MG Data Providers
+    chapters: [runtime]
     open_points: []
+
+  - id: REQ-IN-45
+    heading: Data inclusion > Harmonisation and metadata
+    requirement: The system shall hold the metadata of each dataset, including its ELSI metadata, in a form that allows their integration into the EU dataset catalogue of the EHDS and lets that catalogue reference the central data catalogue. The metadata may go beyond the EHDS dataset descriptions.
+    actor: [Genome EDIC Assembly of Members, Genome EDIC CC]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [1+MG User Portal and central data catalogue, Data transformation and documentation]
+    sources: {governance: [VI.1.1, VI.1.2, VII.2.1]}
+    detail: metadata and semantic interoperability
+    chapters: [concepts]
+    open_points: [catalogue-metadata, data-models]
 
   - id: REQ-IN-26
     heading: Data inclusion > Data subjects' choices and key-coded identifiers
@@ -306,13 +354,13 @@ requirements:
 
   - id: REQ-IN-27
     heading: Data inclusion > Data subjects' choices and key-coded identifiers
-    requirement: Where a 1+MG NCP adds country-specific information or consent clauses, the system shall let the resulting consent preferences and conditions be recorded as ELSI metadata next to the common ones, and made available alongside the data to be queried.
+    requirement: Where a 1+MG NCP adds country-specific information or consent clauses, the system shall let the resulting consent preferences and conditions be recorded as ELSI metadata in accordance with the definition by the Genome EDIC, and made available alongside the data to be queried.
     actor: [1+MG NCP, 1+MG Data Provider]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services, 1+MG NCP node and national catalogue]
     sources: {governance: [VI.1.4, VI.1.5]}
-    detail: legal basis, consent and objection (national clauses); national extensions of the ELSI metadata
+    detail: legal basis, consent and objection (national clauses)
     chapters: [concepts]
     open_points: [national-extra-requirements, catalogue-metadata]
 
@@ -326,16 +374,16 @@ requirements:
     sources: {governance: [V.2.4, VI.4.1, VII.5.2, VII.5.3]}
     detail: key-coded identifiers and data linkage; where the link is held (business context); informing data subjects and data subject rights
     chapters: [concepts, context, deployment]
-    open_points: [identity-link-interfaces, unassigned-roles]
+    open_points: [identity-link-interfaces, unassigned-roles, repeated-consent]
 
   - id: REQ-IN-5
     heading: Data inclusion > Data subjects' choices and key-coded identifiers
-    requirement: The system shall hold personal data under key-coded identifiers, new to the Genome EDIC, instead of direct identifiers. It should store genomic data apart from clinical, phenotypic and demographic data, ideally under a different key-coded identifier.
+    requirement: The system shall hold personal data under key-coded identifiers that replace direct identifiers. It should remove direct identifiers as far as possible, and store genomic data apart from clinical, phenotypic and demographic data, ideally under a different key-coded identifier.
     actor: [Genome EDIC Member Country]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG compliant local IT infrastructure (Data Host)]
-    sources: {governance: [VI.4.1]}
+    sources: {governance: [VI.4.1, VII.5.2]}
     detail: key-coded identifiers
     chapters: [concepts]
     open_points: [identity-link-interfaces]
@@ -354,7 +402,7 @@ requirements:
 
   - id: REQ-IN-3
     heading: Data inclusion > Data subjects' choices and key-coded identifiers
-    requirement: The system shall record each data subject's consent preferences and objections as ELSI metadata, "available alongside the data to be queried".
+    requirement: The system shall record each data subject's consent preferences and objections as ELSI metadata "in accordance with the definition by the Genome EDIC", "available alongside the data to be queried".
     actor: [1+MG Data Provider]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -362,6 +410,18 @@ requirements:
     sources: {governance: [VI.1.5]}
     detail: data inclusion; consent (the kind of choice obtained, the choices of VI.1.5 item 9, consent to the return of incidental findings)
     chapters: [runtime, concepts]
+    open_points: [data-models]
+
+  - id: REQ-IN-47
+    heading: Data inclusion > Data subjects' choices and key-coded identifiers
+    requirement: The system shall make available from one central place, in English, the phrasing of the consent options and the information and consent clauses that the Genome EDIC CC provides for data inclusion, including those for the initial consent to collect data for later disclosure and for the return of incidental findings, so that 1+MG NCPs and 1+MG Data Providers can obtain them.
+    actor: [Genome EDIC CC]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: []
+    sources: {governance: [VI.1.2]}
+    detail: legal basis, consent and objection (common clauses)
+    chapters: [concepts, runtime]
     open_points: []
 
   - id: REQ-IN-30
@@ -472,6 +532,30 @@ requirements:
     chapters: [deployment]
     open_points: [accreditation]
 
+  - id: REQ-IN-48
+    heading: Data inclusion > Compliance check, publication and hosting
+    requirement: The system shall host included datasets only on infrastructure of a 1+MG Data Host that fulfils the requirements for data protection by design and by default, including the quality and risk management approach of the Genome EDIC Secondary Use Framework.
+    actor: [1+MG IT infrastructure provider, 1+MG Data Host]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [1+MG compliant local IT infrastructure (Data Host)]
+    sources: {governance: [VI.4.6]}
+    detail: data protection by design and by default; national and local deployment of 1+MG Data Hosts
+    chapters: [concepts, deployment]
+    open_points: [accreditation, dpbdd-infrastructure-requirements]
+
+  - id: REQ-IN-49
+    heading: Data inclusion > Compliance check, publication and hosting
+    requirement: Where a 1+MG Data Host is not the 1+MG Data Holder for a dataset it holds, the system shall record, for that dataset, that the 1+MG Data Host has signed a data processing agreement.
+    actor: [1+MG IT infrastructure provider, 1+MG Data Host, 1+MG Data Holder]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [1+MG compliant local IT infrastructure (Data Host)]
+    sources: {governance: [VI.4.6]}
+    detail: controllers, processors and responsibilities (the 1+MG Data Host as processor)
+    chapters: [concepts, deployment]
+    open_points: [joint-controllership]
+
   - id: REQ-AC-1
     heading: Data access > Registration of User Organisations and Users
     requirement: The system shall keep a registry of User Organisations and their Users, through which the Genome EDIC CC vets each organisation before any subject-level data discovery or access request.
@@ -510,7 +594,7 @@ requirements:
 
   - id: REQ-AC-11
     heading: Data access > Registration of User Organisations and Users
-    requirement: The system shall record, for each User Organisation, the agreements it has signed with the Genome EDIC CC and the terms of use it has agreed to, with the version and the date.
+    requirement: The system shall record, for each User Organisation, the agreements it has signed with the Genome EDIC CC and the terms of use it has agreed to.
     actor: [Genome EDIC CC, User Organisation]
     type_of_use: All
     type_of_dataset: All
@@ -551,7 +635,7 @@ requirements:
     type_of_use: All
     type_of_dataset: 1+MG compliant datasets
     building_block: [1+MG compliant local IT infrastructure (Data Host), User Organisation registry]
-    sources: {governance: [VII.1.1]}
+    sources: {governance: [VII.1.1, VIII.3.3]}
     detail: identity, authentication and authorisation; the data use agreement
     chapters: [concepts, runtime]
     open_points: []
@@ -594,12 +678,12 @@ requirements:
 
   - id: REQ-AC-18
     heading: Data access > Registration of User Organisations and Users
-    requirement: Where the User Organisation agrees, the system may share its registration information with a health data access body.
+    requirement: Where the User Organisation agrees, the system may share information on its registration and vetting with a health data access body, and receive such information from it.
     actor: [Genome EDIC CC, User Organisation]
     type_of_use: All
     type_of_dataset: All
     building_block: [User Organisation registry]
-    sources: {governance: [VII.1.1, VII.1.2, VII.1.3]}
+    sources: {governance: [VII.1.1, VII.1.2]}
     detail: EHDS integration
     chapters: [concepts]
     open_points: [ehds-applicant-registration]
@@ -618,15 +702,27 @@ requirements:
 
   - id: REQ-AC-119
     heading: Data access > Registration of User Organisations and Users
-    requirement: The system shall record, for each User Organisation, the country in which it is established, and shall register User Organisations established outside the European Economic Area for access to 1+MG cohort or 1+MG compliant datasets only where the Genome EDIC allows it.
+    requirement: The system shall record, for each User Organisation, its country of origin.
     actor: [Genome EDIC CC, User Organisation]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [User Organisation registry]
-    sources: {governance: [II.4, VII.1.2]}
+    sources: {governance: [II.4, VII.1.2, VII.5.5]}
     detail: registration of the User Organisation
     chapters: [runtime]
     open_points: [third-country-users]
+
+  - id: REQ-AC-122
+    heading: Data access > Registration of User Organisations and Users
+    requirement: The system shall record, for each User Organisation, the scope of access it has registered for and the result of the Genome EDIC CC's vetting of the validity of its information and of that scope, as evidence for later subject-level data discovery and access requests.
+    actor: [Genome EDIC CC, User Organisation]
+    type_of_use: All
+    type_of_dataset: All
+    building_block: [User Organisation registry]
+    sources: {governance: [VII.1.2]}
+    detail: the registration of the User Organisation; logging, monitoring and audit
+    chapters: [runtime, concepts]
+    open_points: []
 
   - id: REQ-AC-20
     heading: Data access > Information and support for Users
@@ -678,7 +774,7 @@ requirements:
 
   - id: REQ-AC-24
     heading: Data access > Information and support for Users
-    requirement: The system shall let Users send questions on the data access request procedures to a help desk of the Genome EDIC CC, and let the help desk answer them.
+    requirement: The system shall let Users send their questions to a help desk of the Genome EDIC CC, and let the help desk answer them.
     actor: [Genome EDIC CC]
     type_of_use: All
     type_of_dataset: All
@@ -690,7 +786,7 @@ requirements:
 
   - id: REQ-AC-25
     heading: Data access > Information and support for Users
-    requirement: The system may offer a chatbot as the first line of contact for Users' questions on the data access request procedures.
+    requirement: The system may offer a chatbot as the first line of contact for Users' questions.
     actor: [Genome EDIC CC]
     type_of_use: All
     type_of_dataset: All
@@ -702,7 +798,7 @@ requirements:
 
   - id: REQ-AC-26
     heading: Data access > Information and support for Users
-    requirement: The system may let the help desk of the Genome EDIC CC refer a User's question to the 1+MG NCP or to a 1+MG IT infrastructure provider.
+    requirement: Where the Genome EDIC CC cannot help a User and the information is not efficient for it to retrieve, the system may let the help desk of the Genome EDIC CC refer the User to the 1+MG NCP or to a 1+MG IT infrastructure provider.
     actor: [Genome EDIC CC]
     type_of_use: All
     type_of_dataset: All
@@ -714,9 +810,9 @@ requirements:
 
   - id: REQ-AC-2
     heading: Data access > Central data catalogue
-    requirement: The system shall offer one central data catalogue of all datasets, built from the metadata that the 1+MG NCPs send after checking each dataset, in which externally governed datasets are "clearly labelled as external". Subject-level discovery shall be launchable from the catalogue, and each dataset should come with a mock (synthetic) version.
+    requirement: The system shall offer one central data catalogue of all datasets, built from the metadata that the 1+MG NCPs send after checking each dataset, in which externally governed datasets are "clearly labelled as external". Subject-level data discovery shall be launchable from the catalogue, and each dataset should come with a mock (synthetic) version.
     actor: [Genome EDIC CC, 1+MG NCP]
-    type_of_use: All
+    type_of_use: 'All (subject-level data discovery: research, policy development, QM in healthcare)'
     type_of_dataset: All
     building_block: [1+MG User Portal and central data catalogue, 1+MG NCP node and national catalogue]
     sources: {governance: [VI.4.4, VI.3.2, VII.2.1]}
@@ -726,7 +822,7 @@ requirements:
 
   - id: REQ-AC-27
     heading: Data access > Central data catalogue
-    requirement: The system shall show, with each dataset's metadata in the central data catalogue, the special access and use conditions and the special procedures that may influence the data access review, as recorded in the dataset's ELSI metadata.
+    requirement: The system shall show, with each dataset's metadata in the central data catalogue, the special access and use conditions recorded in the dataset's ELSI metadata, and any special procedures that may influence the data access review.
     actor: [Genome EDIC CC, 1+MG Data Provider]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -743,7 +839,7 @@ requirements:
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG User Portal and central data catalogue]
-    sources: {governance: [VI.3.2]}
+    sources: {governance: [VI.3.2, VII.2.1]}
     detail: 'data discovery; overlaps REQ-AC-2 until PR #251 is decided'
     chapters: [runtime]
     open_points: []
@@ -755,7 +851,7 @@ requirements:
     type_of_use: All
     type_of_dataset: All
     building_block: [1+MG User Portal and central data catalogue]
-    sources: {governance: [VII.2.1]}
+    sources: {governance: [VI.3.2, VII.2.1]}
     detail: 'data discovery; overlaps REQ-AC-2 until PR #251 is decided'
     chapters: [runtime]
     open_points: []
@@ -786,13 +882,13 @@ requirements:
 
   - id: REQ-AC-3
     heading: Data access > Subject-level data discovery
-    requirement: Where a User has stated the purpose and the search criteria and agreed to the terms of use for discovery, the system shall return the number of matching records, counted only over the data available for that purpose as the ELSI metadata record it, log each search and flag suspicious searches.
+    requirement: Where a User has stated the purpose and the search criteria and agreed to the terms of use for discovery, the system shall return to the User only the number of matching records, counted only over the data available for that purpose as the ELSI metadata record it, log each search and flag suspicious searches.
     actor: [1+MG Data Host, User]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Subject-level discovery endpoint, 1+MG User Portal and central data catalogue]
     sources: {governance: [VI.1.5, VII.2.1, VII.2.3, VII.2.4]}
-    detail: data discovery; output control
+    detail: data discovery; output control. That the User receives only a count is the architecture's reading of VII.2.3 and VII.2.4 (justifications).
     chapters: [runtime, concepts]
     open_points: [discovery-filter-list]
 
@@ -803,7 +899,7 @@ requirements:
     type_of_use: research
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Subject-level discovery endpoint]
-    sources: {governance: [VI.1.5]}
+    sources: {governance: [VI.1.5, VIII.5.1]}
     detail: data discovery; consent and objection
     chapters: [runtime, concepts]
     open_points: [repeated-consent]
@@ -870,7 +966,43 @@ requirements:
 
   - id: REQ-AC-41
     heading: Data access > Subject-level data discovery
-    requirement: The system shall show a User the terms of use for subject-level data discovery, including the User's responsibilities for handling the data, and let the User run a discovery only after explicitly agreeing to them, including that the search serves only to find out whether enough data are available for an access request.
+    requirement: The system shall show a User the terms of use for subject-level data discovery, and let the User run a discovery only after agreeing to them, including that the search serves only to find out whether enough data are available for an access request.
+    actor: [Genome EDIC CC, User]
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [1+MG User Portal and central data catalogue]
+    sources: {governance: [VII.2.1, VII.2.4]}
+    detail: data discovery
+    chapters: [runtime]
+    open_points: []
+
+  - id: REQ-AC-123
+    heading: Data access > Subject-level data discovery
+    requirement: The system shall record that the DPIA for the principal procedures of subject-level data discovery was performed, with prior consultation of the data protection authorities, and shall offer subject-level data discovery over a controller's data only once this is recorded for that controller.
+    actor: [1+MG Data Holder, Genome EDIC CC]
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Subject-level discovery endpoint, 1+MG User Portal and central data catalogue]
+    sources: {governance: [VII.2.2]}
+    detail: data discovery; data protection by design and by default; the gate follows from 'prior' consultation (GDPR Art. 36(1)) <Cite id="gdpr" />
+    chapters: [runtime, concepts, quality]
+    open_points: [joint-controllership]
+
+  - id: REQ-AC-124
+    heading: Data access > Subject-level data discovery
+    requirement: The system shall apply, in the search engine of each 1+MG Data Host that serves subject-level data discovery, the safeguards that the DPIA of subject-level data discovery sets, to mitigate the risk of a malicious or accidental compromise of the privacy of data subjects.
+    actor: [1+MG IT infrastructure provider, 1+MG Data Host]
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Subject-level discovery endpoint]
+    sources: {governance: [VII.2.2, VII.2.3]}
+    detail: data discovery; the safeguards of the DPIA
+    chapters: [concepts, quality]
+    open_points: [discovery-filter-list]
+
+  - id: REQ-AC-132
+    heading: Data access > Subject-level data discovery
+    requirement: When a User pursues subject-level data discovery, the system should inform the User of their data handling responsibilities and have the User explicitly acknowledge their rights and obligations.
     actor: [Genome EDIC CC, User]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -882,13 +1014,13 @@ requirements:
 
   - id: REQ-AC-42
     heading: Data access > The access request
-    requirement: The system shall accept data discovery searches and access requests only for purposes within the scope of purposes that the Genome EDIC Assembly of Members defines.
+    requirement: The system shall share data with Users only for purposes within the scope of purposes that the Genome EDIC Assembly of Members defines.
     actor: [Genome EDIC Assembly of Members]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG User Portal and central data catalogue, Access request management and 1+MG DAC support]
     sources: {governance: [VI.1.1]}
-    detail: the types of use; data discovery and the data access request
+    detail: the types of use; the data access request
     chapters: [constraints, runtime]
     open_points: []
 
@@ -899,7 +1031,7 @@ requirements:
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG User Portal and central data catalogue, Access request management and 1+MG DAC support]
-    sources: {governance: [VI.4.4]}
+    sources: {governance: [VI.4.4, VI.4.5]}
     detail: the data access request; types of dataset
     chapters: [runtime, concepts]
     open_points: []
@@ -942,7 +1074,7 @@ requirements:
 
   - id: REQ-AC-48
     heading: Data access > The access request
-    requirement: The system should capture the access request as structured information, with free text where needed, that covers everything the review needs, so that IT tools can support the assessment.
+    requirement: The system shall capture structured and free-text information on the access request. The structured information should cover everything the assessment of the request needs, so that IT tools can support the assessment.
     actor: [Genome EDIC CC]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -978,7 +1110,7 @@ requirements:
 
   - id: REQ-AC-51
     heading: Data access > The access request
-    requirement: Where the Genome EDIC CC finds obvious mistakes in an access request, such as wrong or outdated documents, the system shall let it reject the request and notify the 1+MG NCPs and 1+MG Data Holders concerned where it has the mandate to do so, and otherwise tell the applicant that the request will likely be rejected, and why.
+    requirement: Where the Genome EDIC CC finds obvious mistakes in an access request, such as wrong or outdated documents, the system shall let it reject the request and inform the 1+MG NCP and/or the 1+MG Data Holders concerned where it has the mandate to do so, and otherwise tell the applicant that the request will likely be rejected.
     actor: [Genome EDIC CC]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -998,7 +1130,7 @@ requirements:
     sources: {governance: [VII.3.1]}
     detail: the data access request
     chapters: [runtime]
-    open_points: []
+    open_points: [obvious-mistakes-rejection, authorised-participant-duties]
 
   - id: REQ-AC-53
     heading: Data access > The access request
@@ -1026,12 +1158,12 @@ requirements:
 
   - id: REQ-AC-55
     heading: Data access > The access request
-    requirement: 'Where the access request is for research, policy development or QM in healthcare, the system shall capture, in English: the User Organisation and the natural and legal persons who will access the data; the project and its context (such as competitive funding or a government request), a scientific summary, a lay summary, a characterisation in a controlled vocabulary and, where applicable, the funding organisation and peer reviews; a data analysis plan, statements on AI methods where used, the inclusion criteria for data subject profiles and a justification for the requested data types; the data and software, including bespoke or proprietary software, that the User plans to import, and the improved datasets the project may generate; the estimated duration of access, any expected Sleeping Periods, any need for a stable dataset or for longitudinal updates, and a justification where access for the same question will run over a longer time with updated data; and, for research and policy development, an ethics assessment of the planned work by a relevant ethics body.'
+    requirement: 'Where the access request is for research, policy development or QM in healthcare, the system shall capture, in English: the User Organisation and the natural and legal persons who will access the data; the project and its context (such as competitive funding or a government request), a scientific summary, a lay summary, a characterisation in a controlled vocabulary and, where applicable, the funding organisation and peer reviews; a data analysis plan, statements on AI methods where used, the inclusion criteria for data subject profiles and a justification for the requested data types; where applicable, the data to be imported and the software needed, including bespoke or proprietary software to be imported, not readily available on the platform; the improved datasets the project may generate; the estimated duration of access, any expected Sleeping Periods, any need for a stable dataset or for longitudinal updates, and a justification where access for the same question will run over a longer time with updated data; and, for research and policy development, an ethics assessment of the planned work by a relevant ethics body.'
     actor: [User]
     type_of_use: 'research, policy development, QM in healthcare (ethics assessment: research, policy development)'
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support, 1+MG User Portal and central data catalogue]
-    sources: {governance: [VII.3.3, VII.3.4]}
+    sources: {governance: [VII.3.3]}
     detail: the data access request
     chapters: [runtime]
     open_points: [stable-dataset-term, spe-imports]
@@ -1060,6 +1192,30 @@ requirements:
     chapters: [runtime]
     open_points: []
 
+  - id: REQ-AC-125
+    heading: Data access > The access request
+    requirement: When a User submits an access request, the system shall let the User make available through the 1+MG User Portal every information element that GDPR Art. 14 requires for informing data subjects of the processing the request proposes; the system should capture the elements the User provides directly in the access request form.
+    actor: [User, Genome EDIC CC]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [1+MG User Portal and central data catalogue, Access request management and 1+MG DAC support]
+    sources: {governance: [VIII.1.1, VIII.1.2]}
+    detail: the information elements of GDPR Art. 14 <Cite id="gdpr" /> that apply to the request, available at submission
+    chapters: [runtime, quality]
+    open_points: [national-information-flow]
+
+  - id: REQ-AC-126
+    heading: Data access > The access request
+    requirement: Where the access request is for QM in healthcare, the system may let a User Organisation that is a service provider apply on behalf of a healthcare provider, naming that healthcare provider in the request.
+    actor: [User Organisation, 1+MG DAC]
+    type_of_use: QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Access request management and 1+MG DAC support]
+    sources: {governance: [II.3]}
+    detail: the access request; naming the healthcare provider is the architecture's addition, so that the 1+MG DAC can check the type of use
+    chapters: [runtime]
+    open_points: []
+
   - id: REQ-AC-57
     heading: Data access > Routing the request to reviewers
     requirement: The system shall report to the Genome EDIC CC, by type of use, how long each 1+MG DAC initial assessment took, including any suspension for a check of technical feasibility and any extension, so that the review timeframes can be checked once experience has been collected.
@@ -1074,13 +1230,13 @@ requirements:
 
   - id: REQ-AC-58
     heading: Data access > Routing the request to reviewers
-    requirement: The system shall give each Genome EDIC Member Country, for its review of the quality of the reviews by its national reviewers, statistics on their timeliness (such as the time each review took and whether its deadline was met) and information on their accuracy, measured as the Member Country defines.
+    requirement: The system shall give each Genome EDIC Member Country, for its annual review of the quality of the reviews, statistics on their timeframe (such as the time each review took and whether its deadline was met) and information on their accuracy.
     actor: [Genome EDIC Member Country]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access review and decision support, Access request management and 1+MG DAC support]
     sources: {governance: [VII.5.2]}
-    detail: the yearly review of the quality of national reviews
+    detail: the yearly review of the quality of the reviews
     chapters: [quality, runtime]
     open_points: []
 
@@ -1094,7 +1250,7 @@ requirements:
     sources: {governance: [VII.3.1, VII.3.2]}
     detail: the national overview of access requests
     chapters: [runtime]
-    open_points: []
+    open_points: [direct-routing-to-data-holders]
 
   - id: REQ-AC-61
     heading: Data access > Routing the request to reviewers
@@ -1110,7 +1266,7 @@ requirements:
 
   - id: REQ-AC-62
     heading: Data access > Routing the request to reviewers
-    requirement: The system shall let the Genome EDIC CC assign 1+MG DAC members to an access request, and give reviewer access to that request only to the members assigned.
+    requirement: The system shall let the Genome EDIC CC assign 1+MG DAC members to an access request, and give the members assigned reviewer access to that request.
     actor: [Genome EDIC CC, 1+MG DAC]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -1122,7 +1278,7 @@ requirements:
 
   - id: REQ-AC-63
     heading: Data access > Routing the request to reviewers
-    requirement: The system shall give access to the content of an access request only to Genome EDIC national entities and external experts involved in the review for whom a signed confidentiality agreement is recorded.
+    requirement: The system shall give entities on the national level and external experts involved in the review through the 1+MG DAC access to the content of an access request only where a signed confidentiality agreement is recorded for them.
     actor: [Genome EDIC CC]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -1134,7 +1290,7 @@ requirements:
 
   - id: REQ-AC-64
     heading: Data access > Routing the request to reviewers
-    requirement: When the deadline for national feedback on an access request approaches and feedback is missing, the system shall send a reminder to the 1+MG Data Holders and 1+MG NCPs concerned.
+    requirement: When the deadline for national feedback on an access request approaches and feedback is missing, the system shall send a reminder to the 1+MG Data Holders and/or the 1+MG NCPs concerned.
     actor: [Genome EDIC CC]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -1163,7 +1319,7 @@ requirements:
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG NCP node and national catalogue, Access review and decision support]
-    sources: {governance: [VII.3.2, VII.4.4]}
+    sources: {governance: [VII.3.2, VII.4.2, VII.4.4, VII.4.6, VII.4.7]}
     detail: national routing of the request and the 1+MG DAC opinion
     chapters: [runtime]
     open_points: []
@@ -1206,15 +1362,15 @@ requirements:
 
   - id: REQ-AC-70
     heading: Data access > Routing the request to reviewers
-    requirement: When an access request concerns 1+MG compliant datasets, the system shall make it available to the 1+MG Data Holders concerned on submission, so that they can start their review before the 1+MG DAC opinion arrives; for healthcare reuse, it shall also pass them the outcome of the 1+MG DAC checks once available.
+    requirement: When a valid access request concerns 1+MG compliant datasets, the system shall pass it, through the 1+MG NCP, to the 1+MG Data Holders concerned without waiting for the 1+MG DAC opinion, so that they can start their review; for healthcare reuse, it shall pass on the request immediately, and the outcome of the 1+MG DAC checks as soon as it is available.
     actor: [1+MG Data Holder, 1+MG NCP]
     type_of_use: All
     type_of_dataset: 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support, Access review and decision support]
-    sources: {governance: [VII.4.5, VII.4.4, VII.4.6]}
+    sources: {governance: [VII.3.1, VII.3.2, VII.4.4, VII.4.5, VII.4.6]}
     detail: early review by the 1+MG Data Holder; when its clock starts
     chapters: [runtime, quality]
-    open_points: []
+    open_points: [direct-routing-to-data-holders]
 
   - id: REQ-AC-71
     heading: Data access > Routing the request to reviewers
@@ -1242,7 +1398,7 @@ requirements:
 
   - id: REQ-AC-5
     heading: Data access > Routing the request to reviewers
-    requirement: When an access request is submitted, the system shall route it to the 1+MG DAC and, through the 1+MG NCP, to the national reviewers of each dataset, and record their opinions and vetoes.
+    requirement: When an access request is valid, the system shall route it to the 1+MG DAC and, through the 1+MG NCP, to the national reviewers of each dataset, and record their opinions and vetoes.
     actor: [Genome EDIC CC, 1+MG NCP, 1+MG DAC]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -1283,20 +1439,20 @@ requirements:
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support]
-    sources: {governance: [VII.4.1]}
+    sources: {governance: [II.3, VII.4.1]}
     detail: the 1+MG DAC review and its criteria
     chapters: [runtime]
     open_points: []
 
   - id: REQ-AC-76
     heading: Data access > Assessments, opinions, vetoes and mediation
-    requirement: Where a check of technical feasibility is needed during the 1+MG DAC review, the system shall let the review of the access request be suspended, stop the review clock until the check is done, and record the reason and the time of suspension and resumption.
+    requirement: Where a check of technical feasibility is needed during the 1+MG DAC review, the system shall let the review of the access request be suspended and resumed, and record the reason and the time of each suspension and resumption.
     actor: [1+MG DAC]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support]
     sources: {governance: [VII.4.1]}
-    detail: suspending the review for a technical feasibility check
+    detail: suspending the review for a technical feasibility check; how a suspension counts towards the review timeframe
     chapters: [runtime, quality]
     open_points: [healthcare-review-time]
 
@@ -1350,15 +1506,15 @@ requirements:
 
   - id: REQ-AC-81
     heading: Data access > Assessments, opinions, vetoes and mediation
-    requirement: 'When national stakeholders give feedback on an access request, the system shall bring it to the 1+MG DAC, passed on by the 1+MG NCP or, for a 1+MG Data Holder, directly, and bring it together in one record per request: the approvals of 1+MG Data Holders for 1+MG compliant datasets, national vetoes on 1+MG cohort datasets, and the consent and objection results of data subjects.'
+    requirement: 'When national stakeholders give feedback on an access request, the system shall bring it to the 1+MG DAC, passed on by the 1+MG NCP, and bring it together in one record per request: the approvals of 1+MG Data Holders for 1+MG compliant datasets, national vetoes on 1+MG cohort datasets, and the consent and objection results of data subjects.'
     actor: [1+MG DAC, 1+MG NCP, 1+MG Data Holder]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support, 1+MG NCP node and national catalogue]
-    sources: {governance: [VII.5.1, VII.4.4, VII.4.6]}
+    sources: {governance: [VII.5.1, VII.4.4, VII.4.6, VII.5.3]}
     detail: integrating national feedback; the time to pass it on
     chapters: [runtime, quality]
-    open_points: [national-veto]
+    open_points: [national-veto, national-information-flow]
 
   - id: REQ-AC-82
     heading: Data access > Assessments, opinions, vetoes and mediation
@@ -1398,13 +1554,25 @@ requirements:
 
   - id: REQ-AC-85
     heading: Data access > Assessments, opinions, vetoes and mediation
-    requirement: When reviewers are asked to reconsider their opinion after the 1+MG DAC changed its own, the system should give them a new review period for the re-review.
+    requirement: When reviewers are asked to reconsider their opinion after the 1+MG DAC changed its own, the system should give them additional time for the re-review.
     actor: [1+MG DAC, Local DAC, 1+MG Data Holder]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support, Access review and decision support]
     sources: {governance: [VII.5.1]}
     detail: the re-review period
+    chapters: [runtime, quality]
+    open_points: []
+
+  - id: REQ-AC-127
+    heading: Data access > Assessments, opinions, vetoes and mediation
+    requirement: When the 1+MG DAC completes its initial assessment of an access request, the system shall send the outcome of the review, with the opinion for the decision on the access request, to the 1+MG NCPs concerned.
+    actor: [Genome EDIC CC, 1+MG DAC]
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Access request management and 1+MG DAC support]
+    sources: {governance: [VII.4.1]}
+    detail: sending the 1+MG DAC opinion to the 1+MG NCPs; its timing
     chapters: [runtime, quality]
     open_points: []
 
@@ -1430,7 +1598,7 @@ requirements:
     sources: {governance: [VII.3.1, VII.3.4, VIII.5.1]}
     detail: the staged healthcare reuse request; the least intrusive option in healthcare reuse
     chapters: [runtime, concepts]
-    open_points: []
+    open_points: [healthcare-individual-patients]
 
   - id: REQ-AC-88
     heading: Data access > Healthcare reuse requests
@@ -1446,7 +1614,7 @@ requirements:
 
   - id: REQ-AC-89
     heading: Data access > Healthcare reuse requests
-    requirement: The system should make the controlled descriptions of healthcare reuse requests available for the records of processing activities and for the information of data subjects.
+    requirement: The system should make the controlled descriptions of healthcare reuse requests available for the records of processing activities and for the information of data subjects, without revealing personal information on the patients.
     actor: [Controller]
     type_of_use: healthcare reuse
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -1518,12 +1686,12 @@ requirements:
 
   - id: REQ-AC-95
     heading: Data access > Healthcare reuse requests
-    requirement: When the 1+MG DAC has completed its checks of a healthcare reuse request on 1+MG cohort datasets, the system shall let the 1+MG NCP pass the information on the request to the national stakeholders or national databases that the Genome EDIC Member Country designates.
+    requirement: When the 1+MG DAC has completed its checks of a healthcare reuse request on 1+MG cohort datasets, the system shall let the 1+MG NCP pass the information on the request to the relevant stakeholders or databases at national level.
     actor: [1+MG NCP]
     type_of_use: healthcare reuse
     type_of_dataset: 1+MG cohort datasets
     building_block: [1+MG NCP node and national catalogue]
-    sources: {governance: [VII.4.5]}
+    sources: {governance: [VII.4.5, VII.4.3]}
     detail: national information on healthcare reuse requests; its timing
     chapters: [runtime, quality]
     open_points: []
@@ -1560,7 +1728,7 @@ requirements:
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [User Organisation registry, Access request management and 1+MG DAC support]
     sources: {governance: [VII.4.3]}
-    detail: registration and healthcare reuse requests from outside Member Countries
+    detail: 'registration and healthcare reuse requests from outside Member Countries; healthcare reuse is "currently envisaged" only for Users in Genome EDIC Member Countries <GovRef id="VII.4.3" />: a plan stated in a justification, not a numbered duty, and it may change'
     chapters: [runtime]
     open_points: [third-country-users]
 
@@ -1571,10 +1739,22 @@ requirements:
     type_of_use: healthcare reuse
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support, User Organisation registry]
-    sources: {governance: [VII.4.3, VII.5.4]}
+    sources: {governance: [VII.4.3, VII.5.4, VII.5.5]}
     detail: the healthcare reuse fast track
     chapters: [runtime]
     open_points: [healthcare-professional-check, healthcare-review-time]
+
+  - id: REQ-AC-128
+    heading: Data access > Healthcare reuse requests
+    requirement: The system shall let the Genome EDIC CC extend the initial assessment of a healthcare reuse access request by the 1+MG DAC in justified cases, and record the justification.
+    actor: [Genome EDIC CC]
+    type_of_use: healthcare reuse
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Access request management and 1+MG DAC support]
+    sources: {governance: [VII.4.3]}
+    detail: extending the healthcare reuse review; its limit is in chapter 10
+    chapters: [runtime, quality]
+    open_points: [healthcare-review-time]
 
   - id: REQ-AC-101
     heading: Data access > Decision and data use agreement
@@ -1590,13 +1770,13 @@ requirements:
 
   - id: REQ-AC-7a
     heading: Data access > Decision and data use agreement
-    requirement: When an access request is decided, the system shall record the decision, notify the User and the User Organisation (with the reasons for a refusal), and "automatically store" every step of the request.
+    requirement: When an access request is decided, the system shall record the decision and notify the User and the User Organisation (with the reasons for a rejection).
     actor: [Genome EDIC CC, 1+MG Data Holder]
-    type_of_use: All
+    type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support]
     sources: {governance: [VII.5.4, VII.5.5]}
-    detail: review and decision; the audit record
+    detail: review and decision
     chapters: [runtime, concepts]
     open_points: []
 
@@ -1614,7 +1794,7 @@ requirements:
 
   - id: REQ-AC-103
     heading: Data access > Decision and data use agreement
-    requirement: Where an access request is rejected in whole or in part, the system shall let the User submit an amended request where the decision allows it, and treat each resubmitted request as a new request, with its review deadlines counted from the new submission.
+    requirement: Where an access request is rejected in whole or in part, the system shall let the User submit an amended request where the decision allows it, and treat each resubmitted request as a new request, with its review deadlines counted from the new submission. The governance states this reset for a request rejected for missing or inconsistent information; the architecture proposes it for every resubmission.
     actor: [Genome EDIC CC, User]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -1628,7 +1808,7 @@ requirements:
     heading: Data access > Decision and data use agreement
     requirement: When an access request is approved, the system shall produce one data use agreement covering all data sources, which the Genome EDIC CC issues.
     actor: [Genome EDIC CC]
-    type_of_use: All
+    type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support]
     sources: {governance: [VII.5.5, VIII.2.1]}
@@ -1664,7 +1844,7 @@ requirements:
     heading: Data access > Decision and data use agreement
     requirement: Where an access request concerns 1+MG compliant datasets, the system should give each 1+MG Data Holder concerned a local copy of the records of that request through an interface.
     actor: [Genome EDIC CC, 1+MG Data Holder]
-    type_of_use: research, policy development, QM in healthcare
+    type_of_use: All
     type_of_dataset: 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support, Access review and decision support]
     sources: {governance: [VII.5.5]}
@@ -1691,7 +1871,7 @@ requirements:
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support]
-    sources: {governance: [VII.5.5, VIII.2.1, VIII.2.2, VIII.9.2, VIII.10.2]}
+    sources: {governance: [VII.5.5, VIII.2.1, VIII.2.2, VIII.9.1, VIII.9.2, VIII.10.2]}
     detail: the data use agreement and its templates
     chapters: [runtime]
     open_points: [data-use-agreement-signatory, penalties, enriched-data-return]
@@ -1708,11 +1888,59 @@ requirements:
     chapters: [runtime, concepts]
     open_points: [joint-controllership]
 
+  - id: REQ-AC-129
+    heading: Data access > Decision and data use agreement
+    requirement: When an access request is approved in whole or in part, the system shall include in the notification to the User and the User Organisation the conditions of the access, such as prices and technical setup, to the extent that they were not established before submission.
+    actor: [Genome EDIC CC]
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Access request management and 1+MG DAC support, 1+MG User Portal and central data catalogue]
+    sources: {governance: [VII.5.5]}
+    detail: the notification of the access decision
+    chapters: [runtime]
+    open_points: []
+
+  - id: REQ-AC-130
+    heading: Data access > Decision and data use agreement
+    requirement: Where the Genome EDIC CC has not recorded that its DPIA for the disclosure of 1+MG cohort data, and the prior consultation of the data protection authority on it, are complete, the system shall not make 1+MG cohort data available to any User.
+    actor: [Genome EDIC CC]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets
+    building_block: [Access review and decision support]
+    sources: {governance: [VII.5.5]}
+    detail: review and decision; controllers, processors and responsibilities; the gate follows from 'prior' consultation (GDPR Art. 36(1)) <Cite id="gdpr" />
+    chapters: [runtime, concepts]
+    open_points: [joint-controllership]
+
+  - id: REQ-AC-133
+    heading: Data access > Decision and data use agreement
+    requirement: The system shall let the 1+MG Data Holder, for its 1+MG compliant datasets, and the Genome EDIC CC, for 1+MG cohort datasets, adopt and document the access decision, and shall show them the opinions of the Local DAC and of the 1+MG DAC on which the decision is based.
+    actor: [1+MG Data Holder, Genome EDIC CC]
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Access request management and 1+MG DAC support, Access review and decision support]
+    sources: {governance: [VII.5.4, VII.5.5]}
+    detail: who adopts the access decision
+    chapters: [runtime, concepts]
+    open_points: [joint-controllership]
+
+  - id: REQ-AC-134
+    heading: Data access > Decision and data use agreement
+    requirement: Where the 1+MG Data Holder records that a disclosure from its 1+MG compliant datasets needs a specific DPIA, the system shall not make that 1+MG Data Holder's data available for the access request until the 1+MG Data Holder records that the specific DPIA is done.
+    actor: [1+MG Data Holder]
+    type_of_use: All
+    type_of_dataset: 1+MG compliant datasets
+    building_block: [Access review and decision support]
+    sources: {governance: [VII.5.4]}
+    detail: specific DPIA before a high-risk disclosure, which GDPR Art. 35(1) <Cite id="gdpr" /> requires 'prior to the processing'; its measures are in REQ-AC-101
+    chapters: [runtime, concepts]
+    open_points: []
+
   - id: REQ-AC-8
     heading: Data access > Informing data subjects and collecting their answers
     requirement: When an access request is approved, the system shall pass the project information captured in the request, including a lay summary, to the national information chain, so that data subjects are informed and can consent or object where needed.
     actor: [Genome EDIC CC, 1+MG NCP]
-    type_of_use: 'All (informing after the decision: research except recruitment into clinical studies, policy development, QM)'
+    type_of_use: research (except recruitment into clinical studies), policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services, Access request management and 1+MG DAC support]
     sources: {governance: [VIII.1.2, V.2.2, VII.5.3]}
@@ -1754,7 +1982,7 @@ requirements:
     sources: {governance: [VII.5.1, VII.5.2]}
     detail: consent and objection applied to disclosure
     chapters: [concepts]
-    open_points: []
+    open_points: [repeated-consent]
 
   - id: REQ-AC-114
     heading: Data access > Informing data subjects and collecting their answers
@@ -1763,7 +1991,7 @@ requirements:
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services]
-    sources: {governance: [VII.5.5]}
+    sources: {governance: [II.2, V.2.4, VII.5.5]}
     detail: modular data subject tools and their interfaces
     chapters: [building-blocks, concepts]
     open_points: [identity-link-interfaces]
@@ -1772,7 +2000,7 @@ requirements:
     heading: Data access > Informing data subjects and collecting their answers
     requirement: Where suitable safeguards are in place, the system should let data subjects answer consent requests automatically, based on preferences they set in advance.
     actor: [Genome EDIC CC, Data subject]
-    type_of_use: research, policy development, QM in healthcare
+    type_of_use: research (except recruitment into clinical studies), policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services]
     sources: {governance: [VII.5.5]}
@@ -1794,13 +2022,13 @@ requirements:
 
   - id: REQ-AC-117
     heading: Data access > Informing data subjects and collecting their answers
-    requirement: Where the type of use is healthcare reuse or recruitment into clinical studies, the system shall rely on the consent and objections recorded at inclusion, without a new consent request or objection step for each project.
+    requirement: Where the type of use is healthcare reuse or recruitment into clinical studies, the system shall apply the consent and objections recorded at inclusion; until it is settled whether a new consent request or objection step is needed for each project, it may also support such a step.
     actor: [Genome EDIC Member Country, 1+MG NCP]
     type_of_use: healthcare reuse, research (recruitment into clinical studies only)
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services]
-    sources: {governance: [VII.5.2, VII.5.3]}
-    detail: consent at inclusion for healthcare reuse and recruitment
+    sources: {governance: [VI.1.5, VII.5.2, VII.5.3]}
+    detail: consent at inclusion for healthcare reuse and recruitment; the per-project step is the architecture's proposal while the point is open
     chapters: [concepts]
     open_points: [repeated-consent]
 
@@ -1818,25 +2046,37 @@ requirements:
 
   - id: REQ-AC-121
     heading: Data access > Informing data subjects and collecting their answers
-    requirement: The system shall offer data subjects an information portal where they can find the specific information on the use of their data in each project.
-    actor: [1+MG NCP]
+    requirement: The system should offer data subjects an information portal where they can find the specific information on the use of their data in each project.
+    actor: [1+MG NCP, Genome EDIC Member Country, Genome EDIC CC]
     type_of_use: research (except recruitment into clinical studies), policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services]
-    sources: {governance: [VII.5.3, VII.5.5]}
+    sources: {governance: [V.2.4, VII.5.3, VII.5.5]}
     detail: transparency and communication on data use
     chapters: [runtime]
     open_points: [national-information-flow, unassigned-roles]
 
+  - id: REQ-AC-131
+    heading: Data access > Informing data subjects and collecting their answers
+    requirement: When the national information chain informs data subjects about an approved project, the system shall record, for each data subject concerned, when the information was given.
+    actor: [1+MG NCP]
+    type_of_use: research (except recruitment into clinical studies), policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Data subject services, 1+MG NCP node and national catalogue]
+    sources: {governance: [VII.5.3]}
+    detail: informing data subjects; the record follows from the one-working-day deadline and from accountability (GDPR Art. 5(2)) <Cite id="gdpr" />; the deadline and failed notices (chapter 10)
+    chapters: [runtime, quality]
+    open_points: [national-information-flow]
+
   - id: REQ-US-14
     heading: Data use > Making data available under the data use agreement
-    requirement: The system shall keep each data processing agreement between the Genome EDIC CC and a User, with the subprocessors and the technical and organisational measures it names, and let the User and the User Organisation see these agreements for their projects.
-    actor: [Genome EDIC CC]
+    requirement: The system shall keep each data processing agreement between the Genome EDIC CC and a User, with the relevant subprocessors and the technical and organisational measures it specifies, and make data available in an SPE for a project only once a data processing agreement that covers it is signed.
+    actor: [Genome EDIC CC, User]
     type_of_use: All
     type_of_dataset: All
-    building_block: [Access request management and 1+MG DAC support]
+    building_block: [Access request management and 1+MG DAC support, Secure processing environment (SPE)]
     sources: {governance: [VIII.1.2, VIII.2.1]}
-    detail: the Genome EDIC as processor; the data use agreement
+    detail: the Genome EDIC as processor; the data processing agreement comes before any processing in the SPE (GDPR Art. 28(3)) <Cite id="gdpr" />
     chapters: [concepts, runtime]
     open_points: [it-provider-role]
 
@@ -1856,17 +2096,17 @@ requirements:
     heading: Data use > Making data available under the data use agreement
     requirement: When an access request is approved, the system shall record each User's acceptance of the conditions of the standard data use agreement, and give access to the data only after it.
     actor: [User]
-    type_of_use: All
+    type_of_use: research, policy development, QM in healthcare
     type_of_dataset: All
     building_block: [Access request management and 1+MG DAC support]
-    sources: {governance: [VIII.2.2]}
+    sources: {governance: [VIII.2.2, VIII.3.2, VIII.3.3]}
     detail: the data use agreement
     chapters: [runtime]
     open_points: []
 
   - id: REQ-US-17
     heading: Data use > Making data available under the data use agreement
-    requirement: The system shall let a User request, in the 1+MG User Portal, a sleeping period or a stable dataset for an approved project. When a sleeping period starts, the system shall cease the User's access to the data in the SPE, and restore it when the User asks to resume.
+    requirement: The system shall let a User request, in the 1+MG User Portal, a stable dataset for an approved project and, where access was given under a data use agreement of the Genome EDIC, a sleeping period. When a sleeping period starts, the system shall cease the User's access to the data in the SPE, and restore it when the User asks to resume.
     actor: [Genome EDIC CC, User]
     type_of_use: All
     type_of_dataset: All
@@ -1878,13 +2118,13 @@ requirements:
 
   - id: REQ-US-18
     heading: Data use > Making data available under the data use agreement
-    requirement: Where access was given under a data use agreement of the Genome EDIC, the system shall ask, at regular intervals, for a confirmation that each active access is still needed, and shall record the answer.
+    requirement: Where access was given under a data use agreement of the Genome EDIC, the system shall ask, each year, for a confirmation that each active access is still needed, and shall record the answer.
     actor: [User]
     type_of_use: All
     type_of_dataset: All
     building_block: [1+MG User Portal and central data catalogue]
     sources: {governance: [VIII.3.1]}
-    detail: reconfirmation of access; its interval
+    detail: reconfirmation of access each year
     chapters: [runtime, quality]
     open_points: [yearly-access-confirmation]
 
@@ -1910,6 +2150,18 @@ requirements:
     sources: {governance: [VIII.3.3]}
     detail: data minimisation before provisioning
     chapters: [runtime, concepts]
+    open_points: []
+
+  - id: REQ-US-92
+    heading: Data use > Making data available under the data use agreement
+    requirement: The system shall let a User extend an approved access request to ask for additional information beyond what was approved, and shall make additional data available only after the extension has passed the approval mechanisms of the Genome EDIC Secondary Use Framework.
+    actor: [User, Genome EDIC CC]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Access request management and 1+MG DAC support]
+    sources: {governance: [VIII.2.2]}
+    detail: extension of an approved access request; the risk analysis for additional information on data subjects is REQ-US-51
+    chapters: [runtime]
     open_points: []
 
   - id: REQ-US-20
@@ -1950,13 +2202,13 @@ requirements:
 
   - id: REQ-US-23
     heading: Data use > Processing in the SPE
-    requirement: The system shall log what Users do in the SPE, so that a use outside the approved purpose, a breach of confidentiality or an attempt to identify data subjects can be detected and shown.
+    requirement: The system shall log each access to an SPE and to the data in it, with the person who made it, so that the 1+MG IT infrastructure provider can detect a suspected breach of the purpose limitation or confidentiality by a User and act on it.
     actor: [User, 1+MG IT infrastructure provider]
     type_of_use: All
     type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
-    sources: {governance: [VIII.2.2]}
-    detail: logging and monitoring in the SPE
+    sources: {governance: [V.1.3, VIII.2.2, VIII.3.3]}
+    detail: access logging in the SPE
     chapters: [concepts]
     open_points: []
 
@@ -2011,7 +2263,7 @@ requirements:
   - id: REQ-US-28
     heading: Data use > Processing in the SPE
     requirement: The system should let a User analyse, within one project, data from several 1+MG Data Providers and Genome EDIC Member Countries, preferably by federated analysis across the national SPEs.
-    actor: [User]
+    actor: [1+MG IT infrastructure provider]
     type_of_use: All
     type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
@@ -2027,14 +2279,14 @@ requirements:
     type_of_use: All
     type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
-    sources: {governance: [VIII.3.3]}
+    sources: {governance: [III, V.1.4, VIII.3.3]}
     detail: national SPEs; data stay in the country
     chapters: [deployment, constraints]
     open_points: [spe-in-another-country]
 
   - id: REQ-US-5a
     heading: Data use > Processing in the SPE
-    requirement: Where the choice recorded for the dataset allows it, and the purpose cannot be achieved in a federated way, the system shall support data streaming or temporary pooling in a certified SPE; otherwise the data stay federated.
+    requirement: Where the choice recorded for the dataset allows it, and the purpose cannot be achieved in a federated way or would be too complicated to implement that way, the system shall support data streaming, or temporary pooling in a certified SPE; otherwise the data stay federated.
     actor: [Genome EDIC Member Country]
     type_of_use: research
     type_of_dataset: All
@@ -2042,7 +2294,7 @@ requirements:
     sources: {governance: [V.1.3, VIII.3.4]}
     detail: pooling and streaming
     chapters: [runtime, concepts]
-    open_points: [pooling-decision]
+    open_points: [pooling-decision, data-streaming]
 
   - id: REQ-US-5b
     heading: Data use > Processing in the SPE
@@ -2054,7 +2306,7 @@ requirements:
     sources: {governance: [VIII.3.4]}
     detail: ELSI metadata
     chapters: [concepts]
-    open_points: [pooling-decision, catalogue-metadata]
+    open_points: [pooling-decision, catalogue-metadata, data-streaming]
 
   - id: REQ-US-30
     heading: Data use > Processing in the SPE
@@ -2067,6 +2319,18 @@ requirements:
     detail: federated analysis tools and their checks
     chapters: [concepts, quality]
     open_points: [spe-imports]
+
+  - id: REQ-US-93
+    heading: Data use > Processing in the SPE
+    requirement: The system should let compute-heavy analyses in a 1+MG SPE run on high-performance computing, which the 1+MG IT infrastructure provider plans for as part of the SPE's IT platform, under the same safeguards as any other analysis.
+    actor: [1+MG IT infrastructure provider]
+    type_of_use: All
+    type_of_dataset: All
+    building_block: [Secure processing environment (SPE)]
+    sources: {governance: [VIII.3.3]}
+    detail: high-performance computing; compute capacity of the SPEs
+    chapters: [deployment, quality]
+    open_points: [quality-targets]
 
   - id: REQ-US-31
     heading: Data use > Breaches, revocation and bars
@@ -2106,7 +2370,7 @@ requirements:
 
   - id: REQ-US-3b
     heading: Data use > Breaches, revocation and bars
-    requirement: When a breach of purpose limitation or confidentiality by a User is suspected, the system shall let the SPE provider revoke that User's access at once, and inform the Genome EDIC CC and, where applicable, the other 1+MG SPE providers concerned; it should do so automatically.
+    requirement: When a breach of purpose limitation or confidentiality by a User is suspected, the system shall let the 1+MG SPE provider revoke that User's access at once and immediately inform the Genome EDIC CC and, where applicable, the other 1+MG SPE providers concerned; it should ideally inform those other 1+MG SPE providers automatically, through the 1+MG communication infrastructure.
     actor: [1+MG IT infrastructure provider]
     type_of_use: All
     type_of_dataset: All
@@ -2130,7 +2394,7 @@ requirements:
 
   - id: REQ-US-91
     heading: Data use > Changes to data in use
-    requirement: When the exercise of a data subject's right changes a dataset in use, the system shall inform the Users concerned through the Genome EDIC CC, also when the change was made locally.
+    requirement: The system shall provide a channel through which the Genome EDIC CC informs the Users concerned of any change to their dataset that results from the exercise of data subjects' rights during use, also when the change was made locally, and sends them any other relevant communication on data subjects' rights.
     actor: [Genome EDIC CC]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -2202,12 +2466,12 @@ requirements:
 
   - id: REQ-US-39
     heading: Data use > Changes to data in use
-    requirement: Where a request for a stable dataset is granted, the system shall keep the dataset that the User works on unchanged for that project, within the limits that data subjects' rights allow.
+    requirement: Where a stable dataset is justified for a project, the system shall keep the dataset that the User works on unchanged for that project, limiting the changes that result from data subjects' rights where this is necessary for the processing.
     actor: [Genome EDIC CC]
     type_of_use: All
-    type_of_dataset: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Secure processing environment (SPE), 1+MG compliant local IT infrastructure (Data Host)]
-    sources: {governance: [VIII.3.2]}
+    sources: {governance: [V.2.1, V.2.7, VIII.3.2]}
     detail: stable dataset and dataset versioning
     chapters: [concepts]
     open_points: [stable-dataset-term]
@@ -2226,7 +2490,7 @@ requirements:
 
   - id: REQ-US-41
     heading: 'Data use > Healthcare reuse: individual records and the treating healthcare professional'
-    requirement: Where it has been approved for the project, the system shall let a User pursuing healthcare reuse lodge, from the 1+MG User Portal, a request for additional information about a data subject with the treating healthcare professional, and communicate with that professional through the communication channels set up at national level. The system shall forward the request only where the recorded consents show that the data subject has consented to disclosure for the purpose of the request and the treating healthcare professional has consented to be contacted.
+    requirement: Where this is necessary for the User's healthcare reuse purpose and the 1+MG DAC has approved it, the system shall let the User lodge, from the 1+MG User Portal, a request for additional information about a data subject with the treating healthcare professional, and communicate with that professional through the communication channels set up at national level. The system shall forward the request only where the recorded consents show that the data subject has consented to disclosure for the purpose of the request and the treating healthcare professional has consented to be contacted.
     actor: [Genome EDIC CC, User]
     type_of_use: healthcare reuse
     type_of_dataset: All
@@ -2238,7 +2502,7 @@ requirements:
 
   - id: REQ-US-42
     heading: 'Data use > Healthcare reuse: individual records and the treating healthcare professional'
-    requirement: The system shall let a data subject's consent to their treating healthcare professional disclosing additional data to an approved User be recorded in the 1+MG metadata. It should record this consent as a one-off consent, independent of any access request, separately for each of the three purposes (prevention, diagnosis and treatment), and should take into account, for a request for additional information, only a consent recorded before the User lodged that request.
+    requirement: The system shall let a data subject's consent to their treating healthcare professional disclosing additional data to an approved User be recorded in the 1+MG metadata. It should let this consent be given before any specific request or access by the User, as a one-off consent, independent of any access request, and separately for each of the three purposes (prevention, diagnosis and treatment).
     actor: [1+MG Data Holder, Genome EDIC CC]
     type_of_use: healthcare reuse
     type_of_dataset: All
@@ -2250,7 +2514,7 @@ requirements:
 
   - id: REQ-US-43
     heading: 'Data use > Healthcare reuse: individual records and the treating healthcare professional'
-    requirement: When a data subject revokes the consent given to their treating healthcare professional, the system shall record the revocation in the 1+MG metadata, forward no further request about that data subject, and tell the treating healthcare professional of any pending request that the consent no longer covers it.
+    requirement: 'When a data subject revokes the consent given to their treating healthcare professional, the system shall record the revocation in the 1+MG metadata and give it effect on any future disclosure, including replies to requests already forwarded: it shall forward no further request about that data subject that relies on the revoked consent.'
     actor: [1+MG Data Holder, Genome EDIC CC]
     type_of_use: healthcare reuse
     type_of_dataset: All
@@ -2267,14 +2531,14 @@ requirements:
     type_of_use: healthcare reuse
     type_of_dataset: All
     building_block: []
-    sources: {governance: [VIII.4.4]}
+    sources: {governance: [VIII.4.4, VIII.5.3]}
     detail: treating healthcare professionals as other actors
     chapters: [runtime, context]
     open_points: []
 
   - id: REQ-US-45
     heading: 'Data use > Healthcare reuse: individual records and the treating healthcare professional'
-    requirement: The system shall provide, in each Genome EDIC Member Country, an information chain run by the 1+MG NCP that forwards a User's request for additional information to the treating healthcare professional and carries the professional's reply or rejection back, without disclosing the identity of the treating healthcare professional to the User. With the request, the system shall tell the professional which data subject it concerns, in the identifier the professional uses, and the purposes that the data subject's consent covers. It shall deliver a reply to the User through a secure information exchange linked to the request, in which the data subject is referred to only by a key-coded identifier, and, where the professional rejects the request, inform the User that no information will come.
+    requirement: The system shall provide, in each Genome EDIC Member Country, an information chain of the 1+MG NCP, established with the relevant actors at national level, that forwards a User's request for additional information to the treating healthcare professional and carries the professional's reply or rejection back, without disclosing the identity of the treating healthcare professional to the User. With the request, the system shall tell the professional which data subject it concerns, in the identifier the professional uses. It shall deliver a reply to the User through a secure information exchange linked to the request, in which the data subject is referred to only by a key-coded identifier, and, where the professional rejects the request, inform the User that no information will come.
     actor: [1+MG NCP]
     type_of_use: healthcare reuse
     type_of_dataset: All
@@ -2286,19 +2550,19 @@ requirements:
 
   - id: REQ-US-46
     heading: 'Data use > Healthcare reuse: individual records and the treating healthcare professional'
-    requirement: The system should structure exchanges between Users and treating healthcare professionals as far as possible, so that professionals disclose nothing beyond what the data subject's consent covers, keep directly identifying information on the patient out of their replies, and limit indirectly identifying information to what is needed.
+    requirement: The system should structure exchanges between Users and treating healthcare professionals as far as possible, so that professionals disclose nothing beyond what the data subject's consent covers and the 1+MG DAC approved, keep directly identifying information on the patient out of their replies, and limit indirectly identifying information to what is needed.
     actor: [Genome EDIC CC, treating healthcare professional]
     type_of_use: healthcare reuse
     type_of_dataset: All
     building_block: [1+MG User Portal and central data catalogue]
-    sources: {governance: [VIII.4.1, VIII.4.4, VIII.5.3]}
+    sources: {governance: [VIII.4.1, VIII.4.4, VIII.5.1, VIII.5.3]}
     detail: structured exchanges; data minimisation
     chapters: [runtime, concepts]
     open_points: []
 
   - id: REQ-US-47
     heading: Data use > Reaching back to data subjects and 1+MG Data Providers
-    requirement: The system should let Users ask, through the 1+MG communication infrastructure, for data subjects to be invited to take part in a research project, and send the invitation only to the data subjects whose recorded preferences allow such contact. When it invites a data subject, the system shall give the data subject the contact information of the User, so that the data subject decides whether to contact the User; any further exchange takes place outside the system.
+    requirement: The system should let Users ask, through the 1+MG communication infrastructure, for data subjects to be invited to take part in a research project, and send the invitation only to the data subjects whose recorded preferences allow such contact. When it invites a data subject, the system should give the data subject contact information for the User, so that the data subject decides whether to contact the User; any further exchange takes place outside the system.
     actor: [User, 1+MG NCP]
     type_of_use: research
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -2322,10 +2586,10 @@ requirements:
 
   - id: REQ-US-49
     heading: Data use > Reaching back to data subjects and 1+MG Data Providers
-    requirement: Where a 1+MG Data Provider agrees, the system should let Users request additional information on data subjects (updated data, new data or clarifications) beyond the data available under the Genome EDIC Secondary Use Framework, pass the request to that 1+MG Data Provider or, where applicable, the original data collector, and link, where needed, the project-specific identifier to the identifier used on the 1+MG Data Provider's side. Where national law obliges 1+MG Data Providers or original data collectors to answer questions on the data, the system should also let a User's question on the data reach them through the 1+MG NCP during the use of the data, without the agreement of the 1+MG Data Provider, and return the answer to the User.
+    requirement: Where a 1+MG Data Provider agrees, the system should let Users request additional information on data subjects (updated data, new data or clarifications) beyond the data available under the Genome EDIC Secondary Use Framework, pass the request to that 1+MG Data Provider or, where applicable, the original data collector, and link, where needed, the project-specific identifier to the identifier used on the 1+MG Data Provider's side. Where a Genome EDIC Member Country has made legal provisions that oblige 1+MG Data Providers or original data collectors to provide feedback on certain questions related to the data (additional metadata), the system should also let such a question from a User reach them through the 1+MG NCP, and return the feedback to the User.
     actor: [User, 1+MG NCP, 1+MG Data Provider, Genome EDIC Member Country]
     type_of_use: All
-    type_of_dataset: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG NCP node and national catalogue]
     sources: {governance: [VIII.5.1, VIII.5.2, VIII.5.4]}
     detail: requests for additional data; identifier linking
@@ -2391,18 +2655,6 @@ requirements:
     detail: the public register
     chapters: [runtime]
     open_points: [access-register-ehds]
-
-  - id: REQ-US-54
-    heading: Data use > Transparency on data use
-    requirement: The system shall publish aggregate statistics on access at regular intervals.
-    actor: [Genome EDIC CC]
-    type_of_use: All
-    type_of_dataset: All
-    building_block: [Transparency and reporting services]
-    sources: {governance: [VII.5.5]}
-    detail: 'publication interval of statistics; overlaps REQ-US-11 until PR #251 is decided'
-    chapters: [quality]
-    open_points: []
 
   - id: REQ-US-55
     heading: Data use > Transparency on data use
@@ -2484,7 +2736,7 @@ requirements:
     type_of_dataset: All
     building_block: [Transparency and reporting services]
     sources: {governance: [VIII.1.2, VIII.7.3]}
-    detail: featured results; understandability
+    detail: featured results, selected on the recommendation of an advisory board including representatives of patients and the public (VIII.1.2) or a communication advice panel involving citizens (VIII.7.3); understandability
     chapters: [runtime, quality]
     open_points: []
 
@@ -2526,7 +2778,7 @@ requirements:
 
   - id: REQ-US-65
     heading: Data use > Results, publications, IP and enriched data
-    requirement: 'The system should offer Users, for each project, forms to report the outputs and results achieved with the data: a plain-language summary of the results that can be published; achievements based on the results, such as policies adopted in the health system, and whether they are published, so that the Genome EDIC can refer to them; for healthcare reuse, whether the access was useful for clinical decision making; and for quality management in healthcare, the benefits achieved for quality management.'
+    requirement: 'The system shall let Users report, for each project, the outputs and results achieved with the data: a plain-language summary of the results that can be published; achievements based on the results, such as policies adopted in the health system, and whether they are published, so that the Genome EDIC can refer to them; and for quality management in healthcare, the benefits achieved for quality management. For healthcare reuse, the summary should state at least whether the access was useful for clinical decision making. The system should offer forms that permit a targeted collection of this information.'
     actor: [User, Genome EDIC CC]
     type_of_use: All
     type_of_dataset: All
@@ -2550,8 +2802,8 @@ requirements:
 
   - id: REQ-US-67
     heading: Data use > Results, publications, IP and enriched data
-    requirement: The system may let the Genome EDIC CC make benchmarking data fed back by Users available for use in other countries.
-    actor: [Genome EDIC CC]
+    requirement: The system may let the Genome EDIC make benchmarking data fed back by Users available for use in other countries.
+    actor: [Genome EDIC]
     type_of_use: QM in healthcare
     type_of_dataset: All
     building_block: [Transparency and reporting services]
@@ -2562,13 +2814,13 @@ requirements:
 
   - id: REQ-US-68
     heading: Data use > Results, publications, IP and enriched data
-    requirement: When the system publishes results or output of data use, it shall publish only anonymous data.
+    requirement: When the system publishes results or output of data use, it shall publish only non-personal results.
     actor: [Genome EDIC CC, 1+MG NCP]
     type_of_use: All
     type_of_dataset: All
     building_block: [Transparency and reporting services]
-    sources: {governance: [II.2], ehds: [Art. 61(4)]}
-    detail: output control; anonymous results
+    sources: {governance: [II.2]}
+    detail: output control; non-personal results
     chapters: [concepts]
     open_points: []
 
@@ -2598,7 +2850,7 @@ requirements:
 
   - id: REQ-US-71
     heading: Data use > Results, publications, IP and enriched data
-    requirement: The system shall let Users record, for each project, each publication or report of its findings with its final placement, or the reason why no publication is made, and submit with each publication a lay summary in English and, where the publication is in another language, also in that language.
+    requirement: The system shall let Users report, for each project, each publication or report of its findings, and submit with each publication a lay summary in English and, where the publication is in another language, also in that language. It should let Users record the final placement of each publication. As the architecture's own proposal, until the publication policy specifies the reasons for not publishing, it may also let Users record the reason why no publication is made.
     actor: [User]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -2618,7 +2870,7 @@ requirements:
     sources: {governance: [VIII.7.1, VIII.7.2]}
     detail: peer reviewer access; identity and authorisation
     chapters: [runtime, concepts]
-    open_points: [identity-and-authorisation]
+    open_points: [identity-and-authorisation, peer-reviewer-access]
 
   - id: REQ-US-73
     heading: Data use > Results, publications, IP and enriched data
@@ -2697,7 +2949,7 @@ requirements:
     requirement: The system shall let a User report a mistake found in the data, linked to the dataset concerned, and ask for its correction during the use of the data, also where the project planned no improvement of the data, and shall pass the report to the Genome EDIC or the 1+MG Data Holder responsible for the dataset, so that they can correct the data.
     actor: [User, 1+MG Data Holder]
     type_of_use: All
-    type_of_dataset: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG User Portal and central data catalogue, 1+MG NCP node and national catalogue]
     sources: {governance: [VIII.2.2, VIII.9.1]}
     detail: error reports; dataset versioning
@@ -2721,12 +2973,12 @@ requirements:
     requirement: The system shall record, for each project archive, the User Organisation that is controller for the archiving, the Genome EDIC national entities that process the archive on its behalf, and the agreement under which they do so.
     actor: [Genome EDIC CC, User Organisation]
     type_of_use: research, healthcare reuse
-    type_of_dataset: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: []
     sources: {governance: [VIII.8.2, VIII.8.3]}
     detail: archiving roles
     chapters: [concepts, runtime]
-    open_points: []
+    open_points: [archiving-strategy]
 
   - id: REQ-US-82
     heading: Data use > Archiving
@@ -2742,7 +2994,7 @@ requirements:
 
   - id: REQ-US-83
     heading: Data use > Archiving
-    requirement: The system shall keep, for each archived project, a project-specific archive of the data used, or a record of exactly which data were used, together with the analysis environment used, available inside the Genome EDIC system, so that the User can re-run the analyses in an SPE with the same software and without downloading personal data. Where an archive refers to the data used instead of holding a copy, the system shall version datasets explicitly and record the dataset versions the project used.
+    requirement: The system shall keep, for each archived project, a record of exactly which of the data made available through the Genome EDIC Secondary Use Framework were used, or a project-specific archive of those data, together with the analysis environment used, available inside the Genome EDIC system, so that the User can re-run the analyses in an SPE with the same software and without downloading personal data. The system should refer to the data used rather than store them in an archive. Where an archive refers to the data used instead of holding a copy, the system shall version datasets explicitly and record the dataset versions the project used. Users archive any own data used in the project themselves; such arrangements, which may be with a Genome EDIC national entity, come outside the direct Genome EDIC services.
     actor: [1+MG IT infrastructure provider, User]
     type_of_use: research, healthcare reuse
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -2775,6 +3027,18 @@ requirements:
     detail: retention and deletion of archives
     chapters: [concepts, quality]
     open_points: []
+
+  - id: REQ-US-94
+    heading: Data use > Archiving
+    requirement: When a data use agreement ends, the system shall delete the personal data that each SPE holds for the project, including copies, unless they are kept in the project archive or Union or Member State law requires their storage, and shall record the deletion.
+    actor: [Genome EDIC CC, 1+MG IT infrastructure provider, User Organisation]
+    type_of_use: All
+    type_of_dataset: All
+    building_block: [Secure processing environment (SPE)]
+    sources: {governance: [VIII.2.1, VIII.8.4]}
+    detail: end of the data use agreement; deletion and archiving (REQ-US-82 to REQ-US-85); GDPR Art. 28(3)(g) <Cite id="gdpr" />
+    chapters: [runtime, concepts, quality]
+    open_points: [archiving-strategy]
 
   - id: REQ-US-86
     heading: Data use > Incidental findings and variant observations
@@ -2826,7 +3090,7 @@ requirements:
 
   - id: REQ-US-90
     heading: Data use > Incidental findings and variant observations
-    requirement: The system shall record, for each Genome EDIC Member Country, whether it returns incidental findings, and let its communication chain for incidental findings be set, including which national entity receives the reports, as the 1+MG NCP agrees it with the Genome EDIC CC and the relevant national entities.
+    requirement: The system shall record, for each Genome EDIC Member Country, whether it returns incidental findings, and let its communication chain for incidental findings be set, including which national entity receives the reports and how the 1+MG Data Providers are informed of any requirements for incidental findings on the national level, as the 1+MG NCP agrees it with the Genome EDIC CC and the relevant national entities.
     actor: [1+MG NCP, Genome EDIC CC]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -2862,7 +3126,7 @@ requirements:
 
   - id: REQ-GN-3
     heading: Across the lifecycle > Security, identity, logging and compliance
-    requirement: The system shall include a documentation system, hosted by the Genome EDIC itself, that serves as the single source of truth for the information relevant across the federated system, and through which the Genome EDIC CC makes the framework of contracts and its information and training materials available to all actors.
+    requirement: The system shall include a documentation system, hosted by the Genome EDIC itself, that serves as the single source of truth for the information relevant across the federated system, and through which the Genome EDIC CC provides the framework of contracts covering the rights and responsibilities of all actors, and additional information and training materials.
     actor: [Genome EDIC CC]
     type_of_use: All
     type_of_dataset: All
@@ -2898,13 +3162,13 @@ requirements:
 
   - id: REQ-GN-6
     heading: Across the lifecycle > Security, identity, logging and compliance
-    requirement: The system shall give the controllers the description of its processing operations, data flows and security measures that they need to perform a data protection impact assessment.
+    requirement: The system shall give the relevant controllers the description of its processing operations and security measures that they need to perform a data protection impact assessment.
     actor: [1+MG IT infrastructure provider]
     type_of_use: All
     type_of_dataset: All
     building_block: []
-    sources: {governance: [V.1.3, VII.2.2]}
-    detail: support for the DPIA of the controllers
+    sources: {governance: [V.1.3, VI.1.5, VII.2.2, VII.5.4, VII.5.5]}
+    detail: support for the DPIA of the controllers; content after GDPR Art. 35(7)(a) and (d) <Cite id="gdpr" />
     chapters: [concepts]
     open_points: []
 
@@ -2922,7 +3186,7 @@ requirements:
 
   - id: REQ-GN-8
     heading: Across the lifecycle > Security, identity, logging and compliance
-    requirement: The system shall reliably authenticate every natural person who uses it, both by identity and by status, such as employee or affiliate of a User Organisation.
+    requirement: The system shall use secure and robust authentication protocols that reliably authenticate natural persons, both by identity and by status, such as employee or affiliate of a User Organisation.
     actor: [1+MG IT infrastructure provider]
     type_of_use: All
     type_of_dataset: All
@@ -2958,19 +3222,19 @@ requirements:
 
   - id: REQ-GN-37
     heading: Across the lifecycle > Security, identity, logging and compliance
-    requirement: The system shall encrypt personal data in storage and in transit.
+    requirement: The system shall encrypt personal data.
     actor: [1+MG IT infrastructure provider]
     type_of_use: All
     type_of_dataset: All
     building_block: [Secure processing environment (SPE), 1+MG compliant local IT infrastructure (Data Host)]
     sources: {governance: [V.1.3]}
-    detail: encryption; technical and organisational measures
-    chapters: [concepts]
-    open_points: []
+    detail: encryption; technical and organisational measures; scope and strength of encryption
+    chapters: [concepts, quality]
+    open_points: [trust-boundary-requirements]
 
   - id: REQ-GN-11
     heading: Across the lifecycle > Security, identity, logging and compliance
-    requirement: The system shall reduce the identifiability of tabular data in line with the ELSI policies.
+    requirement: The system shall reduce the identifiability of tabular data in accordance with the ELSI, security and risk management policies.
     actor: [1+MG IT infrastructure provider]
     type_of_use: All
     type_of_dataset: All
@@ -2994,7 +3258,7 @@ requirements:
 
   - id: REQ-GN-13
     heading: Across the lifecycle > Security, identity, logging and compliance
-    requirement: The system should keep, for every ongoing and completed project, one auditable record that links the approval process, the contracts and the logs of access.
+    requirement: The system shall keep the documentation of every ongoing and completed project (the approval process, the contracts and the logs of access) so that it can be audited; it should link this documentation in one record per project.
     actor: [Genome EDIC CC]
     type_of_use: All
     type_of_dataset: All
@@ -3002,7 +3266,7 @@ requirements:
     sources: {governance: [VIII.1.2]}
     detail: the auditable project record
     chapters: [concepts]
-    open_points: [implementation-rules]
+    open_points: [implementation-rules, dpbdd-infrastructure-requirements]
 
   - id: REQ-GN-14
     heading: Across the lifecycle > Security, identity, logging and compliance
@@ -3016,14 +3280,38 @@ requirements:
     chapters: [concepts]
     open_points: [it-provider-role, accreditation]
 
+  - id: REQ-GN-38
+    heading: Across the lifecycle > Security, identity, logging and compliance
+    requirement: The system shall record, for each 1+MG IT infrastructure provider, whether its IT infrastructure is accredited for service provision in the Genome EDIC, and shall host data and run services of the Genome EDIC Secondary Use Framework only on IT infrastructure for which the accreditation is recorded.
+    actor: [Genome EDIC CC, 1+MG IT infrastructure provider]
+    type_of_use: All
+    type_of_dataset: All
+    building_block: []
+    sources: {governance: [III]}
+    detail: accreditation, audit and certification of IT infrastructure providers; who accredits, and against what, is open
+    chapters: [constraints, concepts, quality]
+    open_points: [accreditation]
+
+  - id: REQ-GN-39
+    heading: Across the lifecycle > Security, identity, logging and compliance
+    requirement: 'When a personal data breach affects personal data processed in the system, the system shall give each controller concerned, without undue delay, the information it needs to document the breach and to notify the data protection authority: the nature of the breach, the datasets, projects and nodes affected, where possible the categories and approximate number of data subjects and of records concerned, its likely consequences, and the measures taken or proposed to address it.'
+    actor: [1+MG IT infrastructure provider, Genome EDIC CC, 1+MG Data Holder, User Organisation]
+    type_of_use: All
+    type_of_dataset: All
+    building_block: []
+    sources: {governance: [V.1.1, V.1.3, VIII.2.1, VIII.2.2]}
+    detail: breach notification chain; GDPR Art. 33(2), 33(3), 33(5) and 28(3)(f) <Cite id="gdpr" />
+    chapters: [runtime, concepts, quality]
+    open_points: [joint-controllership, it-provider-role]
+
   - id: REQ-GN-15
     heading: 'Across the lifecycle > Data subjects: information and rights'
-    requirement: The system shall apply the standard limitations of data subjects' rights that the Genome EDIC Assembly of Members sets, such as once access is granted or once analyses are completed or archived, in the same way to every project, and show them to data subjects.
-    actor: [Genome EDIC Assembly of Members]
+    requirement: The system shall apply the standard limitations of data subjects' rights that the Genome EDIC Assembly of Members sets, for example where data cannot be removed once access is granted or once analyses are completed or archived, and show them to data subjects.
+    actor: [Genome EDIC Assembly of Members, Genome EDIC CC]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services]
-    sources: {governance: [V.2.1]}
+    sources: {governance: [V.2.1, V.2.2]}
     detail: limitations of rights; dataset versioning
     chapters: [runtime, concepts]
     open_points: [stable-dataset-term, implementation-rules]
@@ -3044,7 +3332,7 @@ requirements:
     heading: 'Across the lifecycle > Data subjects: information and rights'
     requirement: The system should let data subjects be informed, through a national information portal, about the use of their data and about individual projects, choose how they want to be informed, receive invitations to take part in observational studies and clinical trials, and exercise their rights.
     actor: [Genome EDIC CC, Genome EDIC Member Country, 1+MG NCP, 1+MG Data Provider]
-    type_of_use: All
+    type_of_use: 'All (invitations to observational studies and clinical trials: research)'
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services]
     sources: {governance: [V.2.2, V.2.4, VIII.5.2]}
@@ -3150,7 +3438,7 @@ requirements:
 
   - id: REQ-GN-28
     heading: 'Across the lifecycle > Data subjects: information and rights'
-    requirement: The system should let the 1+MG NCP, or another Genome EDIC national entity that acts as contact point, record requests and questions that data subjects send outside the information portal, and handle them in the same way.
+    requirement: The system should let the 1+MG NCP, or another Genome EDIC national entity that acts as contact point, record and handle the requests and questions that data subjects send outside the information portal.
     actor: [1+MG NCP, Genome EDIC national entities]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -3201,7 +3489,7 @@ requirements:
     requirement: The system shall let 1+MG NCPs provide the information for data subjects in a language they understand, alongside the English version from the Genome EDIC CC, and let each data subject choose the language. The choice shall include at least the official languages of the country, and may include other relevant languages of the country.
     actor: [1+MG NCP]
     type_of_use: All
-    type_of_dataset: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services]
     sources: {governance: [V.2.5, VIII.1.3]}
     detail: informing data subjects; languages of information and language coverage
@@ -3220,6 +3508,66 @@ requirements:
     chapters: [runtime]
     open_points: []
 
+  - id: REQ-GN-40
+    heading: 'Across the lifecycle > Data subjects: information and rights'
+    requirement: Where the system collects a data subject's consent, the system shall let the data subject withdraw that consent at any time, as easily as it was given, and shall record the withdrawal.
+    actor: [Genome EDIC CC, Genome EDIC Member Country]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Data subject services]
+    sources: {governance: [V.2.2, V.2.3, V.2.6]}
+    detail: consent and its withdrawal; GDPR Art. 7(3) <Cite id="gdpr" />
+    chapters: [runtime, concepts]
+    open_points: [repeated-consent]
+
+  - id: REQ-GN-41
+    heading: 'Across the lifecycle > Data subjects: information and rights'
+    requirement: The system should record, with each consent, refusal of consent, withdrawal of consent or objection of a data subject, the project or purpose it concerns and when it was given, so that the time window for answers can be applied and, for healthcare reuse, it can be shown whether the consent to disclosure by the treating healthcare professional was given before the User's request.
+    actor: [1+MG Data Provider, 1+MG NCP, 1+MG Data Holder, Genome EDIC CC]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Data subject services]
+    sources: {governance: [VII.5.2, VII.5.3, VIII.4.3]}
+    detail: consent and objection records; the time window for answers; consent given before a request
+    chapters: [concepts, runtime, quality]
+    open_points: [repeated-consent, data-models]
+
+  - id: REQ-GN-42
+    heading: 'Across the lifecycle > Data subjects: information and rights'
+    requirement: Where two or more parties are joint controllers of a processing operation in the system, the system shall let each of them take in a data subject's request about that processing, whatever their arrangement says; it should pass the request to the joint controller that handles it under the arrangement, and record that it was passed on.
+    actor: [Genome EDIC CC, 1+MG Data Holder, User Organisation]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Data subject services]
+    sources: {governance: [VII.1.3, VII.2.2, V.2.2]}
+    detail: joint controllers; GDPR Art. 26(3) <Cite id="gdpr" />; passing requests on as EDPB Guidelines 07/2020 recommend <Cite id="edpb-gl-07-2020" />
+    chapters: [concepts, runtime]
+    open_points: [joint-controllership]
+
+  - id: REQ-GN-43
+    heading: 'Across the lifecycle > Data subjects: information and rights'
+    requirement: Where two or more parties are joint controllers of a processing operation in the system, the system shall make the essence of their arrangement available to data subjects; it may do so with the information on that processing.
+    actor: [Genome EDIC CC, 1+MG Data Holder, User Organisation]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Data subject services]
+    sources: {governance: [VII.1.3, VII.2.2, V.2.2]}
+    detail: joint controllers; GDPR Art. 26(2) <Cite id="gdpr" />
+    chapters: [concepts, runtime]
+    open_points: [joint-controllership]
+
+  - id: REQ-GN-44
+    heading: 'Across the lifecycle > Data subjects: information and rights'
+    requirement: Where natural language processing tools support a translation in the context of 1+MG, the system shall send a text only to tools for which the 1+MG NCP has recorded that it considered the privacy aspects, so that the translation leads to no violation of privacy.
+    actor: [1+MG NCP]
+    type_of_use: All
+    type_of_dataset: All
+    building_block: [Data subject services]
+    sources: {governance: [VIII.1.3]}
+    detail: privacy of translation tools; the recorded assessment is the architecture's reading of 'must consider'
+    chapters: [runtime, quality]
+    open_points: []
+
   - id: REQ-EH-1
     heading: Requirements from the EHDS > Connection to HealthData@EU
     requirement: Where the Genome EDIC is an authorised participant, the system shall connect to HealthData@EU and meet its requirements and technical specifications.
@@ -3227,14 +3575,14 @@ requirements:
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Connection to HealthData@EU]
-    sources: {ehds: [Art. 75(4), Art. 75(6)], draft_act: [Art. 3(1)(b), Art. 3(2), Art. 5(5)]}
+    sources: {governance: [VII.1.4, VII.3.4], ehds: [Art. 75(4), Art. 75(6)], draft_act: [Art. 3(1)(b), Art. 3(2), Art. 5(5)]}
     detail: EHDS integration; the EHDS as legal frame
     chapters: [concepts, constraints]
-    open_points: [healthdata-eu-connection, healthdata-eu-act]
+    open_points: [healthdata-eu-connection, healthdata-eu-act, healthcare-reuse-ehds]
 
   - id: REQ-EH-5
     heading: Requirements from the EHDS > Connection to HealthData@EU
-    requirement: Where the Genome EDIC applies to become, or is, an authorised participant in HealthData@EU, the system shall include a test environment for its connection to HealthData@EU that the Commission can use for the technical tests of its compliance checks, and shall keep the results of those tests.
+    requirement: Where the Genome EDIC applies to become, or is, an authorised participant in HealthData@EU, the system shall include a test environment for its connection to HealthData@EU that the Commission can use for the technical tests of its compliance checks.
     actor: [Genome EDIC]
     type_of_use: All
     type_of_dataset: All
@@ -3246,19 +3594,19 @@ requirements:
 
   - id: REQ-EH-6
     heading: Requirements from the EHDS > Connection to HealthData@EU
-    requirement: Where the Genome EDIC is an authorised participant in HealthData@EU, the system shall keep a record of the changes made to the components that connect it to HealthData@EU, including the version of the HealthData@EU technical documentation that each component implements, so that the Genome EDIC can notify the Commission when it has implemented a major release or corrective measure, and when it makes a material change.
+    requirement: Where the Genome EDIC is an authorised participant in HealthData@EU, the system shall keep a record of the changes made to the components that connect it to HealthData@EU, including the version of the HealthData@EU technical documentation that each component implements, so that the Genome EDIC can notify the Commission when it has completed the implementation of a major release and when it makes a material change, and can give the Commission the evidence it needs to verify that a corrective measure has been implemented.
     actor: [Genome EDIC]
     type_of_use: All
     type_of_dataset: All
     building_block: [Connection to HealthData@EU]
-    sources: {draft_act: [Art. 5(3)(h), Art. 7(3), Art. 7(5)(e), Art. 11(3)(b), Art. 11(4), Art. 16(1)(d)]}
+    sources: {draft_act: [Art. 5(3)(h), Art. 7(3), Art. 7(5)(e), Art. 11(3)(b), Art. 11(4), Art. 11(7), Art. 16(1)(d), Art. 16(1)(e)]}
     detail: EHDS integration; release timelines
     chapters: [concepts, quality]
     open_points: [healthdata-eu-act]
 
   - id: REQ-EH-7
     heading: Requirements from the EHDS > Connection to HealthData@EU
-    requirement: 'When a significant incident affects, or is likely to affect, the secure and reliable operation of HealthData@EU, the system shall give the Genome EDIC the information it must notify to the Commission: a description of the incident and its likely root cause, its severity and impact, the mitigation measures, its expected duration and the time needed to restore normal operation.'
+    requirement: 'Where the Genome EDIC is an authorised participant in HealthData@EU and a significant incident affects, or is likely to affect, the secure and reliable operation of HealthData@EU, the system shall give the Genome EDIC the information that its notification to the Commission must at least include: a description of the incident, including, where known, the type of threat or root cause likely to have triggered it; its severity and actual or potential impact; the mitigation measures taken or planned; its expected duration and the estimated time needed to restore normal operation.'
     actor: [Genome EDIC]
     type_of_use: All
     type_of_dataset: All
@@ -3282,8 +3630,8 @@ requirements:
 
   - id: REQ-EH-9
     heading: Requirements from the EHDS > Connection to HealthData@EU
-    requirement: Where the Genome EDIC is an authorised participant in HealthData@EU, the system shall include technical measures against the transfer of non-personal electronic health data held in the Union to a third country or an international organisation, including for governmental access, where that transfer would conflict with Union law or the national law of the Member State concerned.
-    actor: [Genome EDIC, User]
+    requirement: Where the Genome EDIC is an authorised participant in HealthData@EU, or where a 1+MG SPE serves a data permit or an approved health data request, the system shall include technical measures against the transfer of non-personal electronic health data held in the Union to a third country or an international organisation, including for governmental access in a third country, where that transfer would conflict with Union law or the national law of the Member State concerned.
+    actor: [Genome EDIC, User, 1+MG IT infrastructure provider]
     type_of_use: All
     type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
@@ -3294,12 +3642,12 @@ requirements:
 
   - id: REQ-EH-10
     heading: Requirements from the EHDS > Connection to HealthData@EU
-    requirement: Where the Genome EDIC is an authorised participant in HealthData@EU, the system shall receive the operational and technical messages that the central platform sends, such as notices of releases, incidents and temporary disconnection, and pass them to the Genome EDIC's operators.
+    requirement: Where the Genome EDIC is an authorised participant in HealthData@EU, the system shall receive the operational or technical messages exchanged through the central platform, as the HealthData@EU technical documentation requires, and pass them to the operational, technical and security contacts that the Genome EDIC designates.
     actor: [Genome EDIC]
     type_of_use: All
     type_of_dataset: All
     building_block: [Connection to HealthData@EU]
-    sources: {draft_act: [Art. 4(1)(a), Art. 7(4), Art. 12(1), Art. 12(5), Art. 12(7), Art. 16(1)(d)]}
+    sources: {draft_act: [Art. 4(1)(a), Art. 5(3)(b), Art. 5(5), Art. 9(1)(f), Art. 16(1)(d)]}
     detail: EHDS integration
     chapters: [concepts]
     open_points: [healthdata-eu-act]
@@ -3314,6 +3662,18 @@ requirements:
     sources: {governance: [V.1.2], draft_act: [Art. 9(1)(c), Art. 9(1)(d), Art. 10(2), Art. 11(4), Art. 15(2)(d)]}
     detail: security and risk management; EHDS integration
     chapters: [concepts]
+    open_points: [healthdata-eu-act, healthdata-eu-connection]
+
+  - id: REQ-EH-96
+    heading: Requirements from the EHDS > Connection to HealthData@EU
+    requirement: Where the Genome EDIC is an authorised participant in HealthData@EU, the system shall send to the central platform of HealthData@EU no personal data other than those that are part of a health data access application or a health data request, and the personal data of its own users of the central platform that are needed to manage the platform. The system shall send no personal data about data subjects.
+    actor: [Genome EDIC CC]
+    type_of_use: All
+    type_of_dataset: All
+    building_block: [Connection to HealthData@EU]
+    sources: {draft_act: [Art. 4(2), Art. 17]}
+    detail: EHDS integration (connection to HealthData@EU); data protection by design and by default
+    chapters: [building-blocks, concepts, quality]
     open_points: [healthdata-eu-act, healthdata-eu-connection]
 
   - id: REQ-EH-12
@@ -3335,7 +3695,7 @@ requirements:
     type_of_use: All
     type_of_dataset: All
     building_block: [Data transformation and documentation]
-    sources: {governance: [VIII.6.2, VIII.6.3], ehds: [Art. 52(2)]}
+    sources: {ehds: [Art. 52(2), Art. 60(3)]}
     detail: metadata; EHDS integration
     chapters: [concepts]
     open_points: []
@@ -3371,7 +3731,7 @@ requirements:
     type_of_use: All
     type_of_dataset: All
     building_block: [1+MG User Portal and central data catalogue, Connection to HealthData@EU]
-    sources: {ehds: [Art. 2(2)(y), Art. 79(1), Art. 79(2)], draft_act: [Art. 4(1)(c), Art. 4(1)(d), Art. 5(3)(d)]}
+    sources: {governance: [VII.2.1], ehds: [Art. 2(2)(y), Art. 79(1), Art. 79(2)], draft_act: [Art. 4(1)(c), Art. 4(1)(d), Art. 5(3)(d)]}
     detail: metadata; EHDS integration
     chapters: [concepts]
     open_points: [catalogue-metadata, healthdata-eu-act]
@@ -3407,7 +3767,7 @@ requirements:
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG NCP node and national catalogue, 1+MG User Portal and central data catalogue]
-    sources: {ehds: [Art. 78(4), recital 84]}
+    sources: {governance: [VII.2.1], ehds: [Art. 78(4), recital 84]}
     detail: data inclusion; metadata
     chapters: [runtime, concepts]
     open_points: [catalogue-metadata]
@@ -3431,7 +3791,7 @@ requirements:
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data transformation and documentation, 1+MG User Portal and central data catalogue]
-    sources: {governance: [VI.3.1, VI.3.2], ehds: [Art. 78(2), Art. 78(3)]}
+    sources: {governance: [VI.3.1, VI.3.2], ehds: [Art. 78(1), Art. 78(2), Art. 78(3)]}
     detail: metadata and the quality label; EHDS integration
     chapters: [concepts]
     open_points: [catalogue-metadata]
@@ -3448,14 +3808,38 @@ requirements:
     chapters: [concepts, runtime]
     open_points: [healthdata-eu-connection, catalogue-metadata]
 
+  - id: REQ-EH-97
+    heading: Requirements from the EHDS > Dataset descriptions and the data quality and utility label
+    requirement: Where the Genome EDIC is an authorised participant in HealthData@EU, the system shall hold, for each dataset description it provides to the EU dataset catalogue, the minimum metadata elements of Implementing Regulation (EU) 2026/2098, expressed with the definitions, structure, cardinalities and controlled vocabularies of HealthDCAT-AP.
+    actor: [Genome EDIC CC, 1+MG Data Provider, 1+MG NCP]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [1+MG User Portal and central data catalogue, 1+MG NCP node and national catalogue, Connection to HealthData@EU]
+    sources: {governance: [VII.2.1], ehds: [Art. 77(4), Art. 79(1)]}
+    detail: metadata; EHDS integration; Implementing Regulation (EU) 2026/2098 <Cite id="ehds-ia-2026-2098" /> Art. 1(2), Art. 3 and Annex Parts B and C, which apply to authorised participants 'where relevant', from 26 March 2029
+    chapters: [building-blocks, concepts, quality]
+    open_points: [catalogue-metadata, healthdata-eu-connection]
+
+  - id: REQ-EH-98
+    heading: Requirements from the EHDS > Dataset descriptions and the data quality and utility label
+    requirement: Where a 1+MG Data Provider or 1+MG Data Holder that is a health data holder uses the system to produce its dataset description for the health data access body, the system shall produce it with the minimum metadata elements of Implementing Regulation (EU) 2026/2098, in HealthDCAT-AP.
+    actor: [1+MG Data Provider, 1+MG Data Holder]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Data transformation and documentation, 1+MG NCP node and national catalogue]
+    sources: {ehds: [Art. 60(3), Art. 77(4)]}
+    detail: metadata; EHDS integration; Implementing Regulation (EU) 2026/2098 <Cite id="ehds-ia-2026-2098" /> Art. 1(1), Art. 3 and Annex, from 26 March 2029
+    chapters: [concepts]
+    open_points: [catalogue-metadata]
+
   - id: REQ-EH-25
     heading: Requirements from the EHDS > Access applications through HealthData@EU
     requirement: Where an access application reaches the Genome EDIC through HealthData@EU, the system shall record the EHDS purpose that the application states (EHDS Art. 53(1)) together with the type of use under which the Genome EDIC reviews it.
     actor: [Genome EDIC CC, User]
-    type_of_use: All
-    type_of_dataset: All
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support, Connection to HealthData@EU]
-    sources: {governance: [II.3, VII.3.1], ehds: [Art. 53(1), Art. 67(3), Art. 75(4)], draft_act: [Art. 15(3)]}
+    sources: {governance: [II.3, VII.3.1], ehds: [Art. 53(1), Art. 67(2)(b), Art. 67(3), Art. 75(4)]}
     detail: EHDS integration; the data access request
     chapters: [concepts, runtime]
     open_points: [ehds-access-applications, healthdata-eu-connection]
@@ -3464,10 +3848,10 @@ requirements:
     heading: Requirements from the EHDS > Access applications through HealthData@EU
     requirement: The system shall record in the registry of User Organisations whether a User Organisation is a public sector body, a Union institution, body, office or agency acting under its legal mandate, or a third party acting on behalf of one, and, where an access application relies on an EHDS purpose reserved for public sector bodies (EHDS Art. 53(1), points (a) to (c)), show this to the reviewers.
     actor: [Genome EDIC CC, User Organisation]
-    type_of_use: policy development, QM in healthcare
+    type_of_use: research, policy development, QM in healthcare
     type_of_dataset: All
     building_block: [User Organisation registry, Access request management and 1+MG DAC support]
-    sources: {governance: [II.3, VII.1.2], ehds: [Art. 53(2)]}
+    sources: {governance: [II.3, VII.1.2, VII.1.3], ehds: [Art. 53(1), Art. 53(2)]}
     detail: registration of the User Organisation; EHDS integration
     chapters: [runtime, concepts]
     open_points: [ehds-access-applications, authorised-participant-duties]
@@ -3477,36 +3861,36 @@ requirements:
     requirement: When the Genome EDIC approves an access application received through HealthData@EU, the system shall issue and keep an access approval that states the purposes for which the data may be processed, the data it covers and the natural persons authorised to access them.
     actor: [Genome EDIC CC]
     type_of_use: research, policy development, QM in healthcare
-    type_of_dataset: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support, Connection to HealthData@EU]
-    sources: {governance: [VII.5.5, VIII.2.1], ehds: [Art. 2(2)(u), Art. 54, recital (62)], draft_act: [Art. 21(c)]}
+    sources: {governance: [VII.5.5, VIII.2.1], ehds: [Art. 2(2)(u), Art. 54, Art. 68(8)], draft_act: [Art. 21(c)]}
     detail: the data use agreement; EHDS integration
     chapters: [runtime, concepts]
     open_points: [ehds-access-applications, healthdata-eu-act]
 
   - id: REQ-EH-28
     heading: Requirements from the EHDS > Access applications through HealthData@EU
-    requirement: When a User submits an access application to the Genome EDIC through HealthData@EU, the system shall keep the intended use of the data and of the results with the application and show it to the reviewers, so that they can refuse a use that EHDS Art. 54 prohibits.
+    requirement: Where EHDS Art. 54 applies to the access approvals of the Genome EDIC, when a User submits an access application to the Genome EDIC through HealthData@EU, the system shall keep the intended use of the data that the application states with the application and show it to the reviewers, so that they can refuse a use that EHDS Art. 54 prohibits.
     actor: [User, 1+MG DAC]
-    type_of_use: All
-    type_of_dataset: All
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support]
-    sources: {governance: [VII.4.2, VIII.2.2], ehds: [Art. 54, recital (62)]}
+    sources: {governance: [VII.4.1, VII.4.2, VIII.2.2], ehds: [Art. 54, Art. 67(2)(c), recital (62)]}
     detail: the data access request; review and decision
     chapters: [runtime]
     open_points: [ehds-access-applications, authorised-participant-duties]
 
   - id: REQ-EH-29
     heading: Requirements from the EHDS > Access applications through HealthData@EU
-    requirement: When the Genome EDIC, as authorised participant in HealthData@EU, learns that a health data access body has excluded a health data user from access to electronic health data within the EHDS, the system shall let the Genome EDIC CC record the exclusion, and shall refuse that User or User Organisation access approvals and access to data until the exclusion ends.
+    requirement: Where an exclusion under EHDS Art. 63(3) binds the Genome EDIC as authorised participant in HealthData@EU, when the Genome EDIC learns that a health data access body has excluded a health data user from access to electronic health data within the EHDS, the system shall let the Genome EDIC CC record the exclusion and its end date, and shall refuse that health data user access approvals under the EHDS until the exclusion ends.
     actor: [Genome EDIC CC]
     type_of_use: All
     type_of_dataset: All
     building_block: [User Organisation registry, Access request management and 1+MG DAC support]
-    sources: {ehds: [Art. 63(3)], draft_act: [Art. 25(1)]}
-    detail: review and decision; identity, authentication and authorisation
+    sources: {governance: [VIII.3.2], ehds: [Art. 63(3), Art. 63(6), Art. 63(7)], draft_act: [Art. 24(3), Art. 25(1)]}
+    detail: review and decision; identity, authentication and authorisation; a bar from access under a data use agreement is decided by the Genome EDIC CC (REQ-US-33)
     chapters: [runtime, concepts]
-    open_points: [revocation-sharing, healthdata-eu-act, authorised-participant-duties]
+    open_points: [revocation-sharing, healthdata-eu-act, authorised-participant-duties, penalties]
 
   - id: REQ-EH-30
     heading: Requirements from the EHDS > Access applications through HealthData@EU
@@ -3515,7 +3899,7 @@ requirements:
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support, Connection to HealthData@EU]
-    sources: {governance: [VII.3.1, VII.3.2], ehds: [Art. 68(5)]}
+    sources: {governance: [VII.3.1, VII.3.2, VII.4.1], ehds: [Art. 68(5)]}
     detail: review and decision
     chapters: [runtime]
     open_points: [healthdata-eu-connection, ehds-access-applications]
@@ -3546,12 +3930,12 @@ requirements:
 
   - id: REQ-EH-33
     heading: Requirements from the EHDS > Access applications through HealthData@EU
-    requirement: When the Genome EDIC decides on an access application forwarded through HealthData@EU, the system shall record, with the decision, the assessment of the application against the EHDS criteria for access.
+    requirement: Where the Genome EDIC is an authorised participant in HealthData@EU and EHDS Art. 68(1) and (2) apply to it, when an access decision is taken on an application forwarded through HealthData@EU, the system shall record, with the decision, the assessment of the application against the EHDS criteria for access.
     actor: [1+MG Data Holder, Genome EDIC CC]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support, Access review and decision support]
-    sources: {governance: [VII.5.4], ehds: [Art. 68(1), Art. 68(2), Art. 68(5)]}
+    sources: {governance: [VII.4.1, VII.5.4, VII.5.5], ehds: [Art. 68(1), Art. 68(2), Art. 68(5)]}
     detail: review and decision
     chapters: [runtime]
     open_points: [authorised-participant-duties]
@@ -3611,10 +3995,10 @@ requirements:
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Connection to HealthData@EU, Access request management and 1+MG DAC support]
-    sources: {ehds: [Art. 67(2)(a), Art. 67(3)], draft_act: [Art. 4(1)(a), Art. 4(1)(b)]}
+    sources: {ehds: [Art. 67(2)(d), Art. 67(3), Art. 75(6)], draft_act: [Art. 4(1)(a), Art. 4(1)(b)]}
     detail: EHDS integration; the data access request
     chapters: [concepts, runtime]
-    open_points: [ehds-access-applications, healthdata-eu-connection, healthdata-eu-act]
+    open_points: [ehds-access-applications, healthdata-eu-connection, healthdata-eu-act, healthcare-reuse-ehds]
 
   - id: REQ-EH-39
     heading: Requirements from the EHDS > Access applications through HealthData@EU
@@ -3640,9 +4024,57 @@ requirements:
     chapters: [runtime, quality]
     open_points: [ehds-access-applications, authorised-participant-duties]
 
+  - id: REQ-EH-99
+    heading: Requirements from the EHDS > Access applications through HealthData@EU
+    requirement: When HealthData@EU delivers an update to, or the withdrawal of, an access application that the Genome EDIC reviews, the system shall record it with the access request and show it to the reviewers; on a withdrawal, the system shall close the review.
+    actor: [Genome EDIC CC, 1+MG DAC, 1+MG NCP]
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Connection to HealthData@EU, Access request management and 1+MG DAC support]
+    sources: {ehds: [Art. 67(3)], draft_act: [Art. 4(1)(a), Art. 4(1)(b)]}
+    detail: the data access request; EHDS integration; closing the review on a withdrawal is the architecture's reading of a withdrawal
+    chapters: [runtime]
+    open_points: [healthdata-eu-connection, healthdata-eu-act, authorised-participant-duties]
+
+  - id: REQ-EH-100
+    heading: Requirements from the EHDS > Access applications through HealthData@EU
+    requirement: Where the Genome EDIC is an authorised participant in HealthData@EU, the system shall send through HealthData@EU, for each application forwarded to the Genome EDIC, the application-related information that the HealthData@EU technical documentation requires, such as updates and notifications of decisions.
+    actor: [Genome EDIC CC]
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Connection to HealthData@EU, Access request management and 1+MG DAC support]
+    sources: {draft_act: [Art. 4(1)(a), Art. 4(1)(b), Art. 5(3)(c), Art. 5(5)]}
+    detail: the data access request; EHDS integration; the status values come with the HealthData@EU technical documentation
+    chapters: [runtime]
+    open_points: [healthdata-eu-act, healthdata-eu-connection, authorised-participant-duties]
+
+  - id: REQ-EH-101
+    heading: Requirements from the EHDS > Access applications through HealthData@EU
+    requirement: When the system receives an access application forwarded through HealthData@EU, the system may keep every language version it receives, record which one the applicant wrote, and show the reviewers the English version together with it.
+    actor: [Genome EDIC CC, 1+MG DAC, 1+MG NCP]
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Connection to HealthData@EU, Access request management and 1+MG DAC support]
+    sources: {ehds: [Art. 67(3)]}
+    detail: EHDS integration; the English version of a forwarded application may be a machine translation made by the central platform (TEHDAS2 guidance <Cite id="tehdas2-d6.3" />)
+    chapters: [runtime]
+    open_points: [ehds-access-applications, healthdata-eu-act]
+
+  - id: REQ-EH-102
+    heading: Requirements from the EHDS > Access applications through HealthData@EU
+    requirement: Where the Genome EDIC, as authorised participant in HealthData@EU, must publish information on access applications, the system may keep the parts of a forwarded application that the applicant marked as confidential, with the justification, let the Genome EDIC CC accept or refuse each marking, and leave the accepted parts out of what is published.
+    actor: [Genome EDIC CC]
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Transparency and reporting services, Connection to HealthData@EU]
+    sources: {governance: [VII.5.5], ehds: [Art. 57(1)(j)(ii)]}
+    detail: EHDS integration; review and decision; publication under REQ-EH-39; marking confidential parts follows TEHDAS2 guidance <Cite id="tehdas2-d6.3" />
+    chapters: [runtime]
+    open_points: [access-register-ehds, healthdata-eu-act]
+
   - id: REQ-EH-41
     heading: Requirements from the EHDS > National roles for health data access bodies
-    requirement: Where national law has a health data intermediation entity, such as a Genome EDIC national entity, fulfil the duties of health data holders, the system shall keep, for each dataset made available through that entity, which health data holder each part of the data comes from.
+    requirement: Where national law has a health data intermediation entity fulfil the duties of health data holders, and a Genome EDIC national entity takes that role, the system shall keep, for each dataset made available through that entity, the health data holders by which the data are considered to be made available.
     actor: [1+MG Data Host, 1+MG Data Provider]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -3654,7 +4086,7 @@ requirements:
 
   - id: REQ-EH-42
     heading: Requirements from the EHDS > National roles for health data access bodies
-    requirement: Where national components of the system perform tasks for a health data access body (assessing applications, preparing datasets, or providing SPEs), the system may run those functions as separate components with separate access rights, so that the health data access body can keep its functions segregated.
+    requirement: Where national components of the system perform tasks for a health data access body (assessing applications, preparing datasets, or providing SPEs), the system may provide those functions as independent components, so that the health data access body can keep its functions segregated.
     actor: [Genome EDIC Member Country, 1+MG NCP]
     type_of_use: All
     type_of_dataset: All
@@ -3671,15 +4103,15 @@ requirements:
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG compliant local IT infrastructure (Data Host)]
-    sources: {governance: [VI.4.6], ehds: [Art. 57(1)(a)(iii), Art. 60(1), Art. 68(7), Art. 73(2)]}
+    sources: {governance: [VI.4.6], ehds: [Art. 57(1)(a)(iii), Art. 60(1), Art. 60(2), Art. 68(7), Art. 73(2)]}
     detail: EHDS integration; time to deliver data to the health data access body
     chapters: [concepts, quality]
     open_points: [joint-controllership]
 
   - id: REQ-EH-44
     heading: Requirements from the EHDS > National roles for health data access bodies
-    requirement: Where a 1+MG Data Holder holds non-personal electronic health data in the system, the system may let it give unrestricted access to those data through a trusted open database.
-    actor: [1+MG Data Holder]
+    requirement: Where a 1+MG Data Holder or 1+MG Data Provider is a health data holder of non-personal electronic health data held in the system, the system may let it give unrestricted access to those data through a trusted open database.
+    actor: [1+MG Data Holder, 1+MG Data Provider]
     type_of_use: All
     type_of_dataset: All
     building_block: []
@@ -3691,26 +4123,26 @@ requirements:
   - id: REQ-EH-45
     heading: Requirements from the EHDS > National roles for health data access bodies
     requirement: Where data held in the system were provided for an EHDS data permit, and a health data access body informs the health data holder of a significant finding on the health of a data subject, the system shall let the health data holder find the data subject from the key-coded identifier, through the national link between identity and key-coded identifier, so that it can inform the data subject or the treating healthcare professional as national law provides.
-    actor: [1+MG Data Holder]
+    actor: [1+MG Data Holder, 1+MG Data Provider]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services]
-    sources: {ehds: [Art. 58(3)]}
-    detail: incidental findings; key-coded identifiers and data linkage
+    sources: {governance: [V.2.4, VI.4.1, VIII.11.1], ehds: [Art. 58(3), Art. 61(5), Art. 66(3)]}
+    detail: incidental findings; key-coded identifiers and data linkage; where the data were pseudonymised again for the permit, only the health data access body or a trusted third party can reverse that pseudonymisation (Art. 66(3), REQ-EH-49), and the health data holder then receives the key-coded identifier under which it provided the data (TEHDAS2 guidance <Cite id="tehdas2-d8.2" />)
     chapters: [runtime, concepts]
     open_points: [identity-link-interfaces, incidental-findings]
 
   - id: REQ-EH-46
     heading: Requirements from the EHDS > National roles for health data access bodies
-    requirement: Where data held in the system are provided for an EHDS data permit, the system shall record, with the data subject's consent preferences and objections, a data subject's request not to be informed of significant findings, and show it to the health data holder before the data subject is informed of a finding.
+    requirement: Where data held in the system were provided for an EHDS data permit and a health data access body informs the health data holder of a significant finding, the system shall let the health data holder take into account, before the data subject is informed, any request of the data subject not to be informed of such findings, from where national law has it recorded. Where national law has the health data holder record these requests, the system shall let it record them.
     actor: [data subject, 1+MG Data Holder]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services]
-    sources: {governance: [VI.1.5], ehds: [Art. 58(3)]}
-    detail: incidental findings; legal basis, consent and objection
+    sources: {ehds: [Art. 58(3)]}
+    detail: incidental findings; legal basis, consent and objection; who keeps the requests is a national choice (TEHDAS2 guidance <Cite id="tehdas2-d8.2" />), and recording them next to the consent preferences and objections is the architecture's proposal
     chapters: [runtime, concepts]
-    open_points: [incidental-findings]
+    open_points: [incidental-findings, identity-link-interfaces]
 
   - id: REQ-EH-47
     heading: Requirements from the EHDS > National roles for health data access bodies
@@ -3743,7 +4175,7 @@ requirements:
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG compliant local IT infrastructure (Data Host)]
-    sources: {ehds: [Art. 66(3)]}
+    sources: {ehds: [Art. 57(1)(b), Art. 66(3), Art. 72(6)]}
     detail: key-coded identifiers and data linkage
     chapters: [concepts]
     open_points: [identity-link-interfaces]
@@ -3755,7 +4187,7 @@ requirements:
     type_of_use: All
     type_of_dataset: All
     building_block: [Transparency and reporting services, 1+MG NCP node and national catalogue]
-    sources: {governance: [V.2.2, VII.5.5], ehds: [Art. 57(1)(e), Art. 57(1)(j), Art. 59(1)]}
+    sources: {governance: [V.2.2, VII.5.5], ehds: [Art. 57(1)(e), Art. 57(1)(f), Art. 57(1)(j), Art. 59(1)]}
     detail: transparency and communication on data use; EHDS integration
     chapters: [runtime, concepts]
     open_points: [ncp-as-hdab]
@@ -3786,37 +4218,37 @@ requirements:
 
   - id: REQ-EH-53
     heading: Requirements from the EHDS > National roles for health data access bodies
-    requirement: Where the system makes personal data available under a data permit or a health data request, it shall leave out the data of data subjects who had opted out under the EHDS before the permit was issued or the request approved, where they can be identified in the dataset.
+    requirement: Where the system makes available or otherwise processes personal data under a data permit or an approved health data request, including to pseudonymise or anonymise them for that permit or to produce the response to a health data request, it shall leave out the data of data subjects whose opt-out under the EHDS is in force when the permit is issued or the request approved, where they can be identified in the dataset. It shall not leave out, for that reason, the data of data subjects who reversed their opt-out before then.
     actor: [data subject, health data holder]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG compliant local IT infrastructure (Data Host), Data subject services]
     sources: {ehds: [Art. 71(1), Art. 71(3)]}
-    detail: legal basis, consent and objection; EHDS integration
+    detail: legal basis, consent and objection; EHDS integration; read with REQ-EH-52 and REQ-EH-63
     chapters: [concepts]
-    open_points: [identity-link-interfaces, authorised-participant-duties]
+    open_points: [identity-link-interfaces, authorised-participant-duties, ehds-opt-out]
 
   - id: REQ-EH-54
     heading: Requirements from the EHDS > National roles for health data access bodies
-    requirement: Where national law provides an exception to the EHDS opt-out and a data permit or approved health data request states that the exception applies, the system may include the data of data subjects who opted out, for that permit or request only.
+    requirement: Where national law provides an exception to the EHDS opt-out and the health data access body has applied it for a data permit or an approved health data request, the system may include the data of data subjects who opted out, for that permit or request only.
     actor: [health data access body, health data holder]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG compliant local IT infrastructure (Data Host)]
-    sources: {ehds: [Art. 68(10)(c), Art. 71(4)]}
+    sources: {ehds: [Art. 68(10)(c), Art. 69(2)(g), Art. 71(4)]}
     detail: legal basis, consent and objection
     chapters: [concepts]
-    open_points: []
+    open_points: [ehds-opt-out]
 
   - id: REQ-EH-55
     heading: Requirements from the EHDS > National roles for health data access bodies
-    requirement: The system shall record, for each 1+MG Data Provider and 1+MG Data Holder and for each dataset, whether the organisation is a health data holder under the EHDS for those data, whether it is designated as a trusted health data holder, and whether a health data intermediation entity fulfils its duties. The system shall offer the functions that apply only to these roles only where the role is recorded.
+    requirement: The system shall record, for each 1+MG Data Provider and 1+MG Data Holder and for each dataset, whether the organisation is a health data holder under the EHDS for those data, whether it is designated as a trusted health data holder, and whether a health data intermediation entity fulfils its duties, so that it offers the functions for these roles only where the role applies.
     actor: [1+MG NCP, 1+MG Data Provider, 1+MG Data Holder]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG NCP node and national catalogue, Data transformation and documentation]
-    sources: {governance: [III, VI.1.3], ehds: [Art. 50(2), Art. 50(3), Art. 72(2)]}
-    detail: EHDS integration; controllers, processors and responsibilities
+    sources: {governance: [III, VI.1.3], ehds: [Art. 2(2)(t), Art. 50(1), Art. 50(2), Art. 50(3), Art. 72(2)]}
+    detail: 'EHDS integration; controllers, processors and responsibilities; the architecture''s own design rule: the sources set these roles, and only the health data access body must indicate trusted health data holders in its dataset catalogue (EHDS Art. 72(2))'
     chapters: [concepts]
     open_points: []
 
@@ -3832,50 +4264,98 @@ requirements:
     chapters: [runtime, concepts]
     open_points: []
 
+  - id: REQ-EH-103
+    heading: Requirements from the EHDS > National roles for health data access bodies
+    requirement: Where a Genome EDIC Member Country has adopted stricter measures or additional safeguards under EHDS Art. 51(4), and the system prepares or makes available data for an EHDS data permit or an approved health data request, on behalf of a health data access body or for a 1+MG Data Holder acting as trusted health data holder, the system shall apply the measures that are recorded as special access and use conditions in the dataset's ELSI metadata and that can be applied in data provision, for example leaving out the data of data subjects whose consent national law requires and is not recorded.
+    actor: [1+MG Data Holder, 1+MG Data Provider, 1+MG NCP]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [1+MG compliant local IT infrastructure (Data Host), Data transformation and documentation]
+    sources: {governance: [VII.5.3], ehds: [Art. 51(4)]}
+    detail: legal basis, consent and objection; EHDS integration
+    chapters: [concepts]
+    open_points: [national-extra-requirements]
+
+  - id: REQ-EH-104
+    heading: Requirements from the EHDS > National roles for health data access bodies
+    requirement: Where the system stores or processes personal electronic health data for an EHDS data permit or an approved health data request, on behalf of a health data access body or for a 1+MG Data Holder acting as trusted health data holder, including in a 1+MG SPE that serves the permit or request, the system shall store and process those data only in the Union, or in a third country, territory or sector covered by an adequacy decision under GDPR Art. 45.
+    actor: [1+MG Data Holder, 1+MG Data Host, 1+MG IT infrastructure provider]
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: All
+    building_block: [1+MG compliant local IT infrastructure (Data Host), Secure processing environment (SPE)]
+    sources: {ehds: [Art. 87(1), Art. 87(2)]}
+    detail: where data are prepared and where the SPE is hosted; suppliers; EHDS integration
+    chapters: [constraints, deployment, concepts]
+    open_points: []
+
+  - id: REQ-EH-105
+    heading: Requirements from the EHDS > National roles for health data access bodies
+    requirement: Where national law has a party that uses the system apply the EHDS opt-out (a 1+MG Data Provider or 1+MG Data Holder that is a health data holder, a 1+MG Data Host on its behalf, or a Genome EDIC national entity that acts for a health data access body), the system shall let that party take in, before it prepares personal data held in the system for a data permit or an approved health data request, which data subjects of the dataset have opted out (and, where the national opt-out is granular, for which data) from the source that national law sets, and match them to the data where they can be identified in the dataset. The system may record, with each such provision, the date of the permit or approval and the time at which the opt-out status was taken in.
+    actor: [data subject, health data holder, 1+MG Data Host]
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Data subject services]
+    sources: {ehds: [Art. 71(2), Art. 71(3), Art. 71(8)]}
+    detail: legal basis, consent and objection; EHDS integration; who applies the opt-out and where its status comes from (the national opt-out mechanism or the health data access body) is set in national law <Cite id="tehdas2-d6.1" />; matching uses the national link between identity and key-coded identifier only where it exists, and no identifying information is kept only to apply the opt-out (Art. 71(8)); Users do not see the opt-out status, and recording the status with the provision is the architecture's proposal (TEHDAS2 guidance <Cite id="tehdas2-d8.1" />)
+    chapters: [concepts, building-blocks]
+    open_points: [identity-link-interfaces, ehds-opt-out]
+
+  - id: REQ-EH-106
+    heading: Requirements from the EHDS > National roles for health data access bodies
+    requirement: Where a 1+MG Data Provider or 1+MG Data Holder that is a health data holder delivers data held in the system to a health data access body, or to the secure processing environment it designates, the system may attach to the delivery the identifier and the version of the dataset, the date and time of the extraction, and the date and time of the last update of the dataset.
+    actor: [1+MG Data Provider, 1+MG Data Holder, 1+MG Data Host]
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [1+MG compliant local IT infrastructure (Data Host)]
+    sources: {ehds: [Art. 60(1), Art. 73(2)]}
+    detail: dataset versioning; EHDS integration; good practice in TEHDAS2 guidance <Cite id="tehdas2-d6.1" />; the governance reads the EHDS as not requiring health data holders or health data access bodies to version datasets that are assembled for each project when no archiving is provided for <GovRef id="V.2.6" />
+    chapters: [concepts]
+    open_points: []
+
   - id: REQ-EH-57
     heading: Requirements from the EHDS > SPEs that serve EHDS data permits
-    requirement: Where a 1+MG SPE serves a data permit that sets technical measures to protect intellectual property rights or trade secrets, the system shall apply those measures, including keeping the protected parts of the data out of the health data user's reach.
+    requirement: Where a 1+MG SPE serves a data permit that sets technical measures to protect intellectual property rights or trade secrets, the system shall apply those measures, for example by configuring the SPE so that the protected data are not accessible to the health data user.
     actor: [1+MG IT infrastructure provider]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: externally governed datasets, 1+MG compliant datasets
     building_block: [Secure processing environment (SPE)]
-    sources: {governance: [VIII.3.3], ehds: [Art. 52(4), recital (60)]}
+    sources: {governance: [VIII.3.3], ehds: [Art. 52(3), Art. 52(4), Art. 57(1)(c), recital (60)]}
     detail: EHDS integration; security and risk management
     chapters: [concepts]
     open_points: []
 
   - id: REQ-EH-58
     heading: Requirements from the EHDS > SPEs that serve EHDS data permits
-    requirement: Where a 1+MG SPE serves a data permit, an approved health data request or an access approval of the Genome EDIC as authorised participant in HealthData@EU, the system shall let into the SPE only the natural persons that the permit or approval names, as updated through the body that issued it, and give them access only to the data it covers.
+    requirement: Where a 1+MG SPE serves a data permit or an access approval of the Genome EDIC as authorised participant in HealthData@EU, the system shall let into the SPE only the natural persons that the permit or approval names, as updated through the body that issued it, and give them access only to the data it covers.
     actor: [1+MG IT infrastructure provider]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
-    sources: {governance: [VIII.3.3], ehds: [Art. 2(2)(v), Art. 54, Art. 61(2), Art. 67(2)(a), Art. 68(10)(a), Art. 68(10)(d), Art. 73(1)(a), Art. 73(1)(d), recital (62)]}
+    sources: {governance: [VIII.3.3], ehds: [Art. 2(2)(v), Art. 54, Art. 61(2), Art. 67(2)(a), Art. 68(10)(a), Art. 68(10)(d), Art. 73(1)(a), Art. 73(1)(d), recital (62)], draft_act: [Art. 21(c)]}
     detail: identity, authentication and authorisation; processing in the SPE; all types of dataset, because the row also covers access approvals of the Genome EDIC as authorised participant
     chapters: [concepts, runtime]
-    open_points: [identity-and-authorisation]
+    open_points: [identity-and-authorisation, healthdata-eu-act]
 
   - id: REQ-EH-59
     heading: Requirements from the EHDS > SPEs that serve EHDS data permits
-    requirement: The system shall record, for each access to data, the instrument it rests on (a data use agreement of the Genome EDIC, an EHDS data permit, an approved health data request, or an access approval of the Genome EDIC as authorised participant in HealthData@EU) and, where access rests on an EHDS instrument, take that instrument, in place of a data use agreement, as the basis of the User's rights to access and process the data.
+    requirement: The system shall record, for each access to data, the instrument it rests on (a data use agreement of the Genome EDIC, an EHDS data permit, an approved health data request, or an access approval of the Genome EDIC as authorised participant in HealthData@EU) and, where access rests on a data permit or an approved health data request, take that instrument, in place of a data use agreement, as the basis of the User's rights to access and process the data.
     actor: [1+MG IT infrastructure provider, User]
     type_of_use: All
     type_of_dataset: All
     building_block: [Secure processing environment (SPE), Access request management and 1+MG DAC support]
-    sources: {governance: [VIII.2.2, VIII.3.3], ehds: [Art. 54, Art. 61(1), Art. 67(3)]}
+    sources: {governance: [VIII.2.2, VIII.3.2, VIII.3.3], ehds: [Art. 54, Art. 61(1), Art. 67(3)]}
     detail: identity, authentication and authorisation; the data use agreement; all types of use and dataset, because the row covers every access, also under a data use agreement
     chapters: [concepts, runtime]
-    open_points: [healthdata-eu-connection, identity-and-authorisation]
+    open_points: [healthdata-eu-connection, identity-and-authorisation, authorised-participant-duties]
 
   - id: REQ-EH-60
     heading: Requirements from the EHDS > SPEs that serve EHDS data permits
-    requirement: Where Users process data in the system under an EHDS data permit, an approved health data request or an access approval of the Genome EDIC as authorised participant in HealthData@EU, the system shall give them neither direct identifiers nor the information needed to reverse the key-coded identifiers or the pseudonymisation.
+    requirement: Where Users process data in the system under an EHDS data permit or an access approval of the Genome EDIC as authorised participant in HealthData@EU, the system shall not give them the information needed to reverse the key-coded identifiers or the pseudonymisation.
     actor: [User]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
-    sources: {governance: [VI.4.1], ehds: [Art. 61(3), Art. 64(5)(c)]}
+    sources: {governance: [VI.4.1], ehds: [Art. 61(3), Art. 64(5)(c), Art. 66(3)]}
     detail: key-coded identifiers and data linkage; all types of dataset, because the row also covers access approvals of the Genome EDIC as authorised participant
     chapters: [concepts]
     open_points: [identity-link-interfaces]
@@ -3942,7 +4422,7 @@ requirements:
 
   - id: REQ-EH-95
     heading: Requirements from the EHDS > SPEs that serve EHDS data permits
-    requirement: Where a 1+MG SPE provides access to data under a data permit, the system shall protect the data hosted in the SPE against unauthorised reading, copying, modification or removal.
+    requirement: Where a 1+MG SPE provides access to data under a data permit, the system shall minimise the risk of unauthorised reading, copying, modification or removal of the data hosted in the SPE, through state-of-the-art technical and organisational measures.
     actor: [1+MG IT infrastructure provider]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: externally governed datasets, 1+MG compliant datasets
@@ -3979,11 +4459,11 @@ requirements:
   - id: REQ-EH-68
     heading: Requirements from the EHDS > SPEs that serve EHDS data permits
     requirement: Where a 1+MG SPE provides access to data under a data permit, the system shall monitor that its security measures are in place and working, so that potential security threats can be mitigated.
-    actor: [1+MG IT infrastructure provider]
+    actor: [Genome EDIC CC, 1+MG IT infrastructure provider]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: externally governed datasets, 1+MG compliant datasets
     building_block: [Secure processing environment (SPE)]
-    sources: {governance: [V.1.2], ehds: [Art. 73(1)(f)]}
+    sources: {governance: [V.1.2, V.1.3], ehds: [Art. 73(1)(f)]}
     detail: security and risk management
     chapters: [concepts]
     open_points: [spe-imports]
@@ -4002,7 +4482,7 @@ requirements:
 
   - id: REQ-EH-70
     heading: Requirements from the EHDS > SPEs that serve EHDS data permits
-    requirement: Where a 1+MG SPE provides access to data under a data permit, the system shall hold every download request for review, and release only non-personal data, including anonymised statistical outputs, once the reviewer the health data access body designates has checked it.
+    requirement: Where a 1+MG SPE provides access to data under a data permit, the system shall hold every download request for review, and release only non-personal data, including data in an anonymised statistical format, once the health data access body has reviewed the data in the request.
     actor: [health data access body, 1+MG IT infrastructure provider]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: externally governed datasets, 1+MG compliant datasets
@@ -4015,7 +4495,7 @@ requirements:
   - id: REQ-EH-71
     heading: Requirements from the EHDS > SPEs that serve EHDS data permits
     requirement: Where a 1+MG SPE serves a health data access body, the system shall give its auditors, including third-party auditors, the evidence they need, and record the corrective actions taken on their findings.
-    actor: [1+MG IT infrastructure provider]
+    actor: [Genome EDIC CC, 1+MG IT infrastructure provider]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: externally governed datasets, 1+MG compliant datasets
     building_block: [Secure processing environment (SPE)]
@@ -4055,7 +4535,7 @@ requirements:
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: externally governed datasets, 1+MG compliant datasets
     building_block: [Secure processing environment (SPE)]
-    sources: {ehds: [Art. 67(2)(a), Art. 68(13)]}
+    sources: {ehds: [Art. 67(2)(a), Art. 68(10)(a), Art. 68(10)(d), Art. 68(10)(e), Art. 68(10)(f), Art. 68(13)]}
     detail: processing in the SPE
     chapters: [runtime]
     open_points: []
@@ -4086,25 +4566,25 @@ requirements:
 
   - id: REQ-EH-77
     heading: Requirements from the EHDS > SPEs that serve EHDS data permits
-    requirement: When a data permit served by a 1+MG SPE expires and is not extended, the system shall delete the data held in the SPE for that permit.
+    requirement: When a data permit served by a 1+MG SPE expires and is not extended, or is revoked, the system shall delete the instance and the data held in the SPE for that permit, and keep a record that shows the deletion.
     actor: [1+MG IT infrastructure provider]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: externally governed datasets, 1+MG compliant datasets
     building_block: [Secure processing environment (SPE)]
-    sources: {ehds: [Art. 68(12)]}
-    detail: archiving; deletion time after a permit expires
+    sources: {ehds: [Art. 63(3), Art. 68(12), Art. 73(5)]}
+    detail: archiving; deletion time after a permit expires or is revoked; deletion after a revocation, and a documented and verifiable deletion, come from the Commission's draft act on SPE requirements, Art. 8 <Cite id="ehds-spe-ia-draft" /> (a draft, not adopted)
     chapters: [runtime, quality]
-    open_points: []
+    open_points: [healthdata-eu-act]
 
   - id: REQ-EH-78
     heading: Requirements from the EHDS > SPEs that serve EHDS data permits
-    requirement: Where a 1+MG SPE serves a data permit or an approved health data request, the system shall record, for that access, the controller and processor roles that the EHDS assigns (the health data user as controller; the health data access body or the trusted health data holder as processor for providing data through the SPE) and the processing agreement under which the 1+MG SPE provider acts on their behalf.
+    requirement: Where a 1+MG SPE serves a data permit or an approved health data request, the system shall record, for that access, the controller and processor roles that the EHDS assigns (the health data user as controller; the health data access body as processor when it provides data through the SPE under a data permit or processes the data to generate the response to an approved health data request; the trusted health data holder as processor when it provides data through the SPE) and the processing agreement under which the 1+MG SPE provider acts on their behalf (GDPR Art. 28(4)).
     actor: [1+MG IT infrastructure provider, health data access body]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
     sources: {governance: [VIII.2.1, VIII.3.3], ehds: [Art. 74(1), Art. 74(2)]}
-    detail: controllers, processors and responsibilities
+    detail: controllers, processors and responsibilities; GDPR Art. 28(4) <Cite id="gdpr" />
     chapters: [concepts]
     open_points: [it-provider-role]
 
@@ -4139,7 +4619,7 @@ requirements:
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Connection to HealthData@EU]
-    sources: {governance: [VIII.8.4], ehds: [Art. 68(8), Art. 75(9)], draft_act: [Art. 22(1)(b), Art. 22(1)(c), Art. 23(1)(c)]}
+    sources: {governance: [VIII.2.2], ehds: [Art. 68(8), Art. 75(9)], draft_act: [Art. 22(1)(b), Art. 22(1)(c), Art. 23(1)(c)]}
     detail: controllers, processors and responsibilities; EHDS integration
     chapters: [concepts]
     open_points: [commission-spe, healthdata-eu-act]
@@ -4151,22 +4631,22 @@ requirements:
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Transparency and reporting services, Data subject services]
-    sources: {ehds: [Art. 75(9)], draft_act: [Art. 22(1)(d)]}
+    sources: {governance: [VII.5.3, VIII.1.2], ehds: [Art. 75(9)], draft_act: [Art. 22(1)(d)]}
     detail: transparency and communication on data use
     chapters: [runtime]
-    open_points: [commission-spe, national-information-flow]
+    open_points: [commission-spe, national-information-flow, healthdata-eu-act]
 
   - id: REQ-EH-83
     heading: Requirements from the EHDS > The SPE of the Commission
-    requirement: Where the Genome EDIC makes data available in the secure processing environment provided by the Commission, the system shall give the Commission the natural persons authorised in the access approval, so that only they get access to those data in that environment.
+    requirement: Where the Genome EDIC makes data available in the secure processing environment provided by the Commission, the system shall let the Genome EDIC give the Commission the natural persons authorised in the access approval, so that only they get access to those data in that environment.
     actor: [Genome EDIC CC]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Connection to HealthData@EU, Access request management and 1+MG DAC support]
-    sources: {ehds: [Art. 68(8)], draft_act: [Art. 21(b), Art. 21(c)]}
+    sources: {ehds: [Art. 68(8), Art. 73(1)(a), Art. 75(9)], draft_act: [Art. 21(b), Art. 21(c)]}
     detail: identity, authentication and authorisation; EHDS integration
     chapters: [concepts]
-    open_points: [commission-spe, identity-and-authorisation]
+    open_points: [commission-spe, identity-and-authorisation, healthdata-eu-act]
 
   - id: REQ-EH-84
     heading: Requirements from the EHDS > The SPE of the Commission
@@ -4175,10 +4655,10 @@ requirements:
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: []
-    sources: {governance: [V.2.2, V.2.5], ehds: [Art. 75(9)], draft_act: [Art. 22(1)(e)]}
+    sources: {governance: [V.2.2], ehds: [Art. 75(9)], draft_act: [Art. 22(1)(e)]}
     detail: exercise of data subjects' rights; controllers, processors and responsibilities
     chapters: [runtime, concepts]
-    open_points: [commission-spe]
+    open_points: [commission-spe, healthdata-eu-act]
 
   - id: REQ-EH-85
     heading: Requirements from the EHDS > The SPE of the Commission
@@ -4187,7 +4667,7 @@ requirements:
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: []
-    sources: {governance: [V.1.1], ehds: [Art. 75(9)], draft_act: [Art. 22(1)(f), Art. 22(2), Art. 23(1)(b)]}
+    sources: {governance: [V.1.2], ehds: [Art. 75(9)], draft_act: [Art. 22(1)(f), Art. 22(2), Art. 23(1)(b)]}
     detail: security incident and personal data breach; notification time
     chapters: [runtime, quality]
     open_points: [commission-spe, healthdata-eu-act]
@@ -4206,12 +4686,12 @@ requirements:
 
   - id: REQ-EH-87
     heading: Requirements from the EHDS > Results and findings under the EHDS
-    requirement: Where Users process data under an EHDS data permit, an approved health data request or an access approval of the Genome EDIC as authorised participant in HealthData@EU, the system shall let them submit the results or output of their project, including information relevant for the provision of healthcare, and shall publish them.
+    requirement: Where Users process data under an EHDS data permit, an approved health data request or an access approval of the Genome EDIC as authorised participant in HealthData@EU, the system shall let them submit the results or output of their project, including information relevant for the provision of healthcare, and, for access approvals of the Genome EDIC, shall add them to the public information portal.
     actor: [User, Genome EDIC CC]
     type_of_use: All
     type_of_dataset: All
     building_block: [Transparency and reporting services]
-    sources: {governance: [VIII.7.1], ehds: [Art. 58(1)(g), Art. 61(4)]}
+    sources: {governance: [VIII.7.1], ehds: [Art. 61(4)]}
     detail: results and publications; publication period
     chapters: [runtime, quality]
     open_points: [ehds-results-publication]
@@ -4223,7 +4703,7 @@ requirements:
     type_of_use: All
     type_of_dataset: All
     building_block: [Transparency and reporting services]
-    sources: {ehds: [Art. 57(1)(j)(v), Art. 61(4)]}
+    sources: {ehds: [Art. 57(1)(j)(v), Art. 58(1)(g), Art. 61(4)]}
     detail: results, publications, IP and enriched data
     chapters: [runtime]
     open_points: [ehds-results-publication]
@@ -4247,14 +4727,14 @@ requirements:
     type_of_use: All
     type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
-    sources: {governance: [VIII.11.1], ehds: [Art. 58(3), Art. 61(5)]}
+    sources: {governance: [V.2.4, VIII.11.1], ehds: [Art. 58(3), Art. 61(3), Art. 61(5), Art. 66(3)]}
     detail: incidental findings
     chapters: [runtime]
     open_points: [incidental-findings]
 
   - id: REQ-EH-91
     heading: Requirements from the EHDS > Results and findings under the EHDS
-    requirement: When a health data access body asks a 1+MG Data Holder or a User for information to verify compliance with the EHDS, the system shall let them retrieve the records it keeps on the data provision and processing concerned, such as data made available, access granted and processing logs.
+    requirement: When a health data access body asks a 1+MG Data Holder that is a health data holder under the EHDS, or a User that is a health data user, for information to verify compliance with the EHDS, the system shall let them retrieve the records it keeps on the data provision and processing concerned, such as data made available, access granted and processing logs.
     actor: [1+MG Data Holder, User]
     type_of_use: All
     type_of_dataset: All
@@ -4406,3 +4886,9 @@ retired:
 
   - id: REQ-US-5
     note: split into REQ-US-5a and REQ-US-5b.
+
+  - id: REQ-US-54
+    note: merged into REQ-US-11.
+
+  - id: REQ-IN-46
+    note: withdrawn in review before publication; its content is in REQ-IN-17 and REQ-IN-18.
