@@ -425,6 +425,16 @@
       "note": "Living document; not adopted by the Genome EDIC Assembly of Members."
     },
     {
+      "id": "ai-act",
+      "short": "AI Act",
+      "title": "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)",
+      "publisher": "European Parliament and Council",
+      "date": "2024-06-13",
+      "url": "http://data.europa.eu/eli/reg/2024/1689/oj",
+      "status": "adopted",
+      "note": "Cited where Users train or deploy AI systems with data from the system."
+    },
+    {
       "id": "b1mgplus-d4.1",
       "short": "B1MGplus D4.1",
       "title": "B1MGplus D4.1 Update of the recommendation of whole genome sequencing",
@@ -463,6 +473,44 @@
       "doi": "10.5281/zenodo.21494725",
       "url": "https://zenodo.org/records/21494725",
       "status": "candidate"
+    },
+    {
+      "id": "cra",
+      "short": "CRA",
+      "title": "Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act)",
+      "publisher": "European Parliament and Council",
+      "date": "2024-10-23",
+      "url": "http://data.europa.eu/eli/reg/2024/2847/oj",
+      "status": "adopted",
+      "note": "The EHDS amends it (Regulation (EU) 2025/327, title)."
+    },
+    {
+      "id": "data-act",
+      "short": "Data Act",
+      "title": "Regulation (EU) 2023/2854 on harmonised rules on fair access to and use of data (Data Act)",
+      "publisher": "European Parliament and Council",
+      "date": "2023-12-13",
+      "url": "http://data.europa.eu/eli/reg/2023/2854/oj",
+      "status": "adopted"
+    },
+    {
+      "id": "dga",
+      "short": "DGA",
+      "title": "Regulation (EU) 2022/868 on European data governance (Data Governance Act)",
+      "publisher": "European Parliament and Council",
+      "date": "2022-05-30",
+      "url": "http://data.europa.eu/eli/reg/2022/868/oj",
+      "status": "adopted"
+    },
+    {
+      "id": "digital-omnibus-proposal",
+      "short": "Digital Omnibus proposal",
+      "title": "Proposal for a Regulation on the simplification of the digital legislative framework (Digital Omnibus), COM(2025) 837, procedure 2025/0360(COD)",
+      "publisher": "European Commission",
+      "date": "2025-11-19",
+      "url": "https://eur-lex.europa.eu/procedure/EN/2025_360",
+      "status": "draft",
+      "note": "A Commission proposal, not adopted; it amends the GDPR among others. Cited as a proposal."
     },
     {
       "id": "edpb-gl-01-2025",
@@ -522,6 +570,25 @@
       "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/16712-European-Health-Data-Space-Templates-for-secondary-use-of-electronic-health-data_en",
       "status": "draft",
       "note": "Draft, not adopted. Published for feedback on the Have your say portal (initiative 16712, feedback period 16 October to 13 November 2026; adoption planned for the fourth quarter of 2026). Cited as a draft. Do not reproduce its text in this repository; link to it."
+    },
+    {
+      "id": "eidas",
+      "short": "eIDAS",
+      "title": "Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), as amended by Regulation (EU) 2024/1183",
+      "publisher": "European Parliament and Council",
+      "date": "2014-07-23",
+      "url": "http://data.europa.eu/eli/reg/2014/910/oj",
+      "status": "adopted"
+    },
+    {
+      "id": "eudpr",
+      "short": "EUDPR",
+      "title": "Regulation (EU) 2018/1725 on the protection of natural persons with regard to the processing of personal data by the Union institutions, bodies, offices and agencies",
+      "publisher": "European Parliament and Council",
+      "date": "2018-10-23",
+      "url": "http://data.europa.eu/eli/reg/2018/1725/oj",
+      "status": "adopted",
+      "note": "Applies where a Union institution processes personal data, for example the Commission in its own secure processing environment."
     },
     {
       "id": "gdi-d4.3",
@@ -612,6 +679,17 @@
       "url": "https://tehdas.eu/wp-content/uploads/2026/12/d4.2-guideline-for-health-data-access-bodies-on-collaboration-with-other-parties.pdf",
       "status": "published",
       "note": "Non-binding guideline. No open licence stated (copyright TEHDAS2 consortium partners); no Zenodo record found."
+    },
+    {
+      "id": "tehdas2-d5.2",
+      "short": "TEHDAS2 D5.2",
+      "title": "TEHDAS2 D5.2 Guideline for Health Data Access Bodies on minimum categories and limitations on the reuse of health data",
+      "publisher": "TEHDAS2 Joint Action",
+      "date": "2026-03-24",
+      "doi": "10.5281/zenodo.20269996",
+      "url": "https://zenodo.org/records/20269996",
+      "status": "published",
+      "note": "TEHDAS2 guideline or technical specification; not binding."
     },
     {
       "id": "tehdas2-d5.3",
@@ -719,43 +797,6 @@
       "date": "2021-08-11",
       "url": "http://data.europa.eu/eli/dec_impl/2021/1339/oj",
       "status": "adopted"
-    },
-    {
-      "id": "data-act",
-      "short": "Data Act",
-      "title": "Regulation (EU) 2023/2854 on harmonised rules on fair access to and use of data (Data Act)",
-      "publisher": "European Parliament and Council",
-      "date": "2023-12-13",
-      "url": "http://data.europa.eu/eli/reg/2023/2854/oj",
-      "status": "adopted"
-    },
-    {
-      "id": "dga",
-      "short": "DGA",
-      "title": "Regulation (EU) 2022/868 on European data governance (Data Governance Act)",
-      "publisher": "European Parliament and Council",
-      "date": "2022-05-30",
-      "url": "http://data.europa.eu/eli/reg/2022/868/oj",
-      "status": "adopted"
-    },
-    {
-      "id": "eidas",
-      "short": "eIDAS",
-      "title": "Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), as amended by Regulation (EU) 2024/1183",
-      "publisher": "European Parliament and Council",
-      "date": "2014-07-23",
-      "url": "http://data.europa.eu/eli/reg/2014/910/oj",
-      "status": "adopted"
-    },
-    {
-      "id": "cra",
-      "short": "CRA",
-      "title": "Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act)",
-      "publisher": "European Parliament and Council",
-      "date": "2024-10-23",
-      "url": "http://data.europa.eu/eli/reg/2024/2847/oj",
-      "status": "adopted",
-      "note": "The EHDS amends it (Regulation (EU) 2025/327, title)."
     }
   ]
 }
