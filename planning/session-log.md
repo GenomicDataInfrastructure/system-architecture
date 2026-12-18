@@ -2,6 +2,16 @@
 
 Newest first. Keep each entry to a few lines: what was done, what is next, where things are.
 
+## 2026-12-18 — Review round 2 of #251, #252 and #253: every claim checked against its source (B. Pacheco with Claude)
+- Asked by the architecture lead: validate every claim against an official source, fix gaps, add missing requirements, quality goals and constraints. Sources: the governance (2025-12), EHDS, GDPR, NIS2, Decision (EU) 2022/2481, ISO/IEC TS 27560 (the architecture lead's copy), TEHDAS2 D4.2 and the other TEHDAS2 guidelines, B1MG, B1MG+ and GDI deliverables, other EU acts.
+- How: 75 first-pass reviewers (rows, scenarios and page claims; gap analyses per source); a second reviewer per batch tried to refute each finding (350 confirmed, 29 refuted); consolidation and application; an independent check of every change (73 problems, 70 fixed). Rules for the round: standards and guidelines that bind nobody never give a "shall"; DPbDD, inventory and governance v2.0 material stays held back; no row splits; drafts cited as drafts.
+- #251: 151 rows corrected, 41 new rows, REQ-US-54 and REQ-IN-46 retired; page 1.1 in line with the data file. #252: 89 scenarios corrected, QS-176 to QS-216 added, no new goal. #253 (`main` merged in first): 2.1 19 rows corrected and 32 added; 2.3 corrected, with two new sections.
+- 38 new sources registered, the same block on all three branches so `sources.json` merges cleanly. Two new Commission drafts confirmed on Have your say: the SPE act (Art. 73(5), Ares(2026)10903532, feedback until 21 December 2026) and the templates act (Art. 70, Ares(2026)9764418).
+- 16 new chapter 11 entries, tracked in #293 to #308. Merging the three pull requests: chapter 11 conflicts (different new entries side by side); keep both sides.
+- Decisions for the architecture lead, and sources not available to the review (paid ISO standards, FitSM, the NIST document of V.1.3, Genome EDIC documents not adopted yet), are in the round 2 comment on each pull request.
+- Pushes went over HTTPS with the `gh` login.
+- Next: the architecture lead decides the round 2 items on each pull request; then the human review round of wave 2.
+
 ## 2026-12-17 — Complete list of requirements, quality goals and scenarios; requirements as data (B. Pacheco with Claude)
 - Requirements analysis for #267 finished (analysis files in `exports/requirements-analysis/`, not committed). The pages rest on the published governance (2025-12) and the EHDS only. The candidates from governance v2.0 (pre-approval), the DPbDD infrastructure requirements and the information inventory wait for the architecture lead's review of `new-candidates-v2-dpbdd-inventory.csv`.
 - Decided D-050 (grouping of the complete list: lifecycle phase first, chapter 6 steps as sub-headings, new prefix REQ-GN, EHDS rows by trigger condition; the prefix fixes the top-level heading) and D-051 (requirements and quality scenarios kept as data in `src/data/requirements.yaml` and `src/data/quality-scenarios.yaml`, shown with `<Requirements>`, `<QualityTree>` and `<QualityScenarios>`, validated by `npm run check`, written out by the Word export).
