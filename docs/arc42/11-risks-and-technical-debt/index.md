@@ -130,7 +130,7 @@ The governance is a "living document" <Cite id="dg" />. In these sections, it sa
 
 - **What is open:** [Users](/glossary#user) are permitted to extend their [data use agreement](/glossary#data-use-agreement) so that peer reviewers from outside the [User Organisation](/glossary#user-organisation) get access, where a publication needs it <GovRef id="VIII.7.1" />. The [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) must adopt a legal framework that allows this access "as required by the respective journal" <GovRef id="VIII.7.2" />. The governance notes that reviewers often re-run or slightly change the analysis. It doesn't say whether peer reviewers are registered and vetted like Users, which organisation answers for them, what they may do in the SPE, or for how long.
 - **Why it matters:** the system gives peer reviewers access to a project in the SPE (REQ-US-72). Until the framework exists, the architecture can't say how they are identified and authorised ([How Users are authenticated and authorised](#identity-and-authorisation)), or which rights their access carries. See also [Content of the 1+MG publication policy](#publication-policy).
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #293](https://github.com/GenomicDataInfrastructure/system-architecture/issues/293).
 
 #### Penalties for breaches of the data use agreement {#penalties}
 
@@ -247,7 +247,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
   *What TEHDAS2 says.* The TEHDAS2 guideline on the opt-out, which is not binding, says that who applies it may vary with the national model. It adds that an opt-out counts from the moment it is recorded in the national system, that the status may be read at a regular cut-off instead of in real time, and that the national register should be able to give the list of opted-out persons as it stood on the date of a permit. A Member State may make the opt-out granular: for certain data types (the guideline names genomic data as an example), per health data holder or per purpose. An opt-out made in one Member State does not carry over automatically to data held in another; a person may need to opt out in each country. The opt-out reaches pseudonymised data (in the governance's terms, data under key-coded identifiers) only where the entity that applies it can identify the person with means reasonably available to it. Only the health data access body and, where needed, the health data holder that prepares the data see who opted out (and supervisory authorities where their tasks require it); health data users don't. An objection under the GDPR and an EHDS opt-out are separate, and are recorded and applied separately <Cite id="tehdas2-d8.1" />.
 - **Why it matters:** the rows that apply the opt-out (REQ-EH-53, REQ-EH-54, REQ-EH-105, QS-33) need to know where the opt-out status comes from, and at which step the data are left out. The status may differ per country, per kind of data and per purpose, and it has a date. Whether the opt-out also applies to access approvals of the Genome EDIC is a separate question: see [Which EHDS rules bind the access decisions of the Genome EDIC as authorised participant](#authorised-participant-duties). See also [Interfaces to the link between identity and key-coded identifiers](#identity-link-interfaces).
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #294](https://github.com/GenomicDataInfrastructure/system-architecture/issues/294).
 
 #### How the system connects to HealthData@EU {#healthdata-eu-connection}
 
@@ -301,7 +301,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
 - **What is open:** for research, a [Genome EDIC Member Country](/glossary#genome-edic-member-country) that does not keep its data to federated use only may allow "data streaming and/or enable temporary data pooling" <GovRef id="VIII.3.4" />. The governance doesn't define data streaming: what is streamed, from where to where, and whether a copy is kept. It asks for certification of an SPE that is used to temporarily pool data from other Member Countries <GovRef id="V.1.3" />; it doesn't say whether this also applies to an SPE that receives streamed data.
 - **Why it matters:** the SPEs and the data provision workflow need a defined interface and safeguards for streaming before the system can support it. See also [Who decides on pooling for 1+MG compliant datasets](#pooling-decision).
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #295](https://github.com/GenomicDataInfrastructure/system-architecture/issues/295).
 
 #### What each crossing of a trust boundary requires {#trust-boundary-requirements}
 
@@ -361,7 +361,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
 - **What is open:** an [authorised participant in HealthData@EU](/glossary#authorised-participant-in-healthdataeu) decides on access to electronic health data "within their remit" (EHDS Art. 68(5)) <Cite id="ehds" />. The EHDS doesn't define that remit. A TEHDAS2 guideline, which is not binding, reads it narrowly: the remit follows the legal and organisational arrangements for each data resource, and doesn't cover every dataset that can only be found or reached through the infrastructure <Cite id="tehdas2-d4.2" />. The governance sees the [Genome EDIC](/glossary#genome-edic) as a single authorised participant, with a central catalogue that reflects all data made available through the Genome EDIC Secondary Use Framework <GovRef id="VII.2.1" />. But for [1+MG compliant datasets](/glossary#1mg-compliant-datasets) the [1+MG Data Holders](/glossary#1mg-data-holder), not the Genome EDIC, are the controllers for the disclosure <GovRef id="III" />, and a 1+MG Data Holder may also be a [health data holder](/glossary#health-data-holder) for the same data <GovRef id="VI.1.3" />. Neither source says whether such datasets are within the remit of the Genome EDIC, of the national [health data access body](/glossary#health-data-access-body), or of both.
 - **Why it matters:** it decides which dataset descriptions the system offers to the EU dataset catalogue, which forwarded applications it takes, and for which data the Genome EDIC issues an access approval. See also [Which EHDS rules bind the access decisions of the Genome EDIC as authorised participant](#authorised-participant-duties) and [Whether the Genome EDIC is joint controller with the 1+MG Data Holder](#joint-controllership).
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #296](https://github.com/GenomicDataInfrastructure/system-architecture/issues/296).
 
 #### Which national nodes fall under NIS2 {#nis2-applicability}
 
