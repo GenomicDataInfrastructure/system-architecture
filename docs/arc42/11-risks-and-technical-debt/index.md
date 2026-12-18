@@ -259,7 +259,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
 - **What is open:** the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) must introduce controls for adherence monitoring beyond audits and certifications where necessary <GovRef id="V.1.2" />. The governance doesn't say which controls, whether they include automated tests or monitoring of a node in production, or how far Member Countries agree to them. B1MG+ proposes central test runs at regular intervals <Cite id="b1mgplus-d2.10" /> and a federated monitoring and feedback system, and notes that the countries need to decide to what extent nodes come under federated monitoring <Cite id="b1mgplus-d2.9" />. These are project proposals, not adopted. The governance doesn't say who takes that decision.
 - **Why it matters:** the conformance scenarios of [chapter 10](/quality) (QS-51, QS-52) assume that a central conformance test suite runs against every node, also in production. If that is not agreed, another form of evidence is needed.
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #297](https://github.com/GenomicDataInfrastructure/system-architecture/issues/297).
 
 #### How the EHDS opt-out reaches data held in the system {#ehds-opt-out}
 
@@ -267,7 +267,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
   *What TEHDAS2 says.* The TEHDAS2 guideline on the opt-out, which is not binding, says that who applies it may vary with the national model. It adds that an opt-out counts from the moment it is recorded in the national system, that the status may be read at a regular cut-off instead of in real time, and that the national register should be able to give the list of opted-out persons as it stood on the date of a permit. A Member State may make the opt-out granular: for certain data types (the guideline names genomic data as an example), per health data holder or per purpose. An opt-out made in one Member State does not carry over automatically to data held in another; a person may need to opt out in each country. The opt-out reaches pseudonymised data (in the governance's terms, data under key-coded identifiers) only where the entity that applies it can identify the person with means reasonably available to it. Only the health data access body and, where needed, the health data holder that prepares the data see who opted out (and supervisory authorities where their tasks require it); health data users don't. An objection under the GDPR and an EHDS opt-out are separate, and are recorded and applied separately <Cite id="tehdas2-d8.1" />.
 - **Why it matters:** the rows that apply the opt-out (REQ-EH-53, REQ-EH-54, REQ-EH-105, QS-33) need to know where the opt-out status comes from, and at which step the data are left out. The status may differ per country, per kind of data and per purpose, and it has a date. Whether the opt-out also applies to access approvals of the Genome EDIC is a separate question: see [Which EHDS rules bind the access decisions of the Genome EDIC as authorised participant](#authorised-participant-duties). See also [Interfaces to the link between identity and key-coded identifiers](#identity-link-interfaces).
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #294](https://github.com/GenomicDataInfrastructure/system-architecture/issues/294).
 
 #### How the system connects to HealthData@EU {#healthdata-eu-connection}
 
@@ -305,7 +305,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
 - **What is open:** the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) adopts the data models and ontologies <GovRef id="VI.1.1" />. The governance doesn't say against which reference genome included genomic data are aligned, with which processing pipelines, who decides when a new reference genome or pipeline version applies, whether data are then processed again, and who pays for it. GDI recommends agreed pipelines and one reference genome, and a technical committee that decides if and when datasets are updated and whether the old data are kept for reproducibility <Cite id="gdi-d6.3" />. This is a project recommendation, not adopted.
 - **Why it matters:** a federated analysis gives one result only if the data mean the same at every node (QS-83, QS-86). The cost of processing data again falls on the [1+MG Data Provider](/glossary#1mg-data-provider), on the infrastructure or on the User, depending on the choice. Keeping old versions affects archiving (QS-161, QS-162; [Archiving strategy for reproducibility](#archiving-strategy)).
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #298](https://github.com/GenomicDataInfrastructure/system-architecture/issues/298).
 
 #### Role of 1+MG IT infrastructure providers in the use phase {#it-provider-role}
 
@@ -329,7 +329,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
 - **What is open:** which activities of [Users](/glossary#user) a [secure processing environment](/glossary#secure-processing-environment-spe) logs beyond the minimum events: sign-in, access to data, import and export, release of outputs, and administrative changes. Where a [data permit](/glossary#data-permit) applies, the EHDS asks for identifiable logs of access to and activities in the SPE (EHDS Art. 73(1)(e)) <Cite id="ehds" />. TEHDAS2 D7.4, which is guidance, asks SPE operators to avoid unnecessary collection of detailed user behaviour. It reports that a duty to record user activity is contested, and that respondents to its consultation found exhaustive logging infeasible or too costly <Cite id="tehdas2-d7.4" />.
 - **Why it matters:** identifiable logs are personal data about Users. The upper limit of what an SPE logs (QS-194) depends on the answer, and for SPEs that serve a data permit it must not fall below what EHDS Art. 73(1)(e) requires.
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #299](https://github.com/GenomicDataInfrastructure/system-architecture/issues/299).
 
 #### What each crossing of a trust boundary requires {#trust-boundary-requirements}
 
@@ -371,7 +371,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
 - **What is open:** B1MG+ found that the applicability of the Cyber Resilience Act to the 1+MG IT infrastructure can't be determined yet: it depends on whether software is placed on the market, and the analysis has to be repeated before tools are developed or put into use <Cite id="b1mgplus-d2.8" />. B1MG+ worked from the June 2025 version of the governance. No component of the central services or of the [reference implementation](/glossary#reference-implementation) has been assessed.
 - **Why it matters:** a component in scope needs a manufacturer that meets the obligations of the Act, among them the handling of vulnerabilities (Regulation (EU) 2024/2847, Art. 13) <Cite id="cra" />. QS-72 already asks for a software bill of materials, as a B1MG+ proposal <Cite id="b1mgplus-d2.10" />. See also [Which other EU acts apply to which part of the system](#other-eu-acts).
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #300](https://github.com/GenomicDataInfrastructure/system-architecture/issues/300).
 
 #### Whether the filter list of subject-level discovery is public {#discovery-filter-list}
 
@@ -395,7 +395,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
 - **What is open:** B1MG+ concluded that the data platform would seem to be outside the scope of the Medical Devices Regulation, with perhaps an exception for tools offered in [healthcare reuse](/glossary#healthcare-reuse) that support the interpretation of the data and influence a clinician's decision <Cite id="b1mgplus-d2.8" />. B1MG+ worked from the June 2025 version of the governance. Which tools the system offers for healthcare reuse is not settled, so no tool has been assessed.
 - **Why it matters:** a tool in scope needs a conformity assessment and a manufacturer who takes that role. It decides which analysis tools an SPE may offer for healthcare reuse. See also [Which other EU acts apply to which part of the system](#other-eu-acts).
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #301](https://github.com/GenomicDataInfrastructure/system-architecture/issues/301).
 
 #### Which national nodes fall under NIS2 {#nis2-applicability}
 
@@ -409,13 +409,13 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
   *What B1MG+ found.* B1MG+ assessed further acts for the Genome EDIC and the 1+MG NCPs, on the June 2025 version of the governance <Cite id="b1mgplus-d2.8" />. It found that the interoperability requirements of the Data Act are likely to apply; that the amended Regulation on electronic identification and trust services applies indirectly, where the system uses its authentication mechanisms, electronic signatures, trust services or the wallet; and that it is unclear how the Data Governance Act and the Interoperable Europe Act apply, which depends on whether the Genome EDIC or its nodes are public sector bodies. None of these acts has been assessed against the published governance. For the Cyber Resilience Act and the Medical Devices Regulation, see [Whether the Cyber Resilience Act applies to the software of the system](#cra-applicability) and [Whether tools offered for healthcare reuse are medical devices](#medical-device-tools); for NIS2, see [Which national nodes fall under NIS2](#nis2-applicability).
 - **Why it matters:** the answers decide which sign-in means the portals must accept, whether access conditions must be published through national single information points, and whether the data models, the metadata models and the interfaces between nodes must be described as the Data Act asks of participants in data spaces. The rows of [chapter 2](/constraints) on these acts say that the point has not been assessed.
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #302](https://github.com/GenomicDataInfrastructure/system-architecture/issues/302).
 
 #### Which working days count for the review deadlines {#working-day-calendar}
 
 - **What is open:** the governance sets its review deadlines in working days: 5 for the initial assessment of the [1+MG DAC](/glossary#1mg-dac) <GovRef id="VII.4.1" />, 1 to 3 for healthcare reuse <GovRef id="VII.4.3" />, 15 or 25 for the [1+MG Data Holder](/glossary#1mg-data-holder) <GovRef id="VII.4.6" />, and 10 for a national veto <GovRef id="VII.4.7" />. It doesn't define a working day, or say whose calendar counts when the Genome EDIC CC, the 1+MG NCP and the national reviewers are in countries with different public holidays. For healthcare reuse, its justification notes that healthcare professionals sometimes need answers within 24 hours <GovRef id="VII.4.3" />; it doesn't say how this relates to a limit in working days.
 - **Why it matters:** deadline tracking, reminders and the review statistics (QS-140, QS-156) need one rule for counting days at each review step. See also [Review times of the 1+MG DAC](#healthcare-review-time) and [When a national veto applies to 1+MG cohort datasets](#national-veto).
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #303](https://github.com/GenomicDataInfrastructure/system-architecture/issues/303).
 
 #### Who acts on a suspicious search in subject-level data discovery {#discovery-suspicious-search}
 
@@ -608,7 +608,7 @@ A risk is something that could go wrong and harm the system or its users: for ex
 - **Impact:** high: no personal data can be hosted or analysed on such a node (proposed).
 - **Mitigation:** the common conformance tests apply to every implementation, the reference one included (QS-51, QS-104); each [national implementation profile](/glossary#national-implementation-profile) says which components are fit for production; the SPE follows the minimum requirements <GovRef id="VIII.3.3" /> <GovRef id="V.1.3" />, not the Starter Kit.
 - **Owner:** to be named by the architecture taskforce.
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #304](https://github.com/GenomicDataInfrastructure/system-architecture/issues/304).
 
 #### A weakness in shared software is used at every node that runs it {#shared-software-vulnerability}
 
@@ -617,7 +617,7 @@ A risk is something that could go wrong and harm the system or its users: for ex
 - **Impact:** high: personal data in several countries could be exposed at once.
 - **Mitigation:** a software bill of materials for each interface and a coordinated vulnerability disclosure protocol (QS-72); hardening, patching and regular scans (QS-71); a shared risk register, so that a node that finds a weakness tells the others (QS-58).
 - **Owner:** to be named by the architecture taskforce.
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #305](https://github.com/GenomicDataInfrastructure/system-architecture/issues/305).
 
 #### Users work around an SPE that hinders their work {#spe-workarounds}
 
@@ -626,7 +626,7 @@ A risk is something that could go wrong and harm the system or its users: for ex
 - **Impact:** high: personal data leave the SPE without passing output control.
 - **Mitigation:** training of Users before they get access; tools to work together inside the SPE; output control that is fast and predictable ([Who checks outputs before they leave an SPE](#output-control-actor)); each new restriction on Users is weighed against this risk.
 - **Owner:** to be named by the architecture taskforce.
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #306](https://github.com/GenomicDataInfrastructure/system-architecture/issues/306).
 
 ## Technical debt {#technical-debt}
 
