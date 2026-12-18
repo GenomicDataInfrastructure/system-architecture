@@ -2,32 +2,87 @@
 title: "1.1 Requirements overview"
 sidebar_position: 1
 slug: /introduction/requirements
-owner: TBD
-reviewers: []
-status: placeholder
+owner: "Bruno Pacheco (LNDS)"
+reviewers: ["Dylan Spalding (CSC)", "Kjell Petersen (UiB)"]
+status: draft
 wave: 2
 audience: [policy, legal, elsi, implementer]
-governance_refs: ["II.3", "II.4"]
+governance_refs: ["II.2", "II.3", "V.1.3", "V.2.2", "V.2.6", "VI.1.1", "VI.1.3", "VI.1.5", "VI.2.2", "VI.3.2", "VI.4.1", "VI.4.4", "VI.4.5", "VII.1.2", "VII.1.3", "VII.1.4", "VII.2.1", "VII.2.3", "VII.2.4", "VII.3.1", "VII.3.2", "VII.3.4", "VII.4.3", "VII.4.4", "VII.4.6", "VII.4.7", "VII.5.1", "VII.5.2", "VII.5.3", "VII.5.4", "VII.5.5", "VIII.1.2", "VIII.2.1", "VIII.2.2", "VIII.3.3", "VIII.3.4"]
+open_points: [identity-link-interfaces, healthcare-professional-check, national-information-flow, data-use-agreement-signatory, repeated-consent, catalogue-metadata, commission-spe, pooling-decision, healthdata-eu-connection, ehds-access-applications, healthdata-eu-act, genome-edic-operational, healthcare-reuse-ehds, dataset-type-choice]
 last_reviewed:
 ---
 
 <InShort>
 
-- _To be written: three plain-language bullets that answer the questions below._
+- This page lists the essential requirements on the system, in a short "shall" form, grouped by phase of the data lifecycle: bringing data in (inclusion), finding and requesting them (access), and analysing them (use), plus the requirements of the European Health Data Space.
+- The complete list is on the *Requirements* page, in the appendix. Each row here points to the section it comes from, and to the chapter that describes it in detail.
 
 </InShort>
 
-## What this page must answer
+## How to read this page
 
-- What must the system do along the three lifecycle phases (data inclusion, data access, data use)?
-- Which requirements differ per type of use (colour coding of the governance) or per type of dataset (1+MG compliant, 1+MG cohort, externally governed)?
-- Which requirements come from the EHDS rather than the governance?
+The requirements come from the 1+MG Data Governance <Cite id="dg" /> and the European Health Data Space (<Acronym id="EHDS" />) <Cite id="ehds" />. This page lists the most important requirements that shape the architecture. For the complete reference, see [Requirements](/appendix/requirements).
 
-## Sources to start from
+Each row is one requirement on the system:
 
-- Governance: <GovRef id="II.3" />, <GovRef id="II.4" />
-- Other: <Cite id="ehds" />, <Cite id="b1mgplus-d2.6" />
+- **shall**: mandatory;
+- **should**: recommended, used only where the governance itself says "should";
+- **may**: optional.
 
-:::note[Placeholder]
-This page has no content yet. The owner replaces this note and the questions above with the content.
-:::
+Each row has an identifier, so that other pages can refer to it. The column *Type of use* follows the governance, which marks rules that apply only to some types of use. Deadlines and other thresholds are left to [chapter 10](/quality), as quality scenarios. The lifecycle scenarios of [chapter 6](/runtime) give the steps.
+
+## The major functions
+
+The system serves the goals described in [chapter 1](/introduction). Five functions matter most, because the rest depend on them:
+
+1. **Find data and apply once.** Users can find every dataset, whatever the country or the type of dataset ([chapter 8](/concepts)), and request access to all the 1+MG data they need with one request. Externally governed datasets can be found too, but follow their own access procedure (REQ-AC-2, REQ-AC-4).
+2. **Analyse without taking personal data out.** Users analyse personal data only in a secure processing environment (<Acronym id="SPE" />), and can download only non-personal results (REQ-US-1).
+3. **Request access for one of four types of use** <GovRef id="II.3" />, each with its own request form (REQ-AC-4).
+4. **Get a decision from those who decide on each dataset.** The system routes each request according to the type of dataset, and records each decision (REQ-IN-2, REQ-AC-5, REQ-AC-7a).
+5. **Analyse data from many countries together,** because each [1+MG Data Provider](/glossary#1mg-data-provider) transforms and describes its data with the common data and metadata models (REQ-IN-1).
+
+## Data inclusion
+
+| ID | Requirement | Type of use | Source | Detail |
+|---|---|---|---|---|
+| REQ-IN-1 | The system shall let 1+MG Data Providers transform each dataset into the common data models, and describe it with the scientific metadata (including the quality label) and the minimum <Acronym id="ELSI" /> metadata models that the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) adopts. | All | <GovRef id="VI.1.1" /> <GovRef id="VI.2.2" /> <GovRef id="VI.3.2" /> | data inclusion ([chapter 6](/runtime)); metadata models ([chapter 8](/concepts)) |
+| REQ-IN-2 | The system shall record, for each dataset, the type its [Genome EDIC Member Country](/glossary#genome-edic-member-country) chose, and publish in the catalogue with whom access applications for it are shared. | All | <GovRef id="VI.1.3" /> <GovRef id="VI.4.4" /> <GovRef id="VI.4.5" /> | types of dataset ([chapter 8](/concepts)); the level at which the type is chosen is open ([chapter 11](/risks#dataset-type-choice)) |
+| REQ-IN-3 | The system shall record each [data subject](/glossary#data-subject)'s consent preferences and objections as ELSI metadata "in accordance with the definition by the Genome EDIC", "available alongside the data to be queried". | All | <GovRef id="VI.1.5" /> | data inclusion ([chapter 6](/runtime)); consent ([chapter 8](/concepts)) |
+| REQ-IN-5 | The system shall hold personal data under [key-coded identifiers](/glossary#key-coded-identifier) that replace direct identifiers. It should remove direct identifiers as far as possible, and store genomic data apart from clinical, phenotypic and demographic data, ideally under a different key-coded identifier. | All | <GovRef id="VI.4.1" /> <GovRef id="VII.5.2" /> | key-coded identifiers ([chapter 8](/concepts)); the interfaces to the link between identity and key-coded identifiers are open ([chapter 11](/risks#identity-link-interfaces)) |
+
+## Data access
+
+| ID | Requirement | Type of use | Source | Detail |
+|---|---|---|---|---|
+| REQ-AC-1 | The system shall keep a registry of [User Organisations](/glossary#user-organisation) and their Users, through which the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) vets each organisation before any [subject-level data discovery](/glossary#subject-level-data-discovery) or access request. | All | <GovRef id="VII.1.2" /> <GovRef id="VII.1.3" /> | registration of the User Organisation ([chapter 6](/runtime)) |
+| REQ-AC-2 | The system shall offer one central data catalogue of all datasets, built from the metadata that the [1+MG NCPs](/glossary#1mg-national-coordination-point-1mg-ncp) send after checking each dataset, in which externally governed datasets are "clearly labelled as external". Subject-level data discovery shall be launchable from the catalogue, and each dataset should come with a mock (synthetic) version. | All (subject-level data discovery: research, policy development, <Acronym id="QM" /> in healthcare) | <GovRef id="VI.4.4" /> <GovRef id="VI.3.2" /> <GovRef id="VII.2.1" /> | data inclusion and discovery ([chapter 6](/runtime)) |
+| REQ-AC-3 | Where a User has stated the purpose and the search criteria and agreed to the terms of use for discovery, the system shall return to the User only the number of matching records, counted only over the data available for that purpose as the ELSI metadata record it, log each search and flag suspicious searches. | Research, policy development, QM in healthcare | <GovRef id="VI.1.5" /> <GovRef id="VII.2.1" /> <GovRef id="VII.2.3" /> <GovRef id="VII.2.4" /> | discovery ([chapter 6](/runtime)); output control ([chapter 8](/concepts)). That the User receives only a count is the architecture's reading of <GovRef id="VII.2.3" /> and <GovRef id="VII.2.4" /> (their justifications). |
+| REQ-AC-4 | The system shall accept one access request for all data in the Genome EDIC, on a form specific to each type of use that integrates into the EHDS access request form. | All | <GovRef id="VII.3.1" /> | the access request ([chapter 6](/runtime)) |
+| REQ-AC-5 | When an access request is valid, the system shall route it to the [1+MG DAC](/glossary#1mg-dac) and, through the 1+MG NCP, to the national reviewers of each dataset, and record their opinions and vetoes. | Research, policy development, QM in healthcare | <GovRef id="VII.3.1" /> <GovRef id="VII.3.2" /> <GovRef id="VII.4.4" /> <GovRef id="VII.4.6" /> <GovRef id="VII.4.7" /> <GovRef id="VII.5.1" /> | review and decision ([chapter 6](/runtime)); deadlines: a quality scenario in chapter 10 |
+| REQ-AC-7a | When an access request is decided, the system shall record the decision and notify the User and the User Organisation (with the reasons for a rejection). | Research, policy development, QM in healthcare | <GovRef id="VII.5.4" /> <GovRef id="VII.5.5" /> | review and decision ([chapter 6](/runtime)) |
+| REQ-AC-7b | When an access request is approved, the system shall produce one [data use agreement](/glossary#data-use-agreement) covering all data sources, which the Genome EDIC CC issues. | Research, policy development, QM in healthcare | <GovRef id="VII.5.5" /> <GovRef id="VIII.2.1" /> | the data use agreement ([chapter 6](/runtime)) |
+| REQ-AC-8 | When an access request is approved, the system shall pass the project information captured in the request, including a lay summary, to the national information chain, so that data subjects are informed and can consent or object where needed. | Research (except recruitment into clinical studies), policy development, QM in healthcare | <GovRef id="VIII.1.2" /> <GovRef id="V.2.2" /> <GovRef id="VII.5.3" /> | transparency ([chapter 6](/runtime)); timing: a quality scenario in chapter 10 |
+
+For healthcare reuse, there is no formal access decision per request: access rests on the framework data use agreement of the User Organisation <GovRef id="VII.1.3" /> <GovRef id="VII.5.4" />. The request is still checked by two people <GovRef id="VII.4.3" />, the User Portal offers a staged request that asks for more detailed information step by step <GovRef id="VII.3.1" />, and the system must be able to check in real time that the User is a licensed healthcare professional, or staff under medical secrecy, authorised under that agreement <GovRef id="VII.1.3" /> <GovRef id="VII.1.4" /> ([chapter 11](/risks#healthcare-professional-check)). [chapter 6](/runtime) describes the fast track.
+
+## Data use
+
+| ID | Requirement | Type of use | Source | Detail |
+|---|---|---|---|---|
+| REQ-US-1 | The system shall let Users analyse personal data only in a 1+MG SPE, or where applicable in the SPE of the European Commission, and download only non-personal results. | All | <GovRef id="II.2" /> <GovRef id="VIII.2.2" /> | processing in the SPE ([chapter 6](/runtime)); output control ([chapter 8](/concepts)) |
+| REQ-US-3a | The system shall make available in the SPE, to authorised Users, only the data that the data use agreement covers. | All | <GovRef id="VIII.3.3" /> | processing in the SPE ([chapter 6](/runtime)) |
+| REQ-US-3b | When a breach of purpose limitation or confidentiality by a User is suspected, the system shall let the 1+MG SPE provider revoke that User's access at once and immediately inform the Genome EDIC CC and, where applicable, the other 1+MG SPE providers concerned; it should ideally inform those other 1+MG SPE providers automatically, through the 1+MG communication infrastructure. | All | <GovRef id="VIII.3.3" /> | security incidents ([chapter 6](/runtime)) |
+| REQ-US-5a | Where the choice recorded for the dataset allows it, and the purpose cannot be achieved in a federated way or would be too complicated to implement that way, the system shall support data streaming, or temporary [pooling](/glossary#pooling) in a certified SPE; otherwise the data stay federated. | Research only | <GovRef id="V.1.3" /> <GovRef id="VIII.3.4" /> | processing in the SPE ([chapter 6](/runtime)) |
+| REQ-US-5b | The system shall show, as ELSI metadata in each dataset description, whether the data may be streamed or pooled. | Research only | <GovRef id="VIII.3.4" /> | metadata ([chapter 8](/concepts)); the metadata standard of the catalogues is open ([chapter 11](/risks#catalogue-metadata)) |
+| REQ-US-11 | The system shall publish regular aggregate statistics on access, and a register of access requests and approvals. | All | <GovRef id="VII.5.5" /> | transparency ([chapter 6](/runtime)) |
+| REQ-US-13 | When a data subject exercises a right that changes the data, the system shall create a new version of the dataset and tell the Users concerned. | All | <GovRef id="V.2.2" /> <GovRef id="V.2.6" /> | data subject rights ([chapter 6](/runtime)); dataset versioning ([chapter 8](/concepts)) |
+
+## Requirements from the EHDS
+
+These apply to the Genome EDIC only once it is an [authorised participant in HealthData@EU](/glossary#authorised-participant-in-healthdataeu) (EHDS Art. 75(4)) <Cite id="ehds" />. [Chapter 2](/constraints) gives the legal frame, and [chapter 8](/concepts) the design.
+
+| ID | Requirement | Type of use | Source | Detail |
+|---|---|---|---|---|
+| REQ-EH-1 | Where the Genome EDIC is an authorised participant, the system shall connect to HealthData@EU and meet its requirements and technical specifications. | Research, policy development, QM in healthcare | <GovRef id="VII.1.4" /> <GovRef id="VII.3.4" />; EHDS Art. 75(4), Art. 75(6) <Cite id="ehds" />; the draft implementing act Art. 3(1)(b), Art. 3(2), Art. 5(5) <Cite id="hdeu-ia-draft" /> | connection to HealthData@EU ([chapter 8](/concepts)); how the system connects is open ([chapter 11](/risks#healthdata-eu-connection)); whether healthcare reuse can go through HealthData@EU is open ([chapter 11](/risks#healthcare-reuse-ehds)) |
+| REQ-EH-2 | Where the Genome EDIC is an authorised participant, the system shall publish its dataset catalogue, so that the EU dataset catalogue can connect to it. | All | <GovRef id="VII.2.1" />; EHDS Art. 2(2)(y), Art. 79(1), Art. 79(2) <Cite id="ehds" />; the draft implementing act Art. 4(1)(c), Art. 4(1)(d), Art. 5(3)(d) <Cite id="hdeu-ia-draft" /> | metadata ([chapter 8](/concepts)) |
+| REQ-EH-3 | Where the Genome EDIC is an authorised participant, the system shall receive the health data access applications forwarded automatically through HealthData@EU. | Research, policy development, QM in healthcare | EHDS Art. 67(2)(d), Art. 67(3), Art. 75(6) <Cite id="ehds" />; the draft implementing act Art. 4(1)(a), Art. 4(1)(b) <Cite id="hdeu-ia-draft" /> | connection to HealthData@EU ([chapter 8](/concepts)); whether healthcare reuse can go through HealthData@EU is open ([chapter 11](/risks#healthcare-reuse-ehds)) |
