@@ -413,6 +413,349 @@
       "url": "https://zenodo.org/records/15050664",
       "status": "published",
       "note": "Workshop report and slides. The European Commission's slides list the EHDS Community of Practice subgroup 3 on secure processing environments and the direct grants to Member States to establish their HDABs."
+    },
+    {
+      "id": "1mg-hmd",
+      "short": "1+MG HMD",
+      "title": "GDI Harmonised Minimal Data Model (1+MG HMD), living document",
+      "publisher": "GDI project",
+      "date": "2026-10-13",
+      "url": "https://health-ri.github.io/HarmonisedMinimalDatamodel/",
+      "status": "candidate",
+      "note": "Living document; not adopted by the Genome EDIC Assembly of Members."
+    },
+    {
+      "id": "b1mgplus-d4.1",
+      "short": "B1MGplus D4.1",
+      "title": "B1MGplus D4.1 Update of the recommendation of whole genome sequencing",
+      "publisher": "B1MGplus project",
+      "date": "2026-05-08",
+      "doi": "10.5281/zenodo.20395483",
+      "url": "https://zenodo.org/records/20395483",
+      "status": "candidate"
+    },
+    {
+      "id": "b1mgplus-m2.6",
+      "short": "B1MGplus M2.6",
+      "title": "B1MGplus M2.6 Acceptance criteria v2 report",
+      "publisher": "B1MGplus project",
+      "date": "2026-05-25",
+      "doi": "10.5281/zenodo.21496483",
+      "url": "https://zenodo.org/records/21496483",
+      "status": "candidate"
+    },
+    {
+      "id": "b1mgplus-m4.3",
+      "short": "B1MGplus M4.3",
+      "title": "B1MGplus M4.3 Terms of use/ELSI metadata v1",
+      "publisher": "B1MGplus project",
+      "date": "2026-06-19",
+      "doi": "10.5281/zenodo.22792357",
+      "url": "https://zenodo.org/records/22792357",
+      "status": "candidate"
+    },
+    {
+      "id": "b1mgplus-m4.5",
+      "short": "B1MGplus M4.5",
+      "title": "B1MGplus M4.5 Metadata for reproducible and replicable data analysis report",
+      "publisher": "B1MGplus project",
+      "date": "2026-06-22",
+      "doi": "10.5281/zenodo.21494725",
+      "url": "https://zenodo.org/records/21494725",
+      "status": "candidate"
+    },
+    {
+      "id": "edpb-gl-01-2025",
+      "short": "EDPB Guidelines 01/2025 (draft)",
+      "title": "EDPB Guidelines 01/2025 on pseudonymisation (version for public consultation)",
+      "publisher": "European Data Protection Board",
+      "date": "2025-01-16",
+      "url": "https://www.edpb.europa.eu/system/files/2025-01/edpb_guidelines_202501_pseudonymisation_en.pdf",
+      "status": "draft",
+      "note": "Version for public consultation. Cited as a draft."
+    },
+    {
+      "id": "edpb-gl-01-2026",
+      "short": "EDPB Guidelines 1/2026 (draft)",
+      "title": "EDPB Guidelines 1/2026 on processing of personal data for scientific research purposes (version for public consultation)",
+      "publisher": "European Data Protection Board",
+      "date": "2026-04-15",
+      "url": "https://www.edpb.europa.eu/system/files/2026-05/edpb_guidelines_202601_scientificresearch_en.pdf",
+      "status": "draft",
+      "note": "Version for public consultation. Cited as a draft."
+    },
+    {
+      "id": "edpb-gl-02-2026",
+      "short": "EDPB Guidelines 02/2026 (draft)",
+      "title": "EDPB Guidelines 02/2026 on anonymisation, version 1.0 (version for public consultation)",
+      "publisher": "European Data Protection Board",
+      "date": "2026-09",
+      "url": "https://www.edpb.europa.eu/system/files/2026-09/edpb_guidelines_202602_anonymisation_v1_en_0.pdf",
+      "status": "draft",
+      "note": "Version for public consultation. Cited as a draft."
+    },
+    {
+      "id": "edpb-op-28-2024",
+      "short": "EDPB Opinion 28/2024",
+      "title": "EDPB Opinion 28/2024 on certain data protection aspects related to the processing of personal data in the context of AI models",
+      "publisher": "European Data Protection Board",
+      "date": "2024-12-17",
+      "url": "https://www.edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf",
+      "status": "published"
+    },
+    {
+      "id": "ehds-spe-ia-draft",
+      "short": "EHDS SPE act draft",
+      "title": "Draft Commission Implementing Regulation on the requirements for secure processing environments under EHDS Art. 73(5) (Ref. Ares(2026)10903532)",
+      "publisher": "European Commission",
+      "date": "2026-11-23",
+      "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192-European-Health-Data-Space-requirements-for-secure-processing-environments_en",
+      "status": "draft",
+      "note": "Draft, not adopted. Published for feedback on the Have your say portal (initiative 17192, feedback period 23 November to 21 December 2026; adoption planned for the first quarter of 2027). Cited as a draft. Do not reproduce its text in this repository; link to it."
+    },
+    {
+      "id": "ehds-templates-ia-draft",
+      "short": "EHDS templates act draft",
+      "title": "Draft Commission Implementing Regulation on templates for the health data access application, the data permit and the health data request under EHDS Art. 70 (Ref. Ares(2026)9764418)",
+      "publisher": "European Commission",
+      "date": "2026-10-16",
+      "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/16712-European-Health-Data-Space-Templates-for-secondary-use-of-electronic-health-data_en",
+      "status": "draft",
+      "note": "Draft, not adopted. Published for feedback on the Have your say portal (initiative 16712, feedback period 16 October to 13 November 2026; adoption planned for the fourth quarter of 2026). Cited as a draft. Do not reproduce its text in this repository; link to it."
+    },
+    {
+      "id": "gdi-d4.3",
+      "short": "GDI D4.3",
+      "title": "GDI D4.3 User Portal live cataloguing data within the GDI",
+      "publisher": "GDI project",
+      "date": "2025-04-28",
+      "doi": "10.5281/zenodo.15309427",
+      "url": "https://zenodo.org/records/15309427",
+      "status": "candidate"
+    },
+    {
+      "id": "gdi-d8.1",
+      "short": "GDI D8.1",
+      "title": "GDI D8.1 Federated access and federated learning technologies for advanced data analytics scenarios",
+      "publisher": "GDI project",
+      "date": "2025-12-19",
+      "doi": "10.5281/zenodo.17989132",
+      "url": "https://zenodo.org/records/17989132",
+      "status": "candidate"
+    },
+    {
+      "id": "gdi-d8.4",
+      "short": "GDI D8.4",
+      "title": "GDI D8.4 Report on federated data access scenarios",
+      "publisher": "GDI project",
+      "date": "2023-08-02",
+      "doi": "10.5281/zenodo.8208439",
+      "url": "https://zenodo.org/records/8208439",
+      "status": "candidate"
+    },
+    {
+      "id": "gdi-d8.6",
+      "short": "GDI D8.6",
+      "title": "GDI D8.6 Report on privacy-enhancing solutions",
+      "publisher": "GDI project",
+      "date": "2025-10-31",
+      "doi": "10.5281/zenodo.17579905",
+      "url": "https://zenodo.org/records/17579905",
+      "status": "candidate"
+    },
+    {
+      "id": "gdi-d8.9",
+      "short": "GDI D8.9",
+      "title": "GDI D8.9 Distributed analysis and federated learning PoC",
+      "publisher": "GDI project",
+      "date": "2025-08-08",
+      "doi": "10.5281/zenodo.16882881",
+      "url": "https://zenodo.org/records/16882881",
+      "status": "candidate"
+    },
+    {
+      "id": "iso-27560",
+      "short": "ISO/IEC TS 27560:2023",
+      "title": "ISO/IEC TS 27560:2023 Privacy technologies: consent record information structure",
+      "publisher": "ISO/IEC",
+      "date": "2023-08",
+      "url": "https://www.iso.org/standard/80392.html",
+      "status": "candidate",
+      "note": "Paid technical specification, binding on nobody; no governance section or legal act names it. Cited only as a reference, never as the source of a requirement. Quote a few words at most; refer to clauses by number."
+    },
+    {
+      "id": "nis2-ir-2024-2690",
+      "short": "Implementing Regulation (EU) 2024/2690",
+      "title": "Commission Implementing Regulation (EU) 2024/2690 laying down rules for the application of Directive (EU) 2022/2555 as regards technical and methodological requirements of cybersecurity risk-management measures",
+      "publisher": "European Commission",
+      "date": "2024-10-17",
+      "url": "http://data.europa.eu/eli/reg_impl/2024/2690/oj",
+      "status": "adopted",
+      "note": "Applies only to the kinds of entities it lists (for example cloud computing, data centre and managed service providers)."
+    },
+    {
+      "id": "nist-csf-2.0",
+      "short": "NIST CSF 2.0",
+      "title": "The NIST Cybersecurity Framework (CSF) 2.0 (NIST CSWP 29)",
+      "publisher": "National Institute of Standards and Technology",
+      "date": "2024-02-26",
+      "url": "https://doi.org/10.6028/NIST.CSWP.29",
+      "status": "published",
+      "note": "One possible reading of \"NIST\" in governance V.1.3, which does not name the NIST document it means."
+    },
+    {
+      "id": "tehdas2-d4.2",
+      "short": "TEHDAS2 D4.2",
+      "title": "TEHDAS2 D4.2 Guideline for Health Data Access Bodies on collaboration with other parties: guideline on a framework for collaboration",
+      "publisher": "TEHDAS2 Joint Action",
+      "date": "2026-10-27",
+      "url": "https://tehdas.eu/wp-content/uploads/2026/12/d4.2-guideline-for-health-data-access-bodies-on-collaboration-with-other-parties.pdf",
+      "status": "published",
+      "note": "Non-binding guideline. No open licence stated (copyright TEHDAS2 consortium partners); no Zenodo record found."
+    },
+    {
+      "id": "tehdas2-d5.3",
+      "short": "TEHDAS2 D5.3",
+      "title": "TEHDAS2 D5.3 Technical specification for Health Data Access Bodies on the national metadata catalogue",
+      "publisher": "TEHDAS2 Joint Action",
+      "date": "2025-06-23",
+      "doi": "10.5281/zenodo.20157235",
+      "url": "https://zenodo.org/records/20157235",
+      "status": "published",
+      "note": "TEHDAS2 guideline or technical specification; not binding."
+    },
+    {
+      "id": "tehdas2-d6.1",
+      "short": "TEHDAS2 D6.1",
+      "title": "TEHDAS2 D6.1 Guideline for health data holders on making personal and non-personal electronic health data available for reuse",
+      "publisher": "TEHDAS2 Joint Action",
+      "date": "2026-02-26",
+      "doi": "10.5281/zenodo.20199484",
+      "url": "https://zenodo.org/records/20199484",
+      "status": "published",
+      "note": "TEHDAS2 guideline or technical specification; not binding."
+    },
+    {
+      "id": "tehdas2-d6.3",
+      "short": "TEHDAS2 D6.3",
+      "title": "TEHDAS2 D6.3 Guideline for Health Data Access Bodies on the procedures and formats for data access",
+      "publisher": "TEHDAS2 Joint Action",
+      "date": "2026-02-24",
+      "doi": "10.5281/zenodo.20199187",
+      "url": "https://zenodo.org/records/20199187",
+      "status": "published",
+      "note": "TEHDAS2 guideline or technical specification; not binding."
+    },
+    {
+      "id": "tehdas2-d6.4",
+      "short": "TEHDAS2 D6.4",
+      "title": "TEHDAS2 D6.4 Data Access Application Management System (DAAMS) - Technical specification for health data access bodies",
+      "publisher": "TEHDAS2 Joint Action",
+      "date": "2026-05-19",
+      "doi": "10.5281/zenodo.20281197",
+      "url": "https://zenodo.org/records/20281197",
+      "status": "published",
+      "note": "TEHDAS2 guideline or technical specification; not binding."
+    },
+    {
+      "id": "tehdas2-d7.1",
+      "short": "TEHDAS2 D7.1",
+      "title": "TEHDAS2 D7.1 Guideline for data users on how to use data in a secure processing environment",
+      "publisher": "TEHDAS2 Joint Action",
+      "date": "2025-05-27",
+      "doi": "10.5281/zenodo.20157049",
+      "url": "https://zenodo.org/records/20157049",
+      "status": "published",
+      "note": "TEHDAS2 guideline or technical specification; not binding."
+    },
+    {
+      "id": "tehdas2-d7.2",
+      "short": "TEHDAS2 D7.2",
+      "title": "TEHDAS2 D7.2 Guideline for Health Data Access Bodies on data minimisation, pseudonymisation, anonymisation and synthetic data",
+      "publisher": "TEHDAS2 Joint Action",
+      "date": "2026-03-24",
+      "doi": "10.5281/zenodo.20269109",
+      "url": "https://zenodo.org/records/20269109",
+      "status": "published",
+      "note": "TEHDAS2 guideline or technical specification; not binding."
+    },
+    {
+      "id": "tehdas2-d8.1",
+      "short": "TEHDAS2 D8.1",
+      "title": "TEHDAS2 D8.1 Guideline for Health Data Access Bodies on implementing opt-out from the secondary use of health data (24 March 2026)",
+      "publisher": "TEHDAS2 Joint Action",
+      "date": "2026-03-24",
+      "doi": "10.5281/zenodo.20280387",
+      "url": "https://zenodo.org/records/20280387",
+      "status": "published",
+      "note": "TEHDAS2 guideline or technical specification; not binding."
+    },
+    {
+      "id": "tehdas2-d8.2",
+      "short": "TEHDAS2 D8.2",
+      "title": "TEHDAS2 D8.2 Guideline for Health Data Access Bodies on implementing the obligation of notifying the natural person on a significant finding from the secondary use of health data",
+      "publisher": "TEHDAS2 Joint Action",
+      "date": "2026-03-24",
+      "doi": "10.5281/zenodo.20281265",
+      "url": "https://zenodo.org/records/20281265",
+      "status": "published",
+      "note": "TEHDAS2 guideline or technical specification; not binding."
+    },
+    {
+      "id": "wad",
+      "short": "Web Accessibility Directive",
+      "title": "Directive (EU) 2016/2102 on the accessibility of the websites and mobile applications of public sector bodies",
+      "publisher": "European Parliament and Council",
+      "date": "2016-10-26",
+      "url": "http://data.europa.eu/eli/dir/2016/2102/oj",
+      "status": "adopted",
+      "note": "Applies to public sector bodies, as transposed nationally."
+    },
+    {
+      "id": "wad-en301549",
+      "short": "Implementing Decision (EU) 2021/1339",
+      "title": "Commission Implementing Decision (EU) 2021/1339 amending Implementing Decision (EU) 2018/2048 as regards the harmonised standard for websites and mobile applications (EN 301 549 V3.2.1)",
+      "publisher": "European Commission",
+      "date": "2021-08-11",
+      "url": "http://data.europa.eu/eli/dec_impl/2021/1339/oj",
+      "status": "adopted"
+    },
+    {
+      "id": "data-act",
+      "short": "Data Act",
+      "title": "Regulation (EU) 2023/2854 on harmonised rules on fair access to and use of data (Data Act)",
+      "publisher": "European Parliament and Council",
+      "date": "2023-12-13",
+      "url": "http://data.europa.eu/eli/reg/2023/2854/oj",
+      "status": "adopted"
+    },
+    {
+      "id": "dga",
+      "short": "DGA",
+      "title": "Regulation (EU) 2022/868 on European data governance (Data Governance Act)",
+      "publisher": "European Parliament and Council",
+      "date": "2022-05-30",
+      "url": "http://data.europa.eu/eli/reg/2022/868/oj",
+      "status": "adopted"
+    },
+    {
+      "id": "eidas",
+      "short": "eIDAS",
+      "title": "Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), as amended by Regulation (EU) 2024/1183",
+      "publisher": "European Parliament and Council",
+      "date": "2014-07-23",
+      "url": "http://data.europa.eu/eli/reg/2014/910/oj",
+      "status": "adopted"
+    },
+    {
+      "id": "cra",
+      "short": "CRA",
+      "title": "Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act)",
+      "publisher": "European Parliament and Council",
+      "date": "2024-10-23",
+      "url": "http://data.europa.eu/eli/reg/2024/2847/oj",
+      "status": "adopted",
+      "note": "The EHDS amends it (Regulation (EU) 2025/327, title)."
     }
   ]
 }
