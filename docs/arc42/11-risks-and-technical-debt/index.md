@@ -243,7 +243,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
 - **What is open:** the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) must introduce controls for adherence monitoring beyond audits and certifications where necessary <GovRef id="V.1.2" />. The governance doesn't say which controls, whether they include automated tests or monitoring of a node in production, or how far Member Countries agree to them. B1MG+ proposes central test runs at regular intervals <Cite id="b1mgplus-d2.10" /> and a federated monitoring and feedback system, and notes that the countries need to decide to what extent nodes come under federated monitoring <Cite id="b1mgplus-d2.9" />. These are project proposals, not adopted. The governance doesn't say who takes that decision.
 - **Why it matters:** the conformance scenarios of [chapter 10](/quality) (QS-51, QS-52) assume that a central conformance test suite runs against every node, also in production. If that is not agreed, another form of evidence is needed.
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #297](https://github.com/GenomicDataInfrastructure/system-architecture/issues/297).
 
 #### How the EHDS opt-out reaches data held in the system {#ehds-opt-out}
 
@@ -251,7 +251,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
   *What TEHDAS2 says.* The TEHDAS2 guideline on the opt-out, which is not binding, says that who applies it may vary with the national model. It adds that an opt-out counts from the moment it is recorded in the national system, that the status may be read at a regular cut-off instead of in real time, and that the national register should be able to give the list of opted-out persons as it stood on the date of a permit. A Member State may make the opt-out granular: for certain data types (the guideline names genomic data as an example), per health data holder or per purpose. An opt-out made in one Member State does not carry over automatically to data held in another; a person may need to opt out in each country. The opt-out reaches pseudonymised data (in the governance's terms, data under key-coded identifiers) only where the entity that applies it can identify the person with means reasonably available to it. Only the health data access body and, where needed, the health data holder that prepares the data see who opted out (and supervisory authorities where their tasks require it); health data users don't. An objection under the GDPR and an EHDS opt-out are separate, and are recorded and applied separately <Cite id="tehdas2-d8.1" />.
 - **Why it matters:** the rows that apply the opt-out (REQ-EH-53, REQ-EH-54, REQ-EH-105, QS-33) need to know where the opt-out status comes from, and at which step the data are left out. The status may differ per country, per kind of data and per purpose, and it has a date. Whether the opt-out also applies to access approvals of the Genome EDIC is a separate question: see [Which EHDS rules bind the access decisions of the Genome EDIC as authorised participant](#authorised-participant-duties). See also [Interfaces to the link between identity and key-coded identifiers](#identity-link-interfaces).
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #294](https://github.com/GenomicDataInfrastructure/system-architecture/issues/294).
 
 #### How the system connects to HealthData@EU {#healthdata-eu-connection}
 
@@ -293,7 +293,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
 - **What is open:** for the processing operations carried out in [HealthData@EU](/glossary#healthdataeu), the national contact points for secondary use are joint controllers, and the Commission is their processor (EHDS Art. 75(10)) <Cite id="ehds" />. The EHDS names authorised participants as joint controllers only for the secure processing environment of the Commission (EHDS Art. 75(9)). The draft HealthData@EU implementing act limits the personal data on the central platform to data in access applications and health data requests, enforcement information and data on the platform's users. It gives the duties of joint controllers to the national contact points only: logging of the exchanges of personal data, information to data subjects, handling of requests and notification of breaches (draft Art. 17, 18) <Cite id="hdeu-ia-draft" />. Neither text says which role the Genome EDIC, as [authorised participant in HealthData@EU](/glossary#authorised-participant-in-healthdataeu), has for the personal data of applicants that it receives and sends through the central platform, or on which contract or other legal act the Commission would process them for it.
 - **Why it matters:** every processing operation needs a named controller, and every processor a contract or other legal act ([chapter 2](/constraints)). The answer decides whether the logging, breach and information duties of draft Art. 18 fall on the Genome EDIC, and what the records of the connection to HealthData@EU must hold. See also [The draft HealthData@EU implementing act](#healthdata-eu-act) and [How the system connects to HealthData@EU](#healthdata-eu-connection).
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #307](https://github.com/GenomicDataInfrastructure/system-architecture/issues/307).
 
 #### Roles the governance doesn't assign to supporting services {#unassigned-roles}
 
@@ -347,7 +347,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
 - **What is open:** B1MG+ found that the applicability of the Cyber Resilience Act to the 1+MG IT infrastructure can't be determined yet: it depends on whether software is placed on the market, and the analysis has to be repeated before tools are developed or put into use <Cite id="b1mgplus-d2.8" />. B1MG+ worked from the June 2025 version of the governance. No component of the central services or of the [reference implementation](/glossary#reference-implementation) has been assessed.
 - **Why it matters:** a component in scope needs a manufacturer that meets the obligations of the Act, among them the handling of vulnerabilities (Regulation (EU) 2024/2847, Art. 13) <Cite id="cra" />. QS-72 already asks for a software bill of materials, as a B1MG+ proposal <Cite id="b1mgplus-d2.10" />. See also [Which other EU acts apply to which part of the system](#other-eu-acts).
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #300](https://github.com/GenomicDataInfrastructure/system-architecture/issues/300).
 
 #### Whether the filter list of subject-level discovery is public {#discovery-filter-list}
 
@@ -371,7 +371,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
 - **What is open:** B1MG+ concluded that the data platform would seem to be outside the scope of the Medical Devices Regulation, with perhaps an exception for tools offered in [healthcare reuse](/glossary#healthcare-reuse) that support the interpretation of the data and influence a clinician's decision <Cite id="b1mgplus-d2.8" />. B1MG+ worked from the June 2025 version of the governance. Which tools the system offers for healthcare reuse is not settled, so no tool has been assessed.
 - **Why it matters:** a tool in scope needs a conformity assessment and a manufacturer who takes that role. It decides which analysis tools an SPE may offer for healthcare reuse. See also [Which other EU acts apply to which part of the system](#other-eu-acts).
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #301](https://github.com/GenomicDataInfrastructure/system-architecture/issues/301).
 
 #### Which national nodes fall under NIS2 {#nis2-applicability}
 
@@ -385,7 +385,7 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
   *What B1MG+ found.* B1MG+ assessed further acts for the Genome EDIC and the 1+MG NCPs, on the June 2025 version of the governance <Cite id="b1mgplus-d2.8" />. It found that the interoperability requirements of the Data Act are likely to apply; that the amended Regulation on electronic identification and trust services applies indirectly, where the system uses its authentication mechanisms, electronic signatures, trust services or the wallet; and that it is unclear how the Data Governance Act and the Interoperable Europe Act apply, which depends on whether the Genome EDIC or its nodes are public sector bodies. None of these acts has been assessed against the published governance. For the Cyber Resilience Act and the Medical Devices Regulation, see [Whether the Cyber Resilience Act applies to the software of the system](#cra-applicability) and [Whether tools offered for healthcare reuse are medical devices](#medical-device-tools); for NIS2, see [Which national nodes fall under NIS2](#nis2-applicability).
 - **Why it matters:** the answers decide which sign-in means the portals must accept, whether access conditions must be published through national single information points, and whether the data models, the metadata models and the interfaces between nodes must be described as the Data Act asks of participants in data spaces. The rows of [chapter 2](/constraints) on these acts say that the point has not been assessed.
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #302](https://github.com/GenomicDataInfrastructure/system-architecture/issues/302).
 
 #### Who acts on a suspicious search in subject-level data discovery {#discovery-suspicious-search}
 
@@ -467,7 +467,7 @@ Work outside this architecture that it depends on.
 
 - **What is open:** the Commission proposed on 19 November 2025 to amend several acts this architecture relies on (COM(2025) 837). According to the European Parliament's Legislative Train page, updated on 20 November 2026, the proposal amends the GDPR, including the definition of personal data, and merges the provisions of the Data Governance Act into a restructured Data Act; it was not adopted then <Cite id="digital-omnibus-proposal" />. A separate act, Regulation (EU) 2026/1744, already amended the Artificial Intelligence Act: the duties for high-risk AI systems apply from 2 December 2027 or 2 August 2028 (AI Act Art. 113, as amended by Regulation (EU) 2026/1744) <Cite id="ai-act" />.
 - **Why it matters:** [chapter 2](/constraints) cites articles of the GDPR, the Data Act and the Data Governance Act that may be renumbered or changed. A changed definition of personal data could change whether data under [key-coded identifiers](/glossary#key-coded-identifier) count as personal data for some recipients, and so what may leave a secure processing environment as non-personal results.
-- **Tracked in:** issue to be created.
+- **Tracked in:** [issue #308](https://github.com/GenomicDataInfrastructure/system-architecture/issues/308).
 
 #### Reference catalogue software may not follow the common metadata models {#starter-kit-fdp-schemas}
 
