@@ -41,6 +41,17 @@
       "note": "Draft, not adopted. Published for feedback on the Commission's Have your say portal (initiative 16155, feedback period 1–29 September 2026). Cited as a draft (decisions D-008, D-017). Do not reproduce its text in this repository; link to it."
     },
     {
+      "id": "hdeu-platform-r8",
+      "short": "HealthData@EU platform, release 8",
+      "title": "HealthData@EU central platform. Open-source release 8: architecture model and technical specification",
+      "publisher": "European Commission, Directorate-General for Health and Food Safety",
+      "date": "2026-09-18",
+      "doi": "10.2875/9822142",
+      "url": "https://op.europa.eu/en/publication-detail/-/publication/c360dce0-b62b-11f1-81de-01aa75ed71a1",
+      "status": "published",
+      "note": "Describes one software release of the central platform; the Publications Office lists a newer edition. Not the technical documentation that the draft implementing act asks for, and not binding."
+    },
+    {
       "id": "ehds-ia-2026-2098",
       "short": "EHDS IR 2026/2098",
       "title": "Commission Implementing Regulation (EU) 2026/2098 on the minimum metadata elements for dataset descriptions for the secondary use of electronic health data (EHDS Art. 77(4))",

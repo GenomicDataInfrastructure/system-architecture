@@ -24,7 +24,7 @@ last_reviewed:
 
 - [2.1 Legal and regulatory constraints](/constraints/legal): which laws apply or may apply, such as the <Acronym id="GDPR" />, the <Acronym id="EHDS" /> and, for some national nodes, the NIS2 Directive on cybersecurity, and what each requires from the architecture.
 - [2.2 Governance principles](/constraints/governance-principles): what the eight principles of the 1+MG Data Governance, the recommendations for cross-border access to harmonised genomic and health data for secondary use, require from the design, and what they rule out <GovRef id="II.1" /> <GovRef id="II.2" />.
-- [2.3 Organisational constraints](/constraints/organisational): what each [Genome EDIC Member Country](/glossary#genome-edic-member-country) must put in place, what the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) decides for all countries and each Member Country for itself, and the audit, certification and accreditation that apply to [1+MG IT infrastructure providers](/glossary#1mg-it-infrastructure-provider). It also covers which countries and data the system serves, and decisions taken outside the [Genome EDIC](/glossary#genome-edic).
+- [2.3 Organisational constraints](/constraints/organisational): what each [Genome EDIC Member Country](/glossary#genome-edic-member-country) must put in place, what must be in place before data are included, what the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) decides for all countries and each Member Country for itself, and the audit, certification and accreditation that apply to [1+MG IT infrastructure providers](/glossary#1mg-it-infrastructure-provider). It also covers which countries and data the system serves, and decisions taken outside the [Genome EDIC](/glossary#genome-edic).
 - [2.4 Technical constraints](/constraints/technical): which technical constraints, such as mandatory standards, limit the design.
 
 What is inside and outside the system, and who is responsible for what, is in [chapter 3](/context).
@@ -36,7 +36,7 @@ arc42, the documentation template this architecture follows, suggests, where it 
 | arc42 type | Where it is |
 |---|---|
 | Organisational and political | 2.1, 2.2 and 2.3 |
-| Technical | 2.4, and some constraints on the other pages, such as the EHDS security measures for secure processing environments in 2.1, the governance principles *Federated* (analysis only in secure processing environments) and *EHDS-proof* (formats and interfaces that fit the EHDS) in 2.2, and the national link between a data subject's identity and their [key-coded identifiers](/glossary#key-coded-identifier) in 2.3 |
+| Technical | 2.4, and some constraints on the other pages, such as the EHDS security measures for secure processing environments and the technical documentation of HealthData@EU in 2.1, the governance principles *Federated* (analysis only in secure processing environments) and *EHDS-proof* (formats and interfaces that fit the EHDS) in 2.2, and the national link between a data subject's identity and their [key-coded identifiers](/glossary#key-coded-identifier) in 2.3 |
 | Conventions | The [taskforce handbook](/handbook), for how the documentation is written; conventions for building the system, such as mandatory standards, are technical constraints (2.4) |
 
 The writing conventions, in short:

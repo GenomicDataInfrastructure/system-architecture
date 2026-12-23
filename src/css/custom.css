@@ -76,6 +76,10 @@
   font-size: 0.9em;
   white-space: nowrap;
 }
+/* In a table, a long source label may wrap: otherwise one label squeezes the other columns. */
+td .cite {
+  white-space: normal;
+}
 .govref--unknown,
 .cite--unknown,
 .gap {
