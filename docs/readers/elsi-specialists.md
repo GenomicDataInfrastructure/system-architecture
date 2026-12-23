@@ -17,7 +17,7 @@ You check that the system respects the ethical, legal and societal commitments o
 
 | Question | Answer |
 |---|---|
-| Which uses are allowed, and which are excluded? | [1. Introduction and goals](/introduction) |
+| Which uses are allowed, and which are excluded? | [1. Introduction and goals](/introduction), [2.2 Governance principles](/constraints/governance-principles#gdpr-compliant) |
 | How are data subjects informed, and how can they object or withdraw consent? | [8.6 Legal basis, consent and objection](/concepts/legal-basis-and-consent) |
 | What is published about each project? | [6.3.4 Transparency and communication on data use](/runtime/use/transparency) |
 | How is subject-level discovery kept safe? | [6.2.2 Data discovery](/runtime/access/discovery) |
