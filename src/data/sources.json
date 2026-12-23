@@ -413,6 +413,16 @@
       "url": "https://zenodo.org/records/15050664",
       "status": "published",
       "note": "Workshop report and slides. The European Commission's slides list the EHDS Community of Practice subgroup 3 on secure processing environments and the direct grants to Member States to establish their HDABs."
+    },
+    {
+      "id": "ehds-spe-ia-draft",
+      "short": "EHDS SPE act draft",
+      "title": "Draft Commission Implementing Regulation on the requirements for secure processing environments under EHDS Art. 73(5) (Ref. Ares(2026)10903532)",
+      "publisher": "European Commission",
+      "date": "2026-11-23",
+      "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192-European-Health-Data-Space-requirements-for-secure-processing-environments_en",
+      "status": "draft",
+      "note": "Draft, not adopted. Published for feedback on the Have your say portal (initiative 17192, feedback period 23 November to 21 December 2026; adoption planned for the first quarter of 2027). Cited as a draft. Do not reproduce its text in this repository; link to it."
     }
   ]
 }
