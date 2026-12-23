@@ -152,5 +152,5 @@ Some principles limit each other. The governance sets how they are balanced.
 - **How HDABs deal with the privacy risk of linking external data** "will have to be explored jointly" <GovRef id="VIII.3.1" />. See [chapter 11](/risks#hdab-linkage-risk).
 - **Concrete rules and technical requirements** still have to be worked out by the responsible working groups and committees <GovRef id="II.1" />. See [chapter 11](/risks#implementation-rules).
 - **The data and metadata models** are not part of the governance: 1+MG Working Group 3 defines them, and the Assembly of Members adopts them <GovRef id="II.1" /> <GovRef id="VI.1.1" />. See [chapter 11](/risks#data-models).
-- **The HealthData@EU implementing act is still a draft** <Cite id="hdeu-ia-draft" />, so the EHDS requirements for connecting to HealthData@EU may still change; the implementing act on SPE requirements (EHDS Art. 73(5)) is not published yet either. See [chapter 11](/risks#healthdata-eu-act).
+- **The HealthData@EU implementing act is still a draft** <Cite id="hdeu-ia-draft" />, so the EHDS requirements for connecting to HealthData@EU may still change. The implementing act on SPE requirements (EHDS Art. 73(5)) is still a draft too <Cite id="ehds-spe-ia-draft" />, so these requirements may also change. See [chapter 11](/risks#healthdata-eu-act).
 :::
