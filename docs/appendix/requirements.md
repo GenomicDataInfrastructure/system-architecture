@@ -3,7 +3,7 @@ title: "Requirements"
 sidebar_position: 2
 slug: /appendix/requirements
 owner: "Bruno Pacheco (LNDS)"
-reviewers: []
+reviewers: ["Dylan Spalding (CSC)", "Kjell Petersen (UiB)"]
 status: draft
 wave: 2
 audience: [implementer, policy, legal, dpo, security]
