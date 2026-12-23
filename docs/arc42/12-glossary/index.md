@@ -274,7 +274,7 @@ The European infrastructure under the EHDS that connects the national contact po
 
 ### Authorised participant in HealthData@EU
 
-A research infrastructure, or similar infrastructure based on Union law, that may connect to HealthData@EU once the Commission has checked its compliance (EHDS Art. 75(4), (5) and (13)) <Cite id="ehds" />. _Legal term._
+A research infrastructure, or similar infrastructure based on Union law, that may connect to HealthData@EU (EHDS Art. 75(4)). To connect, it must meet the conditions and pass the compliance checks that the Commission sets in an implementing act (EHDS Art. 75(12)(b)) <Cite id="ehds" />. _Legal term._
 
 ## Acronyms
 
