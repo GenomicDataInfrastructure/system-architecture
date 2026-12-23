@@ -16,7 +16,7 @@ last_reviewed:
 
 - The governance defines three types of dataset: 1+MG compliant, 1+MG cohort and externally governed. The type decides who takes the access decision, and who is controller for it.
 - For 1+MG compliant datasets, a 1+MG Data Holder in the country decides. For 1+MG cohort datasets, the Genome EDIC CC decides, after the national reviewers the Member Country names have had the chance to review it, and after a review by the 1+MG DAC; the Genome EDIC is controller. Externally governed datasets are listed in the catalogue, labelled as external, and can be used in a 1+MG SPE; access to them follows their own rules, outside the 1+MG Data Governance.
-- Every dataset states its type in the catalogue, and the system supports all three types, so that Users follow one procedure whatever the type.
+- Every dataset states its type in the catalogue, and the system supports all three types. For Users, the procedure is the same for both 1+MG types.
 
 </InShort>
 
@@ -45,7 +45,7 @@ For both 1+MG types, the legal basis for the disclosure is consent, or a legisla
 1. **Every dataset must state its type** in the catalogue, and with whom the data access application is shared. For 1+MG cohort datasets, the [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) provides this information <GovRef id="VI.4.4" />; for 1+MG compliant datasets, the 1+MG Data Holder does <GovRef id="VI.4.5" />.
 2. **The Member Country chooses the type** of its datasets. The governance asks each Member Country to decide on a national strategy for the responsibility of downstream data disclosure, and to nominate, where applicable, its 1+MG Data Holders <GovRef id="VI.1.3" />. The architecture reads this as the choice between the two 1+MG types; the level of that choice (country, 1+MG Data Provider or dataset) remains open ([chapter 11](/risks#dataset-type-choice)).
 3. **The system must support both decision paths for every dataset,** and one access request may cover datasets of both types.
-4. **Users must follow one procedure, whatever the type.** The Genome EDIC CC remains their one-stop shop and tells them the outcome <GovRef id="VII.5.5" />.
+4. **For Users, the procedure must be the same for both 1+MG types.** The Genome EDIC CC remains their one-stop shop and tells them the outcome <GovRef id="VII.5.5" />.
 5. **Externally governed datasets must not enter the 1+MG review.** For them, inclusion means only a listing in the central catalogue, labelled as external <GovRef id="VII.2.1" />; they should meet inclusion criteria on quality and ELSI <GovRef id="III" />. The Genome EDIC CC lets the User contact the data provider of these datasets directly, or sends them to the EU dataset catalogue <GovRef id="VII.3.1" />. A 1+MG secure processing environment (<Acronym id="SPE" />) must let the User, the data provider or a health data access body import the data, after documentation and a security review by the [1+MG IT infrastructure provider](/glossary#1mg-it-infrastructure-provider) <GovRef id="VIII.3.1" /> <GovRef id="VIII.3.3" />. In the SPE, they are handled like the User's own data.
 
 Until the Genome EDIC is operational, only externally governed datasets can be accessed through the system ([chapter 11](/risks#genome-edic-operational)).
