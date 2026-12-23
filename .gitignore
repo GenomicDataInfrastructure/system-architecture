@@ -8,6 +8,9 @@
 .docusaurus
 .cache-loader
 src/data/pages.json
+src/data/risks.json
+src/data/requirements.json
+src/data/quality-scenarios.json
 
 # Word exports for reviewers (npm run export-docx)
 /exports
