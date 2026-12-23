@@ -77,7 +77,7 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 
 **Purpose:** say what the system must do (1.1) and who cares about it (1.3).
 
-**1.1 headings:** how to read the page (the keywords, and that the governance prevails); the 3 to 5 major functions (arc42 FAQ C-1-1); then requirements by lifecycle phase (inclusion, access, use) and those across the lifecycle, as a table *ID · requirement · type of use · source · detail*; then the requirements from the EHDS. 1.1 shows its rows from the data file with `<Requirements ids="REQ-IN-1 REQ-AC-4 …" columns="short" />` (decision D-051; 1.1 switches to it after #251 is merged). Retired IDs are listed only on the appendix page *Requirements*.
+**1.1 headings:** how to read the page (the keywords); the 3 to 5 most important requirements, in *shall* form and in the order of the headings (arc42 FAQ C-1-1); then requirements by lifecycle phase (inclusion, access, use) and those across the lifecycle, as a table *ID · requirement · type of use · source · detail*; then the requirements from the EHDS. 1.1 shows its rows from the data file with `<Requirements ids="REQ-IN-1 REQ-AC-4 …" columns="short" />` (decision D-051; 1.1 switches to it after #251 is merged). Retired IDs are listed only on the appendix page *Requirements*.
 
 **1.1 rows:** a short extract that *refers to* the requirements documents (the 1+MG Data Governance and the EHDS), not a copy of them. About 15 to 20 essential rows, one requirement per row, with the system as subject, in one of four patterns (ISO/IEC/IEEE 29148, EARS):
 
@@ -86,7 +86,29 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 - `When <trigger>, the system shall <response>.`
 - `Where <condition>, the system shall <response>.`
 
-*Shall* is mandatory, *should* recommended (only where the governance itself says "should"), *may* optional. Duties of organisations stay in the governance and in 3.3: write what the system must do to support them, and leave out duties with no consequence for the system. Leave procedural detail (stages, committee rules) to the chapter 6 scenario the row links to, and deadlines and other thresholds to chapter 10, as quality scenarios. Every row cites its source (`<GovRef>`, or the EHDS article); quote a short fragment where the exact words carry the meaning.
+*Shall* is mandatory, *should* recommended (only where the governance itself says "should"), *may* optional. The architecture lead may decide on *shall* where the governance says "should"; the *Detail* of the row then says so.
+
+**Functions only** (decision D-052). A row says what the system does. Before you add a row, check that it is one:
+
+| The text says… | It is… | It goes to… |
+|---|---|---|
+| what the system does, or lets an actor do | a functional requirement | the list of requirements |
+| what the law requires or forbids | a legal constraint | 2.1 |
+| who has a role, signs an agreement, decides, checks or keeps evidence | an organisational constraint | 2.3 |
+| which standard, format, template or infrastructure must be used | a technical constraint | 2.4 |
+| how well, how fast, how securely or how easily | a quality scenario | chapter 10 |
+
+A text that mixes them is split: the function stays as the row, and its *Detail* links chapter 2 or chapter 10 for the rest.
+
+**One short sentence per row** (decision D-052):
+
+- One function, in about 30 words at most. No second sentence, and no "it should also …": that is another row, a constraint or a quality scenario.
+- No adverb after the verb ("immediately", "automatically", "easily"): it is a quality scenario.
+- Say what the system does, not that it "offers tools", "supports" or "provides an interface".
+- "The system shall record …" is a row only where an actor uses the record. Otherwise it is evidence that a constraint asks for.
+- No two rows say the same. Before you add a row, search the list for the same actor and object.
+
+Duties of organisations stay in the governance and in 3.3: write what the system must do to support them, and leave out duties with no consequence for the system. Leave procedural detail (stages, committee rules) to the chapter 6 scenario the row links to. Every row cites its source (`<GovRef>`, or the EHDS article); quote a short fragment where the exact words carry the meaning.
 
 **The complete list** is the appendix page *Requirements* (decision D-049); 1.1 links it as the complete reference. A row shown on 1.1 is the same row as on the complete list: same identifier, same text.
 
@@ -103,10 +125,10 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 **Complete list, fields:** the table shows *ID · requirement · actor · type of use · type of dataset · building block · source · detail*, from these fields of each entry:
 
 - `id`, and `heading`: the page heading and sub-heading, as "Data access > The access request".
-- `requirement`: one requirement, in plain words, with the system as subject and *shall*, *should* or *may*; glossary terms word for word.
+- `requirement`: one function, in one short sentence, with the system as subject and *shall*, *should* or *may*; glossary terms word for word.
 - `actor`: the governance actors whose responsibility the row supports; `[]` for none.
 - `type_of_use` and `type_of_dataset`: `All`, or the ones the row applies to.
-- `building_block`: the titles, without number, of the chapter 5 pages that deliver the row. Leave the list empty (`[]`) and the table shows "none yet"; don't write "none yet" in the file.
+- `building_block`: the titles, without number, of the chapter 5 pages that deliver the row. Every row has at least one (decision D-052). If none fits, chapter 5 lacks a building block, or the row is not a function of the system.
 - `sources`: `governance` (section IDs), `ehds` (articles of the EHDS) and `draft_act` (articles of the draft HealthData@EU implementing act).
 - `detail`: what to look for; `chapters`: where to look, as keys: `constraints`, `context`, `building-blocks`, `runtime`, `deployment`, `concepts`, `quality` (chapters 2, 3, 5, 6, 7, 8 and 10).
 - `open_points`: the chapter 11 entries the row depends on.
@@ -118,7 +140,8 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 - *Add* a requirement: place it by the rules above, and give it the prefix of its heading and the next free number of that prefix (retired numbers are not free). Put it among the rows of its sub-heading.
 - *Reword* a row: change `requirement`; the ID stays.
 - *Move* a row to another sub-heading of the same top-level heading: change `heading`; the ID stays. A row that must change its top-level heading gets a new ID with the new prefix, and the old ID goes under `retired:` with the note "moved to REQ-…".
-- *Split* a row: when both parts stay, they take the IDs REQ-AC-7a and REQ-AC-7b, and REQ-AC-7 goes under `retired:` with the note "split into REQ-AC-7a and REQ-AC-7b". If only one part stays, it keeps REQ-AC-7, and the other part becomes a new row with the next free number.
+- *Merge* rows that say the same: one keeps its ID and takes the sources of the others; the others go under `retired:` with the note "merged into REQ-…".
+- *Split* a row: when both parts stay, they take the IDs REQ-AC-7a and REQ-AC-7b (then c, d and so on), and REQ-AC-7 goes under `retired:` with the note "split into REQ-AC-7a and REQ-AC-7b". If only one part stays, it keeps REQ-AC-7, and the other part becomes a new row with the next free number.
 - *Retire* a row: delete it from `requirements:` and add its ID under `retired:` with a `note` that says where its content went (another ID, or the chapter). `npm run check` rejects a retired ID that is used again.
 
 **1.3 headings:** a table *stakeholder · role in the governance · what they expect from the architecture · where the page answers it*. Then how to contact each group, and what readers need from the documentation.
