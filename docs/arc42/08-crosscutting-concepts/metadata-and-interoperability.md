@@ -24,7 +24,7 @@ last_reviewed:
 
 ## Sources to start from
 
-- Builds on the answer to the open question [Metadata standard and federation of the catalogues](/risks#catalogue-metadata) in chapter 11.
+- Builds on the answer to an open question: the metadata standard and the federation of the catalogues.
 - Governance: <GovRef id="VI.3.1" />, <GovRef id="VI.3.2" />
 - Other: <Cite id="gdi-d8.7" />, <Cite id="b1mg-d3.5" />, <Cite id="gdi-d8.2" />
 
