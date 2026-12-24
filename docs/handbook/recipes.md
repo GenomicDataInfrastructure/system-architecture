@@ -327,7 +327,7 @@ Every pull request that raises a question, a risk or a piece of technical debt a
 - **A risk** has `what_could_happen`, `probability` (low, medium or high), `impact` (low, medium or high, and why), `mitigation` and `owner`.
 - **A piece of technical debt** has `what_we_owe`, `why_we_took_it`, `impact` (low, medium or high, and why) and `how_to_pay_it_back`.
 
-The comment at the top of each file explains the format. Keep open questions in alphabetical order of their title within their group, so that pull requests rarely add entries at the same place. Order risks and technical debt by priority, highest first.
+The comment at the top of each file explains the format. Keep open questions in alphabetical order of their title within their group, so that pull requests rarely add entries at the same place. Order risks and technical debt by priority, highest first. For risks, this means by impact, then by probability; a probability that is still to be assessed counts as lower than medium.
 
 **Its GitHub issue.** Every entry has an issue, opened with the *Open point* or *Risk* template: titled `[open-point] <title>` or `[risk] <title>`, with the label `open-point` or `risk` and `chapter-11`. Dependencies are open points: they use `[open-point]` and the *Dependency* group of the template. Technical debt has no template yet (decision D-032).
 

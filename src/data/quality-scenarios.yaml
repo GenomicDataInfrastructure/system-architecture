@@ -97,7 +97,7 @@ scenarios:
     environment: Degraded operation
     response: Output control of the SPE holds the export; nothing leaves until the check is complete.
     measure: 0 exports leave without completed output control, in every fault-injection run.
-    basis: Our own design rule (GDPR Art. 25 <Cite id="gdpr" />; B1MG+ D2.9 sections 5.5 and 5.6 <Cite id="b1mgplus-d2.9" />), applied to <GovRef id="II.2" /> (only non-personal results leave).
+    basis: Our own design rule (GDPR Art. 25 <Cite id="gdpr" />; B1MG+ D2.9 sections 5.5 and 5.6 <Cite id="b1mgplus-d2.9" />), applied to <GovRef id="II.2" /> (Users can only download non-personal results).
 
   - id: QS-10
     goal: QG-1
@@ -109,7 +109,7 @@ scenarios:
     environment: Normal operation; project with an approved data use agreement
     response: Output control of the SPE lets the export leave only after it confirms that the export holds only non-personal results of analysis or aggregation. The reviewer is not the requester and does not act for the same User Organisation. The export record names the reviewer. An export that fails the check is blocked.
     measure: 'In every audit sample, 100 % of exports passed output control and are logged with their reviewer, 0 contain personal data, and 0 were approved by the requester or a colleague in the same User Organisation. Sample size, audit interval, and the test applied to each export (in particular to exports that hold genetic variants): target to be agreed.'
-    basis: '<GovRef id="II.2" /> (''Federated'': Users can only download non-personal results); <GovRef id="V.1.3" /> (measures include reducing the identifiability of tabular data); EHDS Art. 73(2) <Cite id="ehds" /> (where an SPE serves a data permit, the health data access body reviews download requests so that only non-personal data leave). These figures follow from these rules. What counts as non-personal follows the GDPR (Art. 4(1), recital 26) <Cite id="gdpr" />. The EDPB''s draft guidelines on anonymisation give three criteria to test it: no record isolation, no linkage and no inference; they note that aggregate data can still allow inference about one person <Cite id="edpb-gl-02-2026" />. The EDPB''s draft guidelines on scientific research say that genetic data profiles are personal data by default and anonymous only in exceptional circumstances <Cite id="edpb-gl-01-2026" />. Both are versions for public consultation. A reviewer independent of the requester is the architecture''s proposal. Who checks outputs, and by which rules, is open.'
+    basis: '<GovRef id="II.2" /> (''Federated'': Users can only download non-personal results); <GovRef id="V.1.3" /> (measures include reducing the identifiability of tabular data); EHDS Art. 73(2) <Cite id="ehds" /> (where an SPE serves a data permit, the health data access body reviews download requests so that only non-personal data can be downloaded). These figures follow from these rules. What counts as non-personal follows the GDPR (Art. 4(1), recital 26) <Cite id="gdpr" />. The EDPB''s draft guidelines on anonymisation give three criteria to test it: no record isolation, no linkage and no inference; they note that aggregate data can still allow inference about one person <Cite id="edpb-gl-02-2026" />. The EDPB''s draft guidelines on scientific research say that genetic data profiles are personal data by default and anonymous only in exceptional circumstances <Cite id="edpb-gl-01-2026" />. Both are versions for public consultation. A reviewer independent of the requester is the architecture''s proposal. Who checks outputs, and by which rules, is open.'
     open_points: [output-control-actor]
 
   - id: QS-11
@@ -134,7 +134,7 @@ scenarios:
     environment: Normal operation; federated analysis across countries
     response: Output control checks the combined result, not only each part, and blocks a release where the combination would reveal personal data.
     measure: '0 releases in test cases where each part passes alone but the combination singles out a data subject. Rules for combined outputs and who applies them: target to be agreed.'
-    basis: <GovRef id="II.2" /> (only non-personal results leave); <GovRef id="VIII.3.3" /> (analysis across national SPEs, ideally federated); <GovRef id="VIII.3.2" /> (a federated SPE may require some alignment between the SPE providers, which the Genome EDIC CC should then organise). The governance does not say who checks combined outputs; <GovRef id="VII.2.2" /> raises the same concern for discovery only. What counts as non-personal, and the tests for it, are as in QS-10. Who checks combined outputs is open.
+    basis: <GovRef id="II.2" /> (Users can only download non-personal results); <GovRef id="VIII.3.3" /> (analysis across national SPEs, ideally federated); <GovRef id="VIII.3.2" /> (a federated SPE may require some alignment between the SPE providers, which the Genome EDIC CC should then organise). The governance does not say who checks combined outputs; <GovRef id="VII.2.2" /> raises the same concern for discovery only. What counts as non-personal, and the tests for it, are as in QS-10. Who checks combined outputs is open.
     open_points: [output-control-actor]
 
   - id: QS-14
@@ -220,9 +220,10 @@ scenarios:
     source: An attacker or a misconfigured process
     stimulus: Gains read access to one data store at a 1+MG Data Host
     environment: Normal operation
-    response: Storage at the 1+MG Data Host keeps genomic data apart from clinical, phenotypic and demographic data. Where they carry different key-coded identifiers, the two cannot be joined without the identity link.
+    response: Storage at the 1+MG Data Host keeps genomic data apart from clinical, phenotypic and demographic data. Where they carry different key-coded identifiers, neither store shows which records in the other belong to the same person.
     measure: 'Where the two stores use different key-coded identifiers, 0 records joined across them in a test with read access to one store and without the identity link. How the separation is checked at admission: target to be agreed.'
-    basis: '<GovRef id="VI.4.1" /> (genomic and clinical, phenotypic and demographic data ''should be stored separately and ideally be linked to a different'' key-coded identifier). A ''should'', with no figure.'
+    basis: '<GovRef id="VI.4.1" /> (genomic and clinical, phenotypic and demographic data ''should be stored separately and ideally be linked to a different'' key-coded identifier). A ''should'', with no figure. It is open how the genomic and the clinical data of one person are brought together when they carry different key-coded identifiers, for example for a search on a variant and a diagnosis.'
+    open_points: [identity-link-interfaces]
 
   - id: QS-21
     goal: QG-1
@@ -589,7 +590,7 @@ scenarios:
     environment: Production, at central, national or local level
     response: The 1+MG IT infrastructure provider shows evidence for each minimum requirement of the Genome EDIC CC from its own documentation, local standard operating procedures and logs, without relying on the evidence of other providers.
     measure: '100 % of 1+MG IT infrastructure providers hold a current external audit report on risk management and data protection, under the framework of the Genome EDIC CC, or a current certification of their risk management system (the governance names ISO 27001, NIST or similar). Target to be agreed: the audit criteria, how long a report stays valid (for SPEs under the EHDS, see QS-60), and whether striving for certification without an audit is enough.'
-    basis: <GovRef id="V.1.2" /> (minimum requirements for an auditing and certification framework), <GovRef id="V.1.3" /> (documentation and local procedures for compliance controls; external audit and/or certification). The 100 % follows from the 'must' in V.1.3. How 1+MG IT infrastructure providers are accredited is open.
+    basis: <GovRef id="V.1.2" /> (minimum requirements for an auditing and certification framework), <GovRef id="V.1.3" /> (documentation and local procedures for compliance controls; external audit and/or work towards certification). The 100 % follows from the 'must' in V.1.3. How 1+MG IT infrastructure providers are accredited is open.
     open_points: [accreditation]
 
   - id: QS-55
@@ -677,7 +678,7 @@ scenarios:
     environment: Normal operation
     response: The search engine of each 1+MG Data Host logs each search with the person, the User Organisation, the purpose and the criteria, but not the records it matched. Each 1+MG Data Host flags the suspicious patterns it sees, and the 1+MG User Portal flags patterns across 1+MG Data Hosts and across the Users of one User Organisation, for review.
     measure: '100 % of searches logged with a person and a User Organisation; 0 log entries hold identifiers of matched records. Target to be agreed: the patterns that count as suspicious, the share of test patterns that must be flagged, and the time to flag them.'
-    basis: <GovRef id="VII.2.3" /> (the 1+MG Data Host logs subject-level searches and detects suspicious behaviour of the User; no figure), <GovRef id="VII.2.2" /> (the DPIA considers results aggregated across several 1+MG Data Hosts), <GovRef id="V.1.3" /> (access logging; authentication by identity and by status). Flagging at the 1+MG User Portal, and logging no matched records, are the architecture's proposal. These figures follow from these rules. Who acts on a suspicious search is open.
+    basis: <GovRef id="VII.2.3" /> (the 1+MG Data Host logs subject-level searches and detects suspicious behaviour of the User; no figure), <GovRef id="VII.2.2" /> (the DPIA considers results aggregated across several 1+MG Data Hosts), <GovRef id="V.1.3" /> (access logging; authentication by identity and by status). Flagging at the 1+MG User Portal and logging no matched records are the architecture's proposal. These figures follow from these rules. The governance expects the first search to give the list of records to disclose and data subjects to inform <GovRef id="VII.2.3" />. We propose that each 1+MG Data Host concerned runs the search again when an access request follows (REQ-AC-39 in the appendix [Requirements](/appendix/requirements)). Who acts on a suspicious search is open.
     open_points: [discovery-suspicious-search]
 
   - id: QS-64
@@ -689,7 +690,7 @@ scenarios:
     stimulus: Asks for the access log of an SPE that serves a data permit, 12 months back
     environment: Normal operation
     response: The SPE's access logs return the complete log, and it identifies each person.
-    measure: '100 % of the access events of the last 12 months retrievable, for every SPE that serves a data permit; 0 log entries older than the agreed retention period plus the allowed delay. Target to be agreed: the retention period for each SPE (for an SPE that serves a data permit, the period needed to verify and audit the processing, and at least one year for access logs), and the delay. For SPEs that serve a data permit, the Commission''s draft act on SPE requirements proposes five years or one year after the end of validity of the data permit, whichever is shorter, with longer retention for audits and investigations already under way (a draft, not law).'
+    measure: '100 % of the access events of the last 12 months retrievable, for every SPE that serves a data permit; 0 log entries older than the agreed retention period plus the allowed delay. Target to be agreed: the retention period for each SPE (for an SPE that serves a data permit, the period needed to verify and audit the processing, and at least one year for access logs), and the delay. For SPEs that serve a data permit, the Commission''s draft act on SPE requirements proposes to keep the logs for five years, or until one year after the data permit ends if that comes sooner, with longer retention for audits and investigations already under way (a draft, not law).'
     basis: '<Cite id="ehds" /> Art. 73(1)(e) (identifiable logs; logs of access kept at least one year). GDPR Art. 5(1)(e) <Cite id="gdpr" /> (storage limitation: logs are personal data too). <GovRef id="V.1.3" /> (access logging; the governance gives no retention period). <Cite id="ehds-spe-ia-draft" /> Art. 16(4) (retention of SPE logs; a Commission draft, not law).'
 
   - id: QS-65
@@ -1111,7 +1112,7 @@ scenarios:
     source: A 1+MG Data Provider and its 1+MG NCP
     stimulus: Send the metadata of a dataset produced with a national or local tool, not with the tools the Genome EDIC CC provides.
     environment: Data inclusion, normal operation.
-    response: The national catalogue and the central data catalogue check the metadata against the common metadata models, exactly as for metadata made with the Genome EDIC CC tools. Metadata that pass are published; metadata that fail go back with the reasons.
+    response: The 1+MG NCP node checks the metadata against the common metadata models, exactly as for metadata made with the Genome EDIC CC tools. Metadata that pass are published; metadata that fail go back with the reasons.
     measure: 'Acceptance depends only on the validation result: 100 % of submissions that meet the requirements for inclusion are accepted, whatever tool produced them, and 100 % of those that do not are returned with reasons. Target to be agreed: the validation rules of the common metadata models.'
     basis: <GovRef id="VI.3.1" /> (countries may use their own tools as long as the result meets the requirements for inclusion); <GovRef id="II.2" /> ('Implementation freedom'). The metadata standard of the catalogues is open, the reference catalogue software may not follow the common metadata models, and the data and metadata models are not adopted yet; GDI has published a candidate data model <Cite id="gdi-d8.2" />. No source gives a figure.
     open_points: [catalogue-metadata, starter-kit-fdp-schemas, data-models]
@@ -1161,9 +1162,9 @@ scenarios:
     source: Genome EDIC Assembly of Members
     stimulus: Adopts a new version of the data models, the scientific metadata models, the ELSI metadata models or the scope of purposes.
     environment: Normal operation, with datasets already included under the previous version.
-    response: The new version is published with a version number and loaded as configuration into the data inclusion tools, the catalogues and discovery. The system records which model version each dataset follows. Datasets under the previous version stay findable and usable during the transition. No common interface is redesigned.
-    measure: 'No component is rebuilt and no common interface is redesigned to put the new version into operation. Target to be agreed: the transition period in which both versions are accepted, and the time from adoption to operation.'
-    basis: <GovRef id="VI.1.1" /> (the Genome EDIC Assembly of Members adopts the scope of purposes, the data models and the metadata models); <GovRef id="II.2" /> ('Continuous improvement'). The data and metadata models are not adopted yet; GDI has published a candidate data model <Cite id="gdi-d8.2" />. No source gives a figure.
+    response: The new version is published with a version number. Where it has no breaking changes, it is loaded as configuration into the data inclusion tools, the catalogues and discovery. Otherwise, it comes with a new version of the components that it affects. The system records which model version each dataset follows. Datasets under the previous version stay findable and usable during the transition. No common interface is redesigned.
+    measure: 'No common interface is redesigned to put the new version into operation and, where the version has no breaking changes (changes that older software cannot handle), no component is rebuilt. Each component that takes the new version still supports the one before it, in the data it receives and in the data it sends, so that components can be upgraded one by one, in any order. Target to be agreed: how long both versions are supported (the transition period), and the time from adoption to operation.'
+    basis: <GovRef id="VI.1.1" /> (the Genome EDIC Assembly of Members adopts the scope of purposes, the data models and the metadata models); <GovRef id="II.2" /> ('Continuous improvement'). The data and metadata models are not adopted yet; GDI has published a candidate data model <Cite id="gdi-d8.2" />. That every component supports two successive versions is our own design rule. No source gives a figure.
     open_points: [data-models]
 
   - id: QS-106
@@ -1213,7 +1214,7 @@ scenarios:
     stimulus: Adopts, by implementing act under EHDS Art. 80, minimum specifications for datasets of high impact.
     environment: Normal operation.
     response: The Genome EDIC Assembly of Members takes the specifications into a new version of the data models and dataset descriptions, which goes into operation as in QS-105.
-    measure: 'No component is rebuilt. Target to be agreed: the time from adoption of the implementing act to dataset descriptions that meet it.'
+    measure: 'Where the new version has no breaking changes, no component is rebuilt. Target to be agreed: the time from adoption of the implementing act to dataset descriptions that meet it.'
     basis: <Cite id="ehds" /> Art. 80 (the Commission may adopt the minimum specifications by implementing act); <GovRef id="VI.1.1" /> (they must be considered in the data models). No source gives a figure.
 
   - id: QS-110
@@ -1250,7 +1251,7 @@ scenarios:
     stimulus: Publishes a new version of a common interface that is not backward compatible.
     environment: Normal operation; national nodes upgrade at different times.
     response: Each common interface between the central services and the national nodes carries a version. The previous version stays supported during an agreed transition, and nodes upgrade within it. The central conformance test suite covers the new version before any node uses it, and each node passes the tests of the new version before it switches. No node stops working because another node has upgraded.
-    measure: '0 nodes use a new interface version before they pass its tests. During the transition, every node on the previous or the new version passes the conformance tests of its version, and no exchange fails because of a version difference. Target to be agreed: the transition period, and how many versions are supported at once.'
+    measure: '0 nodes use a new interface version before they pass its tests. During the transition, every node on the previous or the new version passes the conformance tests of its version, and no exchange fails because of a version difference. Target to be agreed: the transition period, and whether more than two versions are supported at once.'
     basis: '<Cite id="b1mgplus-d2.10" /> AC2 (version-controlled standard, backwards compatibility where possible), AC6 (testable interfaces) and AC16 (design decisions validated in production); <GovRef id="II.2" /> (''Implementation freedom'', ''Continuous improvement''); <GovRef id="V.1.2" /> (the Genome EDIC CC provides the minimum requirements for an auditing and certification framework, which the Genome EDIC national entities implement). No source names the owner of the common interfaces: AC14 asks only for a party with the mandate to make final decisions. The Genome EDIC CC in that role is the architecture''s proposal. No source gives a transition period; the 0 follows from the rule itself.'
 
   - id: QS-114
@@ -1519,8 +1520,8 @@ scenarios:
 
   - id: QS-137
     goal: QG-5
-    refinement: 'Flexibility: scalability (manual work does not grow with volume)'
-    title: Access requests grow without a matching growth in manual work
+    refinement: 'Flexibility: scalability (manual work per request, project or dataset does not grow with volume)'
+    title: Access requests grow without more manual work per request
     priority: high
     source: Users across the federation
     stimulus: The number of access requests per month grows well beyond the level at which the procedures started
@@ -1531,7 +1532,7 @@ scenarios:
 
   - id: QS-139
     goal: QG-5
-    refinement: 'Flexibility: scalability (manual work does not grow with volume)'
+    refinement: 'Flexibility: scalability (manual work per request, project or dataset does not grow with volume)'
     title: Every step of every access request is recorded without manual entry
     priority: high
     source: Reviewers (1+MG DAC, 1+MG NCPs, 1+MG Data Holders, Local DACs) and the Genome EDIC CC
@@ -1543,7 +1544,7 @@ scenarios:
 
   - id: QS-140
     goal: QG-5
-    refinement: 'Flexibility: scalability (manual work does not grow with volume)'
+    refinement: 'Flexibility: scalability (manual work per request, project or dataset does not grow with volume)'
     title: Review deadlines are tracked automatically for all requests
     priority: high
     source: The Genome EDIC CC
@@ -1556,7 +1557,7 @@ scenarios:
 
   - id: QS-141
     goal: QG-5
-    refinement: 'Flexibility: scalability (manual work does not grow with volume)'
+    refinement: 'Flexibility: scalability (manual work per request, project or dataset does not grow with volume)'
     title: Project information flows from one record, with no parallel book-keeping
     priority: medium
     source: The Genome EDIC CC
@@ -1568,7 +1569,7 @@ scenarios:
 
   - id: QS-142
     goal: QG-5
-    refinement: 'Flexibility: scalability (manual work does not grow with volume)'
+    refinement: 'Flexibility: scalability (manual work per request, project or dataset does not grow with volume)'
     title: Dataset inclusion needs little manual metadata capture
     priority: medium
     source: A 1+MG Data Provider
@@ -1635,7 +1636,7 @@ scenarios:
     source: A User
     stimulus: Runs a reference analysis over data from several Genome EDIC Member Countries
     environment: Normal operation, repeated as more countries and more data join
-    response: Analysis across 1+MG SPEs runs where the data are when it can be federated, and only non-personal results leave each national SPE. When it cannot, and only where pooling is allowed for the data concerned, the data are pooled for a time in a certified 1+MG SPE (research only). Either way, the User downloads only non-personal results and gets one result, as if from one cohort. Run time grows in the agreed, predictable way as countries are added.
+    response: Analysis across 1+MG SPEs runs where the data are when it can be federated. When it cannot, and only where pooling is allowed for the data concerned, the data are pooled for a time in a certified 1+MG SPE (research only). Either way, the User downloads only non-personal results and gets one result, as if from one cohort. Run time grows in the agreed, predictable way as countries are added.
     measure: 'Run time of the reference analysis, measured at each growth step. Target to be agreed: the reference analysis, and the allowed growth of its run time with the number of countries and the data volume.'
     basis: 'SPEs should allow efficient analysis of data from multiple 1+MG Data Providers and Member Countries, ideally federated across national SPEs: <GovRef id="VIII.3.3" />. An SPE that pools data from other Member Countries, where federated use is not possible, must be certified: <GovRef id="V.1.3" />. Each Member Country may keep to federated data use only, or allow data streaming or temporary pooling where the purpose cannot be achieved otherwise or would be too complicated to implement (research only): <GovRef id="VIII.3.4" />. For 1+MG compliant datasets the decision rests with the 1+MG Data Holder, and could be taken at country level instead: <GovRef id="VIII.3.4" /> (justification); who decides is open. Scalable, Federated (only non-personal results downloaded) and A Virtual Cohort: <GovRef id="II.2" />. No source gives a figure.'
     open_points: [pooling-decision]
@@ -1934,7 +1935,7 @@ scenarios:
     environment: Normal operation; project with an approved data use agreement
     response: Output control checks each export against the earlier exports of the project, and blocks a release where the series would single out a data subject.
     measure: '0 releases in test sequences where each export passes alone but the series singles out a data subject. Rules for checking a series of exports: target to be agreed.'
-    basis: '<GovRef id="II.2" /> (''Federated'': Users can only download non-personal results); EHDS Art. 73(2) <Cite id="ehds" /> (for an SPE that serves an EHDS data permit, the health data access body reviews download requests so that only non-personal data leave). What counts as non-personal, and the EDPB''s draft guidelines that offer a test for it, are set out in the basis of QS-10. The governance does not say how a series of exports is checked. Who checks outputs is open.'
+    basis: '<GovRef id="II.2" /> (''Federated'': Users can only download non-personal results); EHDS Art. 73(2) <Cite id="ehds" /> (for an SPE that serves an EHDS data permit, the health data access body reviews download requests so that only non-personal data can be downloaded). What counts as non-personal, and the EDPB''s draft guidelines that offer a test for it, are set out in the basis of QS-10. The governance does not say how a series of exports is checked. Who checks outputs is open.'
     open_points: [output-control-actor]
 
   - id: QS-176
@@ -2353,8 +2354,8 @@ scenarios:
     source: The European Commission
     stimulus: Adopts the implementing act on the label under EHDS Art. 78(6), or changes the label's elements by delegated act under Art. 78(5)
     environment: Normal operation
-    response: The label fields, and how the catalogue shows them, change through the metadata profile. The central Genome EDIC data catalogue is not rebuilt.
-    measure: 'The catalogue is not rebuilt. Target to be agreed: the time from adoption of the act to dataset descriptions that carry the changed label.'
+    response: The label fields, and how the catalogue shows them, change through the metadata profile. Where the change is not a breaking one, the central Genome EDIC data catalogue is not rebuilt.
+    measure: 'Where the change is not a breaking one, the catalogue is not rebuilt. Target to be agreed: the time from adoption of the act to dataset descriptions that carry the changed label.'
     basis: EHDS Art. 78(5) (delegated acts on the elements of the label) and 78(6) (implementing act on the label) <Cite id="ehds" />; <Cite id="ehds-label-ia-draft" /> (a Commission draft). No source gives a figure for the change itself. The specification of the label is open.
     open_points: [ehds-quality-label]
 

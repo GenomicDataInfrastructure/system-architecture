@@ -29,7 +29,7 @@ This is the complete list of the scenarios that test the [Genome EDIC system](/g
 **Columns.** They follow arc42, a template for describing software architecture <Cite id="arc42" />.
 
 - **Scenario:** a short title, and its priority: high, medium or low. Compare priorities only within one goal.
-- **Source:** who or what starts the situation, for example a [User](/glossary#user), a [1+MG Data Host](/glossary#1mg-data-host), an attacker or a failing component. This is not the source of a figure: that is under *Measure*.
+- **Source:** who or what starts the situation, for example a [User](/glossary#user), the [Genome EDIC Central Coordination (Genome EDIC CC)](/glossary#genome-edic-central-coordination-genome-edic-cc), a [1+MG Data Host](/glossary#1mg-data-host), an attacker or a failing component. This is not the source of a figure: that is under *Measure*.
 - **Stimulus:** what happens, for example a request, a change, an attack or a fault.
 - **Environment:** the state of the system at that moment, for example normal operation, peak load, degraded operation or a test environment.
 - **Response:** what the system does.
