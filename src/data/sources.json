@@ -31,6 +31,15 @@
       "status": "adopted"
     },
     {
+      "id": "eea-lex",
+      "short": "EEA-Lex",
+      "title": "EEA-Lex: the status of EU acts in the Agreement on the European Economic Area",
+      "publisher": "European Free Trade Association (EFTA)",
+      "url": "https://www.efta.int/eea-lex",
+      "status": "published",
+      "note": "Read on 24 December 2026; the pages don't say when they were last updated. Each act in it has its own page: add a slash and its number to this address, for example https://www.efta.int/eea-lex/32016R0679. In force under the Agreement: the GDPR (32016R0679, Joint Committee Decision 154/2018). Not in force under it: the EHDS (32025R0327), the NIS2 Directive (32022L2555), the Artificial Intelligence Act (32024R1689), Decision (EU) 2022/2481 (32022D2481), the 2024 change to the Regulation on electronic identification (32024R1183), the Data Act (32023R2854) and the Data Governance Act (32022R0868)."
+    },
+    {
       "id": "hdeu-ia-draft",
       "short": "HDEU-IA draft",
       "title": "Draft Commission Implementing Regulation on HealthData@EU (Ref. Ares(2026)8339104)",
