@@ -20,6 +20,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import matter from 'gray-matter';
+import yaml from 'js-yaml';
+import {PARTS, loadRegisters, partMarkdown} from './lib/registers.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://genomicdatainfrastructure.github.io/system-architecture';
@@ -89,10 +91,154 @@ const srcById = new Map((Array.isArray(sources) ? sources : sources.sources).map
 const acrById = new Map(acronyms.map((a) => [a.id, a]));
 const site = opts.pr ? `${SITE}/pr-${opts.pr}` : SITE;
 
+// Tables generated from src/data/*.yaml on the website (decision D-051) are written out here as
+// Markdown tables, at the same version as the pages. Their <GovRef> and <Cite> are formatted below.
+// A file missing at the ref gives empty tables; a file that can't be read stops the export.
+function readOptional(file) {
+  try {
+    return read(file);
+  } catch (e) {
+    if (/does not exist|exists on disk, but not in/.test(String(e.stderr ?? '') + e.message)) return null;
+    throw e;
+  }
+}
+function readYaml(file) {
+  const text = readOptional(file);
+  if (text === null) return {};
+  try {
+    return yaml.load(text) ?? {};
+  } catch (e) {
+    console.error(`export-docx: ${file} at ${opts.ref} is not valid YAML: ${e.message}`);
+    process.exit(1);
+  }
+}
+const reqData = readYaml('src/data/requirements.yaml');
+const qsData = readYaml('src/data/quality-scenarios.yaml');
+const reqById = new Map((reqData.requirements ?? []).map((r) => [r.id, r]));
+// Open questions, risks and technical debt (decision D-054). A version from before that decision has no data
+// files: its entries are on the chapter 11 page itself, as level-4 headings.
+const registerErrors = [];
+const entries = loadRegisters(readOptional, registerErrors);
+if (registerErrors.length) {
+  console.error(registerErrors.map((e) => `export-docx: ${e}`).join('\n'));
+  process.exit(1);
+}
+const entryTitle = new Map([
+  ...[...read('docs/arc42/11-risks-and-technical-debt/index.md').matchAll(/^#### (.+?)\s*\{#([a-z0-9-]+)\}\s*$/gm)].map((m) => [m[2], m[1]]),
+  ...entries.map((e) => [e.id, e.title]),
+]);
+const questionIds = new Set(entries.filter((e) => e.register.page === '/appendix/open-questions').map((e) => e.id));
+const CHAPTER_LABEL = {context: 'chapter 3', constraints: 'chapter 2', 'building-blocks': 'chapter 5', runtime: 'chapter 6',
+  deployment: 'chapter 7', concepts: 'chapter 8', quality: 'chapter 10'};
+const tableCell = (s) => String(s ?? '').replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim();
+const asList = (v) => (Array.isArray(v) ? v : v == null ? [] : [v]).map(String);
+// <Requirements heading="…" />, or <Requirements ids="REQ-IN-1 REQ-AC-4" columns="short" /> for an extract.
+function requirementsTable(attrs) {
+  const a = Object.fromEntries([...attrs.matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+  const rows = a.ids
+    ? a.ids.split(/\s+/).filter(Boolean).map((id) => reqById.get(id)).filter(Boolean)
+    : (reqData.requirements ?? []).filter((r) => r.heading === a.heading);
+  if (!rows.length) return `*No requirements under "${a.heading ?? a.ids}" yet.*`;
+  const short = a.columns === 'short';
+  const head = short
+    ? ['ID', 'Requirement', 'Type of use', 'Source', 'Detail']
+    : ['ID', 'Requirement', 'Actor', 'Type of use', 'Type of dataset', 'Building block', 'Source', 'Detail'];
+  return `| ${head.join(' | ')} |\n|${head.map(() => '---').join('|')}|\n` +
+    rows.map((r) => {
+      const s = r.sources ?? {};
+      const src = [...asList(s.governance).map((g) => `<GovRef id="${g}" />`),
+        ...(asList(s.ehds).length ? [`EHDS ${asList(s.ehds).join(', ')} <Cite id="ehds" />`] : []),
+        ...(asList(s.draft_act).length ? [`draft implementing act ${asList(s.draft_act).join(', ')} <Cite id="hdeu-ia-draft" />`] : [])].join(' ');
+      const chapters = asList(r.chapters).map((c) => CHAPTER_LABEL[c]).filter(Boolean);
+      const open = asList(r.open_points).map((p) => entryTitle.get(p) ?? p);
+      const detail = `${r.detail ?? ''}${chapters.length ? ` (${chapters.join(', ')})` : ''}${open.length ? `; open: ${open.join('; ')}` : ''}`;
+      const cells = short
+        ? [r.id, r.requirement, r.type_of_use, src, detail]
+        : [r.id, r.requirement, asList(r.actor).join(', ') || '—', r.type_of_use, r.type_of_dataset,
+          asList(r.building_block).join('; ') || 'none yet', src, detail];
+      return `| ${cells.map(tableCell).join(' | ')} |`;
+    }).join('\n');
+}
+const retiredList = (list) => (list ?? []).map((r) => `- **${r.id}**: ${tableCell(r.note)}`).join('\n');
+const goalLabel = (g) => (g.id === 'other' ? g.name : `${g.id} ${g.name}`);
+function qualityTree() {
+  const lines = [];
+  for (const g of qsData.goals ?? []) {
+    lines.push(`- **${goalLabel(g)}**`);
+    const sc = (qsData.scenarios ?? []).filter((s) => s.goal === g.id);
+    for (const ref of [...new Set(sc.map((s) => s.refinement))]) {
+      lines.push(`    - ${ref}`);
+      for (const s of sc.filter((x) => x.refinement === ref)) lines.push(`        - ${s.id} ${s.title}`);
+    }
+  }
+  return lines.join('\n');
+}
+function scenarioTables(goal) {
+  const sc = (qsData.scenarios ?? []).filter((s) => s.goal === goal);
+  return [...new Set(sc.map((s) => s.refinement))].map((ref) =>
+    `**${ref}**\n\n| ID | Scenario | Source | Stimulus | Environment | Response | Measure |\n|---|---|---|---|---|---|---|\n` +
+    sc.filter((s) => s.refinement === ref).map((s) => `| ${[s.id, `**${s.title}** (${s.priority})`, s.source, s.stimulus, s.environment,
+      s.response, `${s.measure} Basis: ${s.basis}`].map(tableCell).join(' | ')} |`).join('\n')).join('\n\n');
+}
+
+// On the website, the tables mark each acronym on its first use (src/components/vocab.ts: every
+// acronym of acronyms.json, and its plural with "s"). Here the first plain use of each acronym in
+// the tables of a page is wrapped in <Acronym>, so that the Acronym pass below spells it out once.
+// Tags, link targets and glossary terms ("Genome EDIC CC" holds CC) are left alone.
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const byLength = (a, b) => b.length - a.length;
+const tableAcronyms = new Map(acronyms.flatMap(({id}) => (/[A-Z]$/.test(id) ? [[id, id], [`${id}s`, id]] : [[id, id]])));
+const ACR_RE = new RegExp(`(^|[^\\w+@/#-])(${[...tableAcronyms.keys()].sort(byLength).map(escapeRe).join('|')})(?![\\w-])`, 'g');
+const glossaryTerms = (() => {
+  const text = readOptional('src/data/glossary-terms.json');
+  const terms = text === null ? [] : JSON.parse(text).terms.map(([t]) => t);
+  return [...new Set(terms.flatMap((t) => [t, t[0].toUpperCase() + t.slice(1)]))].sort(byLength);
+})();
+const KEEP_RE = new RegExp(`<[^>]+>|\\]\\([^)]*\\)${glossaryTerms.length ? `|${glossaryTerms.map(escapeRe).join('|')}` : ''}`, 'g');
+function markAcronyms(text, seen) {
+  let out = '';
+  let pos = 0;
+  const mark = (part) => part.replace(ACR_RE, (all, before, word) => {
+    const id = tableAcronyms.get(word);
+    if (seen.has(id)) return all;
+    seen.add(id);
+    return `${before}<Acronym id="${id}">${word}</Acronym>`;
+  });
+  for (const m of text.matchAll(KEEP_RE)) {
+    out += mark(text.slice(pos, m.index)) + m[0];
+    pos = m.index + m[0].length;
+  }
+  return out + mark(text.slice(pos));
+}
+
+// The tags are replaced in the order of the page, but not inside code, where the handbook shows them.
+const DATA_TAG = /<(Requirements|RetiredRequirements|RetiredScenarios|QualityTree|QualityScenarios)\b((?:\s+\w+="[^"]*")*)\s*\/>/g;
+function expandDataTables(body) {
+  const seen = new Set();
+  const expand = (_, name, attrs) => {
+    const goal = attrs.match(/goal="([^"]+)"/)?.[1];
+    const text = {
+      Requirements: () => requirementsTable(attrs),
+      RetiredRequirements: () => retiredList(reqData.retired),
+      RetiredScenarios: () => retiredList(qsData.retired),
+      QualityTree: qualityTree,
+      QualityScenarios: () => scenarioTables(goal),
+    }[name]();
+    return markAcronyms(text, seen);
+  };
+  return body.split(/(```[\s\S]*?```|`[^`\n]*`)/).map((part, i) => (i % 2 ? part : part.replace(DATA_TAG, expand))).join('');
+}
+
 const files = git('ls-tree', '-r', '--name-only', opts.ref, 'docs')
   .split('\n')
   .filter((f) => /\.mdx?$/.test(f));
 let pages = files.map((file) => ({file, ...matter(read(file))}));
+// The pages that an entry could affect: those it lists, and those whose front matter names it (written
+// before decision D-054). The website also adds the pages that show data rows which name the entry.
+const allPages = pages;
+const pagesOfEntry = (id) => allPages
+  .filter((p) => entries.find((e) => e.id === id).affects.includes(p.data.slug) || (p.data.open_points ?? []).includes(id))
+  .map((p) => ({slug: p.data.slug, title: p.data.title}));
 if (opts.pages) {
   const wanted = new Set(opts.pages);
   pages = pages.filter((p) => wanted.has(p.file) || wanted.has(p.data.slug));
@@ -170,7 +316,8 @@ function crossReferences(page, body) {
     `${hashes} ${text} {#${here}--${id ?? slugger(text.replace(/[*_`]/g, ''))}}`);
   return body.replace(/(?<!!)\[([^\]]+)\]\((\/[^)\s#]*)?(?:#([^)\s]+))?\)/g, (all, label, target, anchor) => {
     if (!target && !anchor) return all;
-    const slug = target ? target.replace(/\/$/, '') || '/' : page.data.slug;
+    let slug = target ? target.replace(/\/$/, '') || '/' : page.data.slug;
+    if (slug === '/risks' && questionIds.has(anchor)) slug = '/appendix/open-questions'; // forwarded, as on the website
     if (slug === '/glossary' || !exportedSlugs.has(slug)) return label;
     return `[${label}](#${pageId(slug)}${anchor ? `--${anchor}` : ''})`;
   });
@@ -217,10 +364,24 @@ const WEBSITE_ONLY = [
 ];
 const websiteOnly = (text) => WEBSITE_ONLY.reduce((t, [re, to]) => t.replace(re, to), text);
 
+// Chapter 11 and the page Open questions import their entries (decision D-054): each import becomes the text
+// of its part. Other imports are components without text.
+function expandImports(content) {
+  const parts = new Map(); // tag -> part of the registers
+  const body = content.replace(/^import (\w+) from '@site\/src\/([^']+)';\n/gm, (_, tag, file) => {
+    parts.set(tag, PARTS.find((part) => file === `data/${part}.mdx`));
+    return '';
+  });
+  return body.replace(/^<(\w+)\s*\/>$/gm, (all, tag) => {
+    if (!parts.has(tag)) return all;
+    return parts.get(tag) ? partMarkdown(parts.get(tag), entries, pagesOfEntry) : '';
+  });
+}
+
 // Turns one page's MDX into Pandoc Markdown: components become plain text, boxes become styled blocks.
 function toMarkdown(page) {
   const seenAcronyms = new Set();
-  let body = page.content;
+  let body = expandImports(page.content);
   body = body.replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
   body = body.replace(/<InShort>\s*([\s\S]*?)\s*<\/InShort>/g, (_, inner) =>
     `::: {custom-style="In short"}\n**In short**\n\n${boxParagraphs(inner)}\n:::`);
@@ -228,6 +389,7 @@ function toMarkdown(page) {
     const label = title || type[0].toUpperCase() + type.slice(1);
     return `::: {custom-style="Box"}\n**${label}**\n\n${boxParagraphs(inner)}\n:::`;
   });
+  body = expandDataTables(body);
   body = body.replace(/<GovRef id="([^"]+)"\s+long\s*\/>/g, (_, id) => `DG ${id} — ${govById.get(id)?.title ?? ''}`);
   body = body.replace(/<GovRef id="[^"]+"\s*\/>(?:\s*<GovRef id="[^"]+"\s*\/>)*/g, (run) =>
     reference(`DG ${[...run.matchAll(/id="([^"]+)"/g)].map((m) => m[1]).join(', ')}`));

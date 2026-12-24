@@ -1,7 +1,7 @@
 ---
 title: Sources
 slug: /appendix/sources
-sidebar_position: 2
+sidebar_position: 5
 hide_page_meta: true
 ---
 

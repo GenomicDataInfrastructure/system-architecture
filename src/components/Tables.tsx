@@ -5,7 +5,7 @@ import governance from '@site/src/data/governance.json';
 import sources from '@site/src/data/sources.json';
 import pages from '@site/src/data/pages.json';
 import waves from '@site/src/data/waves.json';
-import {AUDIENCES, STATUSES, govAnchor} from './vocab';
+import {AUDIENCES, REGISTER_PAGES, STATUSES, govAnchor} from './vocab';
 import {govHref} from './GovRef';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 
@@ -19,6 +19,7 @@ type Page = {
   wave?: number;
   audience?: string[];
   governance_refs?: string[];
+  open_points?: string[];
   last_reviewed?: string;
 };
 type Section = {
@@ -48,9 +49,12 @@ function pagesFor(id: string): Page[] {
 /** A section counts as covered only when a page with real content (not a placeholder) references it. */
 const hasContent = (p: Page) => (p.status ?? 'placeholder') !== 'placeholder';
 
-/** ADRs explain a choice; other pages implement the governance. ADRs are listed but not counted as coverage. */
+/**
+ * ADRs explain a choice, and chapter 11 and the open questions record what isn't settled; other pages
+ * implement the governance. Only those count as coverage; all are listed.
+ */
 const isDecision = (p: Page) => p.slug.startsWith('/decisions/');
-const implementingPages = (id: string) => pagesFor(id).filter((p) => !isDecision(p));
+const implementingPages = (id: string) => pagesFor(id).filter((p) => !isDecision(p) && !REGISTER_PAGES.includes(p.slug));
 
 /** Notes in square brackets in a governance title, e.g. "[1+MG Cohort Data only]" or "[Healthcare reuse]". */
 const QUALIFIERS = /\s*\/?\s*\[[^\]]+\]/g;
@@ -102,8 +106,8 @@ export function TraceabilityMatrix() {
       </p>
       <p className="muted">
         Covered: referenced by a page with content (draft, in review or approved). Planned: referenced only by
-        placeholder pages. Gap: no page references it yet. Architecture decisions (ADRs) are listed, but don't count
-        as coverage.
+        placeholder pages. Gap: no page references it yet. Architecture decisions (ADRs), chapter 11 and the
+        open questions are listed, but don't count as coverage.
       </p>
       <table className="trace-table">
         <thead>
