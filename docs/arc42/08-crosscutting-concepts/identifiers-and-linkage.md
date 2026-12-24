@@ -23,7 +23,7 @@ last_reviewed:
 
 ## Sources to start from
 
-- Builds on the answer to the open question [Interfaces to the link between identity and key-coded identifiers](/risks#identity-link-interfaces) in chapter 11.
+- Builds on the answer to an open question: the interfaces to the link between identity and key-coded identifiers.
 - Governance: <GovRef id="VIII.3.3" />
 
 :::note[Placeholder]
