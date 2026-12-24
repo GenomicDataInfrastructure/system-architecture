@@ -1,0 +1,94 @@
+# Quality goals of the architecture (decision D-053; recipe "Quality goals and quality scenarios").
+#
+# This file is the source of the two tables of 1.2, and of the names of the goals in the quality tree
+# of chapter 10. `npm run check` validates it and `npm run meta` writes src/data/quality-goals.json,
+# which the tables read. The scenarios that test the goals are in src/data/quality-scenarios.yaml.
+#
+# goals:                    in order of priority: QG-1 wins over QG-2 when they conflict
+#   - id: QG-1              QG-<n>, without gaps: the number is the priority
+#     name: …
+#     short_name: …         only where the second table of 1.2 needs a shorter name
+#     characteristics: …    the characteristics of ISO/IEC 25010:2023 the goal belongs to
+#     meaning: …            what the goal means for the system
+#     motivation:           why it is a goal, in parts that are shown one after another. Each part says
+#                           what kind of reason it is, so that our own rules never pass for governance:
+#       - principle: …      the governance principles the goal rests on (at least one)
+#       - governance: …     what the governance asks for, beyond the principles
+#       - law: …            what the law says
+#       - proposal: …       a proposal of a project deliverable, not adopted by the Genome EDIC
+#       - design_rule: …    a design rule of our own
+#     addressed_in: […]     where the goal is addressed: solution-strategy, building-blocks, runtime,
+#                           deployment, concepts (chapters 4 to 8) or national-profile (the appendix)
+#     tests: …              examples of what the quality scenarios test
+#     targets: …            where the targets come from
+#
+# other:                    the group of scenarios for qualities that are not top goals; 1.2 describes them
+#   name: …
+
+goals:
+
+  - id: QG-1
+    name: Protection of data subjects, by design and by default
+    short_name: Protection of data subjects
+    characteristics: security (confidentiality, integrity, resistance); reliability (faultlessness, fault tolerance); functional suitability (functional correctness); performance efficiency (time behaviour) for duties towards data subjects
+    meaning: As a rule, personal data stay with the 1+MG Data Hosts in their country. Users take only non-personal results out of a [secure processing environment](/glossary#secure-processing-environment-spe) (SPE). Each actor processes only the personal data its task needs. Data held under the Genome EDIC Secondary Use Framework carry key-coded identifiers, and the tools that link them to the identity of data subjects are provided at national level. The consent preferences and objections of data subjects travel with their data, and every search, count and release respects them. When a protective check can't be completed, the system discloses nothing.
+    motivation:
+      - principle: Principles *<Acronym id="GDPR" />-compliant* and *federated* <GovRef id="II.2" />.
+      - governance: 'Where reviewers cannot agree on a disclosure for [research](/glossary#research), policy development or quality management in healthcare, the governance gives the protection of data subjects the highest priority: "If in doubt, no data should be disclosed" <GovRef id="VII.5.1" />.'
+      - design_rule: Putting this goal first for all four uses and for every design choice is our own design rule.
+      - governance: Consent preferences and objections kept with the data <GovRef id="VI.1.5" />; key-coded identifiers <GovRef id="VI.4.1" />; tools for data subjects' rights <GovRef id="V.2.4" />, and a new dataset version after a data subject exercises a right <GovRef id="V.2.6" />.
+    addressed_in: [solution-strategy, runtime, concepts]
+    tests: Test records of data subjects who objected, or didn't give the consent needed, never appear in a count, a result or a release. Nor do test records where the information on the choice is missing or can't be read. When the consent check, the decision check or the identity link fails, nothing is disclosed. Every export from an SPE passed output control and contains no personal data. A change after a data subject's request reaches a new dataset version and the Users concerned.
+    targets: The safeguards set in each DPIA <GovRef id="VII.2.3" />; GDPR deadlines for answering data subjects (GDPR Art. 12(3)) <Cite id="gdpr" />; only non-personal data leave an SPE (EHDS Art. 73(2)) <Cite id="ehds" />
+
+  - id: QG-2
+    name: Verifiable trust across the federation
+    characteristics: security (authenticity, accountability, non-repudiation, integrity, resistance); maintainability (testability)
+    meaning: 'Every central, national and local part meets the same minimum requirements, and proves it: with tests of its interfaces, and a current external audit or certification. No part trusts another by default, so a compromised node or credential gives no access elsewhere. A 1+MG Data Host checks that a decision is authentic and current before it releases data. Every access to personal data is traceable to a person and, for a User, to a User Organisation.'
+    motivation:
+      - principle: 'Principle *secure*: the parts in different countries must "form a coherent federation" <GovRef id="II.2" />.'
+      - governance: A common risk and quality management framework and an information security management system (ISMS) <GovRef id="V.1.1" />; minimum requirements for audit and certification <GovRef id="V.1.2" />; external audit and/or certification, authentication of persons and their status, access logging <GovRef id="V.1.3" />; logging of [subject-level searches](/glossary#subject-level-data-discovery) <GovRef id="VII.2.3" />; the same minimum requirements for every SPE <GovRef id="VIII.3.3" />.
+      - proposal: That no part trusts another by default, and that each part proves conformance with interface tests, are proposals of the B1MG+ acceptance criteria (sections 5.2.1, 6.1 and 7.2; AC3, AC6 to AC8), not adopted by the Genome EDIC <Cite id="b1mgplus-d2.10" />.
+      - design_rule: That a 1+MG Data Host checks a decision before it releases data is our own design rule; it serves the duty to make available only the data that the data use agreement covers <GovRef id="VIII.3.3" />.
+    addressed_in: [solution-strategy, building-blocks, deployment, concepts]
+    tests: Each node passes the common interface tests before it joins and at regular intervals, and holds a current audit report or certification. No data are released on a forged, altered, expired or revoked decision. A compromised credential at one node gives no access at another. Every SPE session, data access and subject-level search traces to a person and, for a User, to a User Organisation.
+    targets: Minimum requirements of the Genome EDIC CC <GovRef id="V.1.2" />; the initial acceptance criteria that B1MG+ proposes for the nodes <Cite id="b1mgplus-d2.10" />; the risk management framework that is proposed for the Genome EDIC <Cite id="b1mgplus-d2.9" />; access logs of SPEs that serve EHDS data permits kept at least one year (EHDS Art. 73(1)(e)) <Cite id="ehds" />
+
+  - id: QG-3
+    name: Homogeneity towards the User
+    characteristics: compatibility (interoperability); interaction capability (learnability, operability, user error protection); functional suitability (functional correctness)
+    meaning: A User sees one system, whichever country holds the data and whichever software runs it. The User Organisation registers once. The User finds all data in one catalogue, applies once for all 1+MG data, and gets one answer. The User analyses data from several countries as one cohort, and the results mean the same at every node.
+    motivation:
+      - principle: The guiding principle of homogeneity towards the user <GovRef id="I" />; principle *virtual cohort* <GovRef id="II.2" />.
+      - governance: Common data and metadata models <GovRef id="VI.1.1" />; no new registration when a 1+MG Data Holder joins <GovRef id="VII.1.1" />; one central catalogue <GovRef id="VII.2.1" />; one access request form for all 1+MG data <GovRef id="VII.3.1" />; an infrastructure that appears coherent towards the User <GovRef id="VII.5.5" />.
+    addressed_in: [solution-strategy, building-blocks, concepts]
+    tests: A User goes from discovery to an analysis across at least two countries with no country-specific step. Catalogue entries validate against the common metadata model. The same analysis, run on reference test data, gives results with the same meaning at every node.
+    targets: The common data and metadata models <GovRef id="VI.1.1" />; requirements for data quality and distributed analysis <Cite id="gdi-d6.3" />
+
+  - id: QG-4
+    name: Fits national and EHDS infrastructures, and follows changing rules
+    short_name: Fits national and EHDS infrastructures
+    characteristics: compatibility (co-existence, interoperability); flexibility (adaptability, replaceability, installability); maintainability (modularity, modifiability)
+    meaning: The system is defined by common, versioned and testable interfaces and minimum requirements, not by products. A Genome EDIC Member Country may build its part with its own tools, including services of its national EHDS implementation, if they pass the same tests. The system can connect to HealthData@EU. New data models, minimum requirements or review timeframes go into operation by configuration or a new interface version, not by rebuilding components.
+    motivation:
+      - principle: Principles *implementation freedom*, *continuous improvement* and *EHDS-proof* <GovRef id="II.2" />; flexibility for national implementation <GovRef id="I" />.
+      - governance: EHDS participation considered in all requirements <GovRef id="V.1.2" />; data and metadata models that the Genome EDIC Assembly of Members adopts <GovRef id="VI.1.1" />.
+      - law: HealthData@EU (EHDS Art. 75) <Cite id="ehds" />.
+    addressed_in: [solution-strategy, building-blocks, national-profile]
+    tests: A component of the [reference implementation](/glossary#reference-implementation) is replaced by another tool that passes the same interface tests, and nothing else changes. A new version of a data model goes into operation without rebuilding components. Catalogue entries map without loss to EHDS dataset descriptions.
+    targets: The initial acceptance criteria that B1MG+ proposes for versioned, testable interfaces <Cite id="b1mgplus-d2.10" />; a central catalogue that is interoperable with the EU dataset catalogue <GovRef id="VII.2.1" />; EHDS dataset descriptions, with the minimum elements set by Commission implementing acts (EHDS Art. 77, 77(4), 79) <Cite id="ehds" />; the draft HealthData@EU act, once adopted <Cite id="hdeu-ia-draft" />
+
+  - id: QG-5
+    name: 'Scalability: grow without redesign'
+    characteristics: flexibility (scalability); performance efficiency (capacity, time behaviour, resource utilisation)
+    meaning: 'The system keeps working, without redesign, as countries, datasets, Users and requests are added. A new country adds a national node that passes the common tests, and the other nodes don''t change. Manual work doesn''t grow at the pace of requests. Analysis across countries stays efficient as data grow: the analysis goes to the data, with high-performance computing where needed.'
+    motivation:
+      - principle: Principle *scalable* <GovRef id="II.2" />.
+      - law: Other Member States may join an EDIC at any time (Decision (EU) 2022/2481, Art. 15(2)) <Cite id="dddp" />.
+      - governance: Tasks done centrally where this avoids repeating them in every country <GovRef id="I" />. Records of access requests and decisions kept by integrated workflows with no manual steps, so that operations can scale <GovRef id="VII.5.5" />. Efficient analysis across countries, with high-performance computing <GovRef id="VIII.3.3" />.
+    addressed_in: [solution-strategy, building-blocks, deployment]
+    tests: A new national node joins with no change to the central services or the other nodes. Manual work per access request stays the same as volume grows. Quality of service metrics of each node stay within agreed limits in stress tests.
+    targets: Still to be agreed ([chapter 11](/risks#quality-targets)), under the risk and quality management framework, which also covers the performance of the services <GovRef id="V.1.1" />. GDI lists the quality of service metrics to monitor, without values <Cite id="gdi-d5.5" />.
+
+other:
+  name: Other qualities

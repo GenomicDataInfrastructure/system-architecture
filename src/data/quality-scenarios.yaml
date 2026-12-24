@@ -1,14 +1,13 @@
-# Quality scenarios of chapter 10 (decision D-051; recipe "Quality goals and quality scenarios").
+# Quality scenarios (decisions D-051 and D-053; recipe "Quality goals and quality scenarios").
 #
-# This file is the source of the quality tree and the scenario tables of chapter 10. `npm run check`
-# validates it and `npm run meta` writes src/data/quality-scenarios.json, which the tables read.
+# This file is the source of the appendix page *Quality scenarios*, which shows every scenario, and of the
+# quality tree and the selection of scenarios in chapter 10. `npm run check` validates it and
+# `npm run meta` writes src/data/quality-scenarios.json, which the tables read. The quality goals are in
+# src/data/quality-goals.yaml.
 #
-# goals:                   the quality goals of 1.2: ID and name only (1.2 describes them); "other"
-#   - id: QG-1             for qualities that are not top goals
-#     name: …
 # scenarios:
 #   - id: QS-1             QS-<n>, in order, never reused
-#     goal: QG-1
+#     goal: QG-1           the goal it tests, or "other" for a quality that is not a top goal
 #     refinement: …        the branch of the quality tree it belongs to
 #     title: …
 #     priority: high       high, medium or low
@@ -22,26 +21,6 @@
 # retired:                 scenario IDs that were removed; they are never reused
 #   - id: QS-2
 #     note: merged into QS-76.
-
-goals:
-
-  - id: QG-1
-    name: Protection of data subjects, by design and by default
-
-  - id: QG-2
-    name: Verifiable trust across the federation
-
-  - id: QG-3
-    name: Homogeneity towards the User
-
-  - id: QG-4
-    name: Fits national and EHDS infrastructures, and follows changing rules
-
-  - id: QG-5
-    name: 'Scalability: grow without redesign'
-
-  - id: other
-    name: Other qualities
 
 scenarios:
 

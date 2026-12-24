@@ -2,6 +2,13 @@
 
 Newest first. Keep each entry to a few lines: what was done, what is next, where things are.
 
+## 2026-12-24 — Quality requirements: chapter 10 is an overview, the complete list is in an appendix, the goals are data (B. Pacheco with Claude)
+- Asked by the architecture lead: the change made for the requirements (D-049, D-051), now for the quality requirements. Decided D-053, with three choices: chapter 10 shows the quality tree and the 20 scenarios behind the examples of 1.2; the change is a pull request of its own into the branch of #252; chapter 10 and the new page have the owner and the reviewers of 1.2.
+- New: the appendix page *Quality scenarios*; `src/data/quality-goals.yaml`, shown on 1.2 with `<QualityGoals />` and `<QualityGoalTests />`; and a short table for chosen scenarios (`<QualityScenarios goal="…" ids="…" columns="short" />`). `npm run check` validates the goals, the chosen scenarios and the headings that name a goal. The Word export writes the new tables out, and no longer loses line breaks in table cells.
+- Structure only, compared before and after: the 199 scenarios and the 21 retired numbers are identical, 1.2 has the same text, and the pages cite the same governance sections and chapter 11 entries. In chapter 10, eleven sentences changed to fit the new structure.
+- The review comments of 24 December on 1.2 (#252) are not handled here. After this change, the text of the two tables of 1.2 is corrected in `src/data/quality-goals.yaml`.
+- Next: merge #251 first. When `main` then goes into the branch of #252, expect conflicts in `AGENTS.md` (keep the row on requirements of #251 and the two rows on quality from here), `planning/decisions.md` (keep D-052 and D-053) and chapter 11 (keep both sides). A test merge of #251, #252 with this change, and #253 passes the checks and the build. Then create the page issue of the new page (`node scripts/github/setup.mjs issues`).
+
 ## 2026-12-23 — Requirements: functions only, each in one short sentence (B. Pacheco with Claude)
 - The architecture lead reviewed the complete list on #251 and asked for three things: easier to read, functions of the system only, no duplicates. Applied to every row, not only to the rows with a comment, and carried into #252 and #253 before their review. All 76 open comments (71 from the architecture lead, 5 from a second reader on 1.1) get a reply on #251.
 - #251: 396 rows became 228, with 23 words on average instead of 43. 183 more identifiers retired, each with a note that says where its content went, or why it was removed. New rows: REQ-US-31a, REQ-US-31b, REQ-US-95, REQ-GN-16a to 16g, REQ-GN-20a, REQ-GN-20b, REQ-GN-45, REQ-GN-46, REQ-EH-107. 1.1 shows 24 rows. Its five most important requirements now follow the order of its headings.

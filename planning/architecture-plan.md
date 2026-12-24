@@ -40,10 +40,10 @@ Why this works for the governance: the governance assigns rights and duties per 
 | 7 Deployment view | Central hosting, national deployment patterns, local hosting (by IT level) | Implementers, security |
 | 8 Crosscutting concepts | DPbDD, security/ISMS, AAI, logging and audit, consent and legal basis, key-coded identifiers, output control, dataset versioning, metadata, controller/processor map | DPO, security, ELSI |
 | 9 Architecture decisions | ADRs (e.g. decentralised access decision, consent as legal basis, federation vs pooling) | Policy, implementers |
-| 10 Quality requirements | Quality tree and scenarios (privacy, security, interoperability, scalability) | Security, implementers |
+| 10 Quality requirements | Overview: quality tree and a selection of scenarios (privacy, security, interoperability, scalability); the complete list is in the appendices | Security, implementers |
 | 11 Risks and technical debt | Open DG items, EHDS dependencies, national readiness | Policy, all |
 | 12 Glossary | DG definitions reused | All |
-| Appendices | Traceability matrix, source register, national profile template | Legal, DPO, NCPs |
+| Appendices | Traceability matrix, complete lists of requirements and of quality scenarios, source register, national profile template | Legal, DPO, NCPs, implementers, security |
 
 ## 4. Sources (candidates, to confirm)
 

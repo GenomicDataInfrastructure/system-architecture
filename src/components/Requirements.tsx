@@ -2,15 +2,16 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import requirements from '@site/src/data/requirements.json';
+import qualityGoals from '@site/src/data/quality-goals.json';
 import quality from '@site/src/data/quality-scenarios.json';
 import risks from '@site/src/data/risks.json';
 import GovRef from './GovRef';
 import Cite from './Cite';
 import Acronym from './Acronym';
-import {CHAPTERS, GLOSSARY_TERMS, TABLE_ACRONYMS} from './vocab';
+import {CHAPTERS, GLOSSARY_TERMS, GOAL_PLACES, TABLE_ACRONYMS} from './vocab';
 
-// Tables generated from src/data/requirements.yaml and src/data/quality-scenarios.yaml (decision D-051).
-// `npm run meta` checks the YAML files and writes the JSON files read here.
+// Tables generated from src/data/requirements.yaml, quality-goals.yaml and quality-scenarios.yaml
+// (decisions D-051 and D-053). `npm run meta` checks the YAML files and writes the JSON files read here.
 
 type Requirement = {
   id: string;
@@ -26,7 +27,17 @@ type Requirement = {
   open_points: string[];
 };
 type Retired = {id: string; note: string};
-type Goal = {id: string; name: string};
+type Goal = {
+  id: string;
+  name: string;
+  short_name?: string;
+  characteristics: string;
+  meaning: string;
+  motivation: Record<string, string>[]; // each part: {kind: text}, e.g. {principle: '…'}
+  addressed_in: string[];
+  tests: string;
+  targets: string;
+};
 type Scenario = {
   id: string;
   goal: string;
@@ -44,8 +55,10 @@ type Scenario = {
 const REQS = (requirements as {requirements: Requirement[]}).requirements ?? [];
 const REQ_BY_ID = new Map(REQS.map((r) => [r.id, r]));
 const RETIRED = (requirements as {retired?: Retired[]}).retired ?? [];
-const GOALS = (quality as {goals: Goal[]}).goals ?? [];
+const GOALS = (qualityGoals as unknown as {goals: Goal[]}).goals ?? [];
+const OTHER_QUALITIES = (qualityGoals as {other?: {name: string}}).other?.name ?? 'Other qualities';
 const SCENARIOS = (quality as {scenarios: Scenario[]}).scenarios ?? [];
+const SCENARIO_BY_ID = new Map(SCENARIOS.map((s) => [s.id, s]));
 const RETIRED_SCENARIOS = (quality as {retired?: Retired[]}).retired ?? [];
 const ENTRY = new Map((risks as {id: string; title: string}[]).map((e) => [e.id, e.title]));
 
@@ -64,9 +77,9 @@ const ACR_RE = new RegExp(
   `(^|[^\\w+@/#-])(${Object.keys(TABLE_ACRONYMS).sort(byLength).map(escape).join('|')})(?![\\w-])`,
   'g',
 );
-// Markup that the YAML may hold: links, <GovRef>, <Cite>, <Acronym>.
+// Markup that the YAML may hold: links, <GovRef>, <Cite>, <Acronym>, and *italic* around any of them.
 const MARKUP_RE =
-  /\[([^\]]+)\]\(([^)\s]+)\)|<GovRef id="([^"]+)"\s*\/>|<Cite id="([^"]+)"\s*\/>|<Acronym id="([^"]+)"\s*(?:\/>|>([^<]*)<\/Acronym>)/g;
+  /\[([^\]]+)\]\(([^)\s]+)\)|<GovRef id="([^"]+)"\s*\/>|<Cite id="([^"]+)"\s*\/>|<Acronym id="([^"]+)"\s*(?:\/>|>([^<]*)<\/Acronym>)|\*([^*]+)\*/g;
 
 /** Tracks the terms and acronyms already linked in one table: each is linked on its first mention. */
 type Seen = {terms: Set<string>; acronyms: Set<string>};
@@ -134,6 +147,7 @@ function linkText(text: unknown, seen: Seen, k: string): React.ReactNode[] {
       out.push(<Link key={key} to={m[2]}>{m[1]}</Link>);
     } else if (m[3] !== undefined) out.push(<GovRef key={key} id={m[3]} />);
     else if (m[4] !== undefined) out.push(<Cite key={key} id={m[4]} />);
+    else if (m[7] !== undefined) out.push(<em key={key}>{linkText(m[7], seen, key)}</em>);
     else {
       seen.acronyms.add(m[5]);
       out.push(<Acronym key={key} id={m[5]}>{m[6] ?? m[5]}</Acronym>);
@@ -281,30 +295,112 @@ export function RetiredScenarios() {
   return <RetiredList items={RETIRED_SCENARIOS} />;
 }
 
+// ---------- quality goals ----------
+
+export const goalAnchor = (id: string) => id.toLowerCase();
+
+/** The quality goals, for the first table of 1.2: <QualityGoals /> (decision D-053). */
+export function QualityGoals() {
+  const brokenLinks = useBrokenLinks();
+  GOALS.forEach((g) => brokenLinks.collectAnchor(goalAnchor(g.id)));
+  const seen = newSeen();
+  return (
+    <table className="goals-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Quality goal</th>
+          <th>What it means</th>
+          <th>Motivation (governance principle)</th>
+          <th>Where it is addressed</th>
+        </tr>
+      </thead>
+      <tbody>
+        {GOALS.map((g) => (
+          <tr key={g.id} id={goalAnchor(g.id)}>
+            <td className="nowrap">
+              <a href={`#${goalAnchor(g.id)}`}>{g.id}</a>
+            </td>
+            <td>
+              <strong>{acronyms(String(g.name ?? ''), seen, `${g.id}-n`)}</strong>
+              <br />
+              <em>ISO/IEC 25010: {g.characteristics}</em>
+            </td>
+            <td>{linkText(g.meaning, seen, `${g.id}-w`)}</td>
+            <td>{linkText(g.motivation.flatMap((part) => Object.values(part)).join(' '), seen, `${g.id}-y`)}</td>
+            <td>
+              {g.addressed_in.filter((p) => GOAL_PLACES[p]).map((p, i) => {
+                const {label, to} = GOAL_PLACES[p];
+                return (
+                  <React.Fragment key={p}>
+                    {i > 0 && ', '}
+                    <Link to={to}>{i ? label : label[0].toUpperCase() + label.slice(1)}</Link>
+                  </React.Fragment>
+                );
+              })}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** How we will know a goal is met, for the second table of 1.2: <QualityGoalTests /> (decision D-053). */
+export function QualityGoalTests() {
+  const seen = newSeen();
+  return (
+    <table className="goals-table">
+      <thead>
+        <tr>
+          <th>Quality goal</th>
+          <th>Examples of what chapter 10 tests</th>
+          <th>Where the targets come from</th>
+        </tr>
+      </thead>
+      <tbody>
+        {GOALS.map((g) => (
+          <tr key={g.id}>
+            <td>
+              {g.id} {acronyms(String(g.short_name ?? g.name ?? ''), seen, `${g.id}-n`)}
+            </td>
+            <td>{linkText(g.tests, seen, `${g.id}-t`)}</td>
+            <td>{linkText(g.targets, seen, `${g.id}-g`)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 // ---------- quality scenarios ----------
 
 export const qsAnchor = (id: string) => id.toLowerCase();
-const goalName = (id: string) => GOALS.find((g) => g.id === id)?.name ?? id;
+/** The page with every scenario; the tree and the selection of chapter 10 link to its rows. */
+const SCENARIO_PAGE = '/appendix/quality-scenarios';
+/** What the scenarios are grouped by: the quality goals, then the qualities that are not top goals. */
+const GROUPS = [...GOALS.map((g) => ({id: g.id, name: `${g.id} ${g.name}`})), {id: 'other', name: OTHER_QUALITIES}];
 const refinements = (goal: string) => [...new Set(SCENARIOS.filter((s) => s.goal === goal).map((s) => s.refinement))];
 
-/** The quality tree of chapter 10: quality goals, their refinements, and the scenarios that test them. */
+/** The quality tree of chapter 10: quality goals, the qualities under each, and links to the scenarios that test them. */
 export function QualityTree() {
   return (
-    <ul>
-      {GOALS.map((g) => (
+    <ul className="quality-tree">
+      {GROUPS.map((g) => (
         <li key={g.id}>
-          <strong>{g.id === 'other' ? g.name : `${g.id} ${g.name}`}</strong>
+          <strong>{g.name}</strong>
           <ul>
             {refinements(g.id).map((ref) => (
               <li key={ref}>
-                {ref}
-                <ul>
-                  {SCENARIOS.filter((s) => s.goal === g.id && s.refinement === ref).map((s) => (
-                    <li key={s.id}>
-                      <a href={`#${qsAnchor(s.id)}`}>{s.id}</a> {s.title}
-                    </li>
-                  ))}
-                </ul>
+                {ref}:{' '}
+                {SCENARIOS.filter((s) => s.goal === g.id && s.refinement === ref).map((s, i) => (
+                  <React.Fragment key={s.id}>
+                    {i > 0 && ', '}
+                    <Link className="nowrap" to={`${SCENARIO_PAGE}#${qsAnchor(s.id)}`} title={s.title}>
+                      {s.id}
+                    </Link>
+                  </React.Fragment>
+                ))}
               </li>
             ))}
           </ul>
@@ -315,17 +411,29 @@ export function QualityTree() {
 }
 
 /**
- * The quality scenarios of one quality goal, one table per refinement (recipe "Quality goals and quality scenarios").
- * Usage, under the goal's heading: <QualityScenarios goal="QG-1" />  (goal="other" for the other qualities)
+ * The quality scenarios of one quality goal (recipe "Quality goals and quality scenarios"), under the goal's
+ * heading; goal="other" for the other qualities.
+ * - All of them, one table per refinement, on the appendix page: <QualityScenarios goal="QG-1" />
+ * - Chosen ones, in the order given, in one short table, for chapter 10:
+ *   <QualityScenarios goal="QG-1" ids="QS-4 QS-10" columns="short" />
+ * columns="short" shows ID · Scenario · Source and stimulus · Response · Measure (without its basis); each ID
+ * links to the full row on the appendix page. The default shows all columns.
  */
-export function QualityScenarios({goal}: {goal: string}) {
+export function QualityScenarios({goal, ids, columns}: {goal: string; ids?: string; columns?: string}) {
   const brokenLinks = useBrokenLinks();
-  const rows = SCENARIOS.filter((s) => s.goal === goal);
+  const rows = ids
+    ? ids
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((id) => SCENARIO_BY_ID.get(id))
+        .filter((s): s is Scenario => s?.goal === goal)
+    : SCENARIOS.filter((s) => s.goal === goal);
   rows.forEach((s) => brokenLinks.collectAnchor(qsAnchor(s.id)));
-  if (!rows.length) return <p>No scenarios for {goalName(goal)} yet.</p>;
+  if (!rows.length) return <p>No scenarios for {ids ?? goal} yet.</p>;
+  if (columns === 'short') return <ShortScenarios rows={rows} />;
   return (
     <>
-      {refinements(goal).map((ref) => {
+      {[...new Set(rows.map((s) => s.refinement))].map((ref) => {
         const seen = newSeen();
         return (
           <React.Fragment key={ref}>
@@ -380,5 +488,43 @@ export function QualityScenarios({goal}: {goal: string}) {
         );
       })}
     </>
+  );
+}
+
+function ShortScenarios({rows}: {rows: Scenario[]}) {
+  const seen = newSeen();
+  return (
+    <table className="scenario-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Scenario</th>
+          <th>Source and stimulus</th>
+          <th>Response</th>
+          <th>Measure</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((s) => (
+          <tr key={s.id} id={qsAnchor(s.id)}>
+            <td className="nowrap">
+              <Link to={`${SCENARIO_PAGE}#${qsAnchor(s.id)}`}>{s.id}</Link>
+            </td>
+            <td>
+              <strong>{s.title}</strong> ({s.priority})
+              <br />
+              <em>{s.refinement}</em>
+            </td>
+            <td>
+              <em>{linkText(s.source, seen, `${s.id}-s`)}</em>
+              <br />
+              {linkText(s.stimulus, seen, `${s.id}-st`)}
+            </td>
+            <td>{linkText(s.response, seen, `${s.id}-r`)}</td>
+            <td>{linkText(s.measure, seen, `${s.id}-m`)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }

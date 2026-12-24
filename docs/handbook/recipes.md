@@ -27,7 +27,7 @@ The box with owner, reviewers, audiences and governance references is generated 
 |---|---|
 | Chapter overview pages (`index.md` of each chapter or responsible party) | [Chapter overview](#chapter-overview) |
 | 1.1, 1.3 | [Requirements and stakeholders](#requirements-and-stakeholders) |
-| 1.2, 10 | [Quality goals and quality scenarios](#quality-goals-and-quality-scenarios) |
+| 1.2, 10, and the appendix page *Quality scenarios* | [Quality goals and quality scenarios](#quality-goals-and-quality-scenarios) |
 | 2.x | [Constraints](#constraints) |
 | 3.1, 3.2 | [Context](#context) |
 | 4 | [Solution strategy](#solution-strategy) |
@@ -54,6 +54,7 @@ arc42 may be customised (FAQ K-1). These departures are agreed, and don't need t
 | Chapter 2 | Organisational and political constraints, technical constraints, conventions (FAQ C-2-2) | Pages by source: legal (2.1), governance (2.2), organisational (2.3), technical (2.4). The conventions (terminology, diagram notation, ADRs) are in this handbook, and the chapter overview links to them. |
 | 3.1 | The system as one black box; no internal components in the context view, except for large heterogeneous systems (FAQ C-3-3) | The system is shown with its European and national parts, so that the diagram shows which responsible party handles each exchange. 3.1 also shows the three responsible parties (the Genome EDIC, the Member Country, the User Organisation) and who belongs to each, because responsibility in the Genome EDIC doesn't follow the system boundary (decisions D-018, D-036, D-037). |
 | 3.2 | Technical context; for information systems, often better in the deployment view (FAQ C-3-2) | Kept short: the channels and standards of each exchange. Hosting and networks are in chapter 7. |
+| Chapter 10 | All quality scenarios in section 10.2, unless they are in written and easily accessible requirements documentation (tip 10-1) | Chapter 10 shows the quality tree and a selection of scenarios. The complete list is on the appendix page *Quality scenarios*, one click away from the tree. We have more than 100 scenarios, "way too many to digest all-at-once" (FAQ C-1-7; decision D-053). |
 | Chapter 11 | Risks and technical debt, ordered by priority | Also the register of open points and open questions (decision D-023). Open points are listed alphabetically within their group; risks and debt by priority. |
 | Chapter 12 | A table *term · definition* | One heading per term, so that each term has a stable anchor for links (decision D-022). The acronyms are a table. |
 
@@ -129,26 +130,48 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 
 ## Quality goals and quality scenarios
 
-**Purpose:** 1.2 names the 3 to 5 most important quality goals. Chapter 10 makes them measurable.
+**Purpose:** 1.2 names the 3 to 5 most important quality goals. Chapter 10 makes them measurable: it gives the overview, with a selection of quality scenarios. The complete list of scenarios is the appendix page *Quality scenarios* (decision D-053).
 
-**1.2 headings:** a table *ID · quality goal · motivation (governance principle) · where it is addressed*.
+**1.2 headings:**
+
+1. **The quality goals:** a table *ID · quality goal · what it means · motivation (governance principle) · where it is addressed*, shown with `<QualityGoals />`.
+2. **When goals conflict:** which goal wins, with examples.
+3. **How we will know a goal is met:** a table *quality goal · examples of what chapter 10 tests · where the targets come from*, shown with `<QualityGoalTests />`.
+4. **Other qualities that matter**, but are not top goals.
 
 **Quality goal IDs:** `QG-<n>`, in order of priority: QG-1 wins over QG-2 when they conflict. Chapter 4 names the goal each approach serves by its ID, and chapter 10 groups its scenarios under the goals.
 
+**Quality goals, data** (decision D-053): the goals live in `src/data/quality-goals.yaml`, not in the pages. The two tables of 1.2 and the names of the goals in the quality tree come from it. Each goal has these fields:
+
+- `id` and `name`, and `short_name` only where the second table of 1.2 needs a shorter name.
+- `characteristics`: the characteristics of ISO/IEC 25010 that the goal belongs to.
+- `meaning`: what the goal means for the system.
+- `motivation`: why it is a goal, in parts that the table shows one after another. The label of each part says what it is: `principle` (a governance principle; at least one), `governance` (what else the governance asks for), `law`, `proposal` (of a project deliverable, not adopted by the Genome EDIC) or `design_rule` (our own). The table doesn't show the labels. They are there so that authors and reviewers never mistake our own rules for the governance.
+- `addressed_in`: `solution-strategy`, `building-blocks`, `runtime`, `deployment`, `concepts` (chapters 4 to 8) or `national-profile` (the appendix).
+- `tests`: examples of what the scenarios test; `targets`: where the targets come from.
+
+When you rename a goal, change its headings in chapter 10 and in the complete list too. `npm run check` rejects a heading that doesn't match.
+
 **10 headings:**
 
-1. **Quality tree:** a nested list or a tree diagram, from the quality goals down to scenarios.
-2. **Quality scenarios:** under one heading per quality goal, one table per refinement (branch of the quality tree), with the columns *ID · scenario (title, priority) · source · stimulus · environment · response · measure (with its basis)*. Scenario IDs are `QS-<n>`, never changed and never reused once retired.
+1. **Quality tree:** from the quality goals down to the qualities under each (the branches of the tree), with a link to every scenario in the complete list, shown with `<QualityTree />`.
+2. **Selected quality scenarios:** under one heading per quality goal, and one for the other qualities: what the scenarios of the goal test, a table with a few of them, and a link to all of them in the complete list. The table has the columns *ID · scenario (title, priority, quality) · source and stimulus · response · measure*, and is shown with `<QualityScenarios goal="QG-1" ids="QS-4 QS-10" columns="short" />`. It leaves out the environment and the basis of the measure. So the text above the tables tells readers that the complete list names the source of each measure, and says where it is only a draft or a proposal.
 
-The scenarios live in `src/data/quality-scenarios.yaml` (decision D-051), with the IDs and names of the quality goals of 1.2. Chapter 10 shows the tree with `<QualityTree />`, and, under one heading per goal, the scenarios with `<QualityScenarios goal="QG-1" />`. Each scenario has the fields `id`, `goal` (the QG ID, or `other`), `refinement` (its branch of the tree), `title`, `priority` (high, medium or low), `source`, `stimulus`, `environment`, `response`, `measure` and `basis`. The basis (the governance section or source the measure comes from) is shown in the measure cell; a measure no source gives says "target to be agreed".
+**Which scenarios chapter 10 shows:** those behind the examples that 1.2 gives for the goal (the field `tests`), and under *Other qualities* those behind what 1.2 says about them. Four per goal at most. When 1.2 changes its examples, change the selection in the same pull request.
+
+**Complete list** (the appendix page *Quality scenarios*): under one heading per quality goal, and one for the other qualities, one table per refinement (branch of the quality tree), with the columns *ID · scenario (title, priority) · source · stimulus · environment · response · measure (with its basis)*, shown with `<QualityScenarios goal="QG-1" />`. Then the retired IDs, shown with `<RetiredScenarios />`. A scenario shown in chapter 10 is the same scenario as in the complete list: same identifier, same text.
+
+**Quality scenario IDs:** `QS-<n>`, never changed and never reused once retired.
+
+**Quality scenarios, data** (decision D-051): the scenarios live in `src/data/quality-scenarios.yaml`. Each scenario has the fields `id`, `goal` (the QG ID, or `other`), `refinement` (its branch of the tree), `title`, `priority` (high, medium or low), `source`, `stimulus`, `environment`, `response`, `measure` and `basis`. The basis (the governance section or source the measure comes from) is shown in the measure cell; a measure no source gives says "target to be agreed".
 
 - *Add* a scenario at the end of the file, with the next number (retired numbers are not free).
 - *Move* a scenario to another goal or refinement: change `goal` or `refinement`; the ID stays.
-- *Remove* a scenario: delete it from `scenarios:` and add its ID under `retired:` with a `note` that says where its content went (another QS ID, or why it was dropped). `npm run check` rejects a retired ID that is used again.
+- *Remove* a scenario: delete it from `scenarios:` and add its ID under `retired:` with a `note` that says where its content went (another QS ID, or why it was dropped). `npm run check` rejects a retired ID that is used again, or that chapter 10 still shows.
 
 Example scenario: *"A User runs a subject-level query (stimulus) against the national discovery endpoint in normal operation (environment). The endpoint returns only counts at or above the agreed threshold, and logs the query (response). 100 % of test queries below the threshold return no count (measure)."*
 
-**arc42:** keep 1.2 short: the top 3 to 5 quality goals. Chapter 10 gives a quality overview (a quality tree, using ISO/IEC 25010 or the arc42 quality model) and quality scenarios: usage, change, and failure scenarios, each with a measurable response (docs.arc42.org/section-10).
+**arc42:** keep 1.2 short: the top 3 to 5 quality goals. Chapter 10 gives a quality overview (a quality tree, using ISO/IEC 25010 or the arc42 quality model) and quality scenarios: usage, change, and failure scenarios, each with a measurable response (docs.arc42.org/section-10). It keeps all scenarios in section 10.2; we keep the complete list in the appendix (see [Fit with arc42](#fit-with-arc42)).
 
 ## Constraints
 

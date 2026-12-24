@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Collects the front matter of every page in docs/ into src/data/pages.json.
 // That file feeds the "Document status" and "Governance traceability" pages.
-// Also checks the requirements and the quality scenarios (src/data/*.yaml, decision D-051) and writes
-// them as JSON for the tables that show them.
+// Also checks the requirements, the quality goals and the quality scenarios (src/data/*.yaml, decisions
+// D-051 and D-053) and writes them as JSON for the tables that show them.
 //
 //   node scripts/collect-page-meta.mjs          write src/data/pages.json (and print any errors)
 //   node scripts/collect-page-meta.mjs --check  the same, and exit 1 on errors (used in CI)
@@ -87,25 +87,39 @@ function checkMarkup(at, text) {
   for (const m of text.matchAll(/<Cite id="([^"]+)"/g)) if (!SOURCES.has(m[1])) errors.push(`${at}: <Cite id="${m[1]}"> is not in src/data/sources.json`);
   for (const m of text.matchAll(/<Acronym id="([^"]+)"/g)) if (!ACRONYMS.has(m[1])) errors.push(`${at}: <Acronym id="${m[1]}"> is not in src/data/acronyms.json`);
   for (const m of text.matchAll(/\/risks#([a-z0-9-]+)/g)) if (!ENTRY_IDS.has(m[1])) errors.push(`${at}: links to /risks#${m[1]}, which is not an entry in chapter 11`);
+  if (text.replace(/\*[^*]+\*/g, '').includes('*')) errors.push(`${at}: a "*" has no closing "*"; the tables show *italic*, and no other Markdown emphasis`);
 }
 const markupRefs = (text) => [...text.matchAll(/<GovRef id="([^"]+)"/g)].map((m) => m[1]);
 const markupPoints = (text) => [...text.matchAll(/\/risks#([a-z0-9-]+)/g)].map((m) => m[1]);
 /** The texts of a requirement row that the table shows with markup. */
 const reqText = (r) => [r.requirement, r.detail, r.type_of_use, r.type_of_dataset, ...r.actor].map((t) => String(t ?? '')).join(' ');
-const qsText = (s) => Object.values(s).map((t) => String(t ?? '')).join(' ');
+const joinText = (texts) => texts.map((t) => String(t ?? '')).join(' ');
+/** The texts of a scenario that the full and the short table show. */
+const qsText = (s) => joinText(Object.values(s));
+const qsShortText = (s) => joinText([s.title, s.source, s.stimulus, s.response, s.measure]);
+/** The texts of a quality goal that each of the two tables of 1.2 shows. */
+const GOAL_TABLES = {
+  QualityGoals: (g) => joinText([g.name, g.meaning, ...g.motivation.flatMap((p) => Object.values(p))]),
+  QualityGoalTests: (g) => joinText([g.short_name ?? g.name, g.tests, g.targets]),
+};
 
-// Requirements and quality scenarios (decision D-051): YAML files are the source; the tables read JSON.
+// Requirements, quality goals and quality scenarios (decisions D-051 and D-053): YAML files are the
+// source; the tables read JSON.
 const REQ_YAML = path.join(ROOT, 'src/data/requirements.yaml');
+const QG_YAML = path.join(ROOT, 'src/data/quality-goals.yaml');
 const QS_YAML = path.join(ROOT, 'src/data/quality-scenarios.yaml');
 const REQ_OUT = path.join(ROOT, 'src/data/requirements.json');
+const QG_OUT = path.join(ROOT, 'src/data/quality-goals.json');
 const QS_OUT = path.join(ROOT, 'src/data/quality-scenarios.json');
 const REQ_WHERE = 'src/data/requirements.yaml';
+const QG_WHERE = 'src/data/quality-goals.yaml';
 const QS_WHERE = 'src/data/quality-scenarios.yaml';
 const REQ = loadYaml(REQ_YAML, REQ_WHERE);
+const QG = loadYaml(QG_YAML, QG_WHERE);
 const QS = loadYaml(QS_YAML, QS_WHERE);
 REQ.requirements = topList(REQ, 'requirements', REQ_WHERE);
 REQ.retired = topList(REQ, 'retired', REQ_WHERE);
-QS.goals = topList(QS, 'goals', QS_WHERE);
+QG.goals = topList(QG, 'goals', QG_WHERE);
 QS.scenarios = topList(QS, 'scenarios', QS_WHERE);
 QS.retired = topList(QS, 'retired', QS_WHERE);
 // Normalise the list fields once, so that the checks and the tables can rely on them.
@@ -119,13 +133,29 @@ for (const r of REQ.requirements) {
   r.sources ??= {};
   for (const k of ['governance', 'ehds', 'draft_act']) if (r.sources[k] != null) r.sources[k] = asList(r.sources[k], `${at}: sources`, k);
 }
+// The motivation of a goal is a list of parts, each one text with its kind: "- principle: …".
+const MOTIVATION_KINDS = ['principle', 'governance', 'law', 'proposal', 'design_rule'];
+for (const g of QG.goals) {
+  const at = `${QG_WHERE}: ${g.id ?? '(no id)'}`;
+  g.addressed_in = asList(g.addressed_in, at, 'addressed_in');
+  g.motivation = (Array.isArray(g.motivation) ? g.motivation : [g.motivation ?? {}]).filter((p) => {
+    const [[kind, text] = [], ...more] = isEntry(p) ? Object.entries(p) : [];
+    const ok = !more.length && MOTIVATION_KINDS.includes(kind) && typeof text === 'string' && text.trim();
+    if (!ok) errors.push(`${at}: each part of "motivation" must be one text with its kind, "- <${MOTIVATION_KINDS.join(' | ')}>: …"`);
+    return ok;
+  });
+}
 const REQ_BY_HEADING = new Map();
 for (const r of REQ.requirements) REQ_BY_HEADING.set(r.heading, [...(REQ_BY_HEADING.get(r.heading) ?? []), r]);
 const REQ_BY_ID = new Map(REQ.requirements.map((r) => [r.id, r]));
 const REQ_RETIRED = new Set(REQ.retired.map((r) => r.id));
-const GOAL_IDS = new Set(QS.goals.map((g) => g.id));
+const GOAL_BY_ID = new Map(QG.goals.map((g) => [g.id, g]));
+const isGoal = (id) => id === 'other' || GOAL_BY_ID.has(id); // what a scenario may test
+const QS_BY_ID = new Map(QS.scenarios.map((s) => [s.id, s]));
+const QS_RETIRED = new Set(QS.retired.map((r) => r.id));
 const shownHeadings = new Map(); // heading -> pages that show it
-const shownGoals = new Map(); // goal -> pages that show its scenarios
+const shownGoalTables = new Set(); // the tables of quality goals that a page shows
+const shownGoals = new Set(); // goals whose scenarios a page shows in full
 const attrs = (s) => Object.fromEntries([...s.matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
 
 // Glossary terms linked in generated tables (src/data/glossary-terms.json) must point to a heading
@@ -234,13 +264,40 @@ for (const file of walk(DOCS).sort()) {
       dataPoints.push(...markupPoints(String(r.note ?? '')));
     }
   }
-  for (const m of prose.matchAll(/<QualityScenarios\s+goal="([^"]+)"\s*\/>/g)) {
-    shownGoals.set(m[1], [...(shownGoals.get(m[1]) ?? []), rel]);
-    if (!GOAL_IDS.has(m[1])) errors.push(`${rel}: <QualityScenarios goal="${m[1]}">: "${m[1]}" is not in the goals list of ${QS_WHERE}`);
-    for (const s of QS.scenarios.filter((x) => x.goal === m[1])) {
-      dataRefs.push(...markupRefs(qsText(s)));
-      dataPoints.push(...markupPoints(qsText(s)));
+  for (const m of prose.matchAll(/<(QualityGoals|QualityGoalTests)\s*\/>/g)) {
+    shownGoalTables.add(m[1]);
+    for (const g of QG.goals) {
+      dataRefs.push(...markupRefs(GOAL_TABLES[m[1]](g)));
+      dataPoints.push(...markupPoints(GOAL_TABLES[m[1]](g)));
     }
+  }
+  for (const m of prose.matchAll(/<QualityScenarios\b((?:\s+\w+="[^"]*")*)\s*\/>/g)) {
+    const a = attrs(m[1]);
+    const tag = `<QualityScenarios${m[1]} />`;
+    const short = a.columns === 'short';
+    if (!isGoal(a.goal)) errors.push(`${rel}: ${tag}: goal must be a goal of ${QG_WHERE}, or "other"`);
+    if (a.columns !== undefined && !['full', 'short'].includes(a.columns)) errors.push(`${rel}: ${tag}: columns must be "full" or "short"`);
+    let rows = QS.scenarios.filter((s) => s.goal === a.goal);
+    if (a.ids === undefined) {
+      if (!short) shownGoals.add(a.goal);
+    } else {
+      const ids = a.ids.split(/\s+/).filter(Boolean);
+      if (!ids.length) errors.push(`${rel}: ${tag}: ids is empty`);
+      if (new Set(ids).size !== ids.length) errors.push(`${rel}: ${tag}: an id is listed twice`);
+      for (const id of ids.filter((x) => !rows.some((s) => s.id === x))) {
+        const why = QS_BY_ID.has(id) ? `belongs to ${QS_BY_ID.get(id).goal}` : QS_RETIRED.has(id) ? 'is retired' : `is not a scenario of ${QS_WHERE}`;
+        errors.push(`${rel}: <QualityScenarios goal="${a.goal}" ids="…"> names ${id}, which ${why}`);
+      }
+      rows = rows.filter((s) => ids.includes(s.id));
+    }
+    for (const s of rows) {
+      dataRefs.push(...markupRefs((short ? qsShortText : qsText)(s)));
+      dataPoints.push(...markupPoints((short ? qsShortText : qsText)(s)));
+    }
+  }
+  for (const m of prose.matchAll(/^#{2,6} (QG-\d+) (.+?)(?:\s*\{#[^}]+\})?\s*$/gm)) {
+    const name = GOAL_BY_ID.get(m[1])?.name;
+    if (m[2] !== name) errors.push(`${rel}: heading "${m[1]} ${m[2]}": ${name ? `the name of ${m[1]} is "${name}"` : `there is no ${m[1]}`} in ${QG_WHERE}`);
   }
   for (const m of prose.matchAll(/\]\(\/risks#([^)\s]+)\)/g)) {
     if (!RISKS_ANCHORS.has(m[1])) errors.push(`${rel}: links to /risks#${m[1]}, which is not an entry in chapter 11`);
@@ -419,6 +476,30 @@ if (approved.length) {
   }
 }
 
+// Quality goals (decision D-053; recipe "Quality goals and quality scenarios"). The id is the priority.
+{
+  const where = QG_WHERE;
+  // Keep in sync with GOAL_PLACES in src/components/vocab.ts
+  const PLACES = ['solution-strategy', 'building-blocks', 'runtime', 'deployment', 'concepts', 'national-profile'];
+  const FIELDS = ['id', 'name', 'short_name', 'characteristics', 'meaning', 'motivation', 'addressed_in', 'tests', 'targets'];
+  QG.goals.forEach((g, i) => {
+    const at = `${where}: ${g.id ?? '(no id)'}`;
+    // "short_name" is optional, so a misspelt field would otherwise go unnoticed.
+    for (const k of Object.keys(g)) if (!FIELDS.includes(k)) errors.push(`${at}: unknown field "${k}"; the fields are ${FIELDS.join(', ')}`);
+    if (g.id !== `QG-${i + 1}`) errors.push(`${at}: goal number ${i + 1} must have the id QG-${i + 1}; the goals are in order of priority, without gaps`);
+    for (const k of ['name', 'characteristics', 'meaning', 'tests', 'targets', ...('short_name' in g ? ['short_name'] : [])]) {
+      if (typeof g[k] !== 'string' || !g[k].trim()) errors.push(`${at}: missing "${k}"`);
+    }
+    if (!g.motivation.some((p) => 'principle' in p)) errors.push(`${at}: "motivation" names no governance principle ("- principle: …")`);
+    if (!g.addressed_in.length) errors.push(`${at}: missing "addressed_in"`);
+    for (const p of g.addressed_in) if (!PLACES.includes(p)) errors.push(`${at}: addressed_in "${p}" is not one of ${PLACES.join(', ')}`);
+    if (new Set(g.addressed_in).size !== g.addressed_in.length) errors.push(`${at}: "addressed_in" lists an item twice`);
+    for (const text of Object.values(GOAL_TABLES)) checkMarkup(at, text(g));
+  });
+  if (typeof QG.other?.name !== 'string' || !QG.other.name.trim()) errors.push(`${where}: "other" needs a "name", for the scenarios of qualities that are not top goals`);
+  for (const tag of Object.keys(GOAL_TABLES)) if (!shownGoalTables.has(tag)) errors.push(`${where}: no page shows <${tag} />, so readers miss part of the quality goals`);
+}
+
 // Quality scenarios (decision D-051; recipe "Quality goals and quality scenarios").
 {
   const where = QS_WHERE;
@@ -432,7 +513,6 @@ if (approved.length) {
     if (typeof r.note !== 'string' || !r.note.trim()) errors.push(`${at}: missing "note" (where its content went)`);
     else checkMarkup(at, r.note);
   }
-  for (const g of QS.goals) if (typeof g.id !== 'string' || typeof g.name !== 'string') errors.push(`${where}: goal ${g.id ?? '(no id)'}: needs an id and a name`);
   let last = 0;
   for (const s of QS.scenarios) {
     const at = `${where}: ${s.id ?? '(no id)'}`;
@@ -443,7 +523,7 @@ if (approved.length) {
     if (ids.has(s.id)) errors.push(`${at}: the id is used twice`);
     ids.add(s.id);
     if (retired.has(s.id)) errors.push(`${at}: the id is retired and must not be reused`);
-    if (!GOAL_IDS.has(s.goal)) errors.push(`${at}: goal "${s.goal}" is not in the goals list`);
+    if (!isGoal(s.goal)) errors.push(`${at}: goal "${s.goal}" is not a goal of ${QG_WHERE}, or "other"`);
     for (const k of ['refinement', 'title', 'priority', 'source', 'stimulus', 'environment', 'response', 'measure', 'basis']) {
       if (typeof s[k] !== 'string' || !s[k].trim()) errors.push(`${at}: missing "${k}"`);
     }
@@ -452,12 +532,13 @@ if (approved.length) {
     checkMarkup(at, text);
     for (const m of text.matchAll(/\bQG-\d+-S\d+\b/g)) errors.push(`${at}: "${m[0]}" is an old scenario id; name the scenario by its QS-<n> id`);
   }
-  for (const g of QS.goals) {
-    if (QS.scenarios.some((s) => s.goal === g.id) && !shownGoals.has(g.id)) errors.push(`${where}: the scenarios of ${g.id} are not shown on any page; add <QualityScenarios goal="${g.id}" />`);
+  for (const goal of new Set(QS.scenarios.map((s) => s.goal).filter(isGoal))) {
+    if (!shownGoals.has(goal)) errors.push(`${where}: no page shows all scenarios of ${goal}; add <QualityScenarios goal="${goal}" />`);
   }
 }
 
 fs.writeFileSync(REQ_OUT, JSON.stringify(REQ, null, 1) + '\n');
+fs.writeFileSync(QG_OUT, JSON.stringify(QG, null, 1) + '\n');
 fs.writeFileSync(QS_OUT, JSON.stringify(QS, null, 1) + '\n');
 fs.writeFileSync(OUT, JSON.stringify(pages, null, 1) + '\n');
 fs.writeFileSync(RISKS_OUT, JSON.stringify(ENTRIES, null, 1) + '\n');
