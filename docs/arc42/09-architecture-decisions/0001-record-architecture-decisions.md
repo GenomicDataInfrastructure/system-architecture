@@ -71,7 +71,7 @@ Option O3. Each significant architecture decision is recorded as an ADR in this 
 - **Review.** An ADR has its own evaluation and review flow, separate from the review rounds of the pages ([drafting roles](/handbook/drafting-roles#review-rounds)). A disagreement about the architecture that a page review doesn't settle is recorded as an open point in chapter 11; it becomes an ADR only under the rule above.
 
 :::caution[Open point]
-The evaluation and review flow for ADRs is not defined yet. See [chapter 11](/risks#adr-review-flow).
+The evaluation and review flow for ADRs is not defined yet.
 :::
 
 ## Consequences
