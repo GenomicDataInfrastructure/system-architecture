@@ -22,7 +22,7 @@ last_reviewed:
 
 ## How to read this page
 
-The requirements come from the <Acronym id="1+MG" /> Data Governance, version 2025-12 <Cite id="dg" />, and the European Health Data Space (<Acronym id="EHDS" />) <Cite id="ehds" />, including the Commission's draft implementing act on HealthData@EU <Cite id="hdeu-ia-draft" />, which is not adopted yet ([chapter 11](/risks#healthdata-eu-act)). A few rows go further than these sources, for example with a "shall" where the governance says "should", or come from the architecture itself. Their *Detail* says so.
+The requirements come from the <Acronym id="1+MG" /> Data Governance, version 2025-12 <Cite id="dg" />, and the European Health Data Space (<Acronym id="EHDS" />) <Cite id="ehds" />, including the Commission's draft implementing act on HealthData@EU <Cite id="hdeu-ia-draft" />, which is not adopted yet. A few rows go further than these sources, for example with a "shall" where the governance says "should", or come from the architecture itself. Their *Detail* says so.
 
 **What the list holds.** The rows are functional requirements: what the system does. Two kinds of requirement are on other pages. What limits the system is a constraint, in [chapter 2](/constraints): the law, the way the Genome EDIC is organised, and the standards it must use. How well the system must work is a quality scenario, in [chapter 10](/quality): for example how fast, how secure or how easy to use.
 
@@ -169,7 +169,7 @@ These rows apply the same way in every phase, and carry the prefix REQ-GN. They 
 
 ## Requirements from the EHDS
 
-These rows apply only where the Genome EDIC, or an organisation in a [Genome EDIC Member Country](/glossary#genome-edic-member-country), has a role under the EHDS <Cite id="ehds" />, for example as an [authorised participant in HealthData@EU](/glossary#authorised-participant-in-healthdataeu). The text below each sub-heading says when its rows apply. Some rows cite the Commission's draft implementing act on HealthData@EU <Cite id="hdeu-ia-draft" />, and some rest on the draft alone. The draft may still change before it is adopted ([chapter 11](/risks#healthdata-eu-act)).
+These rows apply only where the Genome EDIC, or an organisation in a [Genome EDIC Member Country](/glossary#genome-edic-member-country), has a role under the EHDS <Cite id="ehds" />, for example as an [authorised participant in HealthData@EU](/glossary#authorised-participant-in-healthdataeu). The text below each sub-heading says when its rows apply. Some rows cite the Commission's draft implementing act on HealthData@EU <Cite id="hdeu-ia-draft" />, and some rest on the draft alone. The draft may still change before it is adopted.
 
 ### Connection to HealthData@EU
 
