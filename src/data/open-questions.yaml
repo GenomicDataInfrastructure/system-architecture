@@ -118,7 +118,7 @@ open_questions:
   - id: penalties
     title: Penalties for breaches of the data use agreement
     group: governance
-    affects: [/constraints/governance-principles]
+    affects: [/constraints/governance-principles, /introduction/requirements]
     issue: 232
     what_is_open: |-
       the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) has the power to revoke access legally if the conditions of the [data use agreement](/glossary#data-use-agreement) were violated, and to prohibit future access by the User and/or the User Organisation for a period that depends on the infringement. The details on potential penalties "will be worked out as part of the EDIC contractual and procedural framework" <GovRef id="VIII.3.2" />.
@@ -138,7 +138,7 @@ open_questions:
   - id: enriched-data-return
     title: Returning enriched or improved personal data
     group: governance
-    affects: [/constraints/governance-principles, /context/business]
+    affects: [/constraints/governance-principles, /context/business, /introduction/requirements]
     issue: 135
     what_is_open: |-
       Users must transfer enriched or improved data to the Genome EDIC or the 1+MG Data Holders, if the lawfulness of the transfer can be established. For personal data, the governance calls this "only a hypothetical assumption" so far <GovRef id="VIII.9.1" />.
@@ -178,7 +178,7 @@ open_questions:
   - id: access-register-ehds
     title: What the Genome EDIC must publish about access applications as authorised participant
     group: governance
-    affects: []
+    affects: [/introduction/requirements]
     issue: 270
     what_is_open: |-
       the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) keeps a public register of access requests and approvals with general information only: the category of purpose, the categories and countries of the User Organisations, the countries from which data are requested, the category of reason for a rejection, and the time to decision. Details of applications are not published, for confidentiality <GovRef id="VII.5.5" />. Specific information on each use is published only once access is approved, in the register of all authorised projects <GovRef id="VIII.1.2" />. [Health data access bodies](/glossary#health-data-access-body) must publish more: each access application and health data request without undue delay after it is received, and each data permit, approved request and refusal, with its justification, within 30 working days (<Acronym id="EHDS" /> Art. 57(1)(j)) <Cite id="ehds" />. The governance notes that the EHDS duties are more detailed, and would keep to the minimum "if this will be possible to maintain as an authorised participant" <GovRef id="VII.5.5" />.
@@ -208,7 +208,7 @@ open_questions:
   - id: direct-routing-to-data-holders
     title: Whether valid access requests may go straight to 1+MG Data Holders
     group: governance
-    affects: []
+    affects: [/introduction/requirements]
     issue: 272
     what_is_open: |-
       the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) sends a valid access request to the [1+MG DAC](/glossary#1mg-dac) and to the affected [1+MG NCPs](/glossary#1mg-national-coordination-point-1mg-ncp). The same task names an option to send it, where applicable, "straight to the responsible 1+MG Data Holders". In the published text this option is followed by the marker "[proposed suggestion: do not include this option]" <GovRef id="VII.3.1" />. The justification leans towards the 1+MG NCP: a [1+MG Data Holder](/glossary#1mg-data-holder) could in theory be contacted directly, but it is likely more efficient and reliable if the 1+MG NCP still organises this <GovRef id="VII.3.1" />, and channelling every request through the 1+MG NCP keeps a national overview <GovRef id="VII.3.2" />. The proposal to drop the option is not confirmed.
@@ -326,7 +326,7 @@ open_questions:
   - id: identity-and-authorisation
     title: How Users are authenticated and authorised
     group: architecture
-    affects: [/concepts/identity-and-access, /glossary]
+    affects: [/concepts/identity-and-access, /glossary, /introduction/requirements]
     issue: 152
     what_is_open: |-
       the User Organisation confirms that its [Users](/glossary#user) act on its behalf, and keeps that information up to date <GovRef id="VII.1.3" />. For healthcare reuse, a User's status as a healthcare professional is checked <GovRef id="VII.4.3" />. In the SPE, a User works within the rights of the [data use agreement](/glossary#data-use-agreement) <GovRef id="VIII.3.1" />. The governance doesn't say which [identity federation](/glossary#identity-federation) or federations authenticate Users, which level of assurance they must give, or how the rights in a data use agreement reach each SPE.
@@ -386,7 +386,7 @@ open_questions:
   - id: external-only-projects
     title: SPE access for projects that use only externally governed data
     group: architecture
-    affects: [/context/business]
+    affects: [/context/business, /introduction/requirements]
     issue: 181
     what_is_open: |-
       [externally governed datasets](/concepts/dataset-types) "will be made available to Users in the 1+MG IT infrastructure" <GovRef id="III" />, and Users may bring them into a 1+MG secure processing environment (<Acronym id="SPE" />) after a security review <GovRef id="VIII.3.1" /> <GovRef id="VIII.3.3" />. But a User gets an SPE through the data use agreement that the Genome EDIC CC issues for an approved access request <GovRef id="VII.5.5" />. The governance doesn't say on what basis a User gets a 1+MG SPE for a project that uses only externally governed data: which request, which review, which agreement.
@@ -436,7 +436,7 @@ open_questions:
   - id: national-extra-requirements
     title: Whether a Member Country may add requirements beyond the common minimum requirements
     group: architecture
-    affects: [/constraints/governance-principles]
+    affects: [/constraints/governance-principles, /introduction/requirements]
     issue: 235
     what_is_open: |-
       the governance sets the same minimum requirements for all SPEs, "to provide a coherent service" <GovRef id="VIII.3.3" />. It lets the 1+MG requirements be more stringent than the EHDS <GovRef id="V.1.3" />; this concerns the common 1+MG rules, not national ones. It lets a Genome EDIC Member Country keep its data to federated use only <GovRef id="VIII.3.4" />. It doesn't say whether a Member Country may require more than the common minimum requirements from SPEs and other components, or whether it must accept SPEs accredited in other Member Countries (see [Accreditation of 1+MG IT infrastructure providers](#accreditation) and [Who decides on pooling for 1+MG compliant datasets](#pooling-decision)). For making data available, it asks Member Countries to strive to modify unnecessarily restrictive national conditions <GovRef id="VI.4.1" />.
@@ -456,7 +456,7 @@ open_questions:
   - id: dataset-multiple-types
     title: Whether one dataset can be of more than one type
     group: architecture
-    affects: [/concepts/dataset-types]
+    affects: [/concepts/dataset-types, /introduction/requirements]
     issue: 105
     related_issues: [85]
     what_is_open: |-
@@ -467,7 +467,7 @@ open_questions:
   - id: discovery-filter-list
     title: Whether the filter list of subject-level discovery is public
     group: architecture
-    affects: []
+    affects: [/introduction/requirements]
     issue: 128
     what_is_open: |-
       a subject-level discovery endpoint publishes the list of filters it accepts: ontology terms such as phenotypes and diagnoses. In Beacon v2, this is the `/filtering_terms` endpoint. The list is built from the data the node holds, so a rare term in it tells the [User](/glossary#user) that at least one record has that term. The governance asks for a <Acronym id="DPIA" /> of subject-level discovery that considers the results returned to the User <GovRef id="VII.2.2" />, and for a search engine with built-in safeguards <GovRef id="VII.2.3" />. It doesn't say whether the filter list is metadata, like the catalogue, or a discovery result under these safeguards.
@@ -487,7 +487,7 @@ open_questions:
   - id: joint-controllership
     title: Whether the Genome EDIC is joint controller with the 1+MG Data Holder
     group: architecture
-    affects: [/constraints/governance-principles, /context/business, /introduction/stakeholders]
+    affects: [/constraints/governance-principles, /context/business, /introduction/requirements, /introduction/stakeholders]
     issue: 138
     what_is_open: |-
       the governance names the [1+MG Data Holder](/glossary#1mg-data-holder) as controller for the disclosure of 1+MG compliant datasets <GovRef id="III" />. It also mentions, twice and conditionally, that the Genome EDIC may be joint controller with it: for subject-level data discovery <GovRef id="VII.2.2" />, and for the data protection impact assessment on disclosure <GovRef id="VII.5.5" />. It doesn't say when that is the case.
@@ -527,7 +527,7 @@ open_questions:
   - id: output-control-actor
     title: Who checks outputs before they leave an SPE
     group: architecture
-    affects: [/constraints/governance-principles]
+    affects: [/constraints/governance-principles, /introduction/requirements]
     issue: 239
     what_is_open: |-
       Users can only download non-personal results of analysis or aggregation <GovRef id="II.2" />. The technical and organisational measures of 1+MG IT infrastructure providers include reducing the identifiability of tabular data <GovRef id="V.1.3" />. The governance doesn't say who checks outputs before they leave an SPE, by which rules, or how when results from several SPEs or 1+MG Data Hosts are combined. For subject-level data discovery, it asks that the DPIA considers that results returned to the User could aggregate information obtained across several 1+MG Data Hosts <GovRef id="VII.2.2" />. It notes that a federated SPE may require some alignment between SPE providers, organised by the Genome EDIC CC <GovRef id="VIII.3.2" />.
@@ -542,7 +542,7 @@ open_questions:
     what_is_open: |-
       for the access decision, the governance describes two scenarios: a decision at national level, for 1+MG compliant datasets, or by the Genome EDIC, for 1+MG cohort datasets <GovRef id="II.1" />. Who chooses between them is settled in part: each Genome EDIC Member Country decides on "a national strategy for the responsibility of downstream data disclosure" and nominates, where applicable, the 1+MG Data Holders in the country <GovRef id="VI.1.3" />. It does so before any data are included, because the choice becomes part of the consent for inclusion <GovRef id="VI.1.3" /> <GovRef id="VI.1.5" />. The governance doesn't say at which level the choice is made: for the whole country, per [1+MG Data Provider](/glossary#1mg-data-provider), or per dataset. Nor does it say whether "where applicable" lets a country nominate no 1+MG Data Holder and make all its data available as 1+MG cohort data. The architecture reads this as the Member Country choosing between the two 1+MG types.
     why_it_matters: |-
-      the type decides who takes the access decision, and who is controller for it.
+      who takes the access decision, and who is controller for it, depends on the type.
 
   - id: yearly-access-confirmation
     title: Who confirms each year that access is still needed
@@ -587,7 +587,7 @@ open_questions:
   - id: data-models
     title: Data and metadata models from 1+MG Working Group 3
     group: dependencies
-    affects: [/constraints/governance-principles]
+    affects: [/constraints/governance-principles, /introduction/requirements]
     issue: 94
     what_is_open: |-
       the governance requires minimum data and metadata models, but doesn't contain them. 1+MG Working Group 3 defines them <GovRef id="II.1" />, and the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) adopts them, with the <Acronym id="ELSI" /> metadata models <GovRef id="VI.1.1" />. Which models exist, in which version, and where they are published is not yet known.
@@ -647,7 +647,7 @@ open_questions:
   - id: ehds-quality-label
     title: Specification of the EHDS data quality and utility label
     group: dependencies
-    affects: []
+    affects: [/introduction/requirements]
     issue: 282
     what_is_open: |-
       datasets made available through health data access bodies may carry a Union data quality and utility label; datasets collected and processed with public funding must carry one (<Acronym id="EHDS" /> Art. 78(1)-(3)) <Cite id="ehds" />. The governance asks the Genome EDIC CC for information on quality labels in line with the EHDS label <GovRef id="VI.3.1" />, and the [1+MG Data Providers](/glossary#1mg-data-provider) produce the label adopted by the Genome EDIC Assembly of Members <GovRef id="VI.3.2" />. The Commission sets the visual characteristics and technical specifications of the EHDS label by implementing act, by 26 March 2027 (EHDS Art. 78(6)) <Cite id="ehds" />. A draft was published for feedback in December 2026 <Cite id="ehds-label-ia-draft" />; the act is not adopted yet.
@@ -657,7 +657,7 @@ open_questions:
   - id: stable-dataset-term
     title: Stable dataset in a later version of the governance
     group: dependencies
-    affects: [/constraints/governance-principles]
+    affects: [/constraints/governance-principles, /introduction/requirements]
     issue: 231
     what_is_open: |-
       1+MG has said in the architecture taskforce that a later version of the governance may speak of "passing a point of no return" instead of a "need for a stable dataset". The published version already asks Users to say early "the point at which" their data use no longer allows data subjects to exercise their rights <GovRef id="V.2.7" />. The pages follow the published version. This is not the "no return" flag for [incidental findings](/glossary#incidental-findings) <GovRef id="VIII.11.2" />.

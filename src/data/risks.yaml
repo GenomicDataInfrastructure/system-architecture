@@ -63,7 +63,7 @@ risks:
 
   - id: spe-imports
     title: Imports into SPEs bring in malicious code or unexpected data
-    affects: [/context/business]
+    affects: [/context/business, /introduction/requirements]
     issue: 162
     what_could_happen: |-
       Users import their own data and software into an SPE, and data from health data access bodies and providers of externally governed datasets <GovRef id="VIII.3.1" />. An import may carry malicious code, or data the User may not hold or link <GovRef id="VIII.2.2" />.

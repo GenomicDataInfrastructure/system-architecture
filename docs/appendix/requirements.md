@@ -26,7 +26,7 @@ The requirements come from the <Acronym id="1+MG" /> Data Governance, version 20
 
 **What the list holds.** The rows are functional requirements: what the system does. Two kinds of requirement are on other pages. What limits the system is a constraint, in [chapter 2](/constraints): the law, the way the Genome EDIC is organised, and the standards it must use. How well the system must work is a quality scenario, in [chapter 10](/quality): for example how fast, how secure or how easy to use.
 
-**Headings.** The requirements are divided into five groups. The first three follow the order of the governance overview <GovRef id="IV" />: *Data inclusion*, *Data access* and *Data use*. Then come *Across the lifecycle*, for what the overview treats as relevant for all processes, and *Requirements from the EHDS*. Under the first four, the sub-headings follow the steps of the lifecycle scenarios in [chapter 6](/runtime). Under the EHDS, the text below each sub-heading says when its rows apply.
+**Headings.** The requirements are divided into five groups. The first three follow the order of the overview in the governance (the section *Overview/Summary* after section III, numbered "I." there and cited here as <GovRef id="IV" />): *Data inclusion*, *Data access* and *Data use*. Then come *Across the lifecycle*, for what the overview treats as relevant for all processes, and *Requirements from the EHDS*. Under the first four, the sub-headings follow the steps of the lifecycle scenarios in [chapter 6](/runtime). Under the EHDS, the text below each sub-heading says when its rows apply.
 
 **Keywords.** Each row is one requirement on the system:
 
@@ -40,7 +40,7 @@ The requirements come from the <Acronym id="1+MG" /> Data Governance, version 20
 
 - *ID*: the identifier of the row.
 - *Requirement*: what the system must do. The system is always the subject.
-- *Actor*: the governance actor whose responsibility the row supports, for example the [1+MG Data Provider](/glossary#1mg-data-provider), the [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) or the [User](/glossary#user). Some rows under *Requirements from the EHDS* also, or only, name an EHDS actor: the [health data access body](/glossary#health-data-access-body) or the [health data holder](/glossary#health-data-holder). A few rows name the [data subject](/glossary#data-subject) whose right the row serves.
+- *Actor*: the governance actor whose responsibility the row supports, for example the [1+MG Data Provider](/glossary#1mg-data-provider), the [Genome EDIC Central Coordination (Genome EDIC CC)](/glossary#genome-edic-central-coordination-genome-edic-cc), the [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) or the [User](/glossary#user). Some rows under *Requirements from the EHDS* also, or only, name an EHDS actor: the [health data access body](/glossary#health-data-access-body) or the [health data holder](/glossary#health-data-holder). A few rows name the [data subject](/glossary#data-subject) whose right the row serves.
 - *Type of use*: the types of use the row applies to: [research](/glossary#research), [policy development](/glossary#policy-development), [quality management in healthcare](/glossary#quality-management-in-healthcare) (<Acronym id="QM" />) and [healthcare reuse](/glossary#healthcare-reuse). The governance marks rules that apply only to some types of use.
 - *Type of dataset*: the types of dataset the row applies to: [1+MG cohort datasets](/glossary#1mg-cohort-datasets), [1+MG compliant datasets](/glossary#1mg-compliant-datasets) and [externally governed datasets](/glossary#externally-governed-datasets).
 - *Building block*: the building blocks in [chapter 5](/building-blocks) that deliver the row.
@@ -113,7 +113,7 @@ These rows cover how Users find data and obtain access, mostly from governance c
 
 ## Data use
 
-These rows cover what happens once access is granted, mostly from governance chapter VIII <GovRef id="VIII" />: making data available under the data use agreement, processing in the secure processing environment (<Acronym id="SPE" />), changes to data in use, healthcare reuse with the treating healthcare professional, reaching back to data subjects and 1+MG Data Providers, transparency, results, archiving and [incidental findings](/glossary#incidental-findings). Most rows support the Users, the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) and the [1+MG IT infrastructure provider](/glossary#1mg-it-infrastructure-provider).
+These rows cover what happens once access is granted, mostly from governance chapter VIII <GovRef id="VIII" />: making data available under the data use agreement, processing in the secure processing environment (<Acronym id="SPE" />), changes to data in use, healthcare reuse with the treating healthcare professional, reaching back to data subjects and 1+MG Data Providers, transparency, results, archiving and [incidental findings](/glossary#incidental-findings). Most rows support the Users, the Genome EDIC CC and the [1+MG IT infrastructure provider](/glossary#1mg-it-infrastructure-provider).
 
 ### Making data available under the data use agreement
 
@@ -169,7 +169,7 @@ These rows apply the same way in every phase, and carry the prefix REQ-GN. They 
 
 ## Requirements from the EHDS
 
-These rows apply only where the Genome EDIC, or an organisation in a [Genome EDIC Member Country](/glossary#genome-edic-member-country), has a role under the EHDS <Cite id="ehds" />, for example as an [authorised participant in HealthData@EU](/glossary#authorised-participant-in-healthdataeu). The text below each sub-heading says when its rows apply. Some rows cite the Commission's draft implementing act on HealthData@EU <Cite id="hdeu-ia-draft" />, and some rest on the draft alone. The draft may still change before it is adopted.
+These rows apply only where the Genome EDIC, or an organisation in a [Genome EDIC Member Country](/glossary#genome-edic-member-country), has a role under the EHDS <Cite id="ehds" />, for example as an [authorised participant in HealthData@EU](/glossary#authorised-participant-in-healthdataeu). The text below each sub-heading says when its rows apply. The rows on access under the EHDS, and on what follows from it, leave out healthcare reuse: whether it can be offered under the EHDS is still open. Some rows cite the Commission's draft implementing act on HealthData@EU <Cite id="hdeu-ia-draft" />, and some rest on the draft alone. The draft may still change before it is adopted.
 
 ### Connection to HealthData@EU
 
@@ -197,7 +197,7 @@ These rows apply where an organisation that uses the system has a role towards a
 
 ### SPEs that serve EHDS data permits
 
-These rows apply where a 1+MG SPE serves a health data access body or a trusted health data holder, to give access to data under an EHDS [data permit](/glossary#data-permit) or to produce the response to an approved health data request (a request for statistics only, without access to the data), or where it serves an access approval of the Genome EDIC as authorised participant (EHDS Art. 68, 69, 72, 73 and 74) <Cite id="ehds" />.
+These rows apply where a 1+MG SPE serves a health data access body or a trusted health data holder, to give access to data under an EHDS [data permit](/glossary#data-permit) or to produce the response to an approved health data request (a request for statistics only, without access to the data), or where it serves an access approval of the Genome EDIC as authorised participant (EHDS Art. 68, 69, 72, 73 and 74) <Cite id="ehds" />. They apply to all types of dataset: the data permit, or the health data request, says which data it covers, whatever their type (EHDS Art. 68(10)(a) and 69(2)(c)).
 
 <Requirements heading="Requirements from the EHDS > SPEs that serve EHDS data permits" />
 

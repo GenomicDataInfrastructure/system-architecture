@@ -298,12 +298,12 @@ requirements:
   - id: REQ-IN-35
     heading: Data inclusion > Compliance check, publication and hosting
     requirement: The system shall check that data adhere to the adopted data models and quality requirements, and that metadata are complete and correct.
-    actor: [Genome EDIC CC, 1+MG NCP]
+    actor: [1+MG NCP]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG NCP node and national catalogue, Data transformation and documentation]
     sources: {governance: [VI.4.4]}
-    detail: the compliance check; curation and quality vetting
+    detail: the compliance check; curation and quality vetting; the 1+MG NCP, or an entity acting on its behalf, runs the check at country level, because the Genome EDIC has no access to the data; the Genome EDIC CC provides tools for it
     chapters: [building-blocks, runtime]
     open_points: [data-models]
 
@@ -333,7 +333,7 @@ requirements:
 
   - id: REQ-AC-1
     heading: Data access > Registration of User Organisations and Users
-    requirement: The system shall let the Genome EDIC CC vet each User Organisation that registers, and record the scope of access it is vetted for.
+    requirement: The system shall let the Genome EDIC Central Coordination (Genome EDIC CC) vet each User Organisation that registers, and record the scope of access it is vetted for.
     actor: [Genome EDIC CC]
     type_of_use: All
     type_of_dataset: All
@@ -531,8 +531,8 @@ requirements:
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Subject-level discovery endpoint, 1+MG User Portal and central data catalogue]
     sources: {governance: [VII.2.1, VII.2.3, VII.2.4]}
-    detail: 'data discovery; output control; the count covers only the data available for the stated purpose: the use conditions of each dataset (REQ-IN-20) and the choices of its data subjects (REQ-AC-34). That the User receives only a count is the architecture''s reading of VII.2.3 and VII.2.4 (justifications).'
-    chapters: [runtime, concepts]
+    detail: 'data discovery; output control; the count covers only the data available for the stated purpose: the use conditions of each dataset (REQ-IN-20) and the choices of its data subjects (REQ-AC-34). A number below the minimum set in the data protection impact assessment is never returned. The governance does not say directly that the User receives only a count, and it names no minimum: both are the architecture''s reading of VII.2.3 and VII.2.4.'
+    chapters: [runtime, concepts, quality]
     open_points: [discovery-filter-list]
 
   - id: REQ-AC-34
@@ -586,13 +586,13 @@ requirements:
   - id: REQ-AC-39
     heading: Data access > Subject-level data discovery
     requirement: When an access request follows a subject-level data discovery, the system shall tell the national actors which records to disclose and which data subjects to inform if the request is approved.
-    actor: [1+MG NCP, 1+MG Data Holder]
+    actor: [1+MG NCP, 1+MG Data Holder, 1+MG Data Host]
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
-    building_block: [1+MG NCP node and national catalogue, Data subject services]
+    building_block: [Subject-level discovery endpoint, 1+MG NCP node and national catalogue, Data subject services]
     sources: {governance: [VII.2.3]}
-    detail: review and decision; informing data subjects; the User sees only the number of records (REQ-AC-3)
-    chapters: [runtime]
+    detail: review and decision; informing data subjects; the User sees only the number of records (REQ-AC-3); the governance expects the list of records and data subjects from the first search, but the search log doesn't say which records matched, so the 1+MG Data Host runs the search again when the access request comes in (the architecture's proposal)
+    chapters: [runtime, quality]
     open_points: [national-information-flow]
 
   - id: REQ-AC-40
@@ -1431,7 +1431,7 @@ requirements:
     type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
     sources: {governance: [VIII.3.3]}
-    detail: federated analysis, its efficiency and the tools for it; the governance asks for these tools with checked quality, security and licences, and says that the SPEs 'should' allow efficient analysis across countries
+    detail: federated analysis, its efficiency and the tools for it; the governance asks for these tools with guaranteed quality and security, and suitable licences, and says that the SPEs 'should' allow efficient analysis across countries; the 'shall' is the architecture's choice
     chapters: [concepts, quality]
     open_points: [output-control-actor, spe-imports]
 
@@ -1683,7 +1683,7 @@ requirements:
     type_of_dataset: All
     building_block: [Transparency and reporting services]
     sources: {governance: [VII.5.5, VIII.1.2]}
-    detail: 'transparency; also the applications received through HealthData@EU; publication interval; an access request is shown only in general terms: category of purpose, category and country of the User Organisation, countries of the data, category of the reason for a rejection, time to decision; an approved project, also with its content and results (REQ-US-62); the governance says ''should'' for the register of approved projects, and the ''shall'' is the architecture''s choice'
+    detail: 'transparency; also the applications received through HealthData@EU; publication interval; an access request is shown only in general terms: category of purpose, category and country of the User Organisation, countries of the data, category of the reason for a rejection, time to decision; an approved project, also with its content and results (REQ-US-62); the governance says ''should'' for the register of approved projects (VIII.1.2), and the ''shall'' is the architecture''s choice'
     chapters: [runtime, quality]
     open_points: [access-register-ehds]
 
@@ -2579,7 +2579,7 @@ requirements:
     heading: Requirements from the EHDS > National roles for health data access bodies
     requirement: When a health data access body reports a significant finding, the system shall let the health data holder identify the data subject, and see whether that person asked not to be informed.
     actor: [1+MG Data Holder, 1+MG Data Provider]
-    type_of_use: All
+    type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services]
     sources: {governance: [V.2.4, VI.4.1, VIII.11.1], ehds: [Art. 58(3), Art. 61(5), Art. 66(3)]}
@@ -2664,7 +2664,7 @@ requirements:
     requirement: When a data permit expires or is revoked, the system shall end the access to the data under it.
     actor: [1+MG IT infrastructure provider]
     type_of_use: research, policy development, QM in healthcare
-    type_of_dataset: externally governed datasets, 1+MG compliant datasets
+    type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
     sources: {ehds: [Art. 63(3), Art. 68(10)(e), Art. 68(12)]}
     detail: processing in the SPE; time to end access; deleting the data is REQ-US-94
@@ -2676,7 +2676,7 @@ requirements:
     requirement: When it answers a health data request, the system shall return only anonymised statistics.
     actor: [health data access body, 1+MG Data Holder]
     type_of_use: research, policy development, QM in healthcare
-    type_of_dataset: externally governed datasets, 1+MG compliant datasets
+    type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
     sources: {ehds: [Art. 69(1), Art. 72(6), Art. 74(1)]}
     detail: output control; the health data user gets no access to the data behind the answer; response time
@@ -2688,7 +2688,7 @@ requirements:
     requirement: Where a 1+MG SPE serves a data permit, the system shall let health data holders upload the data that the permit covers into that SPE.
     actor: [health data holder, 1+MG IT infrastructure provider]
     type_of_use: research, policy development, QM in healthcare
-    type_of_dataset: externally governed datasets, 1+MG compliant datasets
+    type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
     sources: {ehds: [Art. 73(2)]}
     detail: processing in the SPE; the format that the permit sets
@@ -2700,7 +2700,7 @@ requirements:
     requirement: The system shall hold each download from an SPE that serves a data permit until the health data access body has reviewed it.
     actor: [health data access body, 1+MG IT infrastructure provider]
     type_of_use: research, policy development, QM in healthcare
-    type_of_dataset: externally governed datasets, 1+MG compliant datasets
+    type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
     sources: {governance: [II.2], ehds: [Art. 73(2)]}
     detail: output control; only non-personal data are released
@@ -2712,7 +2712,7 @@ requirements:
     requirement: The system shall show the tools and technical characteristics of each SPE that serves data permits.
     actor: [1+MG IT infrastructure provider]
     type_of_use: research, policy development, QM in healthcare
-    type_of_dataset: externally governed datasets, 1+MG compliant datasets
+    type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
     sources: {governance: [VIII.3.3], ehds: [Art. 67(2)(i), Art. 68(10)(f)]}
     detail: 'the SPE; the data access request: applicants can then say what they need, and the health data access body can set it in the permit'
@@ -2724,7 +2724,7 @@ requirements:
     requirement: The system may store, at the request of the health data user, the formula used to create the requested dataset.
     actor: [health data access body, User]
     type_of_use: research, policy development, QM in healthcare
-    type_of_dataset: externally governed datasets, 1+MG compliant datasets
+    type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
     sources: {governance: [VIII.8.1], ehds: [Art. 68(12)]}
     detail: archiving; the health data access body decides whether the formula is stored; the formula says how the dataset was assembled
@@ -2747,7 +2747,7 @@ requirements:
     heading: Requirements from the EHDS > Results and findings under the EHDS
     requirement: The system may send the results of a project to the health data access body that publishes them.
     actor: [User, Genome EDIC CC]
-    type_of_use: All
+    type_of_use: research, policy development, QM in healthcare
     type_of_dataset: All
     building_block: [Transparency and reporting services, Connection to HealthData@EU]
     sources: {governance: [VIII.1.1], ehds: [Art. 57(1)(j)(v), Art. 58(1)(g), Art. 61(4)], draft_act: [Art. 4(1)(b)]}
@@ -2759,7 +2759,7 @@ requirements:
     heading: Requirements from the EHDS > Results and findings under the EHDS
     requirement: Under a data permit, the system shall let the User report a significant finding on a data subject's health to the health data access body, by key-coded identifier.
     actor: [User]
-    type_of_use: All
+    type_of_use: research, policy development, QM in healthcare
     type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
     sources: {governance: [V.2.4, VIII.11.1], ehds: [Art. 58(3), Art. 61(3), Art. 61(5), Art. 66(3)]}
