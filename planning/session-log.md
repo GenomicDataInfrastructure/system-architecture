@@ -8,6 +8,7 @@ Newest first. Keep each entry to a few lines: what was done, what is next, where
 - One box per point, on the page that owns the answer (D-048, D-054): the box on 1.3 and the one in the glossary are gone, 2.2 keeps 10 points and 3.1 keeps 6. The other points are boxed on the pages that own them, in the open pull requests: 2.1, 2.3, 4, 8.2 and 8.12. On 3.1, two bullets in the box *Risks* were open questions, not risks; they are out of that box.
 - `npm run check` now warns about each link to an open question.
 - Next: merge `main` into the open pull requests, and take the links out of their pages in the same go.
+- Done the same day: `main` is in the ten open pull requests, and the links are out of their pages. In #252 also out of the quality scenarios and goals (102 links); the scenarios name their open questions in the new field `open_points`, which the tables don't show.
 
 ## 2026-12-24 — Open questions in an appendix; open questions, risks and technical debt as data (B. Pacheco with Claude)
 - Asked by the architecture lead: move the open questions to an appendix page, keep risks and technical debt in chapter 11, and keep all three as data files. Decided D-054 (refines D-023 and D-048).

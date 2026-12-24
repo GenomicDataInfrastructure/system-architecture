@@ -163,7 +163,7 @@ When you rename a goal, change its headings in chapter 10 and in the complete li
 
 **Quality scenario IDs:** `QS-<n>`, never changed and never reused once retired.
 
-**Quality scenarios, data** (decision D-051): the scenarios live in `src/data/quality-scenarios.yaml`. Each scenario has the fields `id`, `goal` (the QG ID, or `other`), `refinement` (its branch of the tree), `title`, `priority` (high, medium or low), `source`, `stimulus`, `environment`, `response`, `measure` and `basis`. The basis (the governance section or source the measure comes from) is shown in the measure cell; a measure no source gives says "target to be agreed".
+**Quality scenarios, data** (decision D-051): the scenarios live in `src/data/quality-scenarios.yaml`. Each scenario has the fields `id`, `goal` (the QG ID, or `other`), `refinement` (its branch of the tree), `title`, `priority` (high, medium or low), `source`, `stimulus`, `environment`, `response`, `measure` and `basis`. The basis (the governance section or source the measure comes from) is shown in the measure cell; a measure no source gives says "target to be agreed". The optional field `open_points` lists the IDs of the [open questions](#risks-and-technical-debt) the scenario depends on. The tables don't show it: the text says in words what is open, without a link (decision D-054).
 
 - *Add* a scenario at the end of the file, with the next number (retired numbers are not free).
 - *Move* a scenario to another goal or refinement: change `goal` or `refinement`; the ID stays.

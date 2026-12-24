@@ -97,6 +97,11 @@ function checkMarkup(at, text) {
 }
 const markupRefs = (text) => [...text.matchAll(/<GovRef id="([^"]+)"/g)].map((m) => m[1]);
 const markupPoints = (text) => [...text.matchAll(/\/(?:risks|appendix\/open-questions)#([a-z0-9-]+)/g)].map((m) => m[1]);
+/** Texts of data rows say in words what is open, as pages do (decision D-054). */
+const noQuestionLinks = (at, text) => {
+  const ids = [...new Set(markupPoints(text).filter((id) => QUESTION_IDS.has(id)))];
+  if (ids.length) warnings.push(`${at}: links to ${ids.length} open question(s); say in words what is open, without a link (decision D-054): ${ids.join(', ')}`);
+};
 /** The texts of a requirement row that the table shows with markup. */
 const reqText = (r) => [r.requirement, r.detail, r.type_of_use, r.type_of_dataset, ...r.actor].map((t) => String(t ?? '')).join(' ');
 const joinText = (texts) => texts.map((t) => String(t ?? '')).join(' ');
@@ -129,6 +134,7 @@ QG.goals = topList(QG, 'goals', QG_WHERE);
 QS.scenarios = topList(QS, 'scenarios', QS_WHERE);
 QS.retired = topList(QS, 'retired', QS_WHERE);
 // Normalise the list fields once, so that the checks and the tables can rely on them.
+for (const s of QS.scenarios) s.open_points = asList(s.open_points, `${QS_WHERE}: ${s.id ?? '(no id)'}`, 'open_points');
 for (const r of REQ.requirements) {
   const at = `${REQ_WHERE}: ${r.id ?? '(no id)'}`;
   for (const k of ['actor', 'building_block', 'chapters', 'open_points']) r[k] = asList(r[k], at, k);
@@ -304,7 +310,7 @@ for (const file of walk(DOCS).sort()) {
     }
     for (const s of rows) {
       dataRefs.push(...markupRefs((short ? qsShortText : qsText)(s)));
-      dataPoints.push(...markupPoints((short ? qsShortText : qsText)(s)));
+      dataPoints.push(...markupPoints((short ? qsShortText : qsText)(s)), ...(short ? [] : s.open_points));
     }
   }
   for (const m of prose.matchAll(/^#{2,6} (QG-\d+) (.+?)(?:\s*\{#[^}]+\})?\s*$/gm)) {
@@ -530,7 +536,10 @@ if (approved.length) {
     if (!g.addressed_in.length) errors.push(`${at}: missing "addressed_in"`);
     for (const p of g.addressed_in) if (!PLACES.includes(p)) errors.push(`${at}: addressed_in "${p}" is not one of ${PLACES.join(', ')}`);
     if (new Set(g.addressed_in).size !== g.addressed_in.length) errors.push(`${at}: "addressed_in" lists an item twice`);
-    for (const text of Object.values(GOAL_TABLES)) checkMarkup(at, text(g));
+    for (const text of Object.values(GOAL_TABLES)) {
+      checkMarkup(at, text(g));
+      noQuestionLinks(at, text(g));
+    }
   });
   if (typeof QG.other?.name !== 'string' || !QG.other.name.trim()) errors.push(`${where}: "other" needs a "name", for the scenarios of qualities that are not top goals`);
   for (const tag of Object.keys(GOAL_TABLES)) if (!shownGoalTables.has(tag)) errors.push(`${where}: no page shows <${tag} />, so readers miss part of the quality goals`);
@@ -566,6 +575,9 @@ if (approved.length) {
     if (s.priority && !['high', 'medium', 'low'].includes(s.priority)) errors.push(`${at}: priority must be high, medium or low`);
     const text = qsText(s);
     checkMarkup(at, text);
+    noQuestionLinks(at, text);
+    for (const p of s.open_points) if (!QUESTION_IDS.has(p)) errors.push(`${at}: open point "${p}" is not an open question`);
+    if (new Set(s.open_points).size !== s.open_points.length) errors.push(`${at}: "open_points" lists an item twice`);
     for (const m of text.matchAll(/\bQG-\d+-S\d+\b/g)) errors.push(`${at}: "${m[0]}" is an old scenario id; name the scenario by its QS-<n> id`);
   }
   for (const goal of new Set(QS.scenarios.map((s) => s.goal).filter(isGoal))) {

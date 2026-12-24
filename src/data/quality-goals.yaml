@@ -88,7 +88,7 @@ goals:
       - governance: Tasks done centrally where this avoids repeating them in every country <GovRef id="I" />. Records of access requests and decisions kept by integrated workflows with no manual steps, so that operations can scale <GovRef id="VII.5.5" />. Efficient analysis across countries, with high-performance computing <GovRef id="VIII.3.3" />.
     addressed_in: [solution-strategy, building-blocks, deployment]
     tests: A new national node joins with no change to the central services or the other nodes. Manual work per access request stays the same as volume grows. Quality of service metrics of each node stay within agreed limits in stress tests.
-    targets: Still to be agreed ([chapter 11](/risks#quality-targets)), under the risk and quality management framework, which also covers the performance of the services <GovRef id="V.1.1" />. GDI lists the quality of service metrics to monitor, without values <Cite id="gdi-d5.5" />.
+    targets: Still to be agreed, under the risk and quality management framework, which also covers the performance of the services <GovRef id="V.1.1" />. GDI lists the quality of service metrics to monitor, without values <Cite id="gdi-d5.5" />.
 
 other:
   name: Other qualities
