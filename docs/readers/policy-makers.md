@@ -18,7 +18,7 @@ You represent a ministry or public body backing the Genome EDIC. You want to kno
 | Question | Answer |
 |---|---|
 | What is the system for, and which uses does it support? | [1. Introduction and goals](/introduction) |
-| Who are the stakeholders, and who decides on the architecture? | [1.3 Stakeholders](/introduction/stakeholders) |
+| Who are the stakeholders, and what does each expect from the architecture? | [1.3 Stakeholders](/introduction/stakeholders) |
 | What must my country put in place (organisation, infrastructure, people)? | [2.3 Organisational constraints](/constraints/organisational) |
 | What stays under national control, and what is done at European level? | [3.1 Business context](/context/business#responsible-parties-and-the-system-boundary) |
 | Who in my country exchanges information with the system, and what? | [3.1 Business context](/context/business#stakeholders-external-systems-and-what-they-exchange) |
