@@ -8,8 +8,8 @@ reviewers: ["Rob Hooft (Health-RI)"]
 status: draft
 wave: 2
 audience: [policy, legal, elsi, security, dpo, implementer]
-governance_refs: ["I", "II.2", "II.3", "III", "V.1.2", "V.2.4", "VII.3.1", "VII.3.4", "VII.4.3", "VII.5.1", "VII.5.2", "VII.5.4", "VII.5.5", "VIII.1.2", "VIII.3.4", "VIII.4.1", "VIII.5.1"]
-open_points: [genome-edic-operational]
+governance_refs: ["I", "II.2", "II.3", "III", "V.1.2", "V.1.3", "V.2.4", "VII.3.1", "VII.3.4", "VII.4.3", "VII.5.1", "VII.5.2", "VII.5.4", "VII.5.5", "VIII.1.2", "VIII.3.4", "VIII.4.1", "VIII.5.1"]
+open_points: [genome-edic-operational, pooling-decision]
 last_reviewed:
 ---
 
@@ -25,7 +25,7 @@ last_reviewed:
 
 The [Genome EDIC](/glossary#genome-edic) is a European Digital Infrastructure Consortium (<Acronym id="EDIC" />) <Cite id="dddp" />: a legal entity, set up by a Commission implementing decision, that runs the infrastructure of the 1+ Million Genomes initiative (<Acronym id="1+MG" />) <GovRef id="III" />. It operates a secure data infrastructure for cross-border access to genomic and related health data for secondary use <GovRef id="II.3" />.
 
-The Genome EDIC and its [Member Countries](/glossary#genome-edic-member-country) run the [Genome EDIC system](/glossary#genome-edic-system), which this documentation describes. The system lets [Users](/glossary#user) find these data across many countries, request all the 1+MG data a project needs with one access request <GovRef id="VII.3.1" />, and analyse them in [secure processing environments](/glossary#secure-processing-environment-spe) (<Acronym id="SPE">SPEs</Acronym>). Users can download only non-personal results <GovRef id="II.2" />. As a rule, the data stay in the country they come from <GovRef id="I" />; for [research](/glossary#research), that country may allow exceptions <GovRef id="VIII.3.4" />.
+The Genome EDIC and its [Member Countries](/glossary#genome-edic-member-country) run the [Genome EDIC system](/glossary#genome-edic-system), which this documentation describes. The system lets [Users](/glossary#user) find these data across many countries, request all the 1+MG data a project needs with one access request <GovRef id="VII.3.1" />, and analyse them in [secure processing environments](/glossary#secure-processing-environment-spe) (<Acronym id="SPE">SPEs</Acronym>). Users can download only non-personal results <GovRef id="II.2" />. As a rule, the data stay in the country they come from <GovRef id="I" />; for [research](/glossary#research), that country may allow them to be streamed, or [pooled](/glossary#pooling) for a time in a certified SPE <GovRef id="V.1.3" /> <GovRef id="VIII.3.4" />.
 
 The main outcome: researchers and innovators, healthcare providers and policymakers get access to sufficient, high-quality data, which advances personalised medicine <GovRef id="II.3" />.
 
@@ -33,8 +33,8 @@ The business goals of the system, the long-term outcomes it must achieve, come f
 
 - **Efficient access to genomic and health data across borders.** Users get access to sufficient, high-quality data from many countries, through procedures that work efficiently <GovRef id="II.3" /> <GovRef id="VII.5.2" />.
 - **Personalised medicine, and innovation in prevention and healthcare.** All four types of use (below) advance personalised medicine. By fostering innovation in prevention and healthcare, the 1+MG initiative also aims at European competitiveness <GovRef id="II.3" />.
-- **Trust of data subjects and the public.** The people the data are about, the [data subjects](/glossary#data-subject), trust how their data are managed <GovRef id="VII.5.1" />. They are told how their data are used, and can exercise their rights <GovRef id="V.2.4" />. The public can see which projects were approved and what they found <GovRef id="VIII.1.2" />. This openness helps to build trust <GovRef id="VII.5.5" />.
-- **Ready for the European Health Data Space (<Acronym id="EHDS" />).** The system fits into the EHDS <GovRef id="II.2" />, so that the Genome EDIC and its [national entities](/glossary#genome-edic-national-entities) can take part in it <GovRef id="V.1.2" />. It also adds functions that the EHDS alone can't offer <GovRef id="II.2" />.
+- **Trust of data subjects and the public.** The people the data are about, the [data subjects](/glossary#data-subject), trust how their data are managed <GovRef id="VII.5.1" />: they know how their data are used, and they can exercise their rights <GovRef id="V.2.4" />. The public trusts the system, because it can see which access requests were approved <GovRef id="VII.5.5" />, and what the projects found <GovRef id="VIII.1.2" />.
+- **Ready for the European Health Data Space (<Acronym id="EHDS" />).** The system fits into the EHDS <GovRef id="II.2" />, so that the Genome EDIC and its [national entities](/glossary#genome-edic-national-entities) can take part in it <GovRef id="V.1.2" />. It also offers its Users what the EHDS alone can't <GovRef id="II.2" />.
 
 How the system must reach these goals is set by the governance principles described in [chapter 2](/constraints), and by the quality goals described in [section 1.2](/introduction/quality-goals).
 
