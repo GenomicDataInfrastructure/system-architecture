@@ -36,7 +36,7 @@ The box with owner, reviewers, audiences and governance references is generated 
 | 7.x | [Deployment](#deployment) |
 | 8.x | [Crosscutting concept](#crosscutting-concept) |
 | 9 (ADRs) | [Architecture decision record](#architecture-decision-record) |
-| 11 | [Risks and technical debt](#risks-and-technical-debt) |
+| 11, and the appendix page *Open questions* | [Risks, technical debt and open questions](#risks-and-technical-debt) |
 | 12, reader guides, national profile template | [Reference pages](#reference-pages) |
 
 ## Fit with arc42
@@ -54,7 +54,7 @@ arc42 may be customised (FAQ K-1). These departures are agreed, and don't need t
 | Chapter 2 | Organisational and political constraints, technical constraints, conventions (FAQ C-2-2) | Pages by source: legal (2.1), governance (2.2), organisational (2.3), technical (2.4). The conventions (terminology, diagram notation, ADRs) are in this handbook, and the chapter overview links to them. |
 | 3.1 | The system as one black box; no internal components in the context view, except for large heterogeneous systems (FAQ C-3-3) | The system is shown with its European and national parts, so that the diagram shows which responsible party handles each exchange. 3.1 also shows the three responsible parties (the Genome EDIC, the Member Country, the User Organisation) and who belongs to each, because responsibility in the Genome EDIC doesn't follow the system boundary (decisions D-018, D-036, D-037). |
 | 3.2 | Technical context; for information systems, often better in the deployment view (FAQ C-3-2) | Kept short: the channels and standards of each exchange. Hosting and networks are in chapter 7. |
-| Chapter 11 | Risks and technical debt, ordered by priority | Also the register of open points and open questions (decision D-023). Open points are listed alphabetically within their group; risks and debt by priority. |
+| Chapter 11 | Risks and technical debt, ordered by priority | The same. We also list what is not decided yet, on the appendix page *Open questions*, alphabetically within each group (decisions D-023, D-054). |
 | Chapter 12 | A table *term · definition* | One heading per term, so that each term has a stable anchor for links (decision D-022). The acronyms are a table. |
 
 ---
@@ -98,7 +98,7 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 2. A row that applies the same way in every phase goes under *Across the lifecycle*.
 3. Any other row goes under the phase in which the system acts.
 
-**Complete list, data** (decision D-051): the rows live in `src/data/requirements.yaml`, not in the page. The page keeps its prose and headings; under each sub-heading, `<Requirements heading="Data access > The access request" />` shows the rows of that sub-heading, and `<RetiredRequirements />` lists the retired IDs. Edit rows in the YAML file only, and keep its format: one entry per row, a blank line between entries, lists written as `[a, b]`. `npm run check` validates it (IDs, sources, building blocks, chapter 11 entries). The table links glossary terms and acronyms on their first mention in each table, and the sections and chapter 11 entries the rows cite count for the page's traceability and open points, so the front matter lists only what the prose cites. A pull request that changes rows is reviewed by the owner and the reviewers of the pages that show them; those pages keep their status (decision D-051).
+**Complete list, data** (decision D-051): the rows live in `src/data/requirements.yaml`, not in the page. The page keeps its prose and headings; under each sub-heading, `<Requirements heading="Data access > The access request" />` shows the rows of that sub-heading, and `<RetiredRequirements />` lists the retired IDs. Edit rows in the YAML file only, and keep its format: one entry per row, a blank line between entries, lists written as `[a, b]`. `npm run check` validates it (IDs, sources, building blocks, open questions and risks). The table links glossary terms and acronyms on their first mention in each table, and the sections, open questions and risks that the rows cite count for the page's traceability and its metadata box, so the front matter lists only the sections that the prose cites. A pull request that changes rows is reviewed by the owner and the reviewers of the pages that show them; those pages keep their status (decision D-051).
 
 **Complete list, fields:** the table shows *ID · requirement · actor · type of use · type of dataset · building block · source · detail*, from these fields of each entry:
 
@@ -109,7 +109,7 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 - `building_block`: the titles, without number, of the chapter 5 pages that deliver the row. Leave the list empty (`[]`) and the table shows "none yet"; don't write "none yet" in the file.
 - `sources`: `governance` (section IDs), `ehds` (articles of the EHDS) and `draft_act` (articles of the draft HealthData@EU implementing act).
 - `detail`: what to look for; `chapters`: where to look, as keys: `constraints`, `context`, `building-blocks`, `runtime`, `deployment`, `concepts`, `quality` (chapters 2, 3, 5, 6, 7, 8 and 10).
-- `open_points`: the chapter 11 entries the row depends on.
+- `open_points`: the IDs of the [open questions, risks and technical debt](#risks-and-technical-debt) the row depends on.
 
 **Requirement IDs:** `REQ-<phase>-<n>`, where the phase is `IN` (inclusion), `AC` (access), `US` (use), `GN` (across the lifecycle: rows that apply the same way in every phase) or `EH` (from the EHDS): for example REQ-AC-4. An ID is never changed, and never reused once retired. Other pages cite requirements by ID, for example in the *governance requirements* of a building block.
 
@@ -158,7 +158,7 @@ Example scenario: *"A User runs a subject-level query (stimulus) against the nat
 
 Example row: *"Personal data may not be downloaded by Users" · <GovRef id="II.2" /> (federated principle) · "Personal data are analysed only in an SPE; Users can download only non-personal results."*
 
-**Constraints only** (decision D-046): say what the design must respect and cite its source, not how the architecture meets it. Mechanisms, components and our own rules go to chapters 4 to 8; note moved text on the page issue of the page that will hold it. Where the source leaves a point open, say so and link the chapter 11 entry.
+**Constraints only** (decision D-046): say what the design must respect and cite its source, not how the architecture meets it. Mechanisms, components and our own rules go to chapters 4 to 8; note moved text on the page issue of the page that will hold it. Where the source leaves a point open, say so, and record it as an [open question](#risks-and-technical-debt).
 
 **arc42:** anything that limits the freedom of design, implementation or the development process, as a table with explanations (docs.arc42.org/section-2). Types: organisational and political, technical, and conventions (FAQ C-2-2). Say what each constraint costs or rules out (tip 2-2): that is the *consequence* column.
 
@@ -199,7 +199,7 @@ Example row: *"Personal data may not be downloaded by Users" · <GovRef id="II.2
 6. **Governance requirements:** for each `GovRef`, one line on how this component meets it.
 7. **Differences per type of dataset** (1+MG compliant, 1+MG cohort, externally governed), where there are any. See [8.12 Types of dataset](/concepts/dataset-types).
 8. **Reference implementation:** the matching GDI Starter Kit component (Member Country) or GDI central service (Genome EDIC). A country that uses other tools must meet the interfaces above (decisions D-007, D-020).
-9. **Open points,** each linked to its entry in [chapter 11](/risks#open-points).
+9. **Open points:** what is not decided yet, in words. Each has its [entry](#risks-and-technical-debt).
 
 **arc42:** each building block is described as a *black box*: purpose and responsibility, interfaces, quality and performance characteristics, location (for us, the reference implementation), the requirements it fulfils, and open issues (docs.arc42.org/section-5). The headings above follow that template.
 
@@ -248,7 +248,7 @@ Example row: *"Personal data may not be downloaded by Users" · <GovRef id="II.2
 3. **How it works:** mechanism, standards, diagram if useful.
 4. **Where it applies:** the chapters where it applies (5, 6, 7), each linked to its overview (decision D-038).
 5. **Legal and governance basis:** GDPR articles, governance sections, EHDS articles.
-6. **Open points,** each linked to its entry in [chapter 11](/risks#open-points).
+6. **Open points:** what is not decided yet, in words. Each has its [entry](#risks-and-technical-debt).
 
 For **8.1 (data protection by design and by default)**, add a table *GDPR principle (Art. 5 and Art. 25) · mechanisms · pages*. For **8.2 (controllers and processors)**, add a table *processing operation · lifecycle phase · controller(s) · processor(s) · building block · legal basis*.
 
@@ -258,7 +258,7 @@ For **8.1 (data protection by design and by default)**, add a table *GDPR princi
 
 Use the [ADR template](/decisions/template). One decision per ADR. Keep it under one page. State the options you rejected, and why. Under *Consequences*, name the chapters the decision changes, each linked to its overview. Architecture pages don't link back to ADRs (decision D-038).
 
-**When to write one:** only when the answer to an open question, or the mitigation of a risk, changes the architecture: its structure, interfaces, components or deployment, with real options to choose between. Record the question or risk in [chapter 11](#risks-and-technical-debt) first. A legal reading of the governance, a governance choice, or the order of delivery is not an ADR: it stays in chapter 11, and the page it concerns explains it (decision D-034).
+**When to write one:** only when the answer to an open question, or the mitigation of a risk, changes the architecture: its structure, interfaces, components or deployment, with real options to choose between. Record the [question or risk](#risks-and-technical-debt) first. A legal reading of the governance, a governance choice, or the order of delivery is not an ADR: it stays an open question or a risk, and the page it concerns explains it (decision D-034).
 
 **How it is reviewed:** an ADR has its own evaluation and review flow, separate from the review rounds of the pages. The flow is still to be defined by the taskforce; until then, no ADR is proposed for acceptance.
 
@@ -268,55 +268,71 @@ Use the [ADR template](/decisions/template). One decision per ADR. Keep it under
 
 **arc42:** only architecturally significant decisions, with context, decision, status (proposed, accepted, deprecated, superseded) and consequences. Give the criteria, the rejected alternatives and the date (docs.arc42.org/section-9).
 
-## Risks and technical debt
+## Risks, technical debt and open questions {#risks-and-technical-debt}
 
-Chapter 11 is the one place that lists what is not decided yet, what could go wrong, and what we owe (decision D-023). Every pull request that raises such a point adds its entry here. The page that owns the answer marks the point in a box that links to the entry; every page that depends on it lists it in `open_points` (decision D-048).
+What could go wrong, what we owe, and what is not decided yet are kept as data, one entry each (decisions D-023, D-048, D-054):
 
-**Headings:**
+| What | File | Shown on |
+|---|---|---|
+| **Risks:** what could go wrong and harm the system or its users, for example national readiness | `src/data/risks.yaml` | [Chapter 11](/risks) |
+| **Technical debt:** shortcuts taken on purpose, to be paid back later | `src/data/technical-debt.yaml` | [Chapter 11](/risks) |
+| **Open questions:** what is not decided yet | `src/data/open-questions.yaml` | The appendix page [Open questions](/appendix/open-questions) |
 
-1. **Open points and open questions,** in three groups: *open in the governance* (the governance says itself that a point is still to be defined, discussed or clarified), *open in the architecture* (the governance doesn't answer, but the architecture needs an answer), and *dependencies* (outside work we depend on).
-2. **Risks:** what could go wrong and harm the system or its users, for example national readiness.
-3. **Technical debt:** shortcuts taken on purpose, to be paid back later.
+Every pull request that raises a question, a risk or a piece of technical debt adds its entry, and lists the pages it could affect.
 
-**arc42:** a list of risks and technical debt, ordered by priority, with measures to reduce them (docs.arc42.org/section-11). The open points are our addition (see [Fit with arc42](#fit-with-arc42)).
+**arc42:** a list of risks and technical debt, ordered by priority, with measures to reduce them (docs.arc42.org/section-11). The open questions are our addition (see [Fit with arc42](#fit-with-arc42)).
 
-**One entry per point.** Each entry is a level-4 heading with a fixed, short anchor, so that links keep working when the title changes. Add open points in alphabetical order of their title within their group, so that pull requests rarely add entries at the same place. Order risks and technical debt by priority, highest first.
+**An entry:**
 
-```md
-#### Who chooses the type of a dataset {#dataset-type-choice}
-
-- **What is open:** … <GovRef id="II.1" />
-- **Why it matters:** …
-- **Tracked in:** [issue #85](https://github.com/GenomicDataInfrastructure/system-architecture/issues/85).
+```yaml
+  - id: dataset-type-choice
+    title: Who chooses the type of a dataset
+    group: architecture
+    affects: [/concepts/dataset-types, /context/business]
+    issue: 85
+    what_is_open: |-
+      … <GovRef id="II.1" />
+    why_it_matters: |-
+      …
 ```
+
+- `id`: short, and never changed, so that links keep working when the title changes.
+- `group`, for open questions only: `governance` (the governance says itself that a point is still to be defined, discussed or clarified), `architecture` (the governance doesn't answer, but the architecture needs an answer) or `dependencies` (outside work we depend on).
+- `affects`: the addresses of the pages the entry could affect. The metadata box of each page and the entry itself show the link between them. Pages that show rows from other data files count automatically for the entries that those rows name (decision D-051).
+- `issue`: the number of its GitHub issue.
+- **An open question** then has `what_is_open`, `why_it_matters` and, where it helps, `how_it_will_be_explored`.
+- **A risk** has `what_could_happen`, `probability` (low, medium or high), `impact` (low, medium or high, and why), `mitigation` and `owner`.
+- **A piece of technical debt** has `what_we_owe`, `why_we_took_it`, `impact` (low, medium or high, and why) and `how_to_pay_it_back`.
+
+The comment at the top of each file explains the format. Keep open questions in alphabetical order of their title within their group, so that pull requests rarely add entries at the same place. Order risks and technical debt by priority, highest first.
 
 **Its GitHub issue.** Every entry has an issue, opened with the *Open point* or *Risk* template: titled `[open-point] <title>` or `[risk] <title>`, with the label `open-point` or `risk` and `chapter-11`. Dependencies are open points: they use `[open-point]` and the *Dependency* group of the template. Technical debt has no template yet (decision D-032).
 
-For a **risk**, use *What could happen*, *Probability* (low, medium or high), *Impact* (low, medium or high), *Mitigation*, *Owner* and *Tracked in*. For **technical debt**, use *What we owe*, *Why we took it*, *Impact* and *How to pay it back*, and *Tracked in*.
-
-On the page that owns the answer (the page whose content changes when the point is settled), mark the point in a box that links to its entry:
+**On the pages, an open question** is said in words, without a link to its entry: the metadata box has the link. On the page that owns the answer (the page whose content changes when the question is settled), mark it in a box:
 
 ```md
 :::caution[Open point]
-The governance doesn't say who chooses the type of a dataset. See [chapter 11](/risks#dataset-type-choice).
+The governance doesn't say who chooses the type of a dataset.
 :::
 ```
 
-On every page that depends on the point, the owner included, list it in the front matter:
+**A risk or a piece of technical debt** is marked in a box that links to its entry, on the page that owns the answer. Other pages link to the entry only where a sentence depends on it.
 
-```yaml
-open_points: [dataset-type-choice]
+```md
+:::caution[Risk]
+The central services may have no operator between the end of GDI and the start of the Genome EDIC. See [chapter 11](/risks#gdi-end-gap).
+:::
 ```
 
-The metadata box shows the list, and chapter 11 shows, for each entry, the pages that list it. Other pages don't repeat the box: they link to the entry inline only where a sentence depends on it.
+Pages written before decision D-054 still link to open questions. These links come out page by page. Until then, the old address of a question (`/risks#dataset-type-choice`) opens it in the appendix.
 
 **Rules:**
 
-- One box per point, on the page that owns the answer. `npm run check` warns when a point is boxed on more than one page, and when a page links to an entry it doesn't list in `open_points`.
-- Only the chapter 11 entry links to the GitHub issue; pages link to the entry.
-- Add every governance section an entry cites to `governance_refs` of chapter 11, one per line.
-- When a point is settled (an ADR, a new governance version, or a finished piece of work), remove its entry, and update the pages that the table at the end of chapter 11 lists for it. `npm run check` and `npm run build` fail while a page still links to a removed entry.
+- One box per point, on the page that owns the answer.
+- Only the entry links to the GitHub issue, not the pages.
+- When a point is settled (an ADR, a new governance version, or a finished piece of work), remove its entry, and update the pages that it lists. `npm run check` and `npm run build` fail while a page still links to a removed entry.
 - If two pull requests add entries at the same place, Git reports a conflict: keep both entries.
+- `npm run check` rejects an entry with a missing or unknown field, a page address that doesn't exist, and a box whose point has no entry. It warns when a page names an entry that doesn't list the page, and when a risk or a piece of technical debt is boxed on more than one page.
 
 ## Reference pages
 

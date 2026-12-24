@@ -37,5 +37,5 @@ body:
   - type: textarea
     id: where
     attributes:
-      label: Where it is marked
-      description: The chapter 11 entry (/risks#anchor) and the pages whose boxes link to it.
+      label: Entry and pages
+      description: The id of its entry in src/data/risks.yaml, and the pages it could affect (field `affects`).

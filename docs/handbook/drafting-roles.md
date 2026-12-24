@@ -15,7 +15,7 @@ Pages are drafted with AI assistance, wave by wave, and reviewed by people (deci
 2. **Draft.** The writer drafts every page of the wave, each on its own branch (`page/<slug>`), following the [page choreography](/handbook/choreography) (steps 4 to 8) and the [recipe](/handbook/recipes) for each page.
 3. **Review by the roles below.** The reviewers, the specialists the page's `audience` calls for, and the reader test run at the same time. Each returns a list of findings.
 4. **Fix.** The writer answers every finding: fixed, or declined with a reason. Disagreements go to the architecture lead.
-5. **Pull requests.** One pull request per page, into `main` (decision D-042). Changes that several pages of the wave need, such as chapter 11 entries, sources, acronyms or glossary terms, go first in one groundwork pull request, which changes no page under review. The page `status` becomes `in-review`. Each pull request says that the page was drafted with AI assistance, which roles reviewed it, and what is still open.
+5. **Pull requests.** One pull request per page, into `main` (decision D-042). Changes that several pages of the wave need, such as open questions, risks, sources, acronyms or glossary terms, go first in one groundwork pull request, which changes no page under review. The page `status` becomes `in-review`. Each pull request says that the page was drafted with AI assistance, which roles reviewed it, and what is still open.
 6. **Human review, in rounds.** Taskforce reviewers and specialists review one fixed version of the pages, on the pull request or in a Word document, using the [review checklists](/handbook/review-checklists). The writer changes the pages again only when every reviewer has answered (see [Review rounds](#review-rounds)). Steps 4 to 6 repeat until a reviewer approves.
 
 ## Review rounds {#review-rounds}
@@ -26,7 +26,7 @@ A review round lets every reviewer comment on the same text, and gives the write
 2. **The page is frozen during the round.** Nobody changes the page on its branch until the round closes. A problem found on another page goes to that page's issue. Merging `main` into the branch is allowed if it doesn't change the page.
 3. **Reviewers comment** on the pull request or in the Word document ([below](#reviewing-in-word)), within 5 working days ([choreography](/handbook/choreography), step 9).
 4. **The round has a review date, and closes when it has passed.** The comment that opens the round gives the date. Every reviewer answers by then: with comments, an approval, or "no comments". "Every reviewer" means the reviewers named in the page's front matter, specialists included: those with an open review task. If a reviewer hasn't answered by the review date, the architecture lead decides whether to wait or to close the round without them, and says so on the pull request. The architecture lead may move the review date; the opening comment then says so.
-5. **Only after the review date does the writer react,** even if every reviewer answered earlier, so that a late reviewer still reads the same text and nobody reads a half-fixed page (decision D-033). The writer answers all comments of the round together: fixed, recorded as an open point in chapter 11, or declined with a reason. A comment on the pull request closes the round with every comment, its reviewer, what happened to it, and the commit that handles it.
+5. **Only after the review date does the writer react,** even if every reviewer answered earlier, so that a late reviewer still reads the same text and nobody reads a half-fixed page (decision D-033). The writer answers all comments of the round together: fixed, recorded as an open question, or declined with a reason. A comment on the pull request closes the round with every comment, its reviewer, what happened to it, and the commit that handles it.
 6. **The next round starts from the new version.** Human review has two rounds at most; after that, the architecture lead decides ([choreography](/handbook/choreography), step 9).
    - **One draft pull request per theme,** into the page's branch. Comments that touch the same question form a theme. Each pull request quotes, with a link, the comments it answers, and has one commit. The architecture lead reviews it before it is merged, with a merge commit.
    - **A reply in every thread** once its theme is merged: what changed, with a link to the commit, or why not.
@@ -76,8 +76,8 @@ The governance and legal reviews use the most capable model because their errors
 
 ### Writer {#writer}
 
-- **Reads:** the source lists, the recipe, `AGENTS.md`, the neighbouring pages, and chapter 11.
-- **Does:** drafts the pages. Follows the writing rules in `AGENTS.md`: front matter, *In short* box, `<GovRef>` and `<Cite>`, glossary and acronym links, interfaces first, the target state only (decision D-039), diagrams in draw.io, open points in chapter 11. Summarises sources in its own words. Sets `owner` to the person responsible for the page, never to an agent. Runs `npm run check` and `npm run build`.
+- **Reads:** the source lists, the recipe, `AGENTS.md`, the neighbouring pages, chapter 11 and the [open questions](/appendix/open-questions).
+- **Does:** drafts the pages. Follows the writing rules in `AGENTS.md`: front matter, *In short* box, `<GovRef>` and `<Cite>`, glossary and acronym links, interfaces first, the target state only (decision D-039), diagrams in draw.io, an entry for each open question, risk or piece of technical debt. Summarises sources in its own words. Sets `owner` to the person responsible for the page, never to an agent. Runs `npm run check` and `npm run build`.
 - **Returns:** the drafted pages, and an answer to each finding.
 
 ### Architecture reviewer {#architecture-reviewer}
@@ -88,7 +88,7 @@ The governance and legal reviews use the most capable model because their errors
 
 ### Governance reviewer {#governance-reviewer}
 
-- **Checks:** every claim that rests on the governance matches the section cited; `governance_refs` lists every section the page implements; governance definitions are used word for word; points the governance leaves open are recorded in chapter 11 and not presented as settled; quotes are short and attributed; the governance is cited by section, never by page.
+- **Checks:** every claim that rests on the governance matches the section cited; `governance_refs` lists every section the page implements; governance definitions are used word for word; points the governance leaves open are recorded as open questions and not presented as settled; quotes are short and attributed; the governance is cited by section, never by page.
 
 ### Legal specialist {#legal-specialist}
 

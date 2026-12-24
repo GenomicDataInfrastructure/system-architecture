@@ -35,7 +35,8 @@ A person can own some pages and review others. Nobody reviews their own page.
 - **The page's GitHub issue** holds the plan and the discussion: the review assignment (owner and reviewers, all assignees), the sources found, open questions.
 - **The [taskforce board](https://github.com/orgs/GenomicDataInfrastructure/projects/12)** shows every page and ADR of the active waves, the pull requests and the action points, with their wave, status, review round and due date. It holds every open issue and the wave pull requests, and has one view per use: *Overview*, *Review meeting* (pages and pull requests in review, by wave), *Review board* (the active waves by status), *Action points*, *Management Board* (ADRs and points for the cross-pillar meeting, marked in the *Management Board* field), *Open points and risks*, *Specialist reviews*, *All pages*, *Roadmap* and *My work*.
 - **Action points** from taskforce meetings are GitHub issues with the label `action`, assigned to whoever does them, with a due date; they are on the board too. Close the issue when the action is done.
-- **The page's front matter** holds its current state: `owner`, `reviewers` (names and affiliations), `status`, `wave`, `governance_refs`, `open_points`, `last_reviewed`.
+- **The page's front matter** holds its current state: `owner`, `reviewers` (names and affiliations), `status`, `wave`, `governance_refs`, `last_reviewed`.
+- **Open questions, risks and technical debt** are entries in data files, each with the pages it could affect ([recipe](/handbook/recipes#risks-and-technical-debt)). The appendix page [Open questions](/appendix/open-questions) and [chapter 11](/risks) show them.
 - **The pull request** holds the review: comments, changes and approvals.
 
 The [Document status](/appendix/document-status) and [Writing order](/handbook/writing-order) pages are generated from the front matter, so they are always up to date.
