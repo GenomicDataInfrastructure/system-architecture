@@ -217,7 +217,6 @@ const pages = [];
 const crossRefs = []; // links per page, for the cross-reference rule (decision D-038)
 const boxedOn = new Map(); // risk or technical debt -> pages that mark it in a box (decision D-048)
 const refersTo = new Map(); // page address -> the entries its text or its `open_points` names (decision D-054)
-const questionLinks = new Map(); // page -> number of links to open questions in its text
 
 for (const file of walk(DOCS).sort()) {
   const rel = path.relative(ROOT, file);
@@ -353,7 +352,8 @@ for (const file of walk(DOCS).sort()) {
   }
   const linked = entryLinks(prose);
   refersTo.set(data.slug, new Set([...openPoints, ...linked]));
-  questionLinks.set(rel, linked.filter((id) => QUESTION_IDS.has(id)).length);
+  const toQuestions = [...new Set(linked.filter((id) => QUESTION_IDS.has(id)))];
+  if (toQuestions.length) warnings.push(`${rel}: links to ${toQuestions.length} open question(s); say in words what is open, without a link (decision D-054): ${toQuestions.join(', ')}`);
   for (const r of data.governance_refs ?? []) {
     if (!govIds.has(String(r))) errors.push(`${rel}: governance_refs "${r}" is not a section of the governance document`);
   }
@@ -585,8 +585,6 @@ for (const part of PARTS) {
   fs.writeFileSync(path.join(ROOT, `src/data/${part}.mdx`), `${note}\n\n${partMarkdown(part, ENTRIES, (id) => pages.filter((p) => p.open_points.includes(id)))}`);
 }
 console.log(`collect-page-meta: ${pages.length} pages written to ${path.relative(ROOT, OUT)}`);
-const withLinks = [...questionLinks.values()].filter(Boolean);
-if (withLinks.length) console.log(`collect-page-meta: ${withLinks.reduce((a, n) => a + n, 0)} links to open questions are still on ${withLinks.length} pages; they come out page by page (decision D-054)`);
 
 for (const w of warnings) console.warn(`WARNING ${w}`);
 for (const e of errors) console.error(`ERROR ${e}`);
