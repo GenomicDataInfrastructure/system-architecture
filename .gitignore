@@ -16,7 +16,7 @@ src/data/open-questions.*.mdx
 src/data/risks.mdx
 src/data/technical-debt.mdx
 
-# Word exports for reviewers (npm run export-docx)
+# Word files for reviewers (npm run review-docx, npm run export-docx)
 /exports
 
 # Misc

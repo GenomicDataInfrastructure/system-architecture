@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Exports a set of pages, at one version of the repository, to a Word document for reviewers
-// who don't use GitHub (handbook: "Review rounds"). Every page and the cover name the commit,
+// who don't use GitHub (handbook: "Review rounds"). The cover names the commit,
 // so that comments can be matched to the text they were made on.
 //
 //   npm run export-docx -- --wave 1 --ref wave-1 --pr 133 --round 2 --due "Friday 6 November 2026" --contact "Name (Institution), e-mail"
@@ -8,12 +8,10 @@
 //
 // Needs Pandoc (https://pandoc.org, `brew install pandoc`, or set PANDOC to its path).
 // Diagrams are embedded as PNG when the draw.io desktop app is installed, otherwise as SVG.
-// The document follows the GDI deliverable template: its header and footer (logos, funding line),
-// page layout, fonts and colours, a project table and a log of changes before the contents, and
-// links as footnotes. Styles come from scripts/export-docx-reference.docx: Pandoc's reference
-// document with the template's header, footer, text, title and heading styles, plus our shaded
-// "In short" and "Box" paragraphs and a page break before each page. Edit it in Word to change
-// the look.
+// The document follows the GDI deliverable template (scripts/gdi-deliverable-template.docx): its
+// header and footer (logos, funding line), page layout, fonts and colours, a project table and a log
+// of changes before the contents, and links as footnotes. scripts/lib/gdi-template.mjs adds the styles
+// that the template doesn't have.
 
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
@@ -21,7 +19,9 @@ import os from 'node:os';
 import path from 'node:path';
 import matter from 'gray-matter';
 import yaml from 'js-yaml';
+import {gdiTemplate, pandocReference} from './lib/gdi-template.mjs';
 import {PARTS, loadRegisters, partMarkdown} from './lib/registers.mjs';
+import {complete} from './lib/review-word.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://genomicdatainfrastructure.github.io/system-architecture';
@@ -346,7 +346,7 @@ function crossReferences(page, body) {
   });
 }
 
-// References to the governance and to sources are kept, but small and grey, and adjacent
+// References to the governance and to sources are kept, but small and in another colour, and adjacent
 // governance references are merged: "DG VII.2.3, VII.2.4" instead of two references.
 const reference = (text) => `[${text.replace(/[[\]]/g, (c) => `\\${c}`)}]{custom-style="Reference"}`;
 
@@ -479,12 +479,12 @@ const table = (widths, rows) =>
 const projectTable = (rows) =>
   table([3000, 6000], rows.map(([k, v]) =>
     cell(3000, cellLabel(k), {shade: true, borders: rule('top') + rule('bottom') + rule('right', 'single')}) +
-    cell(6000, cellValue(v), {borders: rule('top') + rule('bottom') + rule('left', 'single')})));
+    cell(6000, cellValue(v), {borders: rule('top') + rule('left', 'single') + rule('bottom')})));
 const logTable = (rows) => {
   const widths = [1500, 1300, 2700, 3500];
   const head = ['Date', 'Version', 'Who', 'Description'].map((h, i) => cell(widths[i], cellLabel(h, i ? 'left' : 'right'))).join('');
   return table(widths, [head, ...rows.map((r) => r.map((v, i) =>
-    cell(widths[i], i ? cellValue(v) : cellLabel(v), {shade: i === 0, borders: rule('bottom') + (i === 1 ? rule('left', 'single') : '')})).join(''))]);
+    cell(widths[i], i ? cellValue(v) : cellLabel(v), {shade: i === 0, borders: (i === 1 ? rule('left', 'single') : '') + rule('bottom')})).join(''))]);
 };
 const subtitle = (text) => `::: {custom-style="Subtitle"}\n${text}\n:::`;
 
@@ -543,5 +543,8 @@ if (cited.size) {
 
 const md = path.join(tmp, 'export.md');
 fs.writeFileSync(md, parts.join('\n'));
-execFileSync(pandoc, ['-f', 'markdown', '-t', 'docx', `--resource-path=${tmp}`, `--reference-doc=${path.join(ROOT, 'scripts/export-docx-reference.docx')}`, '-o', out, md], {stdio: 'inherit'});
+const template = gdiTemplate();
+fs.writeFileSync(path.join(tmp, 'reference.docx'), pandocReference(template, {breaks: true}));
+execFileSync(pandoc, ['-f', 'markdown', '-t', 'docx', `--resource-path=${tmp}`, `--reference-doc=${path.join(tmp, 'reference.docx')}`, '-o', out, md], {stdio: 'inherit'});
+fs.writeFileSync(out, complete(fs.readFileSync(out), template));
 console.log(`export-docx: ${pages.length} pages, version ${sha} → ${path.relative(ROOT, out)}${drawio ? '' : ' (diagrams as SVG: draw.io not found)'}`);

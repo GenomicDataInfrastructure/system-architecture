@@ -2,6 +2,13 @@
 
 Newest first. Keep each entry to a few lines: what was done, what is next, where things are.
 
+## 2026-12-24 — Word files for a review, built from one branch (B. Pacheco with Claude)
+- Asked by the architecture lead: the system architecture as a Word file with the contents of the website, and the appendices as files of their own, for reviewers who don't use GitHub. They hold the open pull requests that are ready (#250, #251, #252, #253, #256). The builder takes the branch that is checked out, and is part of the code. Decided D-055 (refines D-028).
+- New: `npm run review-docx`. The files hold the architecture only; the instructions for the reviewers go into the message that the lead sends with them. No new dependency.
+- The look: a first version had its own page, fonts, colours and cover. Now `npm run review-docx` fills in the current GDI deliverable template, given by the architecture lead on 24 December; the version of October is gone. `npm run export-docx` takes its page, header, footer, fonts and styles, and still draws its own cover and log of changes. Rows of the cover without a value (work package, lead beneficiary, delivery dates, partners) are left out until the lead gives them.
+- Checked on a merge of the five pull requests: the headings equal the website's menu and its lists of sections, line by line, and the contents show the first two levels; every page, requirement, scenario, open question and risk was compared word by word with its source; all links have a target; the files are valid against the Word schemas. Not checked yet: the files in Word itself.
+- Next: the architecture lead sends the files to the reviewers. When #252 is merged, decide whether `npm run export-docx` is still needed.
+
 ## 2026-12-24 — Links to open questions come out of the pages (B. Pacheco with Claude)
 - Asked by the architecture lead: do the second step of D-054 now, because the Word review of the draft has not opened yet.
 - The links to open questions are gone from the pages on `main`, except 8.12, whose new text is in #249. The pages say in words what is open. The box at the top of each page lists the same entries as before (compared for all 79 pages).
