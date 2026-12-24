@@ -15,29 +15,39 @@ last_reviewed:
 <InShort>
 
 - This page lists every quality scenario of the Genome EDIC system. A scenario describes one situation, what the system must do, and how a test or an audit checks it.
-- The scenarios are grouped by the quality goal they test, in the order of the goals, and then by quality. Scenarios for qualities that are not top goals come last.
+- The scenarios are grouped under the five quality goals, the most important goal first. Scenarios on other topics come last.
 - Chapter 10 gives the overview: what the scenarios of each goal test, where their targets come from, and a selection of scenarios, with the same identifiers and text.
 
 </InShort>
 
 ## How to read this page
 
-Each scenario describes one situation and the response we expect. [Chapter 10](/quality) says what the scenarios of each goal test, which kinds of scenario we use, and why they are written as tests.
+This is the complete list of the scenarios that test the [Genome EDIC system](/glossary#genome-edic-system). [Chapter 10](/quality) says what the scenarios of each goal test, and why they are written as tests.
 
-**Headings.** The scenarios are grouped by the quality goal they test, QG-1 to QG-5, in order of priority. [Chapter 1](/introduction) describes the goals. Scenarios for qualities that matter but are not top goals are under *Other qualities*. Under each heading, each table holds the scenarios for one quality, for example *Security: confidentiality*.
+**Finding a scenario.** Search this page for a number or a word, such as *objection* or *credentials*. The scenarios are grouped by quality goal, QG-1 to QG-5, which [chapter 1](/introduction) describes. Scenarios for qualities that matter but are not top goals come last, under *Other qualities*. Each table holds the scenarios for one quality, for example *Security: confidentiality*. Chapter 10 shows all qualities in a tree, with links to their scenarios.
 
-**Identifiers.** Each scenario has an ID, QS-1, QS-2 and so on, numbered in order. An ID is never reused. When a scenario is removed, its number is retired, and a new scenario takes the next free number. The retired numbers are listed under [Retired scenarios](#retired-scenarios), with what became of each.
+**Columns.** They follow arc42, a template for describing software architecture <Cite id="arc42" />.
 
-**Columns.** The columns follow the parts of a quality scenario in arc42, and keep its names *Source* and *Stimulus* <Cite id="arc42" />.
-
-- **Scenario:** a short title, and its priority: high, medium or low. The priority ranks scenarios within a goal. It doesn't change the order of the goals.
+- **Scenario:** a short title, and its priority: high, medium or low. Compare priorities only within one goal.
 - **Source:** who or what starts the situation, for example a [User](/glossary#user), a [1+MG Data Host](/glossary#1mg-data-host), an attacker or a failing component. This is not the source of a figure: that is under *Measure*.
-- **Stimulus:** the event: a request, a change, an attack or a fault.
+- **Stimulus:** what happens, for example a request, a change, an attack or a fault.
 - **Environment:** the state of the system at that moment, for example normal operation, peak load, degraded operation or a test environment.
 - **Response:** what the system does.
-- **Measure:** how a test or an audit checks the response, and its basis: the source that sets the figure, or why no figure is set yet.
+- **Measure:** how a test or an audit checks the response. After it comes its *basis*: where the figure comes from, or why no figure is set yet.
 
-**Targets.** Where a source sets a figure, the measure uses it. Where no source sets one, the measure says *Target to be agreed* ([chapter 11](/risks#quality-targets)). Some scenarios rest on Commission implementing acts that are still drafts, not law. These scenarios say so ([chapter 11](/risks#healthdata-eu-act)).
+**Figures.** A figure in a measure has one of three origins:
+
+- A source sets it, for example the 12 working days for objections in [QS-32](#qs-32). The basis names the source.
+- It follows from a rule: "never" becomes 0, and "always" becomes 100 %. This is also the reason where the basis doesn't explain a 0 or a 100 %.
+- It is our own choice. The basis then says so, for example with *the architecture's proposal*, *our own design rule* or *our reading*.
+
+**References.** <Acronym id="DG" /> stands for the 1+MG Data Governance, not for a Directorate-General: *DG VII.1.3* is its section VII.1.3. Codes such as *OPR-7* are the numbers of items in the source named next to them.
+
+**Targets.** *Target to be agreed* means that the measure is not complete yet. It names what is missing: a figure, a list, a method, or who does the check. How the targets will be set is an open question.
+
+**Drafts.** Some scenarios rest on Commission implementing acts that are still drafts, not law, and may change. Their basis says so: search this page for *draft* to find them.
+
+**Identifiers.** The numbers don't run in sequence on this page, because the scenarios are grouped by goal and quality. The numbers of removed scenarios are never used again: see [Retired scenarios](#retired-scenarios).
 
 ## QG-1 Protection of data subjects, by design and by default {#qg-1}
 

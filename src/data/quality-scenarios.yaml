@@ -34,7 +34,7 @@ scenarios:
     environment: Degraded operation
     response: The service that passes revocations to SPEs holds the revocation, and the SPE applies it as soon as it is back online. While the SPE cannot confirm that an authorisation is still current, it opens no new session under it. Open sessions re-check their authorisation at a fixed interval, and end when it cannot be confirmed.
     measure: '0 sessions opened under a revoked authorisation in an outage test. Target to be agreed: the longest time an open session continues without a confirmed authorisation, and the longest time from reconnection to effect.'
-    basis: '<GovRef id="VIII.3.3" /> (the 1+MG SPE provider revokes access technically and informs the Genome EDIC CC ''immediately''); <GovRef id="VIII.3.2" /> (the Genome EDIC CC revokes the access legally); EHDS Art. 63(3) <Cite id="ehds" /> (processing stops ''without undue delay''); B1MG+ M2.6 AC23 <Cite id="b1mgplus-m2.6" /> (an authorisation that can be revoked is revalidated at the point of use; a proposal, not adopted). No source gives a time. Pass: none in the test. Sharing reports of suspected breaches and bars of Users between SPEs is a risk ([chapter 11](/risks#revocation-sharing)).'
+    basis: '<GovRef id="VIII.3.3" /> (the 1+MG SPE provider revokes access technically and informs the Genome EDIC CC ''immediately''); <GovRef id="VIII.3.2" /> (the Genome EDIC CC revokes the access legally); EHDS Art. 63(3) <Cite id="ehds" /> (processing stops ''without undue delay''); B1MG+ M2.6 AC23 <Cite id="b1mgplus-m2.6" /> (an authorisation that can be revoked is revalidated at the point of use; a proposal, not adopted). No source gives a time. Sharing reports of suspected breaches and bars of Users between SPEs is a risk ([chapter 11](/risks#revocation-sharing)).'
 
   - id: QS-3
     goal: QG-1
@@ -46,7 +46,7 @@ scenarios:
     environment: Degraded operation
     response: The national information chain informs every data subject concerned, or records the failure and reports it to the 1+MG NCP, which follows it up. No data subject drops out silently. Data provision leaves out the records of data subjects recorded as not reached until they are informed (as in QS-6).
     measure: '0 data subjects of an approved project neither informed nor recorded as not reached, and 0 records of data subjects not reached released, in a test with injected delivery failures. Longest time to report a failed notice: target to be agreed.'
-    basis: '<GovRef id="VII.5.3" /> (inform data subjects within not more than 1 working day, through reliable information workflows; its justification asks that they are informed before the processing, under GDPR Art. 13 and 14 <Cite id="gdpr" />; nothing on failed notices). Recording and reporting failures, and leaving out the records of data subjects not reached, are the architecture''s proposal. Pass: none in the test. Who informs data subjects is open ([chapter 11](/risks#national-information-flow)).'
+    basis: '<GovRef id="VII.5.3" /> (inform data subjects within not more than 1 working day, through reliable information workflows; its justification asks that they are informed before the processing, under GDPR Art. 13 and 14 <Cite id="gdpr" />; nothing on failed notices). Recording and reporting failures, and leaving out the records of data subjects not reached, are the architecture''s proposal. Who informs data subjects is open ([chapter 11](/risks#national-information-flow)).'
 
   - id: QS-4
     goal: QG-1
@@ -58,7 +58,7 @@ scenarios:
     environment: Degraded operation
     response: The subject-level discovery service returns no count; the User gets an error, the fault is logged and the 1+MG Data Host is alerted. The error is the same whether or not the query matched any record, and covers the whole node, so it reveals nothing about the records.
     measure: 0 counts returned, and 0 differences in the response between matching and non-matching queries, in every fault-injection run.
-    basis: 'Our own design rule, from GDPR Art. 25 <Cite id="gdpr" /> and B1MG+ D2.9 sections 5.5 and 5.6 <Cite id="b1mgplus-d2.9" /> (design so that errors cannot happen; ''never trust, always verify''). <GovRef id="VI.1.5" /> (choices available alongside the data); <GovRef id="VII.2.3" /> (built-in safeguards). ISO/IEC 25010 ''fail safe'' <Cite id="iso-25010" /> is only an analogy. Pass: none in the test.'
+    basis: 'Our own design rule, from GDPR Art. 25 <Cite id="gdpr" /> and B1MG+ D2.9 sections 5.5 and 5.6 <Cite id="b1mgplus-d2.9" /> (design so that errors cannot happen; ''never trust, always verify''). <GovRef id="VI.1.5" /> (choices available alongside the data); <GovRef id="VII.2.3" /> (built-in safeguards). ISO/IEC 25010 ''fail safe'' <Cite id="iso-25010" /> is only an analogy.'
 
   - id: QS-5
     goal: QG-1
@@ -195,14 +195,14 @@ scenarios:
   - id: QS-19
     goal: QG-1
     refinement: 'Security: confidentiality'
-    title: Included data hold no direct identifiers and use new key-coded identifiers
+    title: Included data hold no names or other listed direct identifiers, and use new key-coded identifiers
     priority: high
     source: The 1+MG NCP (compliance check) or an automated scan
     stimulus: A dataset is proposed for inclusion
     environment: Normal operation; data inclusion
-    response: The data held for secondary use at the 1+MG Data Host carry key-coded identifiers in place of direct identifiers, and direct identifiers are removed as far as possible. Key-coded identifiers that the data had in another repository are replaced by new ones before the data are sent. Genomic data, itself a direct identifier, are stored apart (QS-20).
+    response: The data held for secondary use at the 1+MG Data Host carry key-coded identifiers in place of direct identifiers, and direct identifiers are removed as far as possible. Key-coded identifiers that the data had in another repository are replaced by new ones before the data are sent. Genomic data are a direct identifier too. They stay, and are stored apart from the other data (QS-20).
     measure: '0 listed direct identifiers in included datasets; 0 key-coded identifiers that another repository also holds, in tests. List of direct identifiers and the scan: target to be agreed.'
-    basis: '<GovRef id="VII.5.2" /> (at inclusion, key-coded identifiers ''must be provided to replace direct identifiers''); <GovRef id="VI.4.1" /> (data held ''must comply with data minimisation principles''; direct identifiers ''should be removed'' ''as much as possible''; key-coded identifiers used in a different context ''should be replaced''; that they always are, by the sender, and the 0 are the architecture''s choice); <GovRef id="VI.4.4" /> (compliance check by the 1+MG NCP). Pass for direct identifiers: none in the test, against the agreed list.'
+    basis: '<GovRef id="VII.5.2" /> (at inclusion, key-coded identifiers ''must be provided to replace direct identifiers''); <GovRef id="VI.4.1" /> (data held ''must comply with data minimisation principles''; direct identifiers ''should be removed'' ''as much as possible''; key-coded identifiers used in a different context ''should be replaced''; that they always are, by the sender, and the 0 are the architecture''s choice); <GovRef id="VI.4.4" /> (compliance check by the 1+MG NCP).'
 
   - id: QS-20
     goal: QG-1
@@ -214,7 +214,7 @@ scenarios:
     environment: Normal operation
     response: Storage at the 1+MG Data Host keeps genomic data apart from clinical, phenotypic and demographic data. Where they carry different key-coded identifiers, the two cannot be joined without the identity link.
     measure: 'Where the two stores use different key-coded identifiers, 0 records joined across them in a test with read access to one store and without the identity link. How the separation is checked at admission: target to be agreed.'
-    basis: '<GovRef id="VI.4.1" /> (genomic and clinical, phenotypic and demographic data ''should be stored separately and ideally be linked to a different'' key-coded identifier). A ''should'', with no figure. Pass: none in the test.'
+    basis: '<GovRef id="VI.4.1" /> (genomic and clinical, phenotypic and demographic data ''should be stored separately and ideally be linked to a different'' key-coded identifier). A ''should'', with no figure.'
 
   - id: QS-21
     goal: QG-1
@@ -320,7 +320,7 @@ scenarios:
     source: The system clock
     stimulus: 12 months have passed since access was granted or last confirmed
     environment: Normal operation; not under the EHDS
-    response: 'Access management for SPEs asks for confirmation of continued need. If none comes, it applies the rule still to be agreed: who confirms each year that access is still needed is open ([chapter 11](/risks#yearly-access-confirmation)).'
+    response: 'Access management for SPEs asks for confirmation of continued need. Who confirms, and what happens when no confirmation comes, is not decided yet ([chapter 11](/risks#yearly-access-confirmation)).'
     measure: 100 % of active accesses are asked within 12 months of grant or last confirmation.
     basis: <GovRef id="VIII.3.1" /> (confirm continued need 'each year'; does not apply under the EHDS). 12 months and 100 % follow from 'each year'.
 
@@ -333,7 +333,7 @@ scenarios:
     stimulus: A data permit, or the access given under a data use agreement, under which Users work in a 1+MG SPE, is revoked
     environment: Normal operation; User sessions active, any time of day
     response: The SPE and access management stop all sessions and jobs under the permit or the data use agreement, block access and log the stop.
-    measure: '0 accesses after the stop, in tests. Longest time from notice to stop: target to be agreed (EHDS Art. 63(3) says ''without undue delay'').'
+    measure: '0 accesses once the longest time from notice to stop has passed, in tests. That time: target to be agreed (EHDS Art. 63(3) says ''without undue delay'').'
     basis: <GovRef id="VIII.3.2" /> (the Genome EDIC CC revokes the access legally under the data use agreement); EHDS Art. 63(3) <Cite id="ehds" /> (the health data access body revokes the permit and stops the processing 'without undue delay'); <GovRef id="VIII.3.3" /> (1+MG SPEs can also serve health data access bodies). No source gives a time. A suspected breach by a User is QS-80.
 
   - id: QS-31
@@ -357,7 +357,7 @@ scenarios:
     stimulus: Objects to a disclosure that is based on legislation, or does not consent where consent is the legal basis
     environment: Normal operation; research (except recruitment into clinical studies), policy development or quality management in healthcare; access approved, data being prepared. The same test runs for healthcare reuse and recruitment into clinical studies, with the choices recorded at inclusion and without the 12 working days
     response: Data provision for the approved project leaves the data subject's records out before data are made available in the SPE. It also leaves out every record whose metadata on the choice are missing or can't be read. Where the metadata say that an opt-out applies and that the data subject has not objected, the record is included.
-    measure: '100 % of objections received within the window of 12 working days are applied; 0 test records released that have an objection, lack the consent or opt-in they need, or have metadata on the choice that are missing or can''t be read. Objections received after the window are applied to every later release and dataset version (QS-87), unless a recorded exception under GDPR Art. 21 applies. Target to be agreed: the start of the 12 working days, and how long a data subject has to answer a consent request.'
+    measure: '100 % of objections received within the window of 12 working days are applied; 0 test records released that have an objection, lack the consent or opt-in they need, or have metadata on the choice that are missing or can''t be read. Objections received after the window are applied to every later release. Where the data are already released, the User gets a new version of the dataset without the data subject''s records (QS-87). Both rules hold unless a recorded exception under GDPR Art. 21 applies. Target to be agreed: the start of the 12 working days, and how long a data subject has to answer a consent request.'
     basis: <GovRef id="VII.5.2" /> (objections 'should be communicated within 12 working days'; for consent there 'may be a limited time window', with no figure); <GovRef id="VII.5.1" /> (the 1+MG DAC integrates consents and objections). GDPR Art. 21 <Cite id="gdpr" /> (a later objection still stops further processing, unless an exception applies); <GovRef id="V.2.6" /> (dataset versioning after an objection). The 0 follows from these rules; that every objection within the window is applied is our reading of VII.5.2. For metadata that are missing or can't be read, the 0 is our own design rule, as in QS-6.
 
   - id: QS-33
@@ -406,7 +406,7 @@ scenarios:
     environment: Normal operation
     response: The information chain for incidental findings stops the report before it reaches the next party, and logs the stop.
     measure: 0 flagged reports delivered to a national entity in test runs.
-    basis: '<GovRef id="VIII.11.2" /> (a ''no return'' flag; the chain ends at once where no reporting is wanted; a ''should'', no figure). Pass: none in the test. The legal basis and route for returning incidental findings are open ([chapter 11](/risks#incidental-findings)).'
+    basis: '<GovRef id="VIII.11.2" /> (a ''no return'' flag; the chain ends at once where no reporting is wanted; a ''should'', no figure). The legal basis and route for returning incidental findings are open ([chapter 11](/risks#incidental-findings)).'
 
   - id: QS-37
     goal: QG-1
@@ -466,7 +466,7 @@ scenarios:
     environment: Conformance run at admission and at fixed intervals, also after data subjects were included at several 1+MG Data Providers and datasets have new versions
     response: The national service that links key-coded identifiers and identity resolves each identifier to exactly one identity, the right one.
     measure: '0 wrong or multiple resolutions in the test set. Size of the test set and run interval: target to be agreed.'
-    basis: '<GovRef id="VI.4.1" /> and <GovRef id="VII.5.2" /> (''reliable linking'' of key-coded identifiers and identity); <GovRef id="VIII.5.2" /> (project-specific identifiers). No figure. Pass: none in the test. The interfaces to the identity link are open ([chapter 11](/risks#identity-link-interfaces)).'
+    basis: '<GovRef id="VI.4.1" /> and <GovRef id="VII.5.2" /> (''reliable linking'' of key-coded identifiers and identity); <GovRef id="VIII.5.2" /> (project-specific identifiers). No figure; the 0 is the pass mark of the test. The interfaces to the identity link are open ([chapter 11](/risks#identity-link-interfaces)).'
 
   - id: QS-43
     goal: QG-1
@@ -478,7 +478,7 @@ scenarios:
     environment: Normal operation
     response: The national information chain for reaching back delivers each message only to the data subject linked to the identifier.
     measure: '0 misdirected messages in acceptance tests with known identity links. Test set: target to be agreed.'
-    basis: '<GovRef id="VIII.5.2" /> (item 1: information chain with reliable linking of project-specific identifiers and identity, to inform data subjects about possible participation in studies; item 2: requests for more data go to 1+MG Data Providers, and data the data subject was not aware of need ''a renewed information of data subjects and likely consent''; no figure). Pass: none in the test.'
+    basis: '<GovRef id="VIII.5.2" /> (item 1: information chain with reliable linking of project-specific identifiers and identity, to inform data subjects about possible participation in studies; item 2: requests for more data go to 1+MG Data Providers, and data the data subject was not aware of need ''a renewed information of data subjects and likely consent''; no figure).'
 
   - id: QS-44
     goal: QG-1
@@ -711,7 +711,7 @@ scenarios:
   - id: QS-68
     goal: QG-2
     refinement: 'Security: resistance'
-    title: Stolen credentials of one node give no access to another
+    title: Stolen credentials of one node give no access beyond that node's role
     priority: high
     source: An attacker, in a penetration test or containment drill
     stimulus: Uses valid credentials of one national node (service account or certificate) to call another node or a central service beyond that node's role
@@ -789,7 +789,7 @@ scenarios:
     stimulus: Records in the registry that a User no longer acts on its behalf
     environment: Normal operation; the User has subject-level data discovery rights and SPE access in several countries
     response: The change in the registry of User Organisations and Users ends the User's subject-level data discovery rights and SPE access at every node.
-    measure: '0 accesses by that User after the change takes effect. Target to be agreed: the time from the registry change to loss of access at every node (monitored as GDI D5.5 metrics 4.11 and 4.13), and the longest time a node relies on an authorisation without checking it again.'
+    measure: '0 accesses by that User at any node once the longest time from the registry change to loss of access has passed. Target to be agreed: that time (monitored as GDI D5.5 metrics 4.11 and 4.13), and the longest time a node relies on an authorisation without checking it again.'
     basis: <GovRef id="VII.1.3" /> (the User Organisation keeps its information up to date and must always be able to confirm that Users still act on its behalf), <GovRef id="V.1.3" /> (authentication by identity and by status). <Cite id="gdi-d5.5" /> (metrics 4.11 latency in revoking access, 4.13 latency in checking access rights; no limits). This figure follows from the rule itself. <Cite id="b1mg-d4.2" /> section 4.4.3 (in the B1MG demonstrator a revocation took effect "subject to the previous visa validity time"; no figure).
 
   - id: QS-76
@@ -802,7 +802,7 @@ scenarios:
     environment: Normal operation, healthcare reuse; also when the national source for the check is unavailable
     response: The registry of User Organisations and Users checks the User's current status against the national source when the request arrives. If that source cannot be reached, it asks the User Organisation to confirm. Access is granted only after one route confirms a valid status; otherwise it is refused and logged, and the 1+MG DAC is told why.
     measure: '0 accesses granted to a User whose status was withdrawn, or confirmed by neither route, in tests. The User Organisation confirms within 1 working day. Target to be agreed: what ''real time'' means, as the maximum age of the status used, and the response time and availability of the check.'
-    basis: '<GovRef id="VII.1.3" /> (information on healthcare professionals "must be verifiable real-time"; no figure), <GovRef id="VII.1.4" /> (vetting of professionals with a valid licence), <GovRef id="VII.4.3" /> (the Genome EDIC CC establishes that the status is unchanged), <GovRef id="VII.4.8" /> (the User Organisation confirms within 1 working day or through reliable authorisation tools). Pass: none in the test. How the status of a healthcare professional is checked is open ([chapter 11](/risks#healthcare-professional-check)).'
+    basis: '<GovRef id="VII.1.3" /> (information on healthcare professionals "must be verifiable real-time"; no figure), <GovRef id="VII.1.4" /> (vetting of professionals with a valid licence), <GovRef id="VII.4.3" /> (the Genome EDIC CC establishes that the status is unchanged), <GovRef id="VII.4.8" /> (the User Organisation confirms within 1 working day or through reliable authorisation tools). How the status of a healthcare professional is checked is open ([chapter 11](/risks#healthcare-professional-check)).'
 
   - id: QS-77
     goal: QG-2
@@ -849,7 +849,7 @@ scenarios:
     stimulus: Suspects a breach of purpose limitation or confidentiality by a User
     environment: Normal operation, any time of day
     response: The 1+MG SPE revokes the User's technical access. The system informs the Genome EDIC CC and the other affected 1+MG SPE providers, ideally automatically.
-    measure: '0 accesses by the User after revocation. Target to be agreed: the time to revoke and the time to inform (the governance says ''immediately''; monitored as GDI D5.5 metric 4.11).'
+    measure: '0 accesses by the User once the longest time to revoke has passed. Target to be agreed: that time, and the time to inform (the governance says ''immediately''; monitored as GDI D5.5 metric 4.11).'
     basis: <GovRef id="VIII.3.3" /> (revoke technical access on a suspected breach; inform the Genome EDIC CC immediately and other affected 1+MG SPE providers, ideally automatically). <Cite id="gdi-d5.5" /> (metric 4.11 latency in revoking access; no limit). This figure follows from the rule itself. Sharing reports of suspected breaches and bars of Users is a risk ([chapter 11](/risks#revocation-sharing)).
 
   - id: QS-81
@@ -861,7 +861,7 @@ scenarios:
     stimulus: Revokes a User's access under the data use agreement, or bars a User or User Organisation from future access; later the barred User registers through another User Organisation
     environment: Normal operation; the User has sessions in SPEs in several Member Countries
     response: Access control at every affected SPE and in subject-level data discovery ends the access. The registry of User Organisations and Users and the access request handling block new requests and registrations from the barred person or organisation for the bar period, also when the person acts for a new User Organisation.
-    measure: '0 accesses after the bar takes effect, including through a new User Organisation, in tests. Target to be agreed: the revocation latency at every affected SPE (GDI D5.5 metric 4.11), and the bar periods.'
+    measure: '0 accesses once the longest time to apply the bar has passed, including through a new User Organisation, in tests. Target to be agreed: that time at every affected SPE (GDI D5.5 metric 4.11), and the bar periods.'
     basis: <GovRef id="VIII.3.2" /> (legal revocation and a bar for a period; its justification asks that a barred User stays blocked after moving to a new host organisation; penalties still to be worked out), <GovRef id="VIII.3.3" />, <GovRef id="VII.1.3" />. <Cite id="gdi-d5.5" /> (metric 4.11). This figure follows from the rule itself. The penalties are still to be worked out ([chapter 11](/risks#penalties)); sharing reports of suspected breaches and bars of Users is a risk ([chapter 11](/risks#revocation-sharing)); and how Users are authenticated and authorised is open ([chapter 11](/risks#identity-and-authorisation)).
 
   - id: QS-82
@@ -1810,7 +1810,7 @@ scenarios:
     environment: Normal operation; the import is approved
     response: After the linkage, the SPE runs the agreed checks that limit the risk of singling out data subjects (for example removing duplicates) before the analysis continues, or the 1+MG SPE provider engages a processor that does so.
     measure: '0 analyses continue on linked data before the agreed checks ran, in tests. The checks and their thresholds: target to be agreed.'
-    basis: '<GovRef id="VIII.3.3" /> (limit the risk to the privacy of data subjects from data linkage, for example by removing duplicates; this can only be done after linkage in the SPE); <GovRef id="VIII.3.1" /> (Users agree that the Genome EDIC''s sub-processors take such measures). Pass: none in the test. How health data access bodies deal with the privacy risk of linking external data is open ([chapter 11](/risks#hdab-linkage-risk)), and imports into SPEs are a risk ([chapter 11](/risks#spe-imports)).'
+    basis: '<GovRef id="VIII.3.3" /> (limit the risk to the privacy of data subjects from data linkage, for example by removing duplicates; this can only be done after linkage in the SPE); <GovRef id="VIII.3.1" /> (Users agree that the Genome EDIC''s sub-processors take such measures). How health data access bodies deal with the privacy risk of linking external data is open ([chapter 11](/risks#hdab-linkage-risk)), and imports into SPEs are a risk ([chapter 11](/risks#spe-imports)).'
 
   - id: QS-171
     goal: QG-1
@@ -1822,7 +1822,7 @@ scenarios:
     environment: Normal operation
     response: Data provision gives each project its own project-specific identifiers, so the datasets of two projects cannot be joined on identifiers. Only the national identity link can relate them.
     measure: 0 identifiers shared between the datasets of two projects, in tests.
-    basis: '<GovRef id="VIII.5.2" /> (project-specific identifiers, reliably linked to identity); <GovRef id="VI.4.1" /> (key-coded identifiers used in another context are replaced). New identifiers for each project are the architecture''s reading of these sections. Pass: none in the test. The interfaces to the identity link are open ([chapter 11](/risks#identity-link-interfaces)).'
+    basis: '<GovRef id="VIII.5.2" /> (project-specific identifiers, reliably linked to identity); <GovRef id="VI.4.1" /> (key-coded identifiers used in another context are replaced). New identifiers for each project are the architecture''s reading of these sections. The interfaces to the identity link are open ([chapter 11](/risks#identity-link-interfaces)).'
 
   - id: QS-172
     goal: QG-2
@@ -1870,7 +1870,7 @@ scenarios:
     environment: Normal operation; project with an approved data use agreement
     response: Output control checks each export against the earlier exports of the project, and blocks a release where the series would single out a data subject.
     measure: '0 releases in test sequences where each export passes alone but the series singles out a data subject. Rules for checking a series of exports: target to be agreed.'
-    basis: '<GovRef id="II.2" /> (''Federated'': Users can only download non-personal results); EHDS Art. 73(2) <Cite id="ehds" /> (for an SPE that serves an EHDS data permit, the health data access body reviews download requests so that only non-personal data leave). What counts as non-personal, and the EDPB''s draft guidelines that offer a test for it, are set out in the basis of QS-10. The governance does not say how a series of exports is checked. Pass: none in the test. Who checks outputs is open ([chapter 11](/risks#output-control-actor)).'
+    basis: '<GovRef id="II.2" /> (''Federated'': Users can only download non-personal results); EHDS Art. 73(2) <Cite id="ehds" /> (for an SPE that serves an EHDS data permit, the health data access body reviews download requests so that only non-personal data leave). What counts as non-personal, and the EDPB''s draft guidelines that offer a test for it, are set out in the basis of QS-10. The governance does not say how a series of exports is checked. Who checks outputs is open ([chapter 11](/risks#output-control-actor)).'
 
   - id: QS-176
     goal: QG-1
@@ -2398,7 +2398,7 @@ scenarios:
     environment: Normal operation; the data subject and the controller both signed the consent record and the consent receipt when the data subject gave or changed consent
     response: The system checks the data subject's signature and the controller's signature or seal, on the receipt and on the consent record. It shows whether they are valid, and whether the receipt and the record hold the same answer, the same project or purpose, and the same time. It finds a receipt or a record that was changed after it was signed or sealed.
     measure: '100 % of changed receipts and records found, 100 % of missing or invalid signatures and seals found, and 100 % of unchanged pairs confirmed, in tests with copies changed on purpose. Target to be agreed: the type of electronic signature or seal, and how long it must stay verifiable.'
-    basis: 'The consent receipt and the signatures are requirements of the architecture (REQ-GN-45, REQ-GN-46); neither the governance, the GDPR nor the EHDS asks for them. They help a controller to demonstrate consent: GDPR Art. 7(1) <Cite id="gdpr" />. An electronic signature can''t be refused as evidence only because it is electronic or not qualified, and a qualified one has the legal effect of a handwritten signature: Regulation (EU) No 910/2014 Art. 25(1) and 25(2) <Cite id="eidas" />. Where a legal person signs, such as the controller, it uses an electronic seal, which shows the origin and the integrity of the data (same regulation, Art. 3(24), 3(25), 35(1) and 35(2)). ISO/IEC TS 27560:2023 describes consent records and receipts; it is guidance <Cite id="iso-27560" />. The 100 % values are the pass marks of the test. How data subjects and controllers sign, and whether a refusal or a withdrawal is signed too, is open ([chapter 11](/risks#consent-signatures)). A change to a stored record without a receipt is QS-195.'
+    basis: 'The consent receipt and the signatures are requirements of the architecture (REQ-GN-45 and REQ-GN-46 in the appendix *Requirements*); neither the governance, the GDPR nor the EHDS asks for them. They help a controller to demonstrate consent: GDPR Art. 7(1) <Cite id="gdpr" />. An electronic signature can''t be refused as evidence only because it is electronic or not qualified, and a qualified one has the legal effect of a handwritten signature: Regulation (EU) No 910/2014 Art. 25(1) and 25(2) <Cite id="eidas" />. Where a legal person signs, such as the controller, it uses an electronic seal, which shows the origin and the integrity of the data (same regulation, Art. 3(24), 3(25), 35(1) and 35(2)). ISO/IEC TS 27560:2023 describes consent records and receipts; it is guidance <Cite id="iso-27560" />. The 100 % values are the pass marks of the test. How data subjects and controllers sign, and whether a refusal or a withdrawal is signed too, is open ([chapter 11](/risks#consent-signatures)). A change to a stored record without a receipt is QS-195.'
 
   - id: QS-220
     goal: QG-4
