@@ -23,7 +23,7 @@ last_reviewed:
 
 ## Sources to start from
 
-- Builds on the answer to the open question [What each crossing of a trust boundary requires](/risks#trust-boundary-requirements) in chapter 11.
+- Builds on the answer to an open question: what each crossing of a trust boundary requires.
 - Governance: <GovRef id="V.1.1" />, <GovRef id="V.1.2" />, <GovRef id="V.1.3" />
 - Other: <Cite id="b1mgplus-d2.8" />, <Cite id="nis2" />
 

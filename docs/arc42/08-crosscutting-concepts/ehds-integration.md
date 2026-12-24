@@ -24,7 +24,7 @@ last_reviewed:
 
 ## Sources to start from
 
-- Builds on the answer to the open question [How the system connects to HealthData@EU](/risks#healthdata-eu-connection) in chapter 11.
+- Builds on the answer to an open question: how the system connects to HealthData@EU.
 - Other: <Cite id="ehds" />, <Cite id="hdeu-ia-draft" />
 
 :::note[Placeholder]
