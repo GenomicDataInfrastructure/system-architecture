@@ -41,6 +41,26 @@
       "note": "Draft, not adopted. Published for feedback on the Commission's Have your say portal (initiative 16155, feedback period 1–29 September 2026). Cited as a draft (decisions D-008, D-017). Do not reproduce its text in this repository; link to it."
     },
     {
+      "id": "ehds-ia-2026-2098",
+      "short": "EHDS IR 2026/2098",
+      "title": "Commission Implementing Regulation (EU) 2026/2098 on the minimum metadata elements for dataset descriptions for the secondary use of electronic health data (EHDS Art. 77(4))",
+      "publisher": "European Commission",
+      "date": "2026-09-18",
+      "url": "http://data.europa.eu/eli/reg_impl/2026/2098/oj",
+      "status": "adopted",
+      "note": "Sets HealthDCAT-AP as the metadata framework for EHDS dataset descriptions. Applies from 26 March 2029."
+    },
+    {
+      "id": "ehds-label-ia-draft",
+      "short": "EHDS label IA draft",
+      "title": "Draft Commission Implementing Regulation on the visual characteristics and technical specifications of the data quality and utility label (EHDS Art. 78(6); Ref. Ares(2026)11261333)",
+      "publisher": "European Commission",
+      "date": "2026-12-02",
+      "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/18853-European-Health-Data-Space-Data-Quality-and-Utility-Label_en",
+      "status": "draft",
+      "note": "Draft, not adopted. Published for feedback on the Commission's Have your say portal (initiative 18853, feedback until 4 January 2027). Cited as a draft (decisions D-008, D-017). Do not reproduce its text in this repository; link to it."
+    },
+    {
       "id": "nis2",
       "short": "NIS2",
       "title": "Directive (EU) 2022/2555 (NIS2 Directive)",
@@ -78,8 +98,8 @@
       "publisher": "GDI project",
       "date": "2026-08-05",
       "url": "https://zenodo.org/records/21810229",
-      "status": "candidate",
-      "note": "Gives the end of the GDI project: March 2027."
+      "status": "published",
+      "note": "Zenodo record 21810229, published 2026-08-05 under CC BY 4.0 (contractual delivery date 2025-10-31). Gives the end of the GDI project: March 2027."
     },
     {
       "id": "gdi-d6.3",
@@ -385,6 +405,16 @@
       "note": "Built with feedback from the subgroup on SPEs of the EHDS Community of Practice, and points to its follow-up guidance."
     },
     {
+      "id": "tehdas2-research-outcomes-draft",
+      "short": "TEHDAS2 research outcomes draft",
+      "title": "TEHDAS2 Draft guideline for data users on handling research outcomes",
+      "publisher": "TEHDAS2 Joint Action",
+      "date": "2026-05-05",
+      "url": "https://tehdas.eu/wp-content/uploads/2026/05/draft-guideline-for-data-users-on-handling-research-outcomes.pdf",
+      "status": "draft",
+      "note": "Draft, not final. Put out for public consultation from 5 May to 28 June 2026 (https://tehdas.eu/public-consultations/). Cited as a draft."
+    },
+    {
       "id": "eosc-entrust-ehds-workshop",
       "short": "EOSC-ENTRUST/EHDS workshop",
       "title": "Secure processing of health data: EOSC and EHDS approaches and synergies (EOSC-ENTRUST virtual workshop, 4 February 2025)",
@@ -394,6 +424,16 @@
       "url": "https://zenodo.org/records/15050664",
       "status": "published",
       "note": "Workshop report and slides. The European Commission's slides list the EHDS Community of Practice subgroup 3 on secure processing environments and the direct grants to Member States to establish their HDABs."
+    },
+    {
+      "id": "ehds-spe-ia-draft",
+      "short": "EHDS SPE act draft",
+      "title": "Draft Commission Implementing Regulation on the requirements for secure processing environments under EHDS Art. 73(5) (Ref. Ares(2026)10903532)",
+      "publisher": "European Commission",
+      "date": "2026-11-23",
+      "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192-European-Health-Data-Space-requirements-for-secure-processing-environments_en",
+      "status": "draft",
+      "note": "Draft, not adopted. Published for feedback on the Have your say portal (initiative 17192, feedback period 23 November to 21 December 2026; adoption planned for the first quarter of 2027). Cited as a draft. Do not reproduce its text in this repository; link to it."
     }
   ]
 }

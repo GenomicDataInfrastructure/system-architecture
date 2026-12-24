@@ -1,0 +1,32 @@
+# Quality scenarios of chapter 10 (decision D-051; recipe "Quality goals and quality scenarios").
+#
+# This file is the source of the quality tree and the scenario tables of chapter 10.
+# After editing, run `npm run meta` (or restart `npm start`): it writes src/data/quality-scenarios.json,
+# which the tables read, and prints any errors. `npm run check` validates the file and fails on errors.
+#
+# goals:                   the quality goals of 1.2: ID and name only (1.2 describes them); "other"
+#   - id: QG-1             for qualities that are not top goals
+#     name: …
+# scenarios:
+#   - id: QS-1             QS-<n>; a new scenario goes at the end with the next number; never reused
+#     goal: QG-1           moving a scenario to another goal or refinement keeps its ID
+#     refinement: …        the branch of the quality tree it belongs to
+#     title: …
+#     priority: high       high, medium or low
+#     source: …            who or what causes the stimulus
+#     stimulus: …
+#     environment: …
+#     response: …          what the system does, naming the part that responds
+#     measure: …           how the response is measured; "target to be agreed" where no source gives a number
+#     basis: …             where the measure comes from: <GovRef id="…" />, <Cite id="…" />, plain words
+#
+# Texts may hold links, <GovRef>, <Cite> and <Acronym>; `npm run check` validates their IDs. Name
+# another scenario by its ID (QS-20), never by an old ID such as QG-1-S11.
+#
+# retired:                 optional: scenario IDs that are never reused; <RetiredScenarios /> lists them.
+#   - id: QS-12            To remove a scenario, delete it from scenarios: and add its ID here.
+#     note: merged into QS-11      where its content went; may hold links, <GovRef> and <Cite>
+
+goals: []
+
+scenarios: []

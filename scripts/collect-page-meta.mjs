@@ -1,20 +1,26 @@
 #!/usr/bin/env node
 // Collects the front matter of every page in docs/ into src/data/pages.json.
 // That file feeds the "Document status" and "Governance traceability" pages.
+// Also checks the requirements and the quality scenarios (src/data/*.yaml, decision D-051) and writes
+// them as JSON for the tables that show them.
 //
-//   node scripts/collect-page-meta.mjs          write src/data/pages.json
-//   node scripts/collect-page-meta.mjs --check  also validate front matter; exit 1 on errors (used in CI)
+//   node scripts/collect-page-meta.mjs          write src/data/pages.json (and print any errors)
+//   node scripts/collect-page-meta.mjs --check  the same, and exit 1 on errors (used in CI)
 
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import matter from 'gray-matter';
+import yaml from 'js-yaml';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = path.join(ROOT, 'docs');
 const OUT = path.join(ROOT, 'src/data/pages.json');
+const RISKS_OUT = path.join(ROOT, 'src/data/risks.json');
 const DIAGRAMS = path.join(ROOT, 'static/diagrams');
 const ACRONYMS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/acronyms.json'), 'utf8')).acronyms.map((a) => a.id));
+const SOURCES = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/sources.json'), 'utf8')).sources.map((s) => s.id));
+const GLOSSARY_TERMS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/glossary-terms.json'), 'utf8')).terms;
 const governance = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/governance.json'), 'utf8'));
 const WAVES = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/waves.json'), 'utf8')).waves.map((w) => w.id);
 
@@ -25,13 +31,120 @@ const REQUIRED = ['title', 'slug', 'owner', 'reviewers', 'status', 'audience', '
 const REVIEW_MAX_AGE_DAYS = 180;
 
 const govIds = new Set(governance.sections.map((s) => s.id));
+const govOrder = new Map(governance.sections.map((s, i) => [s.id, i]));
 
 // Chapter 11 holds the open points, risks and technical debt (decision D-023). Its anchors are the
 // explicit heading ids ({#id}); pages link to them, and boxes that mark these points must do so.
+// The entries are the level-4 headings; the level-2 heading above each says its kind. They are written
+// to src/data/risks.json for the page metadata box and the table of pages per entry (decision D-048).
 const RISKS_PAGE = path.join(DOCS, 'arc42/11-risks-and-technical-debt/index.md');
-const RISKS_ANCHORS = new Set([...fs.readFileSync(RISKS_PAGE, 'utf8').matchAll(/^#+ .*\{#([a-z0-9-]+)\}\s*$/gm)].map((m) => m[1]));
+const RISKS_TEXT = fs.readFileSync(RISKS_PAGE, 'utf8');
+const RISKS_ANCHORS = new Set([...RISKS_TEXT.matchAll(/^#+ .*\{#([a-z0-9-]+)\}\s*$/gm)].map((m) => m[1]));
+const KINDS = {'open-points': 'Open point', risks: 'Risk', 'technical-debt': 'Technical debt'};
+const ENTRIES = [];
+{
+  let kind = '';
+  for (const m of RISKS_TEXT.matchAll(/^(##|####) (.+?)\s*\{#([a-z0-9-]+)\}\s*$/gm)) {
+    if (m[1] === '##') kind = KINDS[m[3]] ?? '';
+    else ENTRIES.push({id: m[3], title: m[2].trim(), kind});
+  }
+}
+const ENTRY_IDS = new Set(ENTRIES.map((e) => e.id));
 const REGISTER_BOX = /^:::(?:caution|warning|note)\[(Open points?|Risks?|Technical debt)\]([\s\S]*?)^:::/gm;
 const check = process.argv.includes('--check');
+
+const errors = [];
+const warnings = [];
+
+/** A list field of the YAML: a list stays a list of strings; anything else is reported, not a crash. */
+function asList(v, at, k) {
+  if (v == null) return [];
+  if (Array.isArray(v)) return v.map(String);
+  errors.push(`${at}: "${k}" must be a list, e.g. [${v}]`);
+  return [String(v)];
+}
+const isEntry = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+function topList(data, key, where) {
+  if (data[key] == null) return [];
+  if (!Array.isArray(data[key])) return errors.push(`${where}: "${key}" must be a list`), [];
+  return data[key].filter((x, i) => isEntry(x) || (errors.push(`${where}: ${key} entry ${i + 1} is not an entry with fields`), false));
+}
+function loadYaml(file, where) {
+  try {
+    const data = yaml.load(fs.readFileSync(file, 'utf8')) ?? {};
+    if (isEntry(data)) return data;
+    errors.push(`${where}: the file must hold named lists (requirements:, retired:, …)`);
+  } catch (e) {
+    errors.push(`${where}: not valid YAML: ${e.message.split('\n')[0]}`);
+  }
+  return {};
+}
+
+// Markup that texts in the YAML may hold. Unknown ids are errors; governance sections and chapter 11
+// entries count for the page that shows the text (decision D-051).
+function checkMarkup(at, text) {
+  for (const m of text.matchAll(/<GovRef id="([^"]+)"/g)) if (!govIds.has(m[1])) errors.push(`${at}: <GovRef id="${m[1]}"> is not a section of the governance document`);
+  for (const m of text.matchAll(/<Cite id="([^"]+)"/g)) if (!SOURCES.has(m[1])) errors.push(`${at}: <Cite id="${m[1]}"> is not in src/data/sources.json`);
+  for (const m of text.matchAll(/<Acronym id="([^"]+)"/g)) if (!ACRONYMS.has(m[1])) errors.push(`${at}: <Acronym id="${m[1]}"> is not in src/data/acronyms.json`);
+  for (const m of text.matchAll(/\/risks#([a-z0-9-]+)/g)) if (!ENTRY_IDS.has(m[1])) errors.push(`${at}: links to /risks#${m[1]}, which is not an entry in chapter 11`);
+}
+const markupRefs = (text) => [...text.matchAll(/<GovRef id="([^"]+)"/g)].map((m) => m[1]);
+const markupPoints = (text) => [...text.matchAll(/\/risks#([a-z0-9-]+)/g)].map((m) => m[1]);
+/** The texts of a requirement row that the table shows with markup. */
+const reqText = (r) => [r.requirement, r.detail, r.type_of_use, r.type_of_dataset, ...r.actor].map((t) => String(t ?? '')).join(' ');
+const qsText = (s) => Object.values(s).map((t) => String(t ?? '')).join(' ');
+
+// Requirements and quality scenarios (decision D-051): YAML files are the source; the tables read JSON.
+const REQ_YAML = path.join(ROOT, 'src/data/requirements.yaml');
+const QS_YAML = path.join(ROOT, 'src/data/quality-scenarios.yaml');
+const REQ_OUT = path.join(ROOT, 'src/data/requirements.json');
+const QS_OUT = path.join(ROOT, 'src/data/quality-scenarios.json');
+const REQ_WHERE = 'src/data/requirements.yaml';
+const QS_WHERE = 'src/data/quality-scenarios.yaml';
+const REQ = loadYaml(REQ_YAML, REQ_WHERE);
+const QS = loadYaml(QS_YAML, QS_WHERE);
+REQ.requirements = topList(REQ, 'requirements', REQ_WHERE);
+REQ.retired = topList(REQ, 'retired', REQ_WHERE);
+QS.goals = topList(QS, 'goals', QS_WHERE);
+QS.scenarios = topList(QS, 'scenarios', QS_WHERE);
+QS.retired = topList(QS, 'retired', QS_WHERE);
+// Normalise the list fields once, so that the checks and the tables can rely on them.
+for (const r of REQ.requirements) {
+  const at = `${REQ_WHERE}: ${r.id ?? '(no id)'}`;
+  for (const k of ['actor', 'building_block', 'chapters', 'open_points']) r[k] = asList(r[k], at, k);
+  if (r.sources != null && !isEntry(r.sources)) {
+    errors.push(`${at}: "sources" must have the fields governance, ehds and draft_act`);
+    r.sources = {};
+  }
+  r.sources ??= {};
+  for (const k of ['governance', 'ehds', 'draft_act']) if (r.sources[k] != null) r.sources[k] = asList(r.sources[k], `${at}: sources`, k);
+}
+const REQ_BY_HEADING = new Map();
+for (const r of REQ.requirements) REQ_BY_HEADING.set(r.heading, [...(REQ_BY_HEADING.get(r.heading) ?? []), r]);
+const REQ_BY_ID = new Map(REQ.requirements.map((r) => [r.id, r]));
+const REQ_RETIRED = new Set(REQ.retired.map((r) => r.id));
+const GOAL_IDS = new Set(QS.goals.map((g) => g.id));
+const shownHeadings = new Map(); // heading -> pages that show it
+const shownGoals = new Map(); // goal -> pages that show its scenarios
+const attrs = (s) => Object.fromEntries([...s.matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+
+// Glossary terms linked in generated tables (src/data/glossary-terms.json) must point to a heading
+// of the glossary. The anchor of a heading is its text in lower case, without characters other than
+// letters, digits, spaces and hyphens, and with hyphens for spaces; or its explicit {#id}.
+{
+  const glossary = fs.readFileSync(path.join(DOCS, 'arc42/12-glossary/index.md'), 'utf8');
+  const anchors = new Set([...glossary.matchAll(/^### (.+?)\s*$/gm)].map((m) => {
+    const explicit = m[1].match(/\{#([^}]+)\}$/);
+    return explicit ? explicit[1] : m[1].toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s/g, '-');
+  }));
+  const where = 'src/data/glossary-terms.json';
+  for (const [term, anchor] of GLOSSARY_TERMS) {
+    if (!anchors.has(anchor)) errors.push(`${where}: "${term}" links to /glossary#${anchor}, which is not a heading of the glossary`);
+  }
+  const listed = new Set(GLOSSARY_TERMS.map(([, a]) => a));
+  const missing = [...anchors].filter((a) => !listed.has(a));
+  if (missing.length) warnings.push(`${where}: ${missing.length} glossary term(s) are not linked in generated tables: ${missing.join(', ')}`);
+}
 
 function walk(dir) {
   return fs.readdirSync(dir, {withFileTypes: true}).flatMap((e) => {
@@ -40,9 +153,6 @@ function walk(dir) {
     return /\.mdx?$/.test(e.name) ? [p] : [];
   });
 }
-
-const errors = [];
-const warnings = [];
 
 /** Checks a diagram against the diagram rules (docs/handbook/diagrams.md, decision D-019). */
 function checkDiagram(rel, data, src) {
@@ -69,6 +179,7 @@ function checkDiagram(rel, data, src) {
 }
 const pages = [];
 const crossRefs = []; // links per page, for the cross-reference rule (decision D-038)
+const boxedOn = new Map(); // chapter 11 entry -> pages that mark it in a box (decision D-048)
 
 for (const file of walk(DOCS).sort()) {
   const rel = path.relative(ROOT, file);
@@ -79,11 +190,63 @@ for (const file of walk(DOCS).sort()) {
   for (const m of prose.matchAll(/<Acronym\b[^>]*\bid="([^"]+)"/g)) {
     if (!ACRONYMS.has(m[1])) errors.push(`${rel}: <Acronym id="${m[1]}"> is not in src/data/acronyms.json`);
   }
+  for (const m of prose.matchAll(/<Cite\b[^>]*\bid="([^"]+)"/g)) {
+    if (!SOURCES.has(m[1])) errors.push(`${rel}: <Cite id="${m[1]}"> is not in src/data/sources.json`);
+  }
   if (/<Term\b/.test(prose)) errors.push(`${rel}: <Term> is renamed <Acronym> (decision D-022)`);
+  // Tables generated from data count for the page's traceability and open points (decision D-051).
+  const dataRefs = [];
+  const dataPoints = [];
+  const countRow = (r) => {
+    dataRefs.push(...(r.sources.governance ?? []), ...markupRefs(reqText(r)));
+    dataPoints.push(...r.open_points, ...markupPoints(reqText(r)));
+  };
+  for (const m of prose.matchAll(/<Requirements\b((?:\s+\w+="[^"]*")*)\s*\/>/g)) {
+    const a = attrs(m[1]);
+    const tag = `<Requirements${m[1]} />`;
+    if (a.columns !== undefined && !['full', 'short'].includes(a.columns)) errors.push(`${rel}: ${tag}: columns must be "full" or "short"`);
+    if ((a.heading === undefined) === (a.ids === undefined)) {
+      errors.push(`${rel}: ${tag}: give either heading="…" or ids="…"`);
+    } else if (a.heading !== undefined) {
+      shownHeadings.set(a.heading, [...(shownHeadings.get(a.heading) ?? []), rel]);
+      if (!REQ_BY_HEADING.has(a.heading)) errors.push(`${rel}: <Requirements heading="${a.heading}"> has no rows in ${REQ_WHERE}`);
+      for (const r of REQ_BY_HEADING.get(a.heading) ?? []) countRow(r);
+    } else {
+      const ids = a.ids.split(/\s+/).filter(Boolean);
+      if (!ids.length) errors.push(`${rel}: ${tag}: ids is empty`);
+      if (new Set(ids).size !== ids.length) errors.push(`${rel}: ${tag}: an id is listed twice`);
+      for (const id of ids) {
+        const r = REQ_BY_ID.get(id);
+        if (r) countRow(r);
+        else errors.push(`${rel}: <Requirements ids="…"> names ${id}, which ${REQ_RETIRED.has(id) ? 'is retired' : `is not a row of ${REQ_WHERE}`}`);
+      }
+    }
+  }
+  if (/<RetiredRequirements\s*\/>/.test(prose)) {
+    for (const r of REQ.retired) {
+      dataRefs.push(...markupRefs(String(r.note ?? '')));
+      dataPoints.push(...markupPoints(String(r.note ?? '')));
+    }
+  }
+  if (/<RetiredScenarios\s*\/>/.test(prose)) {
+    for (const r of QS.retired) {
+      dataRefs.push(...markupRefs(String(r.note ?? '')));
+      dataPoints.push(...markupPoints(String(r.note ?? '')));
+    }
+  }
+  for (const m of prose.matchAll(/<QualityScenarios\s+goal="([^"]+)"\s*\/>/g)) {
+    shownGoals.set(m[1], [...(shownGoals.get(m[1]) ?? []), rel]);
+    if (!GOAL_IDS.has(m[1])) errors.push(`${rel}: <QualityScenarios goal="${m[1]}">: "${m[1]}" is not in the goals list of ${QS_WHERE}`);
+    for (const s of QS.scenarios.filter((x) => x.goal === m[1])) {
+      dataRefs.push(...markupRefs(qsText(s)));
+      dataPoints.push(...markupPoints(qsText(s)));
+    }
+  }
   for (const m of prose.matchAll(/\]\(\/risks#([^)\s]+)\)/g)) {
     if (!RISKS_ANCHORS.has(m[1])) errors.push(`${rel}: links to /risks#${m[1]}, which is not an entry in chapter 11`);
   }
   for (const m of prose.matchAll(REGISTER_BOX)) {
+    for (const l of m[2].matchAll(/\]\(\/risks#([^)\s]+)\)/g)) boxedOn.set(l[1], [...new Set([...(boxedOn.get(l[1]) ?? []), rel])]);
     const items = m[2].split('\n').filter((l) => /^\s*[-*] /.test(l));
     const unlinked = (items.length ? items : [m[2]]).filter((t) => !/\]\(\/risks#[^)]+\)/.test(t));
     for (const t of unlinked) {
@@ -106,6 +269,16 @@ for (const file of walk(DOCS).sort()) {
   }
   for (const a of data.audience ?? []) {
     if (!AUDIENCES.includes(a)) errors.push(`${rel}: audience "${a}" is not one of ${AUDIENCES.join(', ')}`);
+  }
+  // Open points (decision D-048): the page lists the chapter 11 entries it depends on, and links
+  // inline only to entries in that list.
+  const openPoints = (data.open_points ?? []).map(String);
+  for (const id of openPoints) {
+    if (!ENTRY_IDS.has(id)) errors.push(`${rel}: open_points "${id}" is not an entry in chapter 11`);
+  }
+  if (data.slug !== '/risks' && rel.startsWith('docs/arc42/') && (data.status ?? 'placeholder') !== 'placeholder') {
+    const missing = [...new Set([...prose.matchAll(/\]\(\/risks#([^)\s]+)\)/g)].map((m) => m[1]).filter((id) => ENTRY_IDS.has(id) && !openPoints.includes(id)))];
+    if (missing.length) warnings.push(`${rel}: links to chapter 11 entries not listed in open_points: ${missing.join(', ')} (decision D-048)`);
   }
   for (const r of data.governance_refs ?? []) {
     if (!govIds.has(String(r))) errors.push(`${rel}: governance_refs "${r}" is not a section of the governance document`);
@@ -132,7 +305,8 @@ for (const file of walk(DOCS).sort()) {
     status: data.status ?? 'placeholder',
     wave: Number(data.wave ?? 0),
     audience: data.audience ?? [],
-    governance_refs: (data.governance_refs ?? []).map(String),
+    governance_refs: [...new Set([...(data.governance_refs ?? []).map(String), ...dataRefs.filter((id) => govIds.has(id))])].sort((a, b) => (govOrder.get(a) ?? 1e9) - (govOrder.get(b) ?? 1e9)),
+    open_points: [...new Set([...openPoints, ...dataPoints.filter((id) => ENTRY_IDS.has(id))])],
     last_reviewed: data.last_reviewed ? new Date(data.last_reviewed).toISOString().slice(0, 10) : '',
   });
 }
@@ -157,6 +331,12 @@ for (const p of crossRefs) {
   }
 }
 
+// Boxes (decision D-048): a point is marked in a box only on the page that owns its answer, the page
+// whose content changes when the point is settled. Other pages list it in open_points.
+for (const [id, files] of boxedOn) {
+  if (files.length > 1) warnings.push(`chapter 11 entry "${id}" is marked in a box on ${files.length} pages (${files.join(', ')}); keep the box only on the page that owns the answer, and list it in open_points elsewhere (decision D-048)`);
+}
+
 // Credit (decision D-040): the owner and the reviewers of every approved page are listed in
 // CONTRIBUTORS.md, which the close-out pull request of each wave updates. Names are matched without
 // the affiliation in brackets.
@@ -172,15 +352,122 @@ if (approved.length) {
   }
 }
 
+// Requirements (decisions D-049, D-050, D-051). IDs: REQ-<phase>-<n>, never reused once retired.
+{
+  const where = REQ_WHERE;
+  // Each prefix has its top-level heading: a row moves only between the sub-headings of that heading.
+  const PREFIX_H2 = {IN: 'Data inclusion', AC: 'Data access', US: 'Data use', GN: 'Across the lifecycle', EH: 'Requirements from the EHDS'};
+  const H2 = Object.values(PREFIX_H2);
+  const ID_RE = /^REQ-(IN|AC|US|GN|EH)-(\d+)([a-z]?)$/;
+  // Building blocks are the pages under a level-1 block of chapter 5, not the level-1 pages (index.md).
+  const blockTitle = (f) => String(matter(fs.readFileSync(f, 'utf8')).data.title ?? '').replace(/^[\d.]+\s+/, '');
+  const chapter5 = walk(path.join(DOCS, 'arc42/05-building-block-view'));
+  const BLOCKS = new Set(chapter5.filter((f) => !/\/index\.mdx?$/.test(f)).map(blockTitle));
+  const LEVEL1 = new Set(chapter5.filter((f) => /\/index\.mdx?$/.test(f)).map(blockTitle));
+  const CHAPTER_KEYS = ['context', 'constraints', 'building-blocks', 'runtime', 'deployment', 'concepts', 'quality'];
+  const ids = new Set();
+  const retired = new Set();
+  for (const r of REQ.retired) {
+    const at = `${where}: retired ${r.id ?? '(no id)'}`;
+    if (!ID_RE.test(String(r.id ?? ''))) errors.push(`${at}: the id must be REQ-<IN|AC|US|GN|EH>-<n>`);
+    if (retired.has(r.id)) errors.push(`${at}: the id is retired twice`);
+    retired.add(r.id);
+    if (typeof r.note !== 'string' || !r.note.trim()) errors.push(`${at}: missing "note" (where its content went)`);
+    else checkMarkup(at, r.note);
+  }
+  for (const r of REQ.requirements) {
+    const at = `${where}: ${r.id ?? '(no id)'}`;
+    const idm = String(r.id ?? '').match(ID_RE);
+    if (!idm) errors.push(`${at}: the id must be REQ-<IN|AC|US|GN|EH>-<n>`);
+    if (ids.has(r.id)) errors.push(`${at}: the id is used twice`);
+    ids.add(r.id);
+    if (retired.has(r.id)) errors.push(`${at}: the id is retired and must not be reused`);
+    for (const k of ['heading', 'requirement', 'type_of_use', 'type_of_dataset', 'detail']) {
+      if (typeof r[k] !== 'string' || !r[k].trim()) errors.push(`${at}: missing "${k}"`);
+    }
+    const [h2, h3] = String(r.heading ?? '').split(' > ');
+    if (!H2.includes(h2) || !h3) errors.push(`${at}: heading "${r.heading}" must be "<${H2.join(' | ')}> > <sub-heading>"`);
+    else if (idm && PREFIX_H2[idm[1]] !== h2) errors.push(`${at}: a REQ-${idm[1]} row belongs under "${PREFIX_H2[idm[1]]}", not "${h2}"; a row keeps its id and moves only between the sub-headings of its prefix`);
+    if (!/\b(shall|should|may)\b/.test(String(r.requirement ?? ''))) errors.push(`${at}: the requirement has no "shall", "should" or "may"`);
+    for (const g of r.sources.governance ?? []) {
+      if (!govIds.has(g)) errors.push(`${at}: source "${g}" is not a section of the governance document`);
+    }
+    if (!['governance', 'ehds', 'draft_act'].some((k) => (r.sources[k] ?? []).length)) errors.push(`${at}: no source`);
+    for (const b of r.building_block) {
+      if (LEVEL1.has(b)) errors.push(`${at}: building block "${b}" is a level-1 page of chapter 5; name the building block under it`);
+      else if (!BLOCKS.has(b)) errors.push(`${at}: building block "${b}" is not a page title in chapter 5`);
+    }
+    for (const c of r.chapters) if (!CHAPTER_KEYS.includes(c)) errors.push(`${at}: chapter "${c}" is not one of ${CHAPTER_KEYS.join(', ')}`);
+    for (const p of r.open_points) if (!ENTRY_IDS.has(p)) errors.push(`${at}: open point "${p}" is not an entry in chapter 11`);
+    for (const [k, list] of [['actor', r.actor], ['building_block', r.building_block], ['chapters', r.chapters], ['open_points', r.open_points], ['sources.governance', r.sources.governance ?? []]]) {
+      if (new Set(list).size !== list.length) errors.push(`${at}: "${k}" lists an item twice`);
+    }
+    checkMarkup(at, reqText(r));
+  }
+  // A split row: REQ-AC-7a and REQ-AC-7b replace REQ-AC-7, which goes under retired:.
+  const parts = new Map(); // REQ-AC-7 -> [REQ-AC-7a, REQ-AC-7b]
+  for (const id of ids) {
+    const m = String(id).match(ID_RE);
+    if (m?.[3]) parts.set(`REQ-${m[1]}-${m[2]}`, [...(parts.get(`REQ-${m[1]}-${m[2]}`) ?? []), id]);
+  }
+  for (const [parent, split] of parts) {
+    if (ids.has(parent)) errors.push(`${where}: ${parent} and ${split.join(', ')} all exist; when a row is split, its parts take the suffixes and ${parent} goes under retired:`);
+    else if (!retired.has(parent)) warnings.push(`${where}: ${split.join(', ')} are parts of a split row, but ${parent} is not under retired: (add it with the note "split into ${split.join(' and ')}")`);
+  }
+  for (const [h, rows] of REQ_BY_HEADING) {
+    if (!(shownHeadings.get(h) ?? []).length) errors.push(`${where}: heading "${h}" (${rows.length} rows) is not shown on any page; add <Requirements heading="${h}" /> or fix the heading`);
+  }
+}
+
+// Quality scenarios (decision D-051; recipe "Quality goals and quality scenarios").
+{
+  const where = QS_WHERE;
+  const ids = new Set();
+  const retired = new Set();
+  for (const r of QS.retired) {
+    const at = `${where}: retired ${r.id ?? '(no id)'}`;
+    if (!/^QS-\d+$/.test(String(r.id ?? ''))) errors.push(`${at}: the id must be QS-<n>`);
+    if (retired.has(r.id)) errors.push(`${at}: the id is retired twice`);
+    retired.add(r.id);
+    if (typeof r.note !== 'string' || !r.note.trim()) errors.push(`${at}: missing "note" (where its content went)`);
+    else checkMarkup(at, r.note);
+  }
+  for (const g of QS.goals) if (typeof g.id !== 'string' || typeof g.name !== 'string') errors.push(`${where}: goal ${g.id ?? '(no id)'}: needs an id and a name`);
+  let last = 0;
+  for (const s of QS.scenarios) {
+    const at = `${where}: ${s.id ?? '(no id)'}`;
+    const n = Number(String(s.id ?? '').match(/^QS-(\d+)$/)?.[1]);
+    if (!n) errors.push(`${at}: the id must be QS-<n>`);
+    else if (n <= last) warnings.push(`${at}: ids should be in increasing order`);
+    last = n || last;
+    if (ids.has(s.id)) errors.push(`${at}: the id is used twice`);
+    ids.add(s.id);
+    if (retired.has(s.id)) errors.push(`${at}: the id is retired and must not be reused`);
+    if (!GOAL_IDS.has(s.goal)) errors.push(`${at}: goal "${s.goal}" is not in the goals list`);
+    for (const k of ['refinement', 'title', 'priority', 'source', 'stimulus', 'environment', 'response', 'measure', 'basis']) {
+      if (typeof s[k] !== 'string' || !s[k].trim()) errors.push(`${at}: missing "${k}"`);
+    }
+    if (s.priority && !['high', 'medium', 'low'].includes(s.priority)) errors.push(`${at}: priority must be high, medium or low`);
+    const text = qsText(s);
+    checkMarkup(at, text);
+    for (const m of text.matchAll(/\bQG-\d+-S\d+\b/g)) errors.push(`${at}: "${m[0]}" is an old scenario id; name the scenario by its QS-<n> id`);
+  }
+  for (const g of QS.goals) {
+    if (QS.scenarios.some((s) => s.goal === g.id) && !shownGoals.has(g.id)) errors.push(`${where}: the scenarios of ${g.id} are not shown on any page; add <QualityScenarios goal="${g.id}" />`);
+  }
+}
+
+fs.writeFileSync(REQ_OUT, JSON.stringify(REQ, null, 1) + '\n');
+fs.writeFileSync(QS_OUT, JSON.stringify(QS, null, 1) + '\n');
 fs.writeFileSync(OUT, JSON.stringify(pages, null, 1) + '\n');
+fs.writeFileSync(RISKS_OUT, JSON.stringify(ENTRIES, null, 1) + '\n');
 console.log(`collect-page-meta: ${pages.length} pages written to ${path.relative(ROOT, OUT)}`);
 
 for (const w of warnings) console.warn(`WARNING ${w}`);
-if (check) {
-  for (const e of errors) console.error(`ERROR ${e}`);
-  if (errors.length) {
-    console.error(`collect-page-meta: ${errors.length} error(s)`);
-    process.exit(1);
-  }
-  console.log('collect-page-meta: front matter OK');
+for (const e of errors) console.error(`ERROR ${e}`);
+if (errors.length) {
+  console.error(`collect-page-meta: ${errors.length} error(s)${check ? '' : '; `npm run check` fails until they are fixed'}`);
+  if (check) process.exit(1);
+} else if (check) {
+  console.log('collect-page-meta: front matter and data OK');
 }

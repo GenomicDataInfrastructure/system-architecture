@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import GovRef from './GovRef';
+import risks from '@site/src/data/risks.json';
 import {AUDIENCES, STATUSES} from './vocab';
 
 export type PageFrontMatter = {
@@ -10,19 +11,46 @@ export type PageFrontMatter = {
   wave?: number;
   audience?: string[];
   governance_refs?: string[];
+  open_points?: string[];
   last_reviewed?: string;
   hide_page_meta?: boolean;
 };
 
 /**
  * Header box rendered automatically on every page from its front matter:
- * status, owner, reviewers, last review, audiences and implemented governance sections.
+ * status, owner, reviewers, last review, audiences, implemented governance sections, and the
+ * chapter 11 entries the page depends on (decision D-048).
  */
+const ENTRIES = new Map((risks as {id: string; title: string; kind: string}[]).map((e) => [e.id, e]));
+
+/** Lists longer than this are folded: the reader sees a count and opens the list if needed. */
+const FOLD_AFTER = 10;
+
+function Folded({label, count, unit, children}: {label: string; count: number; unit: string; children: React.ReactNode}) {
+  if (count <= FOLD_AFTER) {
+    return (
+      <div className="page-meta__row">
+        <strong>{label}</strong>
+        {children}
+      </div>
+    );
+  }
+  return (
+    <details className="page-meta__details">
+      <summary>
+        <strong>{label}</strong> {count} {unit}
+      </summary>
+      <div className="page-meta__row">{children}</div>
+    </details>
+  );
+}
+
 export default function PageMeta({fm}: {fm: PageFrontMatter}) {
   if (fm.hide_page_meta) return null;
   const status = STATUSES[fm.status ?? 'placeholder'] ?? STATUSES.placeholder;
   const audiences = fm.audience ?? [];
   const refs = fm.governance_refs ?? [];
+  const openPoints = (fm.open_points ?? []).map(String).filter((id) => ENTRIES.has(id));
   const reviewed = fm.last_reviewed ? String(fm.last_reviewed).slice(0, 10) : 'not yet reviewed';
   return (
     <div className="page-meta">
@@ -54,16 +82,31 @@ export default function PageMeta({fm}: {fm: PageFrontMatter}) {
         </div>
       )}
       {refs.length > 0 && (
-        <div className="page-meta__row">
-          <strong>
-            {fm.status === 'placeholder' || !fm.status
+        <Folded
+          label={
+            fm.status === 'placeholder' || !fm.status
               ? 'Governance requirements to implement here:'
-              : 'Governance requirements implemented here:'}
-          </strong>
+              : 'Governance requirements implemented here:'
+          }
+          count={refs.length}
+          unit="sections">
           {refs.map((id) => (
             <GovRef key={id} id={id} />
           ))}
-        </div>
+        </Folded>
+      )}
+      {openPoints.length > 0 && (
+        <Folded label="Open points and risks this page depends on:" count={openPoints.length} unit="entries">
+          <ul className="page-meta__list">
+            {openPoints.map((id) => (
+              <li key={id}>
+                <Link to={`/risks#${id}`} title={ENTRIES.get(id)!.kind}>
+                  {ENTRIES.get(id)!.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Folded>
       )}
     </div>
   );

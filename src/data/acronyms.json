@@ -19,7 +19,6 @@
     {"id": "HDAB", "meaning": "Health data access body (EHDS)"},
     {"id": "IP", "meaning": "Intellectual property"},
     {"id": "ISMS", "meaning": "Information security management system"},
-    {"id": "MVP", "meaning": "Minimum viable product"},
     {"id": "NCP", "meaning": "National Coordination Point (1+MG NCP)"},
     {"id": "QM", "meaning": "Quality management in healthcare"},
     {"id": "SPE", "meaning": "Secure processing environment"},
