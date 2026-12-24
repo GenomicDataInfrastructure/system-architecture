@@ -12,6 +12,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import matter from 'gray-matter';
 import yaml from 'js-yaml';
+import {PARTS, checkRegisters, entryHref, entryText, loadRegisters, partMarkdown} from './lib/registers.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = path.join(ROOT, 'docs');
@@ -33,28 +34,32 @@ const REVIEW_MAX_AGE_DAYS = 180;
 const govIds = new Set(governance.sections.map((s) => s.id));
 const govOrder = new Map(governance.sections.map((s, i) => [s.id, i]));
 
-// Chapter 11 holds the open points, risks and technical debt (decision D-023). Its anchors are the
-// explicit heading ids ({#id}); pages link to them, and boxes that mark these points must do so.
-// The entries are the level-4 headings; the level-2 heading above each says its kind. They are written
-// to src/data/risks.json for the page metadata box and the table of pages per entry (decision D-048).
-const RISKS_PAGE = path.join(DOCS, 'arc42/11-risks-and-technical-debt/index.md');
-const RISKS_TEXT = fs.readFileSync(RISKS_PAGE, 'utf8');
-const RISKS_ANCHORS = new Set([...RISKS_TEXT.matchAll(/^#+ .*\{#([a-z0-9-]+)\}\s*$/gm)].map((m) => m[1]));
-const KINDS = {'open-points': 'Open point', risks: 'Risk', 'technical-debt': 'Technical debt'};
-const ENTRIES = [];
-{
-  let kind = '';
-  for (const m of RISKS_TEXT.matchAll(/^(##|####) (.+?)\s*\{#([a-z0-9-]+)\}\s*$/gm)) {
-    if (m[1] === '##') kind = KINDS[m[3]] ?? '';
-    else ENTRIES.push({id: m[3], title: m[2].trim(), kind});
-  }
-}
-const ENTRY_IDS = new Set(ENTRIES.map((e) => e.id));
 const REGISTER_BOX = /^:::(?:caution|warning|note)\[(Open points?|Risks?|Technical debt)\]([\s\S]*?)^:::/gm;
 const check = process.argv.includes('--check');
 
 const errors = [];
 const warnings = [];
+
+// Open questions, risks and technical debt are data (decision D-054), read by scripts/lib/registers.mjs.
+// Chapter 11 keeps the address of every entry: /risks#<id> shows a risk or a piece of technical debt, and
+// forwards an open question to its page in the appendix (src/components/ForwardQuestions.tsx).
+function readRegister(file) {
+  try {
+    return fs.readFileSync(path.join(ROOT, file), 'utf8');
+  } catch (e) {
+    errors.push(`${file}: ${e.message}`);
+    return null;
+  }
+}
+const ENTRIES = loadRegisters(readRegister, errors);
+const ENTRY_IDS = new Set(ENTRIES.map((e) => e.id));
+const isQuestion = (e) => e.register.kind === 'Open question';
+const QUESTION_IDS = new Set(ENTRIES.filter(isQuestion).map((e) => e.id));
+const anchorsOf = (page) => [...fs.readFileSync(path.join(DOCS, page), 'utf8').matchAll(/^#+ .*\{#([a-z0-9-]+)\}\s*$/gm)].map((m) => m[1]);
+const QUESTIONS_ANCHORS = new Set([...anchorsOf('appendix/open-questions.md'), ...QUESTION_IDS]);
+const RISKS_ANCHORS = new Set([...anchorsOf('arc42/11-risks-and-technical-debt/index.md'), ...ENTRY_IDS, ...QUESTIONS_ANCHORS]);
+/** The entries a text links to, by either address. */
+const entryLinks = (text) => [...text.matchAll(/\]\(\/(?:risks|appendix\/open-questions)#([^)\s]+)\)/g)].map((m) => m[1]).filter((id) => ENTRY_IDS.has(id));
 
 /** A list field of the YAML: a list stays a list of strings; anything else is reported, not a crash. */
 function asList(v, at, k) {
@@ -86,10 +91,11 @@ function checkMarkup(at, text) {
   for (const m of text.matchAll(/<GovRef id="([^"]+)"/g)) if (!govIds.has(m[1])) errors.push(`${at}: <GovRef id="${m[1]}"> is not a section of the governance document`);
   for (const m of text.matchAll(/<Cite id="([^"]+)"/g)) if (!SOURCES.has(m[1])) errors.push(`${at}: <Cite id="${m[1]}"> is not in src/data/sources.json`);
   for (const m of text.matchAll(/<Acronym id="([^"]+)"/g)) if (!ACRONYMS.has(m[1])) errors.push(`${at}: <Acronym id="${m[1]}"> is not in src/data/acronyms.json`);
+  for (const m of text.matchAll(/\/appendix\/open-questions#([a-z0-9-]+)/g)) if (!QUESTION_IDS.has(m[1])) errors.push(`${at}: links to /appendix/open-questions#${m[1]}, which is not an open question`);
   for (const m of text.matchAll(/\/risks#([a-z0-9-]+)/g)) if (!ENTRY_IDS.has(m[1])) errors.push(`${at}: links to /risks#${m[1]}, which is not an entry in chapter 11`);
 }
 const markupRefs = (text) => [...text.matchAll(/<GovRef id="([^"]+)"/g)].map((m) => m[1]);
-const markupPoints = (text) => [...text.matchAll(/\/risks#([a-z0-9-]+)/g)].map((m) => m[1]);
+const markupPoints = (text) => [...text.matchAll(/\/(?:risks|appendix\/open-questions)#([a-z0-9-]+)/g)].map((m) => m[1]);
 /** The texts of a requirement row that the table shows with markup. */
 const reqText = (r) => [r.requirement, r.detail, r.type_of_use, r.type_of_dataset, ...r.actor].map((t) => String(t ?? '')).join(' ');
 const qsText = (s) => Object.values(s).map((t) => String(t ?? '')).join(' ');
@@ -179,7 +185,9 @@ function checkDiagram(rel, data, src) {
 }
 const pages = [];
 const crossRefs = []; // links per page, for the cross-reference rule (decision D-038)
-const boxedOn = new Map(); // chapter 11 entry -> pages that mark it in a box (decision D-048)
+const boxedOn = new Map(); // risk or technical debt -> pages that mark it in a box (decision D-048)
+const refersTo = new Map(); // page address -> the entries its text or its `open_points` names (decision D-054)
+const questionLinks = new Map(); // page -> number of links to open questions in its text
 
 for (const file of walk(DOCS).sort()) {
   const rel = path.relative(ROOT, file);
@@ -222,6 +230,11 @@ for (const file of walk(DOCS).sort()) {
       }
     }
   }
+  // The entries that the page imports from the registers (decision D-054): their governance sections count.
+  for (const m of content.matchAll(/^import \w+ from '@site\/src\/data\/([\w.-]+)\.mdx';$/gm)) {
+    if (!PARTS.includes(m[1])) errors.push(`${rel}: imports src/data/${m[1]}.mdx, which is not one of the generated files: ${PARTS.join(', ')}`);
+    for (const e of ENTRIES.filter((x) => x.part === m[1])) dataRefs.push(...markupRefs(entryText(e)));
+  }
   if (/<RetiredRequirements\s*\/>/.test(prose)) {
     for (const r of REQ.retired) {
       dataRefs.push(...markupRefs(String(r.note ?? '')));
@@ -245,16 +258,21 @@ for (const file of walk(DOCS).sort()) {
   for (const m of prose.matchAll(/\]\(\/risks#([^)\s]+)\)/g)) {
     if (!RISKS_ANCHORS.has(m[1])) errors.push(`${rel}: links to /risks#${m[1]}, which is not an entry in chapter 11`);
   }
+  for (const m of prose.matchAll(/\]\(\/appendix\/open-questions#([^)\s]+)\)/g)) {
+    if (!QUESTIONS_ANCHORS.has(m[1])) errors.push(`${rel}: links to /appendix/open-questions#${m[1]}, which is not an open question`);
+  }
+  // Boxes. An open question needs no link: it is enough that an entry lists the page in its "affects".
   for (const m of prose.matchAll(REGISTER_BOX)) {
-    for (const l of m[2].matchAll(/\]\(\/risks#([^)\s]+)\)/g)) boxedOn.set(l[1], [...new Set([...(boxedOn.get(l[1]) ?? []), rel])]);
+    for (const id of entryLinks(m[2])) if (!QUESTION_IDS.has(id)) boxedOn.set(id, [...new Set([...(boxedOn.get(id) ?? []), rel])]);
+    const isOpenPoint = m[1].startsWith('Open point');
+    if (isOpenPoint && ENTRIES.some((e) => isQuestion(e) && e.affects.includes(data.slug))) continue;
     const items = m[2].split('\n').filter((l) => /^\s*[-*] /.test(l));
-    const unlinked = (items.length ? items : [m[2]]).filter((t) => !/\]\(\/risks#[^)]+\)/.test(t));
-    for (const t of unlinked) {
-      errors.push(`${rel}: "${m[1]}" box: link each point to its entry in chapter 11 (/risks#…, decision D-023): "${t.trim().slice(0, 60)}…"`);
+    for (const t of (items.length ? items : [m[2]]).filter((x) => !entryLinks(x).length)) {
+      errors.push(`${rel}: "${m[1]}" box: ${isOpenPoint ? `record the question in src/data/open-questions.yaml, with ${data.slug} in its "affects"` : 'link each point to its entry in chapter 11 (/risks#…)'} (decision D-054): "${t.trim().slice(0, 60)}…"`);
     }
   }
-  if (!data.hide_page_meta && data.slug !== '/risks' && /github\.com\/[^)\s]+\/issues\/\d+/.test(prose)) {
-    warnings.push(`${rel}: links to a GitHub issue; link to the point's entry in chapter 11 instead (decision D-023)`);
+  if (!data.hide_page_meta && /github\.com\/[^)\s]+\/issues\/\d+/.test(prose)) {
+    warnings.push(`${rel}: links to a GitHub issue; only the entries of the open questions, risks and technical debt do (decision D-023)`);
   }
   if (data.hide_page_meta) continue; // landing pages without ownership tracking
 
@@ -270,16 +288,15 @@ for (const file of walk(DOCS).sort()) {
   for (const a of data.audience ?? []) {
     if (!AUDIENCES.includes(a)) errors.push(`${rel}: audience "${a}" is not one of ${AUDIENCES.join(', ')}`);
   }
-  // Open points (decision D-048): the page lists the chapter 11 entries it depends on, and links
-  // inline only to entries in that list.
+  // `open_points` (decision D-048) is replaced by the field `affects` of the entries (decision D-054). It
+  // still counts on pages that were written before.
   const openPoints = (data.open_points ?? []).map(String);
   for (const id of openPoints) {
-    if (!ENTRY_IDS.has(id)) errors.push(`${rel}: open_points "${id}" is not an entry in chapter 11`);
+    if (!ENTRY_IDS.has(id)) errors.push(`${rel}: open_points "${id}" is not an open question, a risk or a piece of technical debt`);
   }
-  if (data.slug !== '/risks' && rel.startsWith('docs/arc42/') && (data.status ?? 'placeholder') !== 'placeholder') {
-    const missing = [...new Set([...prose.matchAll(/\]\(\/risks#([^)\s]+)\)/g)].map((m) => m[1]).filter((id) => ENTRY_IDS.has(id) && !openPoints.includes(id)))];
-    if (missing.length) warnings.push(`${rel}: links to chapter 11 entries not listed in open_points: ${missing.join(', ')} (decision D-048)`);
-  }
+  const linked = entryLinks(prose);
+  refersTo.set(data.slug, new Set([...openPoints, ...linked]));
+  questionLinks.set(rel, linked.filter((id) => QUESTION_IDS.has(id)).length);
   for (const r of data.governance_refs ?? []) {
     if (!govIds.has(String(r))) errors.push(`${rel}: governance_refs "${r}" is not a section of the governance document`);
   }
@@ -311,6 +328,25 @@ for (const file of walk(DOCS).sort()) {
   });
 }
 
+// Which entry could affect which page (decision D-054): the entries say it, in "affects". What a page itself
+// refers to counts too, so that no relation is lost: the data rows it shows (decision D-051), its links and
+// its `open_points`. The header box of the page and the entry both show the result.
+const registerCheck = checkRegisters(ENTRIES, new Set(pages.map((p) => p.slug)));
+errors.push(...registerCheck.errors);
+warnings.push(...registerCheck.warnings);
+for (const e of ENTRIES) checkMarkup(`${e.register.file}: ${e.id}`, entryText(e));
+for (const p of pages) {
+  const refers = refersTo.get(p.slug);
+  const missing = ENTRIES.filter((e) => refers.has(e.id) && !e.affects.includes(p.slug)).map((e) => e.id);
+  if (missing.length) warnings.push(`${p.file}: refers to ${missing.join(', ')}; list ${p.slug} in the "affects" of each of these entries (decision D-054)`);
+  p.open_points = ENTRIES.filter((e) => e.affects.includes(p.slug) || p.open_points.includes(e.id) || refers.has(e.id)).map((e) => e.id);
+}
+const onNoPage = ENTRIES.filter((e) => !pages.some((p) => p.open_points.includes(e.id)));
+for (const file of new Set(onNoPage.map((e) => e.register.file))) {
+  const ids = onNoPage.filter((e) => e.register.file === file).map((e) => e.id);
+  warnings.push(`${file}: no page is listed yet for ${ids.length} of the entries; add the pages they could affect to "affects": ${ids.join(', ')}`);
+}
+
 // Cross-references (decision D-038): a page in an arc42 chapter names other chapters by linking to
 // their overview page, never to a single page of another chapter (ADRs included). Pages within one
 // chapter may link to each other. Warning for now; it becomes an error once the wave pages follow it.
@@ -331,10 +367,10 @@ for (const p of crossRefs) {
   }
 }
 
-// Boxes (decision D-048): a point is marked in a box only on the page that owns its answer, the page
-// whose content changes when the point is settled. Other pages list it in open_points.
+// Boxes (decision D-048): a risk or a piece of technical debt is marked in a box only on the page that owns
+// the answer, the page whose content changes when it is settled.
 for (const [id, files] of boxedOn) {
-  if (files.length > 1) warnings.push(`chapter 11 entry "${id}" is marked in a box on ${files.length} pages (${files.join(', ')}); keep the box only on the page that owns the answer, and list it in open_points elsewhere (decision D-048)`);
+  if (files.length > 1) warnings.push(`chapter 11 entry "${id}" is marked in a box on ${files.length} pages (${files.join(', ')}); keep the box only on the page that owns the answer (decision D-048)`);
 }
 
 // Credit (decision D-040): the owner and the reviewers of every approved page are listed in
@@ -460,8 +496,16 @@ if (approved.length) {
 fs.writeFileSync(REQ_OUT, JSON.stringify(REQ, null, 1) + '\n');
 fs.writeFileSync(QS_OUT, JSON.stringify(QS, null, 1) + '\n');
 fs.writeFileSync(OUT, JSON.stringify(pages, null, 1) + '\n');
-fs.writeFileSync(RISKS_OUT, JSON.stringify(ENTRIES, null, 1) + '\n');
+// The registers (decision D-054): the title, kind and address of every entry, for the header box and the
+// tables, and one Markdown file per part, which the page that shows the part imports.
+fs.writeFileSync(RISKS_OUT, JSON.stringify(ENTRIES.map((e) => ({id: e.id, title: e.title, kind: e.register.kind, href: entryHref(e)})), null, 1) + '\n');
+for (const part of PARTS) {
+  const note = '{/* Generated by `npm run meta` from the YAML files in src/data (decision D-054). Do not edit. */}';
+  fs.writeFileSync(path.join(ROOT, `src/data/${part}.mdx`), `${note}\n\n${partMarkdown(part, ENTRIES, (id) => pages.filter((p) => p.open_points.includes(id)))}`);
+}
 console.log(`collect-page-meta: ${pages.length} pages written to ${path.relative(ROOT, OUT)}`);
+const withLinks = [...questionLinks.values()].filter(Boolean);
+if (withLinks.length) console.log(`collect-page-meta: ${withLinks.reduce((a, n) => a + n, 0)} links to open questions are still on ${withLinks.length} pages; they come out page by page (decision D-054)`);
 
 for (const w of warnings) console.warn(`WARNING ${w}`);
 for (const e of errors) console.error(`ERROR ${e}`);

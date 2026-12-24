@@ -19,6 +19,12 @@ export const STATUSES: Record<string, {label: string; className: string}> = {
   approved: {label: 'Approved', className: 'badge--success'},
 };
 
+/**
+ * The pages that show the open questions, the risks and the technical debt (decision D-054). They cite
+ * governance sections, but don't implement them.
+ */
+export const REGISTER_PAGES = ['/risks', '/appendix/open-questions'];
+
 /** Anchor used on the traceability page for a governance section id such as "VII.2.3". */
 export const govAnchor = (id: string) => `dg-${id.replace(/\./g, '-')}`;
 
