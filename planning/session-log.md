@@ -2,6 +2,14 @@
 
 Newest first. Keep each entry to a few lines: what was done, what is next, where things are.
 
+## 2026-12-24 — Open questions in an appendix; open questions, risks and technical debt as data (B. Pacheco with Claude)
+- Asked by the architecture lead: move the open questions to an appendix page, keep risks and technical debt in chapter 11, and keep all three as data files. Decided D-054 (refines D-023 and D-048).
+- Moved without a change of words: 60 open questions (22 in the governance, 24 in the architecture, 14 dependencies) and 6 risks, compared entry by entry with the old page, in the source and on the built site. No technical debt is recorded yet; its file and its format are ready.
+- Each entry now lists the pages it could affect. The first lists come from what the pages said: their links to chapter 11 and their `open_points`. No page names 26 of the open questions and 3 of the risks yet; `npm run check` lists them. Some get their pages with the open pull requests of wave 2.
+- Old addresses (`/risks#…`) still work, on pages, in the data files and in GitHub issues: chapter 11 sends the reader on to the question. 71 links to open questions are still on 12 pages; they come out page by page after the Word review of the draft (comments until 15 January 2027).
+- Next: merge `main` into the open pull requests. Six of them (#249, #251, #252, #253, #257, #259) change chapter 11 in the old format. A script carries their entries into the data files (`exports/open-questions-1224/update-branches.sh`, not committed); in a rehearsal, all ten pass the check and the build.
+- Next: the architecture lead goes through the entries without a page and adds the pages they could affect.
+
 ## 2026-12-24 — Quality requirements: chapter 10 is an overview, the complete list is in an appendix, the goals are data (B. Pacheco with Claude)
 - Asked by the architecture lead: the change made for the requirements (D-049, D-051), now for the quality requirements. Decided D-053, with three choices: chapter 10 shows the quality tree and the 20 scenarios behind the examples of 1.2; the change is a pull request of its own into the branch of #252; chapter 10 and the new page have the owner and the reviewers of 1.2.
 - New: the appendix page *Quality scenarios*; `src/data/quality-goals.yaml`, shown on 1.2 with `<QualityGoals />` and `<QualityGoalTests />`; and a short table for chosen scenarios (`<QualityScenarios goal="…" ids="…" columns="short" />`). `npm run check` validates the goals, the chosen scenarios and the headings that name a goal. The Word export writes the new tables out, and no longer loses line breaks in table cells.

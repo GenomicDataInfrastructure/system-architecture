@@ -12,7 +12,7 @@ import Requirements, {
   QualityTree,
   QualityScenarios,
 } from '@site/src/components/Requirements';
-import {TraceabilityMatrix, DocumentStatus, SourceRegister, WritingOrder, OpenPointPages} from '@site/src/components/Tables';
+import {TraceabilityMatrix, DocumentStatus, SourceRegister, WritingOrder} from '@site/src/components/Tables';
 
 // Components available in every .md/.mdx page without an import.
 export default {
@@ -27,7 +27,6 @@ export default {
   DocumentStatus,
   SourceRegister,
   WritingOrder,
-  OpenPointPages,
   Requirements,
   RetiredRequirements,
   RetiredScenarios,

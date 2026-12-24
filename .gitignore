@@ -12,6 +12,9 @@ src/data/risks.json
 src/data/requirements.json
 src/data/quality-goals.json
 src/data/quality-scenarios.json
+src/data/open-questions.*.mdx
+src/data/risks.mdx
+src/data/technical-debt.mdx
 
 # Word exports for reviewers (npm run export-docx)
 /exports
