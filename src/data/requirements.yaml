@@ -219,7 +219,7 @@ requirements:
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services, Data transformation and documentation]
     sources: {governance: [VI.1.1, VI.1.4, VI.1.5]}
-    detail: data inclusion; ELSI metadata as the Genome EDIC defines them, for use in discovery (REQ-AC-34) and disclosure (REQ-AC-111); the kind of choice obtained, the choices of VI.1.5 item 9, consent to the return of incidental findings, national clauses; the record of each answer is REQ-GN-41
+    detail: data inclusion; ELSI metadata as the Genome EDIC defines them, for use in discovery (REQ-AC-34) and disclosure (REQ-AC-111); the kind of choice obtained, the choices of VI.1.5 item 9, consent to the return of incidental findings, national clauses; where an opt-out applies, the metadata say so, and say for each data subject whether they objected, so that 'no objection' differs from 'no information' (the architecture's choice); the record of each answer is REQ-GN-41
     chapters: [runtime, concepts]
     open_points: [data-models, national-extra-requirements]
 
@@ -389,7 +389,7 @@ requirements:
     sources: {governance: [VII.1.1, VII.1.3, VII.5.4, VII.5.5, VIII.2.1, VIII.3.3]}
     detail: the data use agreement (for healthcare reuse, the framework data use agreement) and the data processing agreement; for 1+MG cohort and 1+MG compliant datasets, the 1+MG Data Host makes the check; identity, authentication and authorisation
     chapters: [runtime, concepts]
-    open_points: [identity-and-authorisation]
+    open_points: [identity-and-authorisation, authorised-participant-duties]
 
   - id: REQ-AC-15
     heading: Data access > Registration of User Organisations and Users
@@ -543,7 +543,7 @@ requirements:
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Subject-level discovery endpoint]
     sources: {governance: [VI.1.5, VIII.5.1]}
-    detail: data discovery; consent and objection (also the choice to be found for clinical trials and observational studies); where a country uses an opt-out, a data subject who has not objected counts as allowing the purpose (our reading of the governance)
+    detail: data discovery; consent and objection (also the choice to be found for clinical trials and observational studies); where consent or an opt-in is needed, a record without it is not counted; where the metadata say that an opt-out applies and that the data subject has not objected, the record is counted (our reading of VI.1.5); a record whose metadata on the choice are missing or can't be read is not counted (the architecture's choice)
     chapters: [runtime, concepts]
     open_points: [repeated-consent]
 
@@ -1227,7 +1227,7 @@ requirements:
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support, 1+MG compliant local IT infrastructure (Data Host)]
     sources: {governance: [VI.1.5, VII.5.1, VII.5.2, VII.5.3]}
-    detail: consent and objection applied to disclosure; for research, policy development and QM in healthcare, only the consent given for that project counts (REQ-AC-116); for healthcare reuse and recruitment into clinical studies, the choices recorded at inclusion (whether each project there needs a new step is open)
+    detail: consent and objection applied to disclosure; where consent or an opt-in is needed, a data subject who has not given it is left out; where the metadata say that an opt-out applies and that the data subject has not objected, the record is included; a record whose metadata on the choice are missing or can't be read is left out (the architecture's choice); for research, policy development and QM in healthcare, only the consent given for that project counts (REQ-AC-116); for healthcare reuse and recruitment into clinical studies, the choices recorded at inclusion (whether data subjects must be asked again, or can object again, for each project is open)
     chapters: [concepts]
     open_points: [repeated-consent]
 
@@ -1251,7 +1251,7 @@ requirements:
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services, 1+MG NCP node and national catalogue]
     sources: {governance: [VII.5.2, VII.5.3]}
-    detail: transparency after the decision; the answers (consent, refusal or objection, REQ-GN-20) go to the national parties concerned and to the 1+MG DAC; time to inform and to answer
+    detail: transparency after the decision; the answers (consent or refusal, REQ-GN-20a; objection, REQ-GN-20b) go to the national parties concerned and to the 1+MG DAC; time to inform and to answer
     chapters: [runtime, concepts, quality]
     open_points: [national-information-flow, repeated-consent]
 
@@ -1287,9 +1287,9 @@ requirements:
     type_of_dataset: All
     building_block: [Access request management and 1+MG DAC support]
     sources: {governance: [VIII.2.2, VIII.3.2, VIII.3.3]}
-    detail: the data use agreement (its standard conditions; for healthcare reuse, the framework data use agreement), also where the Genome EDIC approves an application from HealthData@EU (REQ-EH-27); access under a data permit is REQ-EH-58
+    detail: the data use agreement (its standard conditions; for healthcare reuse, the framework data use agreement); the architecture assumes that it is also needed where the Genome EDIC approves an application from HealthData@EU (REQ-EH-27); access under a data permit is REQ-EH-58
     chapters: [runtime]
-    open_points: []
+    open_points: [authorised-participant-duties]
 
   - id: REQ-US-17
     heading: Data use > Making data available under the data use agreement
@@ -1459,16 +1459,28 @@ requirements:
     chapters: [concepts]
     open_points: [pooling-decision, catalogue-metadata, data-streaming]
 
-  - id: REQ-US-31
+  - id: REQ-US-31a
     heading: Data use > Breaches, revocation and bars
-    requirement: When a User is suspected of breaching purpose limitation or confidentiality, the system shall let the 1+MG SPE provider inform the Genome EDIC CC, the User Organisation and the other 1+MG SPE providers concerned.
+    requirement: When a User is suspected of breaching purpose limitation or confidentiality, the system shall let the 1+MG SPE provider inform the Genome EDIC CC and the other 1+MG SPE providers concerned.
     actor: [1+MG IT infrastructure provider, Genome EDIC CC]
     type_of_use: All
     type_of_dataset: All
     building_block: [Secure processing environment (SPE), 1+MG User Portal and central data catalogue]
     sources: {governance: [VIII.3.3]}
-    detail: security incidents; the Genome EDIC CC is the contact point of the User and the User Organisation, so the 1+MG SPE provider first agrees the message to them with the Genome EDIC CC; how fast each is informed
+    detail: security incidents; how fast each is informed; ending the access is REQ-US-3b
     chapters: [runtime, quality]
+    open_points: [revocation-sharing]
+
+  - id: REQ-US-31b
+    heading: Data use > Breaches, revocation and bars
+    requirement: When a 1+MG SPE provider reports a suspected breach by a User, the system shall let the Genome EDIC CC inform the User and the User Organisation.
+    actor: [Genome EDIC CC]
+    type_of_use: All
+    type_of_dataset: All
+    building_block: [1+MG User Portal and central data catalogue]
+    sources: {governance: [VIII.3.3]}
+    detail: security incidents; the 1+MG SPE provider and the Genome EDIC CC first agree on the message; the governance doesn't say who sends it, and the architecture chose the Genome EDIC CC, the contact point of the User and the User Organisation
+    chapters: [runtime]
     open_points: [revocation-sharing]
 
   - id: REQ-US-32
@@ -1490,10 +1502,10 @@ requirements:
     type_of_use: All
     type_of_dataset: All
     building_block: [User Organisation registry, Secure processing environment (SPE)]
-    sources: {governance: [VIII.3.2], ehds: [Art. 63(3)]}
-    detail: 'revocation and bars (under a data permit, the health data access body revokes the access: REQ-EH-62); a bar reaches every 1+MG SPE provider, also when the User changes organisation; an exclusion by a health data access body concerns access under the EHDS, and whether it binds the Genome EDIC is open'
+    sources: {governance: [VIII.3.2]}
+    detail: 'revocation and bars (under a data permit, the health data access body revokes the access: REQ-EH-62); a bar reaches every 1+MG SPE provider, also when the User changes organisation; an exclusion by a health data access body is REQ-EH-107'
     chapters: [constraints, runtime, concepts, quality]
-    open_points: [penalties, revocation-sharing, identity-and-authorisation, identity-federation-dependency, authorised-participant-duties]
+    open_points: [penalties, revocation-sharing, identity-and-authorisation, identity-federation-dependency]
 
   - id: REQ-US-3b
     heading: Data use > Breaches, revocation and bars
@@ -1503,7 +1515,7 @@ requirements:
     type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
     sources: {governance: [VIII.3.3]}
-    detail: security incidents; purpose limitation means that the User may use the data only for the approved purpose; the 1+MG SPE provider is the 1+MG IT infrastructure provider that runs the SPE; time to revoke; informing the others is REQ-US-31
+    detail: security incidents; purpose limitation means that the User may use the data only for the approved purpose; the 1+MG SPE provider is the 1+MG IT infrastructure provider that runs the SPE; time to revoke; informing the others is REQ-US-31a and REQ-US-31b
     chapters: [runtime, quality]
     open_points: [identity-and-authorisation]
 
@@ -1701,13 +1713,13 @@ requirements:
 
   - id: REQ-US-63
     heading: Data use > Transparency on data use
-    requirement: The system shall let the Genome EDIC CC and the 1+MG NCPs publish featured results of projects for the general public.
+    requirement: The system should let the Genome EDIC CC and the 1+MG NCPs publish featured results of projects for the general public.
     actor: [Genome EDIC CC, 1+MG NCP]
     type_of_use: All
     type_of_dataset: All
     building_block: [Data subject services, Transparency and reporting services]
     sources: {governance: [VIII.1.2, VIII.1.3, VIII.7.3, VIII.7.4]}
-    detail: featured results, selected on the advice of a panel that includes patients and citizens; the Genome EDIC CC in plain English, the 1+MG NCPs in the official languages of their country; also information on projects, on national portals; understandability; the governance says 'should' for part of this, and the 'shall' is the architecture's choice
+    detail: featured results, selected on the advice of a panel that includes patients and citizens; the Genome EDIC CC in plain English, the 1+MG NCPs in the official languages of their country; the governance asks the 1+MG NCP for this translation at least where data of its country were used (VIII.7.4); the 1+MG NCPs should also publish information on projects on national information portals (VIII.1.3); how easy the texts are to understand
     chapters: [runtime, quality]
     open_points: []
 
@@ -2167,17 +2179,29 @@ requirements:
     chapters: [runtime]
     open_points: []
 
-  - id: REQ-GN-20
+  - id: REQ-GN-20a
     heading: 'Across the lifecycle > Data subjects: information and rights'
-    requirement: The system shall let data subjects give, refuse or withdraw consent where consent is the legal basis, and object to the use of their data where the legal basis is legislation.
+    requirement: The system shall let data subjects give, refuse or withdraw consent where consent is the legal basis.
     actor: [Genome EDIC CC, Genome EDIC Member Country]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services]
-    sources: {governance: [V.2.2, V.2.3, V.2.6, VI.1.5, VII.5.2]}
-    detail: consent, its withdrawal and objection (GDPR Art. 7(3) and 21 <Cite id="gdpr" />); withdrawing is as easy as giving; the 1+MG Data Provider obtains the consent at inclusion, and the data subject can withdraw it too
+    sources: {governance: [II.1, V.2.2, V.2.3, V.2.6, VI.1.5, VII.5.2]}
+    detail: consent and its withdrawal (GDPR Art. 7(3) <Cite id="gdpr" />); withdrawing is as easy as giving; the data subject can also withdraw the consent that the 1+MG Data Provider obtained when the data were included; the row also covers an opt-in that a country asks for next to another legal basis (VI.1.5); each processing has its own legal basis, so the disclosure can rest on consent and the use on another basis (REQ-GN-20b)
     chapters: [concepts, quality]
     open_points: [national-information-flow, repeated-consent]
+
+  - id: REQ-GN-20b
+    heading: 'Across the lifecycle > Data subjects: information and rights'
+    requirement: The system shall let data subjects object to the processing of their data where it rests on a legal basis other than consent.
+    actor: [1+MG Data Provider, 1+MG Data Holder, Genome EDIC CC, Genome EDIC Member Country, User Organisation]
+    type_of_use: All
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [Data subject services]
+    sources: {governance: [II.1, V.2.2, V.2.3, V.2.6, VI.1.5, VII.1.3, VII.3.3, VII.5.2]}
+    detail: the right to object (GDPR Art. 21 <Cite id="gdpr" />); the governance names two cases, the opt-out at inclusion (VI.1.5) and an objection to a disclosure that is based on legislation (VII.5.2); that data subjects can also object to discovery and to the use is our reading (II.1, V.2.6, VII.3.3); an objection to a disclosure is always applied when it arrives within the time window for the project (our reading of VII.5.2); any other objection is applied unless the controller shows that the right doesn't apply, or that an exception does (GDPR Art. 21(1), 21(6)); a User Organisation gets an objection without anything that shows who the data subject is (REQ-GN-16f)
+    chapters: [concepts, quality]
+    open_points: [national-information-flow, repeated-consent, identity-link-interfaces]
 
   - id: REQ-GN-21
     heading: 'Across the lifecycle > Data subjects: information and rights'
@@ -2235,7 +2259,7 @@ requirements:
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services]
     sources: {governance: [V.2.5]}
-    detail: requests from outside the portal; only where no other Genome EDIC national entity does this, for example the 1+MG Data Provider or the 1+MG Data Holder
+    detail: requests from outside the portal; where another Genome EDIC national entity is the contact point, for example the 1+MG Data Provider or the 1+MG Data Holder, the row applies to that entity instead
     chapters: [runtime]
     open_points: []
 
@@ -2278,7 +2302,7 @@ requirements:
   - id: REQ-GN-45
     heading: 'Across the lifecycle > Data subjects: information and rights'
     requirement: When a data subject gives, changes or withdraws consent, the system shall send them a consent receipt.
-    actor: [1+MG Data Provider, 1+MG NCP, Genome EDIC CC]
+    actor: [1+MG Data Provider, 1+MG NCP, 1+MG Data Holder, Genome EDIC CC]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services]
@@ -2289,15 +2313,15 @@ requirements:
 
   - id: REQ-GN-46
     heading: 'Across the lifecycle > Data subjects: information and rights'
-    requirement: The system shall sign each consent record and consent receipt electronically, so that the two can be compared and validated.
-    actor: [1+MG Data Provider, 1+MG NCP, Genome EDIC CC]
+    requirement: The system shall let the data subject and the controller sign each consent record and consent receipt electronically, so that record and receipt can be compared and validated.
+    actor: [1+MG Data Provider, 1+MG NCP, 1+MG Data Holder, Genome EDIC CC, User Organisation]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data subject services]
     sources: {governance: [VI.1.5, V.2.2]}
-    detail: an electronic signature or, where a legal person signs, an electronic seal, under Regulation (EU) No 910/2014 <Cite id="eidas" />; a requirement of the architecture, not of the governance (the sections cited are about the consent itself); checking a receipt against the record
+    detail: the data subject signs with an electronic signature, and a controller that is a legal person with an electronic seal, under Regulation (EU) No 910/2014 <Cite id="eidas" />; the controller that signs is the one whose processing the consent is for (REQ-GN-16d to REQ-GN-16f); a requirement of the architecture, not of the governance (the sections cited are about the consent itself); checking a receipt against the record; it is open how data subjects and controllers sign, and whether a refusal or a withdrawal is signed too
     chapters: [concepts, quality]
-    open_points: [repeated-consent]
+    open_points: [consent-signatures, repeated-consent, automated-consent-answers]
 
   - id: REQ-GN-43
     heading: 'Across the lifecycle > Data subjects: information and rights'
@@ -2426,8 +2450,8 @@ requirements:
     type_of_use: research, policy development, QM in healthcare
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support, Connection to HealthData@EU]
-    sources: {governance: [VII.5.5, VIII.2.1], ehds: [Art. 2(2)(u), Art. 54, Art. 68(8)], draft_act: [Art. 21(c)]}
-    detail: EHDS integration; how the access approval relates to the data use agreement; the Genome EDIC issues access approvals, and only a health data access body issues data permits
+    sources: {governance: [VII.5.5, VIII.2.1, VIII.3.2], ehds: [Art. 2(2)(u), Art. 54, Art. 68(5), Art. 68(8), Art. 68(10)], draft_act: [Art. 21(c)]}
+    detail: EHDS integration; the EHDS doesn't say what an access approval contains, so the row follows the list for data permits (EHDS Art. 68(10)); the architecture assumes that access also needs the data use agreement (REQ-US-16), but whether the Genome EDIC may ask for it on top of its access approval is open; the data processing agreement (REQ-AC-14) is needed wherever the Genome EDIC is processor for the User Organisation (GDPR Art. 28(3) <Cite id="gdpr" />); the Genome EDIC issues access approvals, and only a health data access body issues data permits
     chapters: [runtime, concepts]
     open_points: [ehds-access-applications, healthdata-eu-act, authorised-participant-duties, authorised-participant-remit]
 
@@ -2526,6 +2550,18 @@ requirements:
     detail: publication (REQ-EH-39); the Genome EDIC CC accepts or refuses each marking; marking confidential parts follows TEHDAS2 guidance <Cite id="tehdas2-d6.3" />
     chapters: [runtime]
     open_points: [access-register-ehds, healthdata-eu-act]
+
+  - id: REQ-EH-107
+    heading: Requirements from the EHDS > Access applications through HealthData@EU
+    requirement: The system shall let the Genome EDIC CC record that a health data access body has excluded a User or a User Organisation from access under the EHDS, and until when.
+    actor: [Genome EDIC CC]
+    type_of_use: research, policy development, QM in healthcare
+    type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
+    building_block: [User Organisation registry, Access request management and 1+MG DAC support]
+    sources: {governance: [VIII.3.2], ehds: [Art. 2(2)(u), Art. 61(1), Art. 63(3), Art. 68(5)]}
+    detail: exclusions of up to five years under EHDS Art. 63(3), of a person or an organisation (the governance reads them as exclusions of the User Organisation only, VIII.3.2); a requirement of the architecture, because no EHDS rule asks an authorised participant to record them; it follows from the working assumption that the Genome EDIC gives an excluded User or User Organisation no access approval until the exclusion ends, which legal experts still have to confirm; the assumption doesn't cover access requests made in the 1+MG User Portal; how the Genome EDIC learns of an exclusion is open; a bar by the Genome EDIC CC itself is REQ-US-33
+    chapters: [constraints, runtime, concepts]
+    open_points: [authorised-participant-duties, healthdata-eu-act, revocation-sharing]
 
   - id: REQ-EH-43
     heading: Requirements from the EHDS > National roles for health data access bodies
@@ -3166,7 +3202,7 @@ retired:
     note: merged into REQ-AC-121 (information on projects), REQ-GN-32 (how they want to be informed), REQ-US-47 (invitations) and REQ-GN-16a to REQ-GN-16g (rights).
 
   - id: REQ-GN-18
-    note: 'merged into REQ-GN-16a to REQ-GN-16g and REQ-GN-20. How easily rights are exercised: [chapter 10](/quality).'
+    note: 'merged into REQ-GN-16a to REQ-GN-16g, REQ-GN-20a and REQ-GN-20b. How easily rights are exercised: [chapter 10](/quality).'
 
   - id: REQ-GN-27
     note: 'removed: no separate function is needed for 1+MG NCPs to share translations.'
@@ -3181,7 +3217,7 @@ retired:
     note: 'the quality of translations: [chapter 10](/quality).'
 
   - id: REQ-GN-40
-    note: merged into REQ-GN-20 (withdrawing consent) and REQ-GN-41 (recording it).
+    note: merged into REQ-GN-20a (withdrawing consent) and REQ-GN-41 (recording it).
 
   - id: REQ-GN-42
     note: merged into REQ-GN-16e.
@@ -3238,7 +3274,7 @@ retired:
     note: merged into REQ-EH-33.
 
   - id: REQ-EH-29
-    note: 'merged into REQ-US-33. The effect of an exclusion by a health data access body (EHDS Art. 63(3)): [chapter 2](/constraints).'
+    note: 'recording an exclusion by a health data access body: REQ-EH-107. A bar by the Genome EDIC CC: REQ-US-33. The effect of an exclusion (EHDS Art. 63(3)): [chapter 2](/constraints).'
 
   - id: REQ-EH-30
     note: merged into REQ-EH-3.
@@ -3386,3 +3422,9 @@ retired:
 
   - id: REQ-EH-94
     note: 'removed: offering tools to health data access bodies is not a function of the system.'
+
+  - id: REQ-GN-20
+    note: split into REQ-GN-20a and REQ-GN-20b.
+
+  - id: REQ-US-31
+    note: split into REQ-US-31a and REQ-US-31b.
