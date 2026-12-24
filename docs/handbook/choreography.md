@@ -108,7 +108,7 @@ Early feedback on the outline is cheaper than rewriting a finished page.
 - **Start with the diagram or the table,** then explain it. Readers look at the picture first.
 - **Cite as you go.** Each claim that comes from the governance gets `<GovRef id="…" />`, and each claim from another source gets `<Cite id="…" />`. List every governance section you implement in `governance_refs`.
 - **Name the responsible party and the actor** for every component and every step.
-- **Say what is not decided,** and what could go wrong. Record each open point, risk or piece of technical debt as an entry in [chapter 11](/risks), in this pull request, with its issue ([recipe](/handbook/recipes#risks-and-technical-debt)). List every entry the page depends on in `open_points`. Mark a point in a `:::caution[Open point]`, `:::caution[Risk]` or `:::caution[Technical debt]` box only if this page owns its answer; elsewhere, link to the entry inline only where a sentence depends on it (decisions D-023, D-048).
+- **Say what is not decided,** and what could go wrong. Record each open question, risk or piece of technical debt as an entry in its data file, in this pull request, with its issue and the pages it could affect ([recipe](/handbook/recipes#risks-and-technical-debt)). On the page, say in words what is open. Mark a point in a `:::caution[Open point]`, `:::caution[Risk]` or `:::caution[Technical debt]` box only if this page owns its answer (decisions D-023, D-048, D-054).
 - **Link, don't repeat.** If another page explains something, link to it.
 
 If you use an AI assistant, give it `AGENTS.md`, the page file, and the sources you gathered. Check every claim and every citation it produces against the source. You remain the author.
@@ -125,7 +125,7 @@ If you use an AI assistant, give it `AGENTS.md`, the page file, and the sources 
 - [ ] **Fits arc42:** the page covers what arc42 asks for its section, or the pull request says why not.
 - [ ] Other chapters are named by chapter, linked to their overview, and no page links to a single page of another chapter or to an ADR (decision D-038); `npm run check` shows no warning for the page.
 - [ ] Every responsible party, actor and governance term matches the glossary. Its first mention on the page links to its glossary entry, and the first use of each acronym is linked with `<Acronym>`.
-- [ ] Open points, risks and technical debt are marked on the page, each linked to its entry in chapter 11, and each entry names its issue.
+- [ ] The page says in words what is open. Each open question, risk and piece of technical debt has its entry, which lists this page and names its issue.
 - [ ] `npm run check` and `npm run build` pass. You checked the page in the local preview (`npm start`).
 - [ ] **Reader test:** give the page to someone outside the subject, or to an AI assistant with no other context, together with the questions from the page's reader guides. Fix what they got wrong.
 
@@ -139,7 +139,7 @@ If you use an AI assistant, give it `AGENTS.md`, the page file, and the sources 
 2. Request the reviewers on the pull request: those named in `reviewers` who have a GitHub account. Open one review task per reviewer (`[review]` issue, *Review task* template). The architecture lead sends the others a Word export ([review rounds](/handbook/drafting-roles#review-rounds); decision D-043).
 3. Reviewers read the page in the pull request's preview (the link is in the preview comment), or in a Word export of the same version if they don't use GitHub, use the [review checklists](/handbook/review-checklists), and comment within **5 working days**.
 4. When the round's review date has passed, the owner answers every comment: either changes the text, or explains why not. Not before, even if every reviewer has already answered: the page doesn't change while reviewers may still be reading it ([review rounds](/handbook/drafting-roles#review-rounds); decision D-033).
-5. **Two review rounds at most.** If owner and reviewer still disagree, the architecture lead decides. A disagreement the review doesn't settle is recorded as an open point in [chapter 11](/risks); it becomes an ADR only if its answer changes the architecture (decision D-034).
+5. **Two review rounds at most.** If owner and reviewer still disagree, the architecture lead decides. A disagreement the review doesn't settle is recorded in the [open questions](/appendix/open-questions); it becomes an ADR only if its answer changes the architecture (decision D-034).
 
 **Done when:** every review conversation is resolved.
 
@@ -157,8 +157,8 @@ If you use an AI assistant, give it `AGENTS.md`, the page file, and the sources 
 
 **Who:** the owner.
 
-- **New questions or gaps** found while writing: open an issue for each (template *Page task* or *Reader question*). If it is an open point, a risk or technical debt, it also gets an entry in chapter 11.
-- **Open questions and risks** raised during writing or review: make sure each has a chapter 11 entry. Propose an ADR only when the answer to one of them, or the mitigation of a risk, changes the architecture (decision D-034).
+- **New questions or gaps** found while writing: open an issue for each (template *Page task* or *Reader question*). If it is an open question, a risk or technical debt, it also gets an [entry](/handbook/recipes#risks-and-technical-debt).
+- **Open questions and risks** raised during writing or review: make sure each has an entry. Propose an ADR only when the answer to one of them, or the mitigation of a risk, changes the architecture (decision D-034).
 - **Reader guides:** if the page answers a question that isn't in the guides yet, add it to the matching guide.
 - **Tell the taskforce** in the regular meeting or channel that the page is approved, so that pages in the next wave can build on it.
 

@@ -1,0 +1,705 @@
+# Open questions (decision D-054): what is not decided yet. The appendix page Open questions shows them.
+# How to write an entry: docs/handbook/recipes.md, "Risks, technical debt and open questions".
+# After editing, run `npm run meta` (or restart `npm start`); `npm run check` validates the file.
+#
+# open_questions:             one entry per question, in alphabetical order of the title within each group
+#   - id: dataset-type-choice        never changed: links to the entry, on pages and in issues, use it
+#     title: Who chooses the type of a dataset
+#     group: architecture            governance: the governance says itself that the point is open
+#                                    architecture: the governance doesn't answer, but we need an answer
+#                                    dependencies: work outside this architecture that it depends on
+#     affects: [/context/business]   addresses of the pages it could affect; [] if none is known yet
+#     issue: 85                      number of its GitHub issue; none if it has no issue yet
+#     related_issues: [105]          optional: other issues about it
+#     what_is_open: |-
+#       what is not decided, with its sources
+#     why_it_matters: |-
+#       what depends on the answer
+#     how_it_will_be_explored: |-    optional
+#       who looks for the answer, and how
+#
+# The page shows each text after its label ("What is open: …"), so it starts in lower case and ends with a
+# full stop. Texts are Markdown, and may hold <GovRef id="…" />, <Cite id="…" /> and <Acronym id="…" />.
+# A link to another open question, risk or piece of technical debt is its id only: [its title](#penalties).
+
+open_questions:
+  - id: accreditation
+    title: Accreditation of 1+MG IT infrastructure providers
+    group: governance
+    affects: [/constraints/governance-principles, /context/business, /glossary, /introduction/stakeholders]
+    issue: 93
+    what_is_open: |-
+      the IT infrastructure of a [1+MG IT infrastructure provider](/glossary#1mg-it-infrastructure-provider) must be accredited for service provision in the [Genome EDIC](/glossary#genome-edic). The details are still to be defined, jointly with 1+MG Working Group 5 and <Acronym id="GDI" /> Pillar II <GovRef id="III" />. The governance already asks that each provider is audited by an external body against the minimum requirements of the Genome EDIC CC, and/or works towards certification (ISO 27001, NIST or similar), and that an SPE that pools data from other Member Countries is certified <GovRef id="V.1.3" />. How accreditation relates to them is not settled. Nor does the governance say whether working towards certification, without an external audit, is enough. Nor does it say how the minimum requirements of the Genome EDIC CC relate to ISO 27001 and similar standards: whether they repeat its controls, or only add what it doesn't cover. Nor does it say who checks that SPEs meet the EHDS requirements for authorised participants <GovRef id="VIII.3.3" />. It says only that the Genome EDIC CC must consider the requirements for EHDS participation <GovRef id="V.1.2" />, and that compatibility of technical requirements "will have to be ensured" <GovRef id="V.1.3" />. As input, GDI set up a compliance framework for its nodes, with common standard operating procedures and a Security and Data Protection Committee, and postponed the first compliance assessment until the nodes are operational <Cite id="gdi-ms13" />.
+    why_it_matters: |-
+      the coherent federation of the infrastructures of the Member Countries rests on it, and it decides which services a provider may run.
+
+  - id: automated-consent-answers
+    title: Automated answers to consent requests
+    group: governance
+    affects: []
+    issue: 274
+    what_is_open: |-
+      whether the consenting app may answer consent requests automatically for a [data subject](/glossary#data-subject), based on preferences they set, and under which safeguards <GovRef id="VII.5.5" />. The [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) should offer modular tools to the [Genome EDIC Member Countries](/glossary#genome-edic-member-country): an information portal, a consenting app and an identification management service. The tools should allow automated answers to consent requests, subject to suitable safeguards <GovRef id="VII.5.5" />. The governance says that automated answers "must be verified as a principle" at the next closed workshop of the 1+MG partners, and that the implementation still needs a <Acronym id="DPIA" /> and a prior consultation of the data protection authorities <GovRef id="VII.5.5" />. The safeguards are not defined.
+    why_it_matters: |-
+      it decides whether the consenting app may answer for the data subject, and which safeguards it needs so that the consent obtained is valid.
+
+  - id: healthcare-professional-check
+    title: Checking that a User is a licensed healthcare professional
+    group: governance
+    affects: [/context/business, /introduction/requirements, /introduction/stakeholders]
+    issue: 99
+    what_is_open: |-
+      for healthcare reuse, the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) checks that the [User](/glossary#user)'s status as a healthcare professional hasn't changed <GovRef id="VII.4.3" />. Ideally, each [Genome EDIC Member Country](/glossary#genome-edic-member-country) provides a database of licensed healthcare professionals for this check. Whether and how this can be done is still under discussion, and other approaches are to be explored <GovRef id="VII.4.3" />. One alternative the governance names is a confirmation by the User Organisation. It warns that this may be clumsy, as it needs active feedback, and harder where the User is a self-employed healthcare professional <GovRef id="VII.4.3" />. The User Organisation confirms within 1 working day, or through reliable authorisation tools <GovRef id="VII.4.8" />. For the EHDS, no information is available yet on how the continued validity of a User's credentials will be checked <GovRef id="VII.4.8" />.
+    why_it_matters: |-
+      acting under professional secrecy is the main safeguard for access in healthcare <GovRef id="VII.4.3" />. The identity and access services must be able to check it.
+
+  - id: publication-policy
+    title: Content of the 1+MG publication policy
+    group: governance
+    affects: []
+    issue: 276
+    what_is_open: |-
+      Users must publish their findings, unless there are good reasons not to, or the report is protected; these cases are "to be specified in a publication policy" <GovRef id="VIII.7.1" />. The [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) must adopt the policy and make it public <GovRef id="VIII.7.2" />. The policy also covers the publication embargo, which lets the Genome EDIC CC check publications; the governance doesn't give its length <GovRef id="VIII.7.1" />.
+    why_it_matters: |-
+      the system records publications, the reasons for not publishing and embargoes, and supports the check during the embargo. It can't apply rules that are not written yet.
+
+  - id: non-member-country-data
+    title: Data from countries that are not members of the Genome EDIC
+    group: governance
+    affects: []
+    issue: 134
+    what_is_open: |-
+      the governance only considers 1+MG compliant and 1+MG cohort data from Genome EDIC Member Countries. Models for including data from other countries "could be considered", subject to a decision of the Member Countries <GovRef id="II.4" />. Until then, the architecture treats such data as externally governed: 1+MG Data Providers must be based in a full member country <GovRef id="III" />.
+    why_it_matters: |-
+      it decides whether data from such countries can ever follow the 1+MG paths, and so what the catalogue and access request management must support for them.
+
+  - id: ehds-applicant-registration
+    title: How applicants that come through HealthData@EU are registered
+    group: governance
+    affects: []
+    issue: 279
+    what_is_open: |-
+      in the 1+MG procedure, a [User Organisation](/glossary#user-organisation) registers in the User registry, and the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) vets it, before any access request <GovRef id="VII.1.2" /> <GovRef id="VII.1.3" />. The <Acronym id="EHDS" /> has no formal registration of health data users before an application <GovRef id="VII.1.2" />. The governance says it is "to be found out" how health data users and applicants are registered for access applications under the EHDS; registration may take place as part of the access application <GovRef id="VII.1.3" />. TEHDAS2 guidance, which is not binding, notes that selecting data and applying on the HealthData@EU Central Platform needs a registration or login with the European Commission's user authentication service, and suggests that, for the purposes reserved to public sector bodies (EHDS Art. 53(1)(a) to (c) and 53(2)), the applicant's affiliation with a public sector body is checked there <Cite id="tehdas2-d5.2" />. Whether that service is one of the identity federations that authenticate Users of the Genome EDIC, or is linked to them, is open ([How Users are authenticated and authorised](#identity-and-authorisation)).
+    why_it_matters: |-
+      an application forwarded through [HealthData@EU](/glossary#healthdataeu) may come from an organisation that isn't registered. The User Organisation registry and access request management must know whether, when and by whom it is registered and vetted. If such applicants are registered in the User Organisation registry, the registry may need to link an applicant authenticated by the central platform to a registered User and User Organisation.
+
+  - id: hdab-linkage-risk
+    title: How HDABs deal with the privacy risk of linking external data
+    group: governance
+    affects: [/constraints/governance-principles]
+    issue: 240
+    what_is_open: |-
+      Users may bring data obtained through [health data access bodies](/glossary#health-data-access-body) (<Acronym id="HDAB">HDABs</Acronym>) into a 1+MG SPE <GovRef id="VIII.3.1" />. Linking external data can increase the risk to the privacy of data subjects. The governance says that it is "not (yet) clear how HDABs deal with increased risks to the privacy of data subjects when linking in external data", and that this "will have to be explored jointly" <GovRef id="VIII.3.1" /> <GovRef id="VIII.3.3" />.
+    why_it_matters: |-
+      the import into SPEs, and the measures against linkage risk, must work for data from HDABs too, under the EHDS rules.
+    how_it_will_be_explored: |-
+      the architecture proposes to align the risk assessment of data and tools brought into 1+MG SPEs with the subgroup on SPEs of the EHDS Community of Practice <Cite id="tehdas2-d7.4" />, the Member States' HDAB grantees <Cite id="eosc-entrust-ehds-workshop" />, and the implementers of 1+MG SPEs. This is the architecture's proposal; the governance names no partners.
+
+  - id: incidental-findings
+    title: Legal basis and route for returning incidental findings
+    group: governance
+    affects: [/constraints/governance-principles, /context/business]
+    issue: 103
+    what_is_open: |-
+      the legal basis for a User to return incidental findings to a [data subject](/glossary#data-subject) is "not entirely ensured yet". It is to be discussed with the data protection authorities <GovRef id="VIII.11.1" />. The system reaches only the entity mandated nationally to inform data subjects <GovRef id="VIII.11.2" />; the governance doesn't predetermine how findings then flow to the data subject, and leaves the national communication chain to each country <GovRef id="VIII.11.3" /> <GovRef id="VIII.11.4" />. Under the EHDS, the health data access body is the gateway for significant findings. For 1+MG, the governance says that the roles and responsibilities for communicating findings have to be further investigated, also in view of national laws on significant findings passed for the EHDS <GovRef id="VIII.11.3" />.
+    why_it_matters: |-
+      it decides whether, and how, the system supports returning findings, and which national body receives them.
+
+  - id: peer-reviewer-access
+    title: Legal framework for the access of peer reviewers
+    group: governance
+    affects: []
+    issue: 293
+    what_is_open: |-
+      [Users](/glossary#user) are permitted to extend their [data use agreement](/glossary#data-use-agreement) so that peer reviewers from outside the [User Organisation](/glossary#user-organisation) get access, where a publication needs it <GovRef id="VIII.7.1" />. The [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) must adopt a legal framework that allows this access "as required by the respective journal" <GovRef id="VIII.7.2" />. The governance notes that reviewers often re-run or slightly change the analysis. It doesn't say whether peer reviewers are registered and vetted like Users, which organisation answers for them, what they may do in the SPE, or for how long.
+    why_it_matters: |-
+      the system gives peer reviewers access to a project in the SPE (REQ-US-72). Until the framework exists, the architecture can't say how they are identified and authorised ([How Users are authenticated and authorised](#identity-and-authorisation)), or which rights their access carries. See also [Content of the 1+MG publication policy](#publication-policy).
+
+  - id: penalties
+    title: Penalties for breaches of the data use agreement
+    group: governance
+    affects: [/constraints/governance-principles]
+    issue: 232
+    what_is_open: |-
+      the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) has the power to revoke access legally if the conditions of the [data use agreement](/glossary#data-use-agreement) were violated, and to prohibit future access by the User and/or the User Organisation for a period that depends on the infringement. The details on potential penalties "will be worked out as part of the EDIC contractual and procedural framework" <GovRef id="VIII.3.2" />.
+    why_it_matters: |-
+      access management and the data use agreement must carry the penalties, and the SPE providers must know when a bar applies. See also [Sharing reports of suspected breaches and bars of Users](#revocation-sharing).
+
+  - id: repeated-consent
+    title: Repeated consent or objection for each new use
+    group: governance
+    affects: [/context/business, /introduction/requirements]
+    issue: 102
+    what_is_open: |-
+      it is "still to be clarified" whether data subjects must be asked again for consent, or given another chance to object, for healthcare reuse and for recruitment into clinical studies <GovRef id="VII.5.3" />. The governance reasons that consent is specific, so each new project in research, policy development or quality management in healthcare would need new consent, while for healthcare reuse and recruitment into clinical studies the initial consent seems enough. It says these considerations are the subject of an upcoming closed workshop of the 1+MG partners, and may be updated after it <GovRef id="VII.5.2" />.
+    why_it_matters: |-
+      it decides whether these uses need an extra step with the data subject before data are disclosed.
+
+  - id: enriched-data-return
+    title: Returning enriched or improved personal data
+    group: governance
+    affects: [/constraints/governance-principles, /context/business]
+    issue: 135
+    what_is_open: |-
+      Users must transfer enriched or improved data to the Genome EDIC or the 1+MG Data Holders, if the lawfulness of the transfer can be established. For personal data, the governance calls this "only a hypothetical assumption" so far <GovRef id="VIII.9.1" />.
+    why_it_matters: |-
+      it decides whether the system needs a route that brings personal data back from a User's SPE to the Genome EDIC or a 1+MG Data Holder, and under which controller.
+
+  - id: healthcare-review-time
+    title: Review times of the 1+MG DAC
+    group: governance
+    affects: [/context/business]
+    issue: 100
+    what_is_open: |-
+      the [1+MG DAC](/glossary#1mg-dac) should finish its first assessment of a healthcare reuse request within 1 working day, or up to 3 working days in justified cases. The governance says that this timeframe must be reviewed once there is experience with the process <GovRef id="VII.4.3" />. For research, policy development and quality management in healthcare, the 1+MG DAC should finish its initial assessment in principle within 5 working days. This timeframe, too, must be reviewed once there is experience with the review process. The review may be paused while the technical feasibility of the request is checked <GovRef id="VII.4.1" />.
+    why_it_matters: |-
+      access request management must support the deadlines, record the review time for each type of use, including suspensions, so that the timeframes can be reviewed, and let them change without a software change.
+
+  - id: healthcare-individual-patients
+    title: Special provisions for healthcare Users who need data on individual patients
+    group: governance
+    affects: []
+    issue: 280
+    what_is_open: |-
+      for [healthcare reuse](/glossary#healthcare-reuse), a User may study individual records of data subjects, de-identified as far as possible, or reach out to the treating healthcare professional, where needed and approved by the [1+MG DAC](/glossary#1mg-dac) <GovRef id="VIII.3.1" /> <GovRef id="VIII.5.1" />. The governance says that "special provisions will have to be foreseen" so that healthcare Users can gather information on individual data subjects, as rare diseases may require <GovRef id="VIII.3.1" />. It doesn't say what these provisions are.
+    why_it_matters: |-
+      the SPE, and the access request for healthcare reuse, in which Users ask for more detailed information step by step <GovRef id="VII.3.1" />, must support work on individual patients, under safeguards that are not defined yet.
+
+  - id: third-country-users
+    title: Users and User Organisations from third countries
+    group: governance
+    affects: []
+    issue: 146
+    what_is_open: |-
+      the 1+MG initiative is open to third countries beyond the EEA in principle: data could be made available to Users from third countries, subject to suitable safeguards and a thorough risk assessment, if the use is of general interest. But neither Users nor Genome EDIC members from third countries are considered in the governance <GovRef id="II.4" />. The architecture proposes a default until the Member Countries decide: the User Organisation registry records each organisation's country, and organisations from third countries are not registered for 1+MG compliant and 1+MG cohort datasets. The GDI User Portal today has no registration of User Organisations: Users sign in individually and apply under each externally governed dataset's own procedure <Cite id="gdi-userportal-docs" />, so the default doesn't change what GDI offers now.
+    why_it_matters: |-
+      the User Organisation registry ([chapter 5](/building-blocks)) and registration ([chapter 6](/runtime)) must know whether to accept organisations from third countries, and which safeguards apply if they do.
+
+  - id: access-register-ehds
+    title: What the Genome EDIC must publish about access applications as authorised participant
+    group: governance
+    affects: []
+    issue: 270
+    what_is_open: |-
+      the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) keeps a public register of access requests and approvals with general information only: the category of purpose, the categories and countries of the User Organisations, the countries from which data are requested, the category of reason for a rejection, and the time to decision. Details of applications are not published, for confidentiality <GovRef id="VII.5.5" />. Specific information on each use is published only once access is approved, in the register of all authorised projects <GovRef id="VIII.1.2" />. [Health data access bodies](/glossary#health-data-access-body) must publish more: each access application and health data request without undue delay after it is received, and each data permit, approved request and refusal, with its justification, within 30 working days (<Acronym id="EHDS" /> Art. 57(1)(j)) <Cite id="ehds" />. The governance notes that the EHDS duties are more detailed, and would keep to the minimum "if this will be possible to maintain as an authorised participant" <GovRef id="VII.5.5" />.
+    why_it_matters: |-
+      it decides what the public registers store and show, and whether pending applications and refusals, which the governance keeps confidential, must be published. See also [Which EHDS rules bind the access decisions of the Genome EDIC as authorised participant](#authorised-participant-duties).
+
+  - id: healthcare-reuse-ehds
+    title: Whether healthcare reuse can be offered under the EHDS
+    group: governance
+    affects: [/introduction/requirements]
+    issue: 273
+    what_is_open: |-
+      the governance says it is "not yet clear" whether [healthcare reuse](/glossary#healthcare-reuse) will be considered at all under the <Acronym id="EHDS" />. Its mechanisms don't suit the speed of access that healthcare needs, nor the search for similar patients, and they don't cover direct contact with health data holders. The consequences "will have to be found out". Healthcare reuse may then be offered only under the [Genome EDIC Secondary Use Framework](/glossary#genome-edic-secondary-use-framework-edic-suf), outside the EHDS, and not as an authorised participant <GovRef id="VII.3.4" />. Elsewhere the governance says that healthcare reuse "will likely not be pursued" under the EHDS mechanisms <GovRef id="VII.1.4" />, that the EHDS timeframes don't suit healthcare <GovRef id="VII.4.3" />, and that the national information flows for healthcare reuse have no equivalent in the EHDS <GovRef id="VII.4.5" />.
+    why_it_matters: |-
+      it decides whether healthcare reuse requests can come through HealthData@EU and the EHDS application form, or stay on a 1+MG path of their own, with their own form, fast review and vetting of healthcare professionals.
+
+  - id: ncp-as-hdab
+    title: Whether the 1+MG NCP can also be the health data access body
+    group: governance
+    affects: []
+    issue: 278
+    what_is_open: |-
+      the [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) is the knowledge repository for nationally relevant conditions, and the one contact point for questions of the 1+MG Data Providers <GovRef id="VI.1.4" />. The governance says the 1+MG NCP "may or may not" be a [health data access body](/glossary#health-data-access-body) (<Acronym id="HDAB" />) under the <Acronym id="EHDS" />, and that joining the functions will make sense for many countries. But "it is not yet clear how much flexibility will be given in the EHDS", so this information role may stay specific to the Genome EDIC <GovRef id="VI.1.4" />.
+    why_it_matters: |-
+      it decides whether a Genome EDIC Member Country can run one national node for both roles, and share tasks such as the check of metadata and quality labels, which the HDAB performs under the EHDS <GovRef id="VI.4.4" />. See also [How the system connects to HealthData@EU](#healthdata-eu-connection).
+
+  - id: direct-routing-to-data-holders
+    title: Whether valid access requests may go straight to 1+MG Data Holders
+    group: governance
+    affects: []
+    issue: 272
+    what_is_open: |-
+      the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) sends a valid access request to the [1+MG DAC](/glossary#1mg-dac) and to the affected [1+MG NCPs](/glossary#1mg-national-coordination-point-1mg-ncp). The same task names an option to send it, where applicable, "straight to the responsible 1+MG Data Holders". In the published text this option is followed by the marker "[proposed suggestion: do not include this option]" <GovRef id="VII.3.1" />. The justification leans towards the 1+MG NCP: a [1+MG Data Holder](/glossary#1mg-data-holder) could in theory be contacted directly, but it is likely more efficient and reliable if the 1+MG NCP still organises this <GovRef id="VII.3.1" />, and channelling every request through the 1+MG NCP keeps a national overview <GovRef id="VII.3.2" />. The proposal to drop the option is not confirmed.
+    why_it_matters: |-
+      access request management routes every valid request. If the option stays, the system needs a direct route from the Genome EDIC CC to each 1+MG Data Holder, next to the route through the 1+MG NCP, and the 1+MG NCP may lose its national overview of requests.
+
+  - id: authorised-participant-duties
+    title: Which EHDS rules bind the access decisions of the Genome EDIC as authorised participant
+    group: governance
+    affects: []
+    issue: 269
+    what_is_open: |-
+      which EHDS rules on access decisions bind the Genome EDIC when it decides, as [authorised participant in HealthData@EU](/glossary#authorised-participant-in-healthdataeu), on access applications that reach it through HealthData@EU.
+
+      *What the architecture assumes.* Until legal experts confirm or correct it, the architecture assumes two things about these applications. First, a [health data user](/glossary#health-data-user) whom a [health data access body](/glossary#health-data-access-body) has excluded from access under the EHDS gets no access approval from the Genome EDIC until the exclusion ends (REQ-EH-107). The exclusion covers "any access" within the EHDS for secondary use (EHDS Art. 63(3)), and an access approval is one of the three ways to get that access (Art. 2(2)(u), 61(1)). But an exclusion is notified only to the other health data access bodies (Art. 63(6)). The EHDS doesn't say whether the exclusion binds an authorised participant, which takes its own access decisions (Art. 68(5)). How the Genome EDIC learns of an exclusion, and of its end date, is open too: health data access bodies make their measures public (Art. 57(1)(j)(iv)), but the EHDS doesn't say in what detail <Cite id="ehds" />. The assumption doesn't cover access requests made in the 1+MG User Portal: these are decided under the governance, not under the EHDS <GovRef id="VII.4.1" />. Second, an access approval is not enough on its own: the [User](/glossary#user) also accepts the [data use agreement](/glossary#data-use-agreement), and the [User Organisation](/glossary#user-organisation) signs it (REQ-US-16, REQ-AC-14) <GovRef id="VIII.3.2" />. The data processing agreement is needed in any case where the Genome EDIC is processor for the User Organisation (GDPR Art. 28(3)) <Cite id="gdpr" />.
+
+      *What the EHDS says.* Access applications for the data of an authorised participant reach it through HealthData@EU, and it decides on them within its remit, in accordance with chapter IV of the EHDS (EHDS Art. 67(3), 68(5)) <Cite id="ehds" />. Most rules of that chapter are written for health data access bodies. The EHDS leaves the minimum criteria for authorised participants to implementing acts (EHDS Art. 75(12)) <Cite id="ehds" />.
+
+      *What the governance says.* The Genome EDIC expects to take part in the <Acronym id="EHDS" /> as one authorised participant <GovRef id="VII.2.1" />. Decision making under the Genome EDIC Secondary Use Framework is not subject to the EHDS <GovRef id="VII.4.1" />. The Genome EDIC has its own legal framework and can't issue data permits <GovRef id="VIII.3.2" />. It should be free in how it reaches its access decisions, if it meets the quality and timeframes of the EHDS <GovRef id="VII.4.2" />. But the governance leaves parts open. Implementing acts may set criteria for the decision, such as the exclusion of conflicts of interest <GovRef id="VII.4.1" />. The EHDS seems to ask for missing information where the governance rejects an incomplete request, "so workflows will be different" <GovRef id="VII.3.1" />. The advance confirmation by the User Organisation still has to be aligned with those planning the EHDS <GovRef id="VII.3.5" />. Penalties can be aligned with the EHDS "if required" <GovRef id="VIII.3.2" />.
+
+      *What the draft act says.* The draft HealthData@EU implementing act sets conditions for joining and staying connected. It asks only third countries and international organisations to show that they comply with chapter IV, and it leaves the decisions on applications to the EHDS (draft Art. 4(2), 15, 16) <Cite id="hdeu-ia-draft" />.
+
+      So none of them says which of these rules bind the access decisions of the Genome EDIC:
+
+      - the purposes and prohibited uses (EHDS Art. 53, 54);
+      - the assessment criteria, the completion of incomplete applications and the justification of a refusal (Art. 68(1), (2), (4), (9));
+      - whether access under an access approval may also depend on a signed data use agreement, and which of the two prevails where they differ (Art. 61(1), 68(5));
+      - stricter national measures for genomic data (Art. 51(4));
+      - the opt-out from secondary use: Art. 71(3) names only data permits and health data requests, not access approvals;
+      - the exclusion of a health data user by a health data access body (Art. 63(3));
+      - whether health data requests for anonymised statistics (Art. 69) reach authorised participants at all: the EHDS forwards only access applications to them (Art. 67(3)).
+    why_it_matters: |-
+      access request management, the review and the records of decisions must know which EHDS steps apply to applications that come through HealthData@EU. If they all apply, the Genome EDIC runs a second workflow next to the 1+MG one. See also [How the system connects to HealthData@EU](#healthdata-eu-connection), [The draft HealthData@EU implementing act](#healthdata-eu-act) and [Whether the Genome EDIC CC may reject access requests with obvious mistakes](#obvious-mistakes-rejection).
+
+  - id: pooling-decision
+    title: Who decides on pooling for 1+MG compliant datasets
+    group: governance
+    affects: [/constraints/governance-principles, /introduction/requirements]
+    issue: 91
+    what_is_open: |-
+      for research, the governance lets each Member Country choose whether its data may be streamed or temporarily pooled with data from other countries, where the purpose can't be achieved in a federated way <GovRef id="VIII.3.4" />. For [1+MG compliant datasets](/concepts/dataset-types), it says that the decision now rests with each [1+MG Data Holder](/glossary#1mg-data-holder), and that it could be taken at country level instead, to reduce complexity <GovRef id="VIII.3.4" />. Two related questions have no answer in the governance: whether pooling is possible for uses other than research, and who judges that a purpose can't be achieved in a federated way.
+    why_it_matters: |-
+      the catalogue must show, for each dataset, whether pooling is allowed, and the secure processing environments must respect that choice.
+
+  - id: national-information-flow
+    title: Who informs data subjects after an access decision
+    group: governance
+    affects: [/context/business, /introduction/requirements, /introduction/stakeholders]
+    issue: 101
+    what_is_open: |-
+      after a positive access decision, the [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) informs the data subjects about the project, and collects consent or objections where needed <GovRef id="VII.5.3" />. The governance says that this information flow may not have to go through the 1+MG NCP, and could be organised otherwise at national level: "to be discussed" <GovRef id="VII.5.3" />.
+    why_it_matters: |-
+      it decides which national component informs data subjects and collects their answers, and how it connects to the Genome EDIC.
+
+  - id: data-use-agreement-signatory
+    title: Who signs the data use agreement for 1+MG compliant datasets
+    group: governance
+    affects: [/constraints/governance-principles, /context/business, /introduction/requirements, /introduction/stakeholders]
+    issue: 136
+    what_is_open: |-
+      the Genome EDIC CC issues the [data use agreement](/runtime/use/data-use-agreement) for each approved request, after approval by the 1+MG Data Holders for 1+MG compliant data. The governance says that it should be discussed and decided whether the Genome EDIC will be mandated to sign on behalf of the 1+MG Data Holders <GovRef id="VII.5.5" />.
+    why_it_matters: |-
+      access request management and the agreement templates <GovRef id="VIII.2.1" /> depend on who signs, and so do the User Organisation's counterparties.
+
+  - id: adr-review-flow
+    title: How ADRs are evaluated and reviewed
+    group: architecture
+    affects: []
+    issue: none
+    what_is_open: |-
+      the architecture taskforce decided on 4 November 2026 that ADRs have their own evaluation and review flow, separate from the review rounds of the pages ([ADR-0001](/decisions/0001-record-architecture-decisions)). The flow is not defined yet: who evaluates a proposed ADR, against which criteria, in how many rounds, and how it reaches the GDI Management Board.
+    why_it_matters: |-
+      until the flow exists, no ADR can be proposed for acceptance.
+
+  - id: consent-signatures
+    title: How data subjects and controllers sign consent records and receipts
+    group: architecture
+    affects: []
+    issue: 315
+    what_is_open: |-
+      the architecture asks that the [data subject](/glossary#data-subject) and the [controller](/glossary#controller) both sign each consent record and each consent receipt electronically (REQ-GN-46). Neither the governance, the GDPR nor the <Acronym id="EHDS" /> asks for a signature. The GDPR asks the controller to be able to demonstrate the consent (Art. 7(1)), but doesn't say how <Cite id="gdpr" />. The EU regulation on electronic identification and trust services (eIDAS) says what an electronic signature is worth. It can't be refused as evidence for the sole reason that it is electronic, or that it is not a *qualified* signature, the type with the strictest requirements. A qualified signature has the same legal effect as a handwritten one (Art. 25(1), 25(2)). Where an organisation signs in its own name, it uses an electronic *seal*, which shows where the data come from and that they were not changed (Art. 3(24), 3(25)). With a qualified seal, the regulation presumes both (Art. 35(2)) <Cite id="eidas" />. Still to be decided:
+      - which type of signature data subjects use, and which type of seal controllers use;
+      - what happens where a data subject can't sign electronically, or doesn't want to. Each Member State must provide a European Digital Identity Wallet, with which natural persons can make a qualified signature free of charge. But its use is voluntary, and people who don't use it must not be put at a disadvantage (eIDAS Art. 5a(1), 5a(5)(g), 5a(15)) <Cite id="eidas" />;
+      - who signs for children, and for adults who can't give consent themselves;
+      - whether a refusal or a withdrawal needs a signature too: it must be as easy to withdraw consent as to give it (GDPR Art. 7(3)) <Cite id="gdpr" />;
+      - whether an answer that the consenting app gives automatically can count as signed by the data subject (see [Automated answers to consent requests](#automated-consent-answers));
+      - how a controller signs where it must not learn who the data subject is. For example, the [User Organisation](/glossary#user-organisation) is controller for the use <GovRef id="VII.1.3" />, but never learns the identity (REQ-GN-16f);
+      - who runs the service that signs, seals and checks: each controller, each [Genome EDIC Member Country](/glossary#genome-edic-member-country), or the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) for all;
+      - how long the signed records are kept. The signatures must stay verifiable for that time, but records that show who a data subject is can't be kept longer than necessary (GDPR Art. 5(1)(e)) <Cite id="gdpr" />.
+    why_it_matters: |-
+      every country that asks for consent needs this step in its data subject services. Where consent is the legal basis, the governance asks for a consent for each new project in research, policy development or quality management in healthcare <GovRef id="VII.5.2" />, so a data subject may have to sign many times. An advanced or qualified signature can also identify who signed (eIDAS Art. 26) <Cite id="eidas" />. So the signed records must be kept apart from the data, which are held under [key-coded identifiers](/glossary#key-coded-identifier): a record that holds both the signature and the key-coded identifier can show whose data these are. The signed records may go only to those who are allowed to know who the data subject is. See also [Interfaces to the link between identity and key-coded identifiers](#identity-link-interfaces) and [Repeated consent or objection for each new use](#repeated-consent).
+
+  - id: ehds-opt-out
+    title: How the EHDS opt-out reaches data held in the system
+    group: architecture
+    affects: []
+    issue: 294
+    what_is_open: |-
+      the <Acronym id="EHDS" /> leaves the opt-out mechanism to each Member State (EHDS Art. 71(2)); a Member State may have it exercised through the [health data access bodies](/glossary#health-data-access-body) (EHDS Art. 58(2)) <Cite id="ehds" />. The EHDS doesn't say how the opt-outs reach a [health data holder](/glossary#health-data-holder), or who leaves the data out: the health data holder, or the health data access body when it prepares the data. Data in the system are held under [key-coded identifiers](/glossary#key-coded-identifier), so finding an opted-out [data subject](/glossary#data-subject) needs the national link between identity and key-coded identifier; a health data holder is not obliged to keep or acquire additional information only for this (EHDS Art. 71(8)). The governance has no rule for the EHDS opt-out.
+
+      *What TEHDAS2 says.* The TEHDAS2 guideline on the opt-out, which is not binding, says that who applies it may vary with the national model. It adds that an opt-out counts from the moment it is recorded in the national system, that the status may be read at a regular cut-off instead of in real time, and that the national register should be able to give the list of opted-out persons as it stood on the date of a permit. A Member State may make the opt-out granular: for certain data types (the guideline names genomic data as an example), per health data holder or per purpose. An opt-out made in one Member State does not carry over automatically to data held in another; a person may need to opt out in each country. The opt-out reaches pseudonymised data (in the governance's terms, data under key-coded identifiers) only where the entity that applies it can identify the person with means reasonably available to it. Only the health data access body and, where needed, the health data holder that prepares the data see who opted out (and supervisory authorities where their tasks require it); health data users don't. An objection under the GDPR and an EHDS opt-out are separate, and are recorded and applied separately <Cite id="tehdas2-d8.1" />.
+    why_it_matters: |-
+      the rows that apply the opt-out (REQ-EH-53, REQ-EH-105, QS-33) need to know where the opt-out status comes from, and at which step the data are left out. The status may differ per country, per kind of data and per purpose, and it has a date. Whether the opt-out also applies to access approvals of the Genome EDIC is a separate question: see [Which EHDS rules bind the access decisions of the Genome EDIC as authorised participant](#authorised-participant-duties). See also [Interfaces to the link between identity and key-coded identifiers](#identity-link-interfaces).
+
+  - id: healthdata-eu-connection
+    title: How the system connects to HealthData@EU
+    group: architecture
+    affects: [/concepts/ehds-integration, /introduction/requirements]
+    issue: 156
+    what_is_open: |-
+      the governance expects the Genome EDIC to take part in the European Health Data Space (<Acronym id="EHDS" />) as one authorised participant, with a central catalogue that is interoperable with the EU dataset catalogue <GovRef id="VII.2.1" />. Access applications for data made available under the EHDS go through the EU dataset catalogue <GovRef id="VII.3.1" />. It doesn't say through which part of the system these exchanges run, or whether a country's 1+MG NCP node and its national contact point for secondary use under the EHDS are the same node <Cite id="ehds" />.
+    why_it_matters: |-
+      it decides which building blocks talk to [HealthData@EU](/glossary#healthdataeu), in the European part and in each national part. The answer also depends on the draft implementing act ([The draft HealthData@EU implementing act](#healthdata-eu-act)).
+
+  - id: identity-and-authorisation
+    title: How Users are authenticated and authorised
+    group: architecture
+    affects: [/concepts/identity-and-access, /glossary]
+    issue: 152
+    what_is_open: |-
+      the User Organisation confirms that its [Users](/glossary#user) act on its behalf, and keeps that information up to date <GovRef id="VII.1.3" />. For healthcare reuse, a User's status as a healthcare professional is checked <GovRef id="VII.4.3" />. In the SPE, a User works within the rights of the [data use agreement](/glossary#data-use-agreement) <GovRef id="VIII.3.1" />. The governance doesn't say which [identity federation](/glossary#identity-federation) or federations authenticate Users, which level of assurance they must give, or how the rights in a data use agreement reach each SPE.
+    why_it_matters: |-
+      every building block that serves Users depends on it, across the three responsible parties. See also [Checking that a User is a licensed healthcare professional](#healthcare-professional-check) and the risk [All sign-in depends on one identity federation](#identity-federation-dependency).
+
+  - id: identity-link-interfaces
+    title: Interfaces to the link between identity and key-coded identifiers
+    group: architecture
+    affects: [/concepts/identifiers-and-linkage, /glossary, /introduction/requirements]
+    issue: 153
+    what_is_open: |-
+      each Genome EDIC Member Country enables the link between a data subject's identity and their [key-coded identifiers](/glossary#key-coded-identifier) <GovRef id="V.2.4" />, and the Genome EDIC CC offers an identification management service <GovRef id="VII.5.5" />. Where the link is held is a national choice ([3.1](/context/business)). The interfaces between the national data subject services and the service that holds the link are not defined. Nor is who generates key-coded identifiers, or whether data are linked across countries; SPE providers must limit the risk to privacy that linkage brings <GovRef id="VIII.3.3" />.
+    why_it_matters: |-
+      data subjects' rights, reaching back to data subjects and incidental findings all need the link, in countries that hold it in different places.
+
+  - id: additional-data-legal-basis
+    title: Legal basis for sharing additional data on data subjects
+    group: architecture
+    affects: []
+    issue: 275
+    what_is_open: |-
+      Users may ask [1+MG Data Providers](/glossary#1mg-data-provider) for additional data on [data subjects](/glossary#data-subject) beyond the data available in the Genome EDIC, if the providers agree: updated or new data, or clarifications <GovRef id="VIII.5.1" /> <GovRef id="VIII.5.2" />. Generating such data, for example from biosamples, "needs its own legal basis" and must be transparent to data subjects, with a possibility to object where applicable <GovRef id="VIII.5.1" />. Sharing data that a data subject didn't know could be shared requires informing the data subject again, and probably their consent, as the legal basis for this sharing <GovRef id="VIII.5.2" />. The governance doesn't settle the legal basis.
+    why_it_matters: |-
+      it decides whether the system must record renewed information and consent, or the absence of an objection, before additional data reach a User, and whether the national information chain carries these requests. See also [Who informs data subjects after an access decision](#national-information-flow).
+
+  - id: catalogue-metadata
+    title: Metadata standard and federation of the catalogues
+    group: architecture
+    affects: [/concepts/metadata-and-interoperability, /constraints/governance-principles, /introduction/requirements]
+    issue: 155
+    what_is_open: |-
+      the Genome EDIC CC gives the metadata models and standards, and runs the central data catalogue <GovRef id="VI.3.1" />. 1+MG Data Providers document their data <GovRef id="VI.3.2" />, and the 1+MG NCP checks them and sends the metadata to the central catalogue <GovRef id="VI.4.4" />, which must be interoperable with the EU dataset catalogue <GovRef id="VII.2.1" />. Which 1+MG profile describes datasets, how national catalogues feed the central one, how a dataset's type is recorded in its metadata, and which metadata element holds the address for requesting access to an externally governed dataset, and who sets it, are not set yet. GDI chose HealthDCAT-AP itself for the description of 1+MG datasets, and took the dataset description out of the 1+MG Harmonised Minimal Datamodel in version 1.1 <Cite id="gdi-d8.2" />. This is a choice of the project; adopting the metadata models is for the Genome EDIC Assembly of Members <GovRef id="VI.1.1" /> (see [Data and metadata models from 1+MG Working Group 3](#data-models)). Nor does the governance say where the authoritative copy of a dataset's metadata is kept, or whether the central data catalogue stores the metadata or harvests them: it says only that the Genome EDIC CC publishes them after the 1+MG NCP's compliance confirmation <GovRef id="VI.4.2" />, and names the FAIR Data Point as an example of how they are transmitted <GovRef id="VI.4.4" />. Under the EHDS, the Commission has set the minimum metadata elements that health data holders provide for dataset descriptions (EHDS Art. 77(4)): Implementing Regulation (EU) 2026/2098 of 18 September 2026 <Cite id="ehds-ia-2026-2098" />. Health data holders express these elements with the definitions, structure, cardinalities and controlled vocabularies of the HealthDCAT-AP profile. The regulation applies from 26 March 2029. It also applies, where relevant, to authorised participants in HealthData@EU (Art. 1(2)) <Cite id="ehds-ia-2026-2098" />. Two of its elements name the health data holder (Custodian) and, where access to the dataset is restricted or non-public, the health data access body. What the Genome EDIC enters there for the datasets it offers as authorised participant is not set. This sets the base profile for EHDS dataset descriptions; the 1+MG profile on top of it, and the federation of the catalogues, remain open.
+    why_it_matters: |-
+      every national catalogue must feed one central catalogue, and through it HealthData@EU. See also [Reference catalogue software may not follow the common metadata models](#starter-kit-fdp-schemas).
+
+  - id: it-provider-role
+    title: Role of 1+MG IT infrastructure providers in the use phase
+    group: architecture
+    affects: [/constraints/governance-principles, /context/business]
+    issue: 137
+    what_is_open: |-
+      in the use phase, the governance makes the Genome EDIC a processor for the User Organisation, with the SPE providers as its sub-processors <GovRef id="VIII.2.1" />. Elsewhere it calls the 1+MG IT infrastructure provider the controller for the technical and organisational measures <GovRef id="VIII.3.3" />. [8.2](/concepts/roles) proposes a reading that keeps both: sub-processor for the data the User analyses, and controller for the SPE provider's own platform processing, such as User accounts and security logs. An expert workshop of B1MG+ voted for this split by a large majority in the scenario that follows the Genome EDIC Secondary Use Framework (11 of 12 voters); in a generic repository scenario, opinions were divided (5 of 11) <Cite id="b1mgplus-ms17" />. The point stays open until the legal specialist and the Genome EDIC confirm a reading.
+    why_it_matters: |-
+      it decides which agreements the SPE providers sign, and who answers for the security of the SPE.
+
+  - id: unassigned-roles
+    title: Roles the governance doesn't assign to supporting services
+    group: architecture
+    affects: []
+    issue: 147
+    what_is_open: |-
+      the governance doesn't give a GDPR role to some actors for some processing operations: the [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) when it checks data before inclusion <GovRef id="VI.4.4" />, and its role in the national information chain when it informs data subjects after an access decision, where the controller for the disclosure carries the transparency duty <GovRef id="VII.5.3" /> <GovRef id="VIII.1.2" /> (who informs is itself open: see [Who informs data subjects after an access decision](#national-information-flow)); the Genome EDIC when it registers and vets User Organisations and their Users <GovRef id="VII.1.1" /> <GovRef id="VII.1.2" />; the central information database and portal components <GovRef id="V.2.2" />; reaching back to data subjects to recruit them into research <GovRef id="VIII.5.1" /> <GovRef id="VIII.5.2" />; and the national service that links key-coded identifiers to identities. An expert workshop of B1MG+ proposed roles for some of them: the 1+MG NCP as processor of the 1+MG Data Provider for the check, and the identity link service as processor for the controller(s) for the disclosure, unless a law gives it that task, in which case it would be joint controller <Cite id="b1mgplus-ms17" />.
+    why_it_matters: |-
+      each of these operations processes personal data, so each needs a controller and, where a processor acts, an agreement (<Acronym id="GDPR" /> Art. 5(2), 24 and 28) <Cite id="gdpr" />. [8.2](/concepts/roles) lists them.
+
+  - id: external-only-projects
+    title: SPE access for projects that use only externally governed data
+    group: architecture
+    affects: [/context/business]
+    issue: 181
+    what_is_open: |-
+      [externally governed datasets](/concepts/dataset-types) "will be made available to Users in the 1+MG IT infrastructure" <GovRef id="III" />, and Users may bring them into a 1+MG secure processing environment (<Acronym id="SPE" />) after a security review <GovRef id="VIII.3.1" /> <GovRef id="VIII.3.3" />. But a User gets an SPE through the data use agreement that the Genome EDIC CC issues for an approved access request <GovRef id="VII.5.5" />. The governance doesn't say on what basis a User gets a 1+MG SPE for a project that uses only externally governed data: which request, which review, which agreement.
+    why_it_matters: |-
+      until the Genome EDIC is operational, externally governed datasets are the only data the system offers ([The Genome EDIC must be operational](#genome-edic-operational)), so every project in that period is such a project. The access path to the SPE, the agreements and the controller for the processing must be defined for the first version of the system.
+
+  - id: data-streaming
+    title: What data streaming means
+    group: architecture
+    affects: [/introduction/requirements]
+    issue: 295
+    what_is_open: |-
+      for research, a [Genome EDIC Member Country](/glossary#genome-edic-member-country) that does not keep its data to federated use only may allow "data streaming and/or enable temporary data pooling" <GovRef id="VIII.3.4" />. The governance doesn't define data streaming: what is streamed, from where to where, and whether a copy is kept. It asks for certification of an SPE that is used to temporarily pool data from other Member Countries <GovRef id="V.1.3" />; it doesn't say whether this also applies to an SPE that receives streamed data.
+    why_it_matters: |-
+      the SPEs and the data provision workflow need a defined interface and safeguards for streaming before the system can support it. See also [Who decides on pooling for 1+MG compliant datasets](#pooling-decision).
+
+  - id: trust-boundary-requirements
+    title: What each crossing of a trust boundary requires
+    group: architecture
+    affects: [/concepts/security, /glossary]
+    issue: 154
+    what_is_open: |-
+      the Genome EDIC Assembly of Members sets the minimum requirements <GovRef id="V.1.1" />, the Genome EDIC CC sets the minimum requirements for audits and certification <GovRef id="V.1.2" />, and each 1+MG IT infrastructure provider is audited or certified against them <GovRef id="V.1.3" />. SPE providers take technical and organisational measures <GovRef id="VIII.3.3" />. What each crossing of a [trust boundary](/glossary#trust-boundary) between operators requires (authentication of the systems and persons involved, encryption, logging) is not set in these requirements yet.
+    why_it_matters: |-
+      each operator must know what it has to do at its borders; [chapter 5](/building-blocks) and [chapter 7](/deployment) draw the crossings.
+
+  - id: commission-spe
+    title: When 1+MG data may be processed in the SPE of the European Commission
+    group: architecture
+    affects: [/constraints/governance-principles, /context/business, /introduction/requirements]
+    issue: 109
+    what_is_open: |-
+      Users must process 1+MG data in a 1+MG SPE or, "where applicable", in the SPE provided by the European Commission under the EHDS <GovRef id="VIII.2.2" />. The governance doesn't say when that applies. It prefers federation to pooling data in the Commission's SPE <GovRef id="V.1.3" />.
+    why_it_matters: |-
+      if it applies, 1+MG data leave the system for an SPE that the Genome EDIC doesn't run, and the [data use agreement](/runtime/use/data-use-agreement), controllers and audits must cover that. Under the EHDS, whoever puts data into the Commission's SPE is joint controller with the other participants that do so, and the Commission is processor (EHDS Art. 75(9)) <Cite id="ehds" />.
+
+  - id: national-veto
+    title: When a national veto applies to 1+MG cohort datasets
+    group: architecture
+    affects: [/concepts/dataset-types, /introduction/stakeholders]
+    issue: 104
+    what_is_open: |-
+      the 1+MG DAC takes into account a national veto on [1+MG cohort datasets](/concepts/dataset-types), "where applicable" <GovRef id="VII.5.1" />. The governance says who may veto: [1+MG Data Providers](/glossary#1mg-data-provider) and/or [Local DACs](/glossary#local-dac), as the Member Country determines, within 10 working days and with a justification <GovRef id="VII.4.7" />. The 1+MG DAC then seeks consensus, if needed with a national mediation body. Without consensus, the data concerned are not released <GovRef id="VII.5.1" /> <GovRef id="VII.5.2" />. It doesn't say in which cases a veto applies, what counts as an insufficient justification, or how silence is treated. This is to be detailed in [6.2.4 Review and decision](/runtime/access/review-and-decision).
+    why_it_matters: |-
+      access request management must collect and record vetoes, and the 1+MG DAC must be able to mediate them <GovRef id="VII.5.1" />.
+
+  - id: national-extra-requirements
+    title: Whether a Member Country may add requirements beyond the common minimum requirements
+    group: architecture
+    affects: [/constraints/governance-principles]
+    issue: 235
+    what_is_open: |-
+      the governance sets the same minimum requirements for all SPEs, "to provide a coherent service" <GovRef id="VIII.3.3" />. It lets the 1+MG requirements be more stringent than the EHDS <GovRef id="V.1.3" />; this concerns the common 1+MG rules, not national ones. It lets a Genome EDIC Member Country keep its data to federated use only <GovRef id="VIII.3.4" />. It doesn't say whether a Member Country may require more than the common minimum requirements from SPEs and other components, or whether it must accept SPEs accredited in other Member Countries (see [Accreditation of 1+MG IT infrastructure providers](#accreditation) and [Who decides on pooling for 1+MG compliant datasets](#pooling-decision)). For making data available, it asks Member Countries to strive to modify unnecessarily restrictive national conditions <GovRef id="VI.4.1" />.
+    why_it_matters: |-
+      national extras would break the common interfaces and the coherent service, and Users would meet different rules per country. Where 1+MG or national rules go further than the EHDS, a User refused under them may ask a health data access body for the same source data held by the 1+MG Data Provider <GovRef id="III" /> <GovRef id="VI.1.3" />.
+
+  - id: spe-in-another-country
+    title: Whether a Member Country may use an SPE run in another Member Country
+    group: architecture
+    affects: [/constraints/governance-principles]
+    issue: 228
+    what_is_open: |-
+      a Genome EDIC Member Country must have the relevant 1+MG IT infrastructure locally, or have access to it <GovRef id="III" />. The governance also says that the operation of a secure IT infrastructure must be provided in the country <GovRef id="I" />, and that data are supposed to remain in the Member Country where possible <GovRef id="VIII.3.3" />. For research, a Member Country that chooses federated use only keeps its data with the national 1+MG SPE provider or providers <GovRef id="VIII.3.4" />. It doesn't say whether the SPE that a Member Country provides may be run in another Member Country, for example where countries collaborate on IT infrastructure.
+    why_it_matters: |-
+      small Member Countries may not run an SPE of their own. An SPE in another country holds data from outside that country, which may make it fall under the certification required for SPEs that pool data from other Member Countries <GovRef id="V.1.3" />. See also [Whether a Member Country may add requirements beyond the common minimum requirements](#national-extra-requirements) and [Accreditation of 1+MG IT infrastructure providers](#accreditation).
+
+  - id: dataset-multiple-types
+    title: Whether one dataset can be of more than one type
+    group: architecture
+    affects: [/concepts/dataset-types]
+    issue: 105
+    related_issues: [85]
+    what_is_open: |-
+      for example, whether part of a dataset can be disclosed as 1+MG compliant data and part as 1+MG cohort data. The governance doesn't say.
+    why_it_matters: |-
+      the catalogue and access request management must know the type of every dataset in a request.
+
+  - id: discovery-filter-list
+    title: Whether the filter list of subject-level discovery is public
+    group: architecture
+    affects: []
+    issue: 128
+    what_is_open: |-
+      a subject-level discovery endpoint publishes the list of filters it accepts: ontology terms such as phenotypes and diagnoses. In Beacon v2, this is the `/filtering_terms` endpoint. The list is built from the data the node holds, so a rare term in it tells the [User](/glossary#user) that at least one record has that term. The governance asks for a <Acronym id="DPIA" /> of subject-level discovery that considers the results returned to the User <GovRef id="VII.2.2" />, and for a search engine with built-in safeguards <GovRef id="VII.2.3" />. It doesn't say whether the filter list is metadata, like the catalogue, or a discovery result under these safeguards.
+    why_it_matters: |-
+      Beacon network clients read the list to learn what a node can be asked. A node that withholds it can't be queried without help. A node that publishes it shows the presence of a term below any count threshold its DPIA sets. The Beacon v2 reference implementation applies the same limit to the list as to the records: a node that returns counts only publishes an empty list, and fails the Beacon v2 verifier.
+
+  - id: obvious-mistakes-rejection
+    title: Whether the Genome EDIC CC may reject access requests with obvious mistakes
+    group: architecture
+    affects: []
+    issue: 271
+    what_is_open: |-
+      where the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) has the mandate, it rejects an access request with obvious mistakes, such as wrong or outdated documents, and informs the 1+MG NCP and/or the 1+MG Data Holders. Without the mandate, it at least tells the applicant that the request will likely be rejected <GovRef id="VII.3.1" />. The governance gives both options, and doesn't say whether the Genome EDIC CC will have the mandate, or who gives it. Its justification prefers rejection, because asking for more information delays the review <GovRef id="VII.3.1" />.
+    why_it_matters: |-
+      access request management must know whether it closes such a request or only warns the applicant. For applications that come through HealthData@EU, the EHDS may require asking for the missing information instead: see [Which EHDS rules bind the access decisions of the Genome EDIC as authorised participant](#authorised-participant-duties).
+
+  - id: joint-controllership
+    title: Whether the Genome EDIC is joint controller with the 1+MG Data Holder
+    group: architecture
+    affects: [/constraints/governance-principles, /context/business, /introduction/stakeholders]
+    issue: 138
+    what_is_open: |-
+      the governance names the [1+MG Data Holder](/glossary#1mg-data-holder) as controller for the disclosure of 1+MG compliant datasets <GovRef id="III" />. It also mentions, twice and conditionally, that the Genome EDIC may be joint controller with it: for subject-level data discovery <GovRef id="VII.2.2" />, and for the data protection impact assessment on disclosure <GovRef id="VII.5.5" />. It doesn't say when that is the case.
+    why_it_matters: |-
+      joint controllers need an arrangement that sets out their responsibilities (<Acronym id="GDPR" /> Art. 26) <Cite id="gdpr" />, and data subjects must be told who is responsible. [8.2](/concepts/roles) sets out three options: the 1+MG Data Holder as sole controller, joint controllers for the disclosure, or joint controllers for subject-level discovery only. An expert workshop of B1MG+ voted for joint controllership for the disclosure (10 of 12 voters, in the scenario that follows the Genome EDIC Secondary Use Framework), by analogy with the *IAB Europe* judgment of the Court of Justice of the EU (C-604/22) <Cite id="b1mgplus-ms17" />; that is input, not a decision. 8.2 proposes it, with the 1+MG Data Holder alone taking the access decision; the point stays open until the legal specialist and the Genome EDIC confirm it. Who chooses the type of a dataset doesn't depend on it.
+
+  - id: authorised-participant-remit
+    title: Which data are within the remit of the Genome EDIC as authorised participant
+    group: architecture
+    affects: [/introduction/requirements]
+    issue: 296
+    what_is_open: |-
+      an [authorised participant in HealthData@EU](/glossary#authorised-participant-in-healthdataeu) decides on access to electronic health data "within their remit" (EHDS Art. 68(5)) <Cite id="ehds" />. The EHDS doesn't define that remit. A TEHDAS2 guideline, which is not binding, reads it narrowly: the remit follows the legal and organisational arrangements for each data resource, and doesn't cover every dataset that can only be found or reached through the infrastructure <Cite id="tehdas2-d4.2" />. The governance sees the [Genome EDIC](/glossary#genome-edic) as a single authorised participant, with a central catalogue that reflects all data made available through the Genome EDIC Secondary Use Framework <GovRef id="VII.2.1" />. But for [1+MG compliant datasets](/glossary#1mg-compliant-datasets) the [1+MG Data Holders](/glossary#1mg-data-holder), not the Genome EDIC, are the controllers for the disclosure <GovRef id="III" />, and a 1+MG Data Holder may also be a [health data holder](/glossary#health-data-holder) for the same data <GovRef id="VI.1.3" />. Neither source says whether such datasets are within the remit of the Genome EDIC, of the national [health data access body](/glossary#health-data-access-body), or of both.
+    why_it_matters: |-
+      it decides which dataset descriptions the system offers to the EU dataset catalogue, which forwarded applications it takes, and for which data the Genome EDIC issues an access approval. See also [Which EHDS rules bind the access decisions of the Genome EDIC as authorised participant](#authorised-participant-duties) and [Whether the Genome EDIC is joint controller with the 1+MG Data Holder](#joint-controllership).
+
+  - id: nis2-applicability
+    title: Which national nodes fall under NIS2
+    group: architecture
+    affects: []
+    issue: 148
+    what_is_open: |-
+      the NIS2 Directive, as transposed in each Member State, applies per organisation: to entities of the types listed in its annexes that are medium-sized or larger, and, regardless of size, to entities a Member State identifies and to public administration entities. Member States identify essential and important entities (NIS2 Art. 2, 3, 41) <Cite id="nis2" />. B1MG+ found that the Genome EDIC itself is not likely to be in scope, but that national nodes may be, because of a healthcare role or the IT services they provide, and recommended a node-by-node analysis <Cite id="b1mgplus-d2.8" />. That analysis has not been done. It must check each node's sector and size, whether it is a public body, and whether its Member State has listed it.
+    why_it_matters: |-
+      a node in scope must meet the NIS2 risk-management measures (Art. 21) and report significant incidents to its computer security incident response team (<Acronym id="CSIRT" />) or competent authority (Art. 23), in addition to the governance's own reporting line. The security concept ([8.3](/concepts/security)) and the incident scenario ([6.5](/runtime/security-incident)) must cover both. See [2.1](/constraints/legal).
+
+  - id: discovery-suspicious-search
+    title: Who acts on a suspicious search in subject-level data discovery
+    group: architecture
+    affects: []
+    issue: 281
+    what_is_open: |-
+      a [1+MG Data Host](/glossary#1mg-data-host) that offers [subject-level data discovery](/glossary#subject-level-data-discovery) logs the searches and uses suitable measures to detect suspicious behaviour of the User <GovRef id="VII.2.3" />. The User agrees to terms of use: the search serves only to find out whether enough data are available for an access request <GovRef id="VII.2.4" />. The governance doesn't say who is told when a search looks suspicious, or what follows: whether the search is stopped, whether the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) is informed, and whether the User can be barred. For SPEs it does say: the provider revokes access technically, informs the Genome EDIC CC and the other affected SPE providers at once, and aligns with the Genome EDIC CC on what to tell the User and the User Organisation <GovRef id="VIII.3.3" />; the Genome EDIC CC can revoke access legally and bar the User <GovRef id="VIII.3.2" />. Whether the same applies to discovery is not said.
+    why_it_matters: |-
+      detection helps only if someone acts on it. A pattern of searches spread over several 1+MG Data Hosts may show only when the searches are seen together; the DPIA of discovery must already consider results aggregated across 1+MG Data Hosts <GovRef id="VII.2.2" />. The discovery service, the 1+MG User Portal and logging ([chapter 8](/concepts)) need a notification path and a follow-up. See also [Sharing reports of suspected breaches and bars of Users](#revocation-sharing) and [Penalties for breaches of the data use agreement](#penalties).
+
+  - id: output-control-actor
+    title: Who checks outputs before they leave an SPE
+    group: architecture
+    affects: [/constraints/governance-principles]
+    issue: 239
+    what_is_open: |-
+      Users can only download non-personal results of analysis or aggregation <GovRef id="II.2" />. The technical and organisational measures of 1+MG IT infrastructure providers include reducing the identifiability of tabular data <GovRef id="V.1.3" />. The governance doesn't say who checks outputs before they leave an SPE, by which rules, or how when results from several SPEs or 1+MG Data Hosts are combined. For subject-level data discovery, it asks that the DPIA considers that results returned to the User could aggregate information obtained across several 1+MG Data Hosts <GovRef id="VII.2.2" />. It notes that a federated SPE may require some alignment between SPE providers, organised by the Genome EDIC CC <GovRef id="VIII.3.2" />.
+    why_it_matters: |-
+      checks made SPE by SPE can fail both ways. Each part can pass while the combination reveals more. Or each SPE suppresses a small count, while the combined count would be safe to release. Output control ([chapter 8](/concepts)) and the use phase ([chapter 6](/runtime)) must cover combined results, and name who checks them.
+
+  - id: dataset-type-choice
+    title: Who chooses the type of a dataset
+    group: architecture
+    affects: [/concepts/dataset-types, /context/business, /introduction/requirements, /readers/legal-experts, /readers/policy-makers]
+    issue: 85
+    what_is_open: |-
+      for the access decision, the governance describes two scenarios: a decision at national level, for 1+MG compliant datasets, or by the Genome EDIC, for 1+MG cohort datasets <GovRef id="II.1" />. Who chooses between them is settled in part: each Genome EDIC Member Country decides on "a national strategy for the responsibility of downstream data disclosure" and nominates, where applicable, the 1+MG Data Holders in the country <GovRef id="VI.1.3" />. It does so before any data are included, because the choice becomes part of the consent for inclusion <GovRef id="VI.1.3" /> <GovRef id="VI.1.5" />. The governance doesn't say at which level the choice is made: for the whole country, per [1+MG Data Provider](/glossary#1mg-data-provider), or per dataset. Nor does it say whether "where applicable" lets a country nominate no 1+MG Data Holder and make all its data available as 1+MG cohort data. The architecture reads this as the Member Country choosing between the two 1+MG types.
+    why_it_matters: |-
+      the type decides who takes the access decision, and who is controller for it.
+
+  - id: yearly-access-confirmation
+    title: Who confirms each year that access is still needed
+    group: architecture
+    affects: [/constraints/governance-principles]
+    issue: 230
+    what_is_open: |-
+      [Users](/glossary#user) must agree to an access scheme that requires a yearly confirmation that access is still needed <GovRef id="VIII.3.1" />. The governance doesn't say who confirms (the User, the [User Organisation](/glossary#user-organisation), or both), through which tool, or what happens when the confirmation is missed: a [sleeping period](/glossary#sleeping-period), suspension or revocation. The User Organisation confirms each access request <GovRef id="VII.3.5" />, and the 1+MG User Portal handles requests for sleeping periods <GovRef id="VIII.3.2" />. Sleeping periods and reconfirmation don't apply under the <Acronym id="EHDS" /> <GovRef id="VIII.3.1" />.
+    why_it_matters: |-
+      it is a step in the access lifecycle, and it decides what the access management tools do when no one confirms.
+
+  - id: external-inclusion-criteria
+    title: Who sets and checks the inclusion criteria for externally governed datasets
+    group: architecture
+    affects: [/context/business]
+    issue: 139
+    what_is_open: |-
+      [externally governed datasets](/concepts/dataset-types) "should meet certain inclusion criteria on quality and ELSI" to be listed in the catalogue <GovRef id="III" />. Listing a dataset is the Genome EDIC CC's decision, as it runs the catalogue <GovRef id="VII.2.1" />, but the governance doesn't define the criteria, or say who sets and checks them, or who removes a listing. Nor is it clear whether Genome of Europe data, which GDI frames as primary use <Cite id="gdi-d3.4" />, fit them.
+    why_it_matters: |-
+      until the Genome EDIC is operational, externally governed datasets are the only ones Users can get access to ([The Genome EDIC must be operational](#genome-edic-operational)).
+
+  - id: archiving-strategy
+    title: Archiving strategy for reproducibility
+    group: dependencies
+    affects: []
+    issue: 277
+    what_is_open: |-
+      Users have the right to have the data behind published results or IP claims archived, where reproducibility needs it, and they state the archiving periods they need <GovRef id="VIII.8.1" />. The [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) must develop, with the [Genome EDIC national entities](/glossary#genome-edic-national-entities), strategies for efficient archiving of data and software that avoid storing multiple copies of datasets. It must also provide the contractual implementation of the processing for reproducibility on behalf of the User Organisation <GovRef id="VIII.8.2" />. The governance sets the frame: data stay archived for a period after the analysis, "e.g., 10 years", even if a Member Country withdraws its data <GovRef id="VIII.8.3" />; [1+MG IT infrastructure providers](/glossary#1mg-it-infrastructure-provider) should reference versioned data rather than copy them, and keep analyses re-runnable up to 10 years after a project <GovRef id="VIII.8.4" />. The strategies and the contractual implementation are still to be produced.
+    why_it_matters: |-
+      the archive, dataset versioning and the SPEs must follow the strategy, and a re-run after the project ends needs the contract behind it. Until both exist, it is not set how long older dataset versions stay available, or under which agreement a User re-runs an archived analysis.
+
+  - id: dpbdd-infrastructure-requirements
+    title: Characterisation of the IT infrastructure for data protection by design and by default
+    group: dependencies
+    affects: []
+    issue: 285
+    what_is_open: |-
+      the governance announces that detailed requirements for information management will come from a separate characterisation of data protection by design and by default of the IT infrastructure <GovRef id="VIII.1.2" />. This characterisation is not published yet.
+    why_it_matters: |-
+      once published and adopted, it may add requirements and quality scenarios ([chapter 10](/quality)). See also [Implementation rules and technical requirements from the working groups and committees](#implementation-rules).
+
+  - id: data-models
+    title: Data and metadata models from 1+MG Working Group 3
+    group: dependencies
+    affects: [/constraints/governance-principles]
+    issue: 94
+    what_is_open: |-
+      the governance requires minimum data and metadata models, but doesn't contain them. 1+MG Working Group 3 defines them <GovRef id="II.1" />, and the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) adopts them, with the <Acronym id="ELSI" /> metadata models <GovRef id="VI.1.1" />. Which models exist, in which version, and where they are published is not yet known.
+    why_it_matters: |-
+      data inclusion, the central data catalogue and analysis across countries all depend on common models.
+
+  - id: genome-of-europe-governance
+    title: Data governance for data not related to individuals
+    group: dependencies
+    affects: []
+    issue: 140
+    what_is_open: |-
+      the governance doesn't cover access to data not related to individuals, such as reference genomes or pre-computed statistics (for example allele frequencies). A separate data governance is expected from the Genome of Europe project <GovRef id="II.4" />.
+    why_it_matters: |-
+      until the Genome EDIC is operational, the system offers such data for discovery; the rules for access to them are not known yet.
+
+  - id: ehds-access-applications
+    title: EHDS requirements for health data access applications
+    group: dependencies
+    affects: [/context/business, /introduction/requirements]
+    issue: 106
+    what_is_open: |-
+      under the European Health Data Space (<Acronym id="EHDS" />), the requirements for health data access applications are still under discussion. The European Commission will set them in implementing decisions <GovRef id="VII.3.3" />. The access request form of the [1+MG User Portal](/building-blocks/genome-edic/user-portal-and-catalogue) must integrate into the EHDS form, "but may go beyond" it <GovRef id="VII.3.1" />. The governance expects that authorised participants may go beyond the EHDS form where their access decisions need it, and seeks a dialogue with those planning the EHDS on how the Genome EDIC can keep its standards within the EHDS <GovRef id="VII.3.3" />. It holds the Genome EDIC free to assess access requests with IT tools on structured information; whether health data access bodies have the same freedom to collect additional structured information "will have to be verified" with the Commission and the EHDS Board once the implementing acts are adopted <GovRef id="VII.3.1" />. The templates for the access application are due by implementing act by 26 March 2027 (EHDS Art. 70) <Cite id="ehds" />.
+    why_it_matters: |-
+      the 1+MG access request form may have to change when these requirements are set. Under the EHDS, applications for data from authorised participants in HealthData@EU are forwarded to them automatically (EHDS Art. 67(3)); this applies to the Genome EDIC only once it is an authorised participant (EHDS Art. 75(4)) <Cite id="ehds" />.
+
+  - id: ehds-results-publication
+    title: How results of secondary use are made public under the EHDS
+    group: dependencies
+    affects: []
+    issue: 283
+    what_is_open: |-
+      under the <Acronym id="EHDS" />, health data users make public the results or output of secondary use within 18 months of completing their processing in the secure processing environment, and health data access bodies publish the results that users communicate (EHDS Art. 61(4), 57(1)(j)(v)) <Cite id="ehds" />. When the governance was written, no further specifications had been published, and guidance was to come from the Joint Action TEHDAS2 <GovRef id="VIII.1.1" />. The governance adds that many elements, such as featured results, will still be defined at Member State level <GovRef id="VIII.1.2" />. TEHDAS2 has since put a draft guideline for data users on handling research outcomes out for consultation <Cite id="tehdas2-research-outcomes-draft" />. The draft HealthData@EU implementing act lets HealthData@EU exchange information on results (draft Art. 4(1)(b)) <Cite id="hdeu-ia-draft" />.
+    why_it_matters: |-
+      the 1+MG User Portal collects summaries of results and publications <GovRef id="VIII.1.1" /> <GovRef id="VIII.7.1" />. To serve 1+MG and the EHDS with one record, it needs the format and channel that the EHDS guidance will set. See also [What the Genome EDIC must publish about access applications as authorised participant](#access-register-ehds).
+
+  - id: implementation-rules
+    title: Implementation rules and technical requirements from the working groups and committees
+    group: dependencies
+    affects: [/constraints/governance-principles]
+    issue: 229
+    what_is_open: |-
+      the governance sets principles and recommendations. Turning them into concrete implementation rules, technical requirements, and risk and quality management measures has to be worked out by the responsible working groups and committees <GovRef id="II.1" />. Detailed requirements for the IT infrastructure, for example, are to come from a separate characterisation of data protection by design and by default <GovRef id="VIII.1.2" />. The data and metadata models are one part of this ([Data and metadata models from 1+MG Working Group 3](#data-models)).
+    why_it_matters: |-
+      the architecture can state the constraints, but not yet the concrete rules each component must meet.
+
+  - id: starter-kit-fdp-schemas
+    title: Reference catalogue software may not follow the common metadata models
+    group: dependencies
+    affects: []
+    issue: 129
+    what_is_open: |-
+      the national catalogue of the <Acronym id="GDI" /> Starter Kit <Cite id="gdi-starter-kit" /> runs the stock FAIR Data Point. It loads the FAIR Data Point's own metadata schemas (version 1.0.0), not the GDI metadata shapes (`gdi-metadata`, version 1.1). The two disagree. The stock schema accepts the media type of a distribution only as text, and rejects the registered media type as a web address, which DCAT-AP 3.0 requires. A node on the defaults can't publish conformant distributions until it loads the GDI shapes itself.
+    why_it_matters: |-
+      the national catalogues feed the central data catalogue, which must be interoperable with the EU dataset catalogue of the EHDS <GovRef id="VII.2.1" />. If each node fixes this by itself, the nodes run different schema versions.
+
+  - id: ehds-quality-label
+    title: Specification of the EHDS data quality and utility label
+    group: dependencies
+    affects: []
+    issue: 282
+    what_is_open: |-
+      datasets made available through health data access bodies may carry a Union data quality and utility label; datasets collected and processed with public funding must carry one (<Acronym id="EHDS" /> Art. 78(1)-(3)) <Cite id="ehds" />. The governance asks the Genome EDIC CC for information on quality labels in line with the EHDS label <GovRef id="VI.3.1" />, and the [1+MG Data Providers](/glossary#1mg-data-provider) produce the label adopted by the Genome EDIC Assembly of Members <GovRef id="VI.3.2" />. The Commission sets the visual characteristics and technical specifications of the EHDS label by implementing act, by 26 March 2027 (EHDS Art. 78(6)) <Cite id="ehds" />. A draft was published for feedback in December 2026 <Cite id="ehds-label-ia-draft" />; the act is not adopted yet.
+    why_it_matters: |-
+      the catalogue must capture and show the label in a form that the implementing act will set. Until then, the label's fields and display can't be fixed. See also [Metadata standard and federation of the catalogues](#catalogue-metadata).
+
+  - id: stable-dataset-term
+    title: Stable dataset in a later version of the governance
+    group: dependencies
+    affects: [/constraints/governance-principles]
+    issue: 231
+    what_is_open: |-
+      1+MG has said in the architecture taskforce that a later version of the governance may speak of "passing a point of no return" instead of a "need for a stable dataset". The published version already asks Users to say early "the point at which" their data use no longer allows data subjects to exercise their rights <GovRef id="V.2.7" />. The pages follow the published version. This is not the "no return" flag for [incidental findings](/glossary#incidental-findings) <GovRef id="VIII.11.2" />.
+    why_it_matters: |-
+      the term shapes how dataset versioning and the limits on data subjects' rights are described.
+
+  - id: quality-targets
+    title: Targets for the quality scenarios
+    group: dependencies
+    affects: []
+    issue: 286
+    what_is_open: |-
+      many quality scenarios in [chapter 10](/quality) have no target yet, because neither the governance nor the <Acronym id="EHDS" /> gives a number: for example response times, availability, recovery times, or how often audits are repeated. The draft HealthData@EU implementing act, too, asks for business continuity and disaster recovery arrangements without targets (draft Art. 9(1)(d)) <Cite id="hdeu-ia-draft" />. The [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) adopts a risk and quality management policy framework that covers, among others, business continuity and the performance of the services <GovRef id="V.1.1" />. The [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) provides the minimum requirements for an auditing and certification framework that ensures this framework, and the ELSI and security policies, are implemented; the [Genome EDIC national entities](/glossary#genome-edic-national-entities), such as 1+MG NCPs, 1+MG IT infrastructure providers and 1+MG Data Holders, must implement them <GovRef id="V.1.2" />. Neither section gives figures. The architecture expects the targets to be set in that risk and quality management policy framework and in service level agreements, informed by the quality of service metrics and stress tests of the nodes <Cite id="gdi-d5.5" />. Until they are set, the scenarios say "target to be agreed".
+    why_it_matters: |-
+      without a target, a scenario can't be tested, and operators can't size or audit their services against it. See also [Implementation rules and technical requirements from the working groups and committees](#implementation-rules).
+
+  - id: healthdata-eu-act
+    title: The draft HealthData@EU implementing act
+    group: dependencies
+    affects: [/appendix/requirements, /constraints/governance-principles, /context/business, /introduction/requirements]
+    issue: 95
+    what_is_open: |-
+      the architecture cites the Commission's draft implementing regulation on the technical requirements for [HealthData@EU](/concepts/ehds-integration), under EHDS Art. 75(12) <Cite id="hdeu-ia-draft" />. Its requirements for connecting to HealthData@EU and for security may still change before it is adopted. The requirements for secure processing environments come from a separate implementing act, under EHDS Art. 73(5) <Cite id="ehds" />. It too is a Commission draft, published for feedback on 23 November 2026; it is not adopted and may change <Cite id="ehds-spe-ia-draft" />. The draft on HealthData@EU leaves the details to technical documentation that the Commission will develop with the steering group: interfaces, message formats and protocols, metadata models, identity and access management, security controls such as encryption and logging, and release management (draft Art. 5) <Cite id="hdeu-ia-draft" />. That technical documentation is not adopted yet. The Commission already publishes the documentation of each release of the HealthData@EU central platform and infrastructure. TEHDAS2 D7.3 summarises Release 4 for health data access bodies, and says that its component names and functions are the current design, not legal obligations unless an implementing act says so <Cite id="tehdas2-d7.3" />.
+    why_it_matters: |-
+      the Genome EDIC connects to HealthData@EU, and its secure processing environments should meet the EHDS rules.
+
+  - id: genome-edic-operational
+    title: The Genome EDIC must be operational
+    group: dependencies
+    affects: [/context/business, /introduction/requirements, /introduction/stakeholders, /readers/policy-makers]
+    issue: 116
+    what_is_open: |-
+      the paths for [1+MG compliant and 1+MG cohort datasets](/concepts/dataset-types) need the Genome EDIC: the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) is the one-stop shop for Users, and the [1+MG DAC](/glossary#1mg-dac) reviews access requests <GovRef id="III" />. The Genome EDIC can't be assumed to be in place before GDI ends, because of the administrative process to create an EDIC (GDI D3.4, section 1) <Cite id="gdi-d3.4" />. In August 2026, GDI still called it "the prospective Genome EDIC" <Cite id="gdi-d4.4" />. Until it is operational, it is not decided who runs the central User Portal and catalogue; who is controller and processor for the central services and the SPEs; and which security baseline, incident reporting line and authority to revoke access apply, since the governance gives these to the Genome EDIC CC <GovRef id="V.1.2" /> <GovRef id="VIII.2.1" /> <GovRef id="VIII.2.2" /> <GovRef id="VIII.3.2" />.
+    why_it_matters: |-
+      until then, the system offers only externally governed datasets. [Chapter 4](/solution-strategy) describes how the system grows from there to the other two types. The processing in step 1 still needs a controller and processor for each step (<Acronym id="GDPR" /> Art. 5(2), 24 and 28) <Cite id="gdpr" />.
+
+  - id: governance-version-2
+    title: Version 2.0 of the 1+MG Data Governance
+    group: dependencies
+    affects: []
+    issue: 284
+    what_is_open: |-
+      a version 2.0 of the 1+MG Data Governance is being prepared. It is not yet approved or published. The architecture cites the published version 2025-12 <Cite id="dg" /> until version 2.0 is approved and published. Changes in version 2.0 may affect the terms and the responsibilities that the requirements rest on.
+    why_it_matters: |-
+      when version 2.0 is published, the requirements, the glossary ([chapter 12](/glossary)) and the governance catalogue are updated, and the pages that cite a changed section are checked. See also [Stable dataset in a later version of the governance](#stable-dataset-term).

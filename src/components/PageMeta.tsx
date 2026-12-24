@@ -2,9 +2,10 @@ import React from 'react';
 import Link from '@docusaurus/Link';
 import GovRef from './GovRef';
 import risks from '@site/src/data/risks.json';
-import {AUDIENCES, STATUSES} from './vocab';
+import {AUDIENCES, REGISTER_PAGES, STATUSES} from './vocab';
 
 export type PageFrontMatter = {
+  slug?: string;
   owner?: string;
   reviewers?: string[];
   status?: string;
@@ -18,10 +19,10 @@ export type PageFrontMatter = {
 
 /**
  * Header box rendered automatically on every page from its front matter:
- * status, owner, reviewers, last review, audiences, implemented governance sections, and the
- * chapter 11 entries the page depends on (decision D-048).
+ * status, owner, reviewers, last review, audiences, implemented governance sections, and the open
+ * questions, risks and technical debt that could affect the page (decisions D-048, D-054).
  */
-const ENTRIES = new Map((risks as {id: string; title: string; kind: string}[]).map((e) => [e.id, e]));
+const ENTRIES = new Map((risks as {id: string; title: string; kind: string; href: string}[]).map((e) => [e.id, e]));
 
 /** Lists longer than this are folded: the reader sees a count and opens the list if needed. */
 const FOLD_AFTER = 10;
@@ -84,9 +85,11 @@ export default function PageMeta({fm}: {fm: PageFrontMatter}) {
       {refs.length > 0 && (
         <Folded
           label={
-            fm.status === 'placeholder' || !fm.status
-              ? 'Governance requirements to implement here:'
-              : 'Governance requirements implemented here:'
+            REGISTER_PAGES.includes(fm.slug ?? '')
+              ? 'Governance sections cited here:'
+              : fm.status === 'placeholder' || !fm.status
+                ? 'Governance requirements to implement here:'
+                : 'Governance requirements implemented here:'
           }
           count={refs.length}
           unit="sections">
@@ -96,11 +99,11 @@ export default function PageMeta({fm}: {fm: PageFrontMatter}) {
         </Folded>
       )}
       {openPoints.length > 0 && (
-        <Folded label="Open points and risks this page depends on:" count={openPoints.length} unit="entries">
+        <Folded label="Open questions and risks that could affect this page:" count={openPoints.length} unit="entries">
           <ul className="page-meta__list">
             {openPoints.map((id) => (
               <li key={id}>
-                <Link to={`/risks#${id}`} title={ENTRIES.get(id)!.kind}>
+                <Link to={ENTRIES.get(id)!.href} title={ENTRIES.get(id)!.kind}>
                   {ENTRIES.get(id)!.title}
                 </Link>
               </li>

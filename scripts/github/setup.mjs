@@ -92,6 +92,7 @@ function recipeFor(rel, slug) {
     '/solution-strategy': 'solution-strategy',
     '/quality': 'quality-goals-and-quality-scenarios',
     '/risks': 'risks-and-technical-debt',
+    '/appendix/open-questions': 'risks-and-technical-debt',
     '/glossary': 'reference-pages',
   };
   if (singlePage[slug]) return singlePage[slug];

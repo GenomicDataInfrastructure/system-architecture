@@ -23,7 +23,7 @@
 #       draft_act: [Art. 4(1)(b)]      articles of the draft HealthData@EU implementing act
 #     detail: the access request       what to look for in the chapters below
 #     chapters: [runtime]  context, constraints, building-blocks, runtime, deployment, concepts, quality
-#     open_points: []      chapter 11 entries the row depends on
+#     open_points: []      ids of the open questions, risks and technical debt the row depends on
 #
 # retired:                 identifiers that are never reused
 #   - id: REQ-IN-4

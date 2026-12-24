@@ -21,6 +21,7 @@ import os from 'node:os';
 import path from 'node:path';
 import matter from 'gray-matter';
 import yaml from 'js-yaml';
+import {PARTS, loadRegisters, partMarkdown} from './lib/registers.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://genomicdatainfrastructure.github.io/system-architecture';
@@ -114,8 +115,19 @@ function readYaml(file) {
 const reqData = readYaml('src/data/requirements.yaml');
 const qsData = readYaml('src/data/quality-scenarios.yaml');
 const reqById = new Map((reqData.requirements ?? []).map((r) => [r.id, r]));
-const entryTitle = new Map([...read('docs/arc42/11-risks-and-technical-debt/index.md')
-  .matchAll(/^#### (.+?)\s*\{#([a-z0-9-]+)\}\s*$/gm)].map((m) => [m[2], m[1]]));
+// Open questions, risks and technical debt (decision D-054). A version from before that decision has no data
+// files: its entries are on the chapter 11 page itself, as level-4 headings.
+const registerErrors = [];
+const entries = loadRegisters(readOptional, registerErrors);
+if (registerErrors.length) {
+  console.error(registerErrors.map((e) => `export-docx: ${e}`).join('\n'));
+  process.exit(1);
+}
+const entryTitle = new Map([
+  ...[...read('docs/arc42/11-risks-and-technical-debt/index.md').matchAll(/^#### (.+?)\s*\{#([a-z0-9-]+)\}\s*$/gm)].map((m) => [m[2], m[1]]),
+  ...entries.map((e) => [e.id, e.title]),
+]);
+const questionIds = new Set(entries.filter((e) => e.register.page === '/appendix/open-questions').map((e) => e.id));
 const CHAPTER_LABEL = {context: 'chapter 3', constraints: 'chapter 2', 'building-blocks': 'chapter 5', runtime: 'chapter 6',
   deployment: 'chapter 7', concepts: 'chapter 8', quality: 'chapter 10'};
 const tableCell = (s) => String(s ?? '').replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim();
@@ -139,7 +151,7 @@ function requirementsTable(attrs) {
         ...(asList(s.draft_act).length ? [`draft implementing act ${asList(s.draft_act).join(', ')} <Cite id="hdeu-ia-draft" />`] : [])].join(' ');
       const chapters = asList(r.chapters).map((c) => CHAPTER_LABEL[c]).filter(Boolean);
       const open = asList(r.open_points).map((p) => entryTitle.get(p) ?? p);
-      const detail = `${r.detail ?? ''}${chapters.length ? ` (${chapters.join(', ')})` : ''}${open.length ? `; open (chapter 11): ${open.join('; ')}` : ''}`;
+      const detail = `${r.detail ?? ''}${chapters.length ? ` (${chapters.join(', ')})` : ''}${open.length ? `; open: ${open.join('; ')}` : ''}`;
       const cells = short
         ? [r.id, r.requirement, r.type_of_use, src, detail]
         : [r.id, r.requirement, asList(r.actor).join(', ') || '—', r.type_of_use, r.type_of_dataset,
@@ -221,6 +233,12 @@ const files = git('ls-tree', '-r', '--name-only', opts.ref, 'docs')
   .split('\n')
   .filter((f) => /\.mdx?$/.test(f));
 let pages = files.map((file) => ({file, ...matter(read(file))}));
+// The pages that an entry could affect: those it lists, and those whose front matter names it (written
+// before decision D-054). The website also adds the pages that show data rows which name the entry.
+const allPages = pages;
+const pagesOfEntry = (id) => allPages
+  .filter((p) => entries.find((e) => e.id === id).affects.includes(p.data.slug) || (p.data.open_points ?? []).includes(id))
+  .map((p) => ({slug: p.data.slug, title: p.data.title}));
 if (opts.pages) {
   const wanted = new Set(opts.pages);
   pages = pages.filter((p) => wanted.has(p.file) || wanted.has(p.data.slug));
@@ -298,7 +316,8 @@ function crossReferences(page, body) {
     `${hashes} ${text} {#${here}--${id ?? slugger(text.replace(/[*_`]/g, ''))}}`);
   return body.replace(/(?<!!)\[([^\]]+)\]\((\/[^)\s#]*)?(?:#([^)\s]+))?\)/g, (all, label, target, anchor) => {
     if (!target && !anchor) return all;
-    const slug = target ? target.replace(/\/$/, '') || '/' : page.data.slug;
+    let slug = target ? target.replace(/\/$/, '') || '/' : page.data.slug;
+    if (slug === '/risks' && questionIds.has(anchor)) slug = '/appendix/open-questions'; // forwarded, as on the website
     if (slug === '/glossary' || !exportedSlugs.has(slug)) return label;
     return `[${label}](#${pageId(slug)}${anchor ? `--${anchor}` : ''})`;
   });
@@ -345,10 +364,24 @@ const WEBSITE_ONLY = [
 ];
 const websiteOnly = (text) => WEBSITE_ONLY.reduce((t, [re, to]) => t.replace(re, to), text);
 
+// Chapter 11 and the page Open questions import their entries (decision D-054): each import becomes the text
+// of its part. Other imports are components without text.
+function expandImports(content) {
+  const parts = new Map(); // tag -> part of the registers
+  const body = content.replace(/^import (\w+) from '@site\/src\/([^']+)';\n/gm, (_, tag, file) => {
+    parts.set(tag, PARTS.find((part) => file === `data/${part}.mdx`));
+    return '';
+  });
+  return body.replace(/^<(\w+)\s*\/>$/gm, (all, tag) => {
+    if (!parts.has(tag)) return all;
+    return parts.get(tag) ? partMarkdown(parts.get(tag), entries, pagesOfEntry) : '';
+  });
+}
+
 // Turns one page's MDX into Pandoc Markdown: components become plain text, boxes become styled blocks.
 function toMarkdown(page) {
   const seenAcronyms = new Set();
-  let body = page.content;
+  let body = expandImports(page.content);
   body = body.replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
   body = body.replace(/<InShort>\s*([\s\S]*?)\s*<\/InShort>/g, (_, inner) =>
     `::: {custom-style="In short"}\n**In short**\n\n${boxParagraphs(inner)}\n:::`);
