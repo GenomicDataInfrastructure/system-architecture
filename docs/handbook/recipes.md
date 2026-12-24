@@ -77,7 +77,7 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 
 **Purpose:** say what the system must do (1.1) and who cares about it (1.3).
 
-**1.1 headings:** how to read the page (the keywords, and that the governance prevails); the 3 to 5 most important requirements; then requirements by lifecycle phase (inclusion, access, use), as a table *ID · requirement · type of use · source · detail*; then the requirements from the EHDS; at the end, one line with the retired IDs.
+**1.1 headings:** how to read the page (the keywords, and that the governance prevails); the 3 to 5 major functions (arc42 FAQ C-1-1); then requirements by lifecycle phase (inclusion, access, use) and those across the lifecycle, as a table *ID · requirement · type of use · source · detail*; then the requirements from the EHDS. 1.1 shows its rows from the data file with `<Requirements ids="REQ-IN-1 REQ-AC-4 …" columns="short" />` (decision D-051; 1.1 switches to it after #251 is merged). Retired IDs are listed only on the appendix page *Requirements*.
 
 **1.1 rows:** a short extract that *refers to* the requirements documents (the 1+MG Data Governance and the EHDS), not a copy of them. About 15 to 20 essential rows, one requirement per row, with the system as subject, in one of four patterns (ISO/IEC/IEEE 29148, EARS):
 
@@ -88,7 +88,38 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 
 *Shall* is mandatory, *should* recommended (only where the governance itself says "should"), *may* optional. Duties of organisations stay in the governance and in 3.3: write what the system must do to support them, and leave out duties with no consequence for the system. Leave procedural detail (stages, committee rules) to the chapter 6 scenario the row links to, and deadlines and other thresholds to chapter 10, as quality scenarios. Every row cites its source (`<GovRef>`, or the EHDS article); quote a short fragment where the exact words carry the meaning.
 
-**Requirement IDs:** `REQ-<phase>-<n>`, where the phase is `IN` (inclusion), `AC` (access), `US` (use) or `EH` (from the EHDS): for example REQ-AC-4. A row that is reworded keeps its ID. A new requirement gets the next number in its phase. A removed row's ID is retired and never reused; the retired IDs are listed in one line at the end of the page, with where their content went. A split row gets suffixes (REQ-AC-7a, REQ-AC-7b) only if both parts stay. Other pages cite requirements by ID, for example in the *governance requirements* of a building block.
+**The complete list** is the appendix page *Requirements* (decision D-049); 1.1 links it as the complete reference. A row shown on 1.1 is the same row as on the complete list: same identifier, same text.
+
+**Complete list, headings** (decision D-050): how to read the page; then five headings in this order: the three lifecycle phases in the order of the governance overview (*Data inclusion*, *Data access*, *Data use*), then *Across the lifecycle* (the aspects relevant for all processes, governance V) and *Requirements from the EHDS*. Under each, sub-headings follow the steps of the chapter 6 scenarios. Under the EHDS, the sub-headings follow the condition that triggers the rows (for example "the Genome EDIC is an authorised participant in HealthData@EU"), and each sub-heading states its condition in its first sentence. At the end, a section *Retired identifiers*, shown with `<RetiredRequirements />`.
+
+**Complete list, placement** (decision D-050). The prefix of a row's ID fixes its top-level heading: `IN` *Data inclusion*, `AC` *Data access*, `US` *Data use*, `GN` *Across the lifecycle*, `EH` *Requirements from the EHDS*. A row moves only between the sub-headings of that heading; `npm run check` rejects a row whose prefix doesn't match its heading. A new row is placed by these rules, in this order:
+
+1. A row from the EHDS, or one that applies only in an EHDS role, goes under *Requirements from the EHDS*.
+2. A row that applies the same way in every phase goes under *Across the lifecycle*.
+3. Any other row goes under the phase in which the system acts.
+
+**Complete list, data** (decision D-051): the rows live in `src/data/requirements.yaml`, not in the page. The page keeps its prose and headings; under each sub-heading, `<Requirements heading="Data access > The access request" />` shows the rows of that sub-heading, and `<RetiredRequirements />` lists the retired IDs. Edit rows in the YAML file only, and keep its format: one entry per row, a blank line between entries, lists written as `[a, b]`. `npm run check` validates it (IDs, sources, building blocks, chapter 11 entries). The table links glossary terms and acronyms on their first mention in each table, and the sections and chapter 11 entries the rows cite count for the page's traceability and open points, so the front matter lists only what the prose cites. A pull request that changes rows is reviewed by the owner and the reviewers of the pages that show them; those pages keep their status (decision D-051).
+
+**Complete list, fields:** the table shows *ID · requirement · actor · type of use · type of dataset · building block · source · detail*, from these fields of each entry:
+
+- `id`, and `heading`: the page heading and sub-heading, as "Data access > The access request".
+- `requirement`: one requirement, in plain words, with the system as subject and *shall*, *should* or *may*; glossary terms word for word.
+- `actor`: the governance actors whose responsibility the row supports; `[]` for none.
+- `type_of_use` and `type_of_dataset`: `All`, or the ones the row applies to.
+- `building_block`: the titles, without number, of the chapter 5 pages that deliver the row. Leave the list empty (`[]`) and the table shows "none yet"; don't write "none yet" in the file.
+- `sources`: `governance` (section IDs), `ehds` (articles of the EHDS) and `draft_act` (articles of the draft HealthData@EU implementing act).
+- `detail`: what to look for; `chapters`: where to look, as keys: `constraints`, `context`, `building-blocks`, `runtime`, `deployment`, `concepts`, `quality` (chapters 2, 3, 5, 6, 7, 8 and 10).
+- `open_points`: the chapter 11 entries the row depends on.
+
+**Requirement IDs:** `REQ-<phase>-<n>`, where the phase is `IN` (inclusion), `AC` (access), `US` (use), `GN` (across the lifecycle: rows that apply the same way in every phase) or `EH` (from the EHDS): for example REQ-AC-4. An ID is never changed, and never reused once retired. Other pages cite requirements by ID, for example in the *governance requirements* of a building block.
+
+**Changing the list** (decisions D-050, D-051):
+
+- *Add* a requirement: place it by the rules above, and give it the prefix of its heading and the next free number of that prefix (retired numbers are not free). Put it among the rows of its sub-heading.
+- *Reword* a row: change `requirement`; the ID stays.
+- *Move* a row to another sub-heading of the same top-level heading: change `heading`; the ID stays. A row that must change its top-level heading gets a new ID with the new prefix, and the old ID goes under `retired:` with the note "moved to REQ-…".
+- *Split* a row: when both parts stay, they take the IDs REQ-AC-7a and REQ-AC-7b, and REQ-AC-7 goes under `retired:` with the note "split into REQ-AC-7a and REQ-AC-7b". If only one part stays, it keeps REQ-AC-7, and the other part becomes a new row with the next free number.
+- *Retire* a row: delete it from `requirements:` and add its ID under `retired:` with a `note` that says where its content went (another ID, or the chapter). `npm run check` rejects a retired ID that is used again.
 
 **1.3 headings:** a table *stakeholder · role in the governance · what they expect from the architecture · where the page answers it*. Then how to contact each group, and what readers need from the documentation.
 
@@ -107,7 +138,13 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 **10 headings:**
 
 1. **Quality tree:** a nested list or a tree diagram, from the quality goals down to scenarios.
-2. **Quality scenarios:** a table *ID · quality goal · source · stimulus · environment · response · measure*. Scenario IDs are `QS-<n>`, numbered in order and never reused; the *quality goal* column gives the QG ID the scenario tests.
+2. **Quality scenarios:** under one heading per quality goal, one table per refinement (branch of the quality tree), with the columns *ID · scenario (title, priority) · source · stimulus · environment · response · measure (with its basis)*. Scenario IDs are `QS-<n>`, never changed and never reused once retired.
+
+The scenarios live in `src/data/quality-scenarios.yaml` (decision D-051), with the IDs and names of the quality goals of 1.2. Chapter 10 shows the tree with `<QualityTree />`, and, under one heading per goal, the scenarios with `<QualityScenarios goal="QG-1" />`. Each scenario has the fields `id`, `goal` (the QG ID, or `other`), `refinement` (its branch of the tree), `title`, `priority` (high, medium or low), `source`, `stimulus`, `environment`, `response`, `measure` and `basis`. The basis (the governance section or source the measure comes from) is shown in the measure cell; a measure no source gives says "target to be agreed".
+
+- *Add* a scenario at the end of the file, with the next number (retired numbers are not free).
+- *Move* a scenario to another goal or refinement: change `goal` or `refinement`; the ID stays.
+- *Remove* a scenario: delete it from `scenarios:` and add its ID under `retired:` with a `note` that says where its content went (another QS ID, or why it was dropped). `npm run check` rejects a retired ID that is used again.
 
 Example scenario: *"A User runs a subject-level query (stimulus) against the national discovery endpoint in normal operation (environment). The endpoint returns only counts at or above the agreed threshold, and logs the query (response). 100 % of test queries below the threshold return no count (measure)."*
 
@@ -119,11 +156,13 @@ Example scenario: *"A User runs a subject-level query (stimulus) against the nat
 
 **Headings:** one table per page: *constraint · source (legal act, governance section, standard) · consequence for the architecture*.
 
-Example row: *"Personal data may not be downloaded by Users" · <GovRef id="II.2" /> (federated principle) · "Every analysis runs in an SPE. Only non-personal results leave it (see 8.8)."*
+Example row: *"Personal data may not be downloaded by Users" · <GovRef id="II.2" /> (federated principle) · "Personal data are analysed only in an SPE; Users can download only non-personal results."*
+
+**Constraints only** (decision D-046): say what the design must respect and cite its source, not how the architecture meets it. Mechanisms, components and our own rules go to chapters 4 to 8; note moved text on the page issue of the page that will hold it. Where the source leaves a point open, say so and link the chapter 11 entry.
 
 **arc42:** anything that limits the freedom of design, implementation or the development process, as a table with explanations (docs.arc42.org/section-2). Types: organisational and political, technical, and conventions (FAQ C-2-2). Say what each constraint costs or rules out (tip 2-2): that is the *consequence* column.
 
-**Avoid:** explaining the law. One line per constraint, with a link to the source.
+**Avoid:** explaining the law; describing the solution. One line per constraint, with a link to the source.
 
 ## Context
 
@@ -231,7 +270,7 @@ Use the [ADR template](/decisions/template). One decision per ADR. Keep it under
 
 ## Risks and technical debt
 
-Chapter 11 is the one place that lists what is not decided yet, what could go wrong, and what we owe (decision D-023). Every pull request that raises such a point adds its entry here, and the page marks the point in a box that links to the entry.
+Chapter 11 is the one place that lists what is not decided yet, what could go wrong, and what we owe (decision D-023). Every pull request that raises such a point adds its entry here. The page that owns the answer marks the point in a box that links to the entry; every page that depends on it lists it in `open_points` (decision D-048).
 
 **Headings:**
 
@@ -255,7 +294,7 @@ Chapter 11 is the one place that lists what is not decided yet, what could go wr
 
 For a **risk**, use *What could happen*, *Probability* (low, medium or high), *Impact* (low, medium or high), *Mitigation*, *Owner* and *Tracked in*. For **technical debt**, use *What we owe*, *Why we took it*, *Impact* and *How to pay it back*, and *Tracked in*.
 
-On the page that raises the point, link each point to its entry:
+On the page that owns the answer (the page whose content changes when the point is settled), mark the point in a box that links to its entry:
 
 ```md
 :::caution[Open point]
@@ -263,11 +302,20 @@ The governance doesn't say who chooses the type of a dataset. See [chapter 11](/
 :::
 ```
 
+On every page that depends on the point, the owner included, list it in the front matter:
+
+```yaml
+open_points: [dataset-type-choice]
+```
+
+The metadata box shows the list, and chapter 11 shows, for each entry, the pages that list it. Other pages don't repeat the box: they link to the entry inline only where a sentence depends on it.
+
 **Rules:**
 
+- One box per point, on the page that owns the answer. `npm run check` warns when a point is boxed on more than one page, and when a page links to an entry it doesn't list in `open_points`.
 - Only the chapter 11 entry links to the GitHub issue; pages link to the entry.
 - Add every governance section an entry cites to `governance_refs` of chapter 11, one per line.
-- When a point is settled (an ADR, a new governance version, or a finished piece of work), remove its entry and update the pages that link to it. `npm run check` and `npm run build` fail while a page still links to a removed entry.
+- When a point is settled (an ADR, a new governance version, or a finished piece of work), remove its entry, and update the pages that the table at the end of chapter 11 lists for it. `npm run check` and `npm run build` fail while a page still links to a removed entry.
 - If two pull requests add entries at the same place, Git reports a conflict: keep both entries.
 
 ## Reference pages
