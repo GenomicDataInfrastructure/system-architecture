@@ -38,10 +38,10 @@ Each scenario has a priority: high, medium or low. It ranks scenarios within a g
 **Targets.** Where a source sets a figure, the measure gives it, and the complete list names the source: the governance, the EHDS, the GDPR, the NIS2 Directive or, marked as a draft, a Commission draft implementing act. Where no source sets one, the measure says *Target to be agreed*. We don't invent thresholds. We expect the targets to be set in the risk and quality management policy framework that the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) must adopt <GovRef id="V.1.1" />, and in service level agreements, informed by the quality of service metrics and stress tests of the nodes <Cite id="gdi-d5.5" />.
 
 :::caution[Open point]
-Many scenarios have no target yet, because no source sets a figure. Until the targets are set, their measure says *Target to be agreed*. See [chapter 11](/risks#quality-targets).
+Many scenarios have no target yet, because no source sets a figure. Until the targets are set, their measure says *Target to be agreed*.
 :::
 
-Some scenarios rest on Commission implementing acts that are still drafts, not law: the act for [HealthData@EU](/glossary#healthdataeu) <Cite id="hdeu-ia-draft" />, the act on the requirements for secure processing environments <Cite id="ehds-spe-ia-draft" />, the act on the data quality and utility label <Cite id="ehds-label-ia-draft" /> and the act on the templates for health data access applications, data permits and health data requests <Cite id="ehds-templates-ia-draft" />. The complete list says so for each of them, and we check them again once the acts are adopted ([chapter 11](/risks#healthdata-eu-act)).
+Some scenarios rest on Commission implementing acts that are still drafts, not law: the act for [HealthData@EU](/glossary#healthdataeu) <Cite id="hdeu-ia-draft" />, the act on the requirements for secure processing environments <Cite id="ehds-spe-ia-draft" />, the act on the data quality and utility label <Cite id="ehds-label-ia-draft" /> and the act on the templates for health data access applications, data permits and health data requests <Cite id="ehds-templates-ia-draft" />. The complete list says so for each of them, and we check them again once the acts are adopted.
 
 ## Quality tree
 
@@ -89,7 +89,7 @@ The complete list has [all scenarios of QG-4](/appendix/quality-scenarios#qg-4).
 
 ### QG-5 Scalability: grow without redesign
 
-The scenarios of this goal test that the federation grows in countries, datasets, Users and access requests without redesign <GovRef id="II.2" />, and without manual work growing at the same pace <GovRef id="VII.5.5" />. The capacity and response-time measures have no targets yet: they wait for the stress tests of the nodes ([chapter 11](/risks#quality-targets)).
+The scenarios of this goal test that the federation grows in countries, datasets, Users and access requests without redesign <GovRef id="II.2" />, and without manual work growing at the same pace <GovRef id="VII.5.5" />. The capacity and response-time measures have no targets yet: they wait for the stress tests of the nodes.
 
 <QualityScenarios goal="QG-5" ids="QS-133 QS-137 QS-144" columns="short" />
 
