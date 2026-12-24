@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Open questions have their own appendix page, and open questions, risks and technical debt are kept as data in `src/data/open-questions.yaml`, `src/data/risks.yaml` and `src/data/technical-debt.yaml` (decision D-054). Chapter 11 shows the risks and the technical debt. Each entry lists the pages it could affect, and the metadata box of those pages is generated from it. Old addresses of open questions (`/risks#…`) lead to the new page.
+- Pages say in words what is open, and no longer link to the open questions; the box at the top of each page still lists them. `npm run check` warns about a new link to an open question (decision D-054).
 - Governance links open the site's own PDF viewer (pdf.js) at the section heading, in every browser, also with the Adobe Acrobat extension (decision D-045).
 
 ### Added

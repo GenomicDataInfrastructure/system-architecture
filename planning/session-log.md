@@ -2,6 +2,13 @@
 
 Newest first. Keep each entry to a few lines: what was done, what is next, where things are.
 
+## 2026-12-24 — Links to open questions come out of the pages (B. Pacheco with Claude)
+- Asked by the architecture lead: do the second step of D-054 now, because the Word review of the draft has not opened yet.
+- The links to open questions are gone from the pages on `main`, except 8.12, whose new text is in #249. The pages say in words what is open. The box at the top of each page lists the same entries as before (compared for all 79 pages).
+- One box per point, on the page that owns the answer (D-048, D-054): the box on 1.3 and the one in the glossary are gone, 2.2 keeps 10 points and 3.1 keeps 6. The other points are boxed on the pages that own them, in the open pull requests: 2.1, 2.3, 4, 8.2 and 8.12. On 3.1, two bullets in the box *Risks* were open questions, not risks; they are out of that box.
+- `npm run check` now warns about each link to an open question.
+- Next: merge `main` into the open pull requests, and take the links out of their pages in the same go.
+
 ## 2026-12-24 — Open questions in an appendix; open questions, risks and technical debt as data (B. Pacheco with Claude)
 - Asked by the architecture lead: move the open questions to an appendix page, keep risks and technical debt in chapter 11, and keep all three as data files. Decided D-054 (refines D-023 and D-048).
 - Moved without a change of words: 60 open questions (22 in the governance, 24 in the architecture, 14 dependencies) and 6 risks, compared entry by entry with the old page, in the source and on the built site. No technical debt is recorded yet; its file and its format are ready.
