@@ -5,8 +5,7 @@ import governance from '@site/src/data/governance.json';
 import sources from '@site/src/data/sources.json';
 import pages from '@site/src/data/pages.json';
 import waves from '@site/src/data/waves.json';
-import risks from '@site/src/data/risks.json';
-import {AUDIENCES, STATUSES, govAnchor} from './vocab';
+import {AUDIENCES, REGISTER_PAGES, STATUSES, govAnchor} from './vocab';
 import {govHref} from './GovRef';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 
@@ -50,9 +49,12 @@ function pagesFor(id: string): Page[] {
 /** A section counts as covered only when a page with real content (not a placeholder) references it. */
 const hasContent = (p: Page) => (p.status ?? 'placeholder') !== 'placeholder';
 
-/** ADRs explain a choice; other pages implement the governance. ADRs are listed but not counted as coverage. */
+/**
+ * ADRs explain a choice, and chapter 11 and the open questions record what isn't settled; other pages
+ * implement the governance. Only those count as coverage; all are listed.
+ */
 const isDecision = (p: Page) => p.slug.startsWith('/decisions/');
-const implementingPages = (id: string) => pagesFor(id).filter((p) => !isDecision(p));
+const implementingPages = (id: string) => pagesFor(id).filter((p) => !isDecision(p) && !REGISTER_PAGES.includes(p.slug));
 
 /** Notes in square brackets in a governance title, e.g. "[1+MG Cohort Data only]" or "[Healthcare reuse]". */
 const QUALIFIERS = /\s*\/?\s*\[[^\]]+\]/g;
@@ -104,8 +106,8 @@ export function TraceabilityMatrix() {
       </p>
       <p className="muted">
         Covered: referenced by a page with content (draft, in review or approved). Planned: referenced only by
-        placeholder pages. Gap: no page references it yet. Architecture decisions (ADRs) are listed, but don't count
-        as coverage.
+        placeholder pages. Gap: no page references it yet. Architecture decisions (ADRs), chapter 11 and the
+        open questions are listed, but don't count as coverage.
       </p>
       <table className="trace-table">
         <thead>
@@ -307,51 +309,5 @@ export function WritingOrder() {
         );
       })}
     </>
-  );
-}
-
-type Entry = {id: string; title: string; kind: string};
-
-/**
- * For each entry of chapter 11, the pages that list it in their front matter (`open_points`,
- * decision D-048). When an entry is settled, these are the pages to check.
- */
-export function OpenPointPages() {
-  const entries = risks as Entry[];
-  return (
-    <table>
-      <thead>
-        <tr>
-          <th>Entry</th>
-          <th>Kind</th>
-          <th>Pages that depend on it</th>
-        </tr>
-      </thead>
-      <tbody>
-        {entries.map((e) => {
-          const deps = PAGES.filter((p) => (p.open_points ?? []).includes(e.id));
-          return (
-            <tr key={e.id}>
-              <td>
-                <Link to={`#${e.id}`}>{e.title}</Link>
-              </td>
-              <td className="nowrap">{e.kind}</td>
-              <td>
-                {deps.length === 0 ? (
-                  <span className="muted">none listed yet</span>
-                ) : (
-                  deps.map((p, i) => (
-                    <span key={p.slug}>
-                      {i > 0 && ', '}
-                      <Link to={p.slug}>{p.title}</Link>
-                    </span>
-                  ))
-                )}
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
   );
 }

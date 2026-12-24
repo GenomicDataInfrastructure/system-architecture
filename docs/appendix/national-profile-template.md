@@ -1,6 +1,6 @@
 ---
 title: "National implementation profile (template)"
-sidebar_position: 4
+sidebar_position: 7
 slug: /appendix/national-profile-template
 owner: TBD
 reviewers: []
