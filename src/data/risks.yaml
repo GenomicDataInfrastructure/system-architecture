@@ -1,0 +1,101 @@
+# Risks (decisions D-023, D-054): what could go wrong and harm the system or its users. Chapter 11 shows them.
+# How to write an entry: docs/handbook/recipes.md, "Risks, technical debt and open questions".
+# After editing, run `npm run meta` (or restart `npm start`); `npm run check` validates the file.
+#
+# risks:                      one entry per risk, highest priority first
+#   - id: gdi-end-gap                never changed: links to the entry, on pages and in issues, use it
+#     title: GDI ends before the Genome EDIC is operational
+#     affects: [/solution-strategy]  addresses of the pages it could affect; [] if none is known yet
+#     issue: 141                     number of its GitHub issue; none if it has no issue yet
+#     related_issues: [116]          optional: other issues about it
+#     what_could_happen: |-
+#       what could go wrong, and for whom
+#     probability: medium.           low, medium, high, or "to be assessed by the architecture taskforce."
+#     impact: |-
+#       low, medium or high, and why: "high: Users lose access to …"
+#     mitigation: |-
+#       what makes it less likely, or less harmful
+#     owner: to be named by the architecture taskforce.      who watches the risk
+#
+# The page shows each text after its label ("Mitigation: …"), so it starts in lower case and ends with a
+# full stop. Texts are Markdown, and may hold <GovRef id="…" />, <Cite id="…" /> and <Acronym id="…" />.
+# A link to another open question, risk or piece of technical debt is its id only: [its title](#penalties).
+
+risks:
+  - id: gdi-end-gap
+    title: GDI ends before the Genome EDIC is operational
+    affects: []
+    issue: 141
+    what_could_happen: |-
+      GDI ends in March 2027 <Cite id="gdi-d4.4" />, and the Genome EDIC is not yet operational <Cite id="gdi-d3.4" />. The central User Portal and catalogue, and the other central services that serve externally governed datasets, then have no operator, and no controller or security authority for them.
+    probability: medium.
+    impact: |-
+      high: Users lose access to the externally governed datasets offered in step 1, and the work of GDI may not carry over to the Genome EDIC.
+    mitigation: |-
+      agree before GDI ends who runs the central services in the gap, and on which agreements; record the roles of step 1 (see [The Genome EDIC must be operational](#genome-edic-operational)).
+    owner: to be named by the architecture taskforce.
+
+  - id: central-services-integrity
+    title: Integrity of the central services
+    affects: []
+    issue: 149
+    what_could_happen: |-
+      a wrong or tampered access decision, data use agreement or registration in the central services leads national nodes to release data to someone who has no right to them. A 1+MG Data Host releases data on the basis of the data use agreement that the Genome EDIC CC issues <GovRef id="VII.5.5" /> <GovRef id="VIII.3.3" />, and every country relies on the central services ([4. Solution strategy](/solution-strategy)).
+    probability: low.
+    impact: |-
+      high: personal data from several countries could be disclosed without a valid decision.
+    mitigation: |-
+      national nodes check that a decision or registration is authentic and current before they release data; every exchange between operators is authenticated and encrypted; central decisions are logged and auditable. To be designed in [8.3](/concepts/security) and in the trust-boundaries decision of wave 3.
+    owner: to be named by the architecture taskforce.
+
+  - id: national-readiness
+    title: Member Countries not ready in time, or finding the common requirements too costly
+    affects: []
+    issue: 161
+    what_could_happen: |-
+      the governance asks every Member Country for SPEs that meet common minimum requirements <GovRef id="VIII.3.3" />, external audit and/or certification of every 1+MG IT infrastructure provider <GovRef id="V.1.3" />, a certified SPE if it allows pooling <GovRef id="VIII.3.4" />, and data kept available for reproducibility <GovRef id="VIII.8.1" />. A country may find this too costly, or not be ready in time ([chapter 4](/solution-strategy)).
+    probability: medium.
+    impact: |-
+      medium: the country joins late or offers fewer data, and Users see an uneven federation.
+    mitigation: |-
+      a reference implementation for the national level, shared SPEs where a country allows it, and a national implementation profile that shows each country what it still needs.
+    owner: to be named by the architecture taskforce.
+
+  - id: spe-imports
+    title: Imports into SPEs bring in malicious code or unexpected data
+    affects: [/context/business]
+    issue: 162
+    what_could_happen: |-
+      Users import their own data and software into an SPE, and data from health data access bodies and providers of externally governed datasets <GovRef id="VIII.3.1" />. An import may carry malicious code, or data the User may not hold or link <GovRef id="VIII.2.2" />.
+    probability: medium.
+    impact: |-
+      high: a breach of confidentiality, or easier identification of data subjects after linkage.
+    mitigation: |-
+      the security review of each import by the 1+MG IT infrastructure provider <GovRef id="VIII.3.1" />, with its risk assessment aligned with the subgroup on SPEs of the EHDS Community of Practice, the HDAB grantees and the implementers of 1+MG SPEs ([How HDABs deal with the privacy risk of linking external data](#hdab-linkage-risk)); output control ([8.8](/concepts/output-control)); the requirements for crossing trust boundaries ([What each crossing of a trust boundary requires](#trust-boundary-requirements)).
+    owner: to be named by the architecture taskforce.
+
+  - id: revocation-sharing
+    title: Sharing reports of suspected breaches and bars of Users
+    affects: [/constraints/governance-principles]
+    issue: 233
+    what_could_happen: |-
+      a 1+MG SPE provider that suspects a breach by a User informs the Genome EDIC CC and the other affected SPE providers <GovRef id="VIII.3.3" />, and the Genome EDIC CC can bar a User from future access <GovRef id="VIII.3.2" />. Reporting suspected breaches and keeping a record of barred Users is processing of personal data about Users. It may need a data protection impact assessment and, if high risk remains, prior consultation of the supervisory authority (GDPR Art. 35, 36) <Cite id="gdpr" />.
+    probability: medium.
+    impact: |-
+      medium: the reporting and barring processes are delayed, or must change, before the system can use them.
+    mitigation: |-
+      a DPIA for this processing; settle who is controller ([Role of 1+MG IT infrastructure providers in the use phase](#it-provider-role)) and how a bar reaches each SPE ([How Users are authenticated and authorised](#identity-and-authorisation)). See also [Penalties for breaches of the data use agreement](#penalties).
+    owner: to be named by the architecture taskforce.
+
+  - id: identity-federation-dependency
+    title: All sign-in depends on one identity federation
+    affects: [/context/business]
+    issue: 163
+    what_could_happen: |-
+      Users sign in through an identity federation ([3.1](/context/business)). If it is unavailable, or its assurance is too weak, no User can work in the system, or the system can't trust who a User is.
+    probability: low.
+    impact: |-
+      high: the whole system is unavailable to Users while the federation is down.
+    mitigation: |-
+      availability and assurance requirements for the federation, and a fallback, to be set with [How Users are authenticated and authorised](#identity-and-authorisation).
+    owner: to be named by the architecture taskforce.
