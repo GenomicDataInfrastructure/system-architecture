@@ -101,6 +101,7 @@ function recipeFor(rel, slug) {
     ['/introduction/stakeholders', 'requirements-and-stakeholders'],
     ['/introduction/quality-goals', 'quality-goals-and-quality-scenarios'],
     ['/quality', 'quality-goals-and-quality-scenarios'],
+    ['/appendix/quality-scenarios', 'quality-goals-and-quality-scenarios'],
     ['/constraints', 'constraints'],
     ['/context', 'context'],
     ['/solution-strategy', 'solution-strategy'],

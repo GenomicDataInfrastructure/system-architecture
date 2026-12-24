@@ -63,11 +63,13 @@ function findTool(candidates, versionArg) {
   return null;
 }
 
-// Natural order of the arc42 folders (01-…, 02-…), then index pages, then sidebar_position.
+// Natural order of the arc42 folders (01-…, 02-…), then index pages, then sidebar_position. The appendix
+// pages come last.
 function sortKey(page) {
   const dir = path.dirname(page.file);
+  const isAppendix = dir.startsWith('docs/appendix') ? 1 : 0;
   const isIndex = /\/index\.mdx?$/.test(page.file) ? 0 : 1;
-  return [dir, isIndex, page.data.sidebar_position ?? 999, path.basename(page.file)];
+  return [isAppendix, dir, isIndex, page.data.sidebar_position ?? 999, path.basename(page.file)];
 }
 function compareKeys(a, b) {
   for (let i = 0; i < a.length; i++) {
@@ -90,17 +92,10 @@ const srcById = new Map((Array.isArray(sources) ? sources : sources.sources).map
 const acrById = new Map(acronyms.map((a) => [a.id, a]));
 const site = opts.pr ? `${SITE}/pr-${opts.pr}` : SITE;
 
-// Tables generated from src/data/*.yaml on the website (decision D-051) are written out here as
-// Markdown tables, at the same version as the pages. Their <GovRef> and <Cite> are formatted below.
+// Tables generated from src/data/*.yaml on the website (decisions D-051 and D-053) are written out here
+// as Markdown tables, at the same version as the pages. Their <GovRef> and <Cite> are formatted below.
 // A file missing at the ref gives empty tables; a file that can't be read stops the export.
-function readOptional(file) {
-  try {
-    return read(file);
-  } catch (e) {
-    if (/does not exist|exists on disk, but not in/.test(String(e.stderr ?? '') + e.message)) return null;
-    throw e;
-  }
-}
+const readOptional = (file) => (git('ls-tree', '--name-only', opts.ref, '--', file).trim() ? read(file) : null);
 function readYaml(file) {
   const text = readOptional(file);
   if (text === null) return {};
@@ -112,6 +107,7 @@ function readYaml(file) {
   }
 }
 const reqData = readYaml('src/data/requirements.yaml');
+const qgData = readYaml('src/data/quality-goals.yaml');
 const qsData = readYaml('src/data/quality-scenarios.yaml');
 const reqById = new Map((reqData.requirements ?? []).map((r) => [r.id, r]));
 const entryTitle = new Map([...read('docs/arc42/11-risks-and-technical-debt/index.md')
@@ -148,25 +144,50 @@ function requirementsTable(attrs) {
     }).join('\n');
 }
 const retiredList = (list) => (list ?? []).map((r) => `- **${r.id}**: ${tableCell(r.note)}`).join('\n');
-const goalLabel = (g) => (g.id === 'other' ? g.name : `${g.id} ${g.name}`);
-function qualityTree() {
-  const lines = [];
-  for (const g of qsData.goals ?? []) {
-    lines.push(`- **${goalLabel(g)}**`);
-    const sc = (qsData.scenarios ?? []).filter((s) => s.goal === g.id);
-    for (const ref of [...new Set(sc.map((s) => s.refinement))]) {
-      lines.push(`    - ${ref}`);
-      for (const s of sc.filter((x) => x.refinement === ref)) lines.push(`        - ${s.id} ${s.title}`);
-    }
+const markdownTable = (head, rows) =>
+  [head, head.map(() => '---'), ...rows.map((r) => r.map(tableCell))].map((cells) => `| ${cells.join(' | ')} |`).join('\n');
+
+// The two tables of quality goals on 1.2.
+const GOAL_PLACES = {'solution-strategy': ['Chapter 4', '/solution-strategy'], 'building-blocks': ['Chapter 5', '/building-blocks'],
+  runtime: ['Chapter 6', '/runtime'], deployment: ['Chapter 7', '/deployment'], concepts: ['Chapter 8', '/concepts'],
+  'national-profile': ['National implementation profile', '/appendix/national-profile-template']};
+const goalTable = () => markdownTable(
+  ['ID', 'Quality goal', 'What it means', 'Motivation (governance principle)', 'Where it is addressed'],
+  (qgData.goals ?? []).map((g) => [g.id, `**${g.name}**<br/>*ISO/IEC 25010: ${g.characteristics}*`, g.meaning,
+    (g.motivation ?? []).flatMap((part) => Object.values(part)).join(' '),
+    asList(g.addressed_in).map((p) => GOAL_PLACES[p]).filter(Boolean)
+      .map(([label, to], i) => `[${i ? label[0].toLowerCase() + label.slice(1) : label}](${to})`).join(', ')]));
+const goalTestTable = () => markdownTable(
+  ['Quality goal', 'Examples of what chapter 10 tests', 'Where the targets come from'],
+  (qgData.goals ?? []).map((g) => [`${g.id} ${g.short_name ?? g.name}`, g.tests, g.targets]));
+
+// The quality tree and the scenarios. An ID links to the row of the scenario on the appendix page.
+const SCENARIO_PAGE = '/appendix/quality-scenarios';
+const scenarioLink = (s) => `[${s.id}](${SCENARIO_PAGE}#${s.id.toLowerCase()})`;
+// Versions before decision D-053 have no goals file and no such page: there, the tree names every scenario.
+const beforeD053 = !qgData.goals;
+const groups = beforeD053
+  ? (qsData.goals ?? []).map((g) => ({id: g.id, name: g.id === 'other' ? g.name : `${g.id} ${g.name}`}))
+  : [...qgData.goals.map((g) => ({id: g.id, name: `${g.id} ${g.name}`})), {id: 'other', name: qgData.other?.name}];
+const byRefinement = (list) => [...new Set(list.map((s) => s.refinement))].map((ref) => [ref, list.filter((s) => s.refinement === ref)]);
+const scenariosOf = (goal) => (qsData.scenarios ?? []).filter((s) => s.goal === goal);
+const qualityTree = () => groups.map((g) => [`- **${g.name}**`,
+  ...byRefinement(scenariosOf(g.id)).flatMap(([ref, list]) => (beforeD053
+    ? [`    - ${ref}`, ...list.map((s) => `        - ${s.id} ${tableCell(s.title)}`)]
+    : [`    - ${ref}: ${list.map(scenarioLink).join(', ')}`]))].join('\n')).join('\n');
+// <QualityScenarios goal="QG-1" />, or <QualityScenarios goal="QG-1" ids="QS-4 QS-10" columns="short" /> for a selection.
+function scenarioTables(attrs) {
+  const a = Object.fromEntries([...attrs.matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+  const all = scenariosOf(a.goal);
+  const list = a.ids ? a.ids.split(/\s+/).filter(Boolean).map((id) => all.find((s) => s.id === id)).filter(Boolean) : all;
+  if (a.columns === 'short') {
+    return markdownTable(['ID', 'Scenario', 'Source and stimulus', 'Response', 'Measure'], list.map((s) =>
+      [scenarioLink(s), `**${s.title}** (${s.priority})<br/>*${s.refinement}*`, `*${s.source}*<br/>${s.stimulus}`, s.response, s.measure]));
   }
-  return lines.join('\n');
-}
-function scenarioTables(goal) {
-  const sc = (qsData.scenarios ?? []).filter((s) => s.goal === goal);
-  return [...new Set(sc.map((s) => s.refinement))].map((ref) =>
-    `**${ref}**\n\n| ID | Scenario | Source | Stimulus | Environment | Response | Measure |\n|---|---|---|---|---|---|---|\n` +
-    sc.filter((s) => s.refinement === ref).map((s) => `| ${[s.id, `**${s.title}** (${s.priority})`, s.source, s.stimulus, s.environment,
-      s.response, `${s.measure} Basis: ${s.basis}`].map(tableCell).join(' | ')} |`).join('\n')).join('\n\n');
+  return byRefinement(list).map(([ref, rows]) => `**${ref}**\n\n${markdownTable(
+    ['ID', 'Scenario', 'Source', 'Stimulus', 'Environment', 'Response', 'Measure'],
+    rows.map((s) => [`[${s.id}]{#${s.id.toLowerCase()}}`, `**${s.title}** (${s.priority})`, s.source, s.stimulus, s.environment,
+      s.response, `${s.measure} Basis: ${s.basis}`]))}`).join('\n\n');
 }
 
 // On the website, the tables mark each acronym on its first use (src/components/vocab.ts: every
@@ -200,17 +221,18 @@ function markAcronyms(text, seen) {
 }
 
 // The tags are replaced in the order of the page, but not inside code, where the handbook shows them.
-const DATA_TAG = /<(Requirements|RetiredRequirements|RetiredScenarios|QualityTree|QualityScenarios)\b((?:\s+\w+="[^"]*")*)\s*\/>/g;
+const DATA_TAG = /<(Requirements|RetiredRequirements|RetiredScenarios|QualityGoals|QualityGoalTests|QualityTree|QualityScenarios)\b((?:\s+\w+="[^"]*")*)\s*\/>/g;
 function expandDataTables(body) {
   const seen = new Set();
   const expand = (_, name, attrs) => {
-    const goal = attrs.match(/goal="([^"]+)"/)?.[1];
     const text = {
       Requirements: () => requirementsTable(attrs),
       RetiredRequirements: () => retiredList(reqData.retired),
       RetiredScenarios: () => retiredList(qsData.retired),
+      QualityGoals: goalTable,
+      QualityGoalTests: goalTestTable,
       QualityTree: qualityTree,
-      QualityScenarios: () => scenarioTables(goal),
+      QualityScenarios: () => scenarioTables(attrs),
     }[name]();
     return markAcronyms(text, seen);
   };
@@ -296,6 +318,7 @@ function crossReferences(page, body) {
   const here = pageId(page.data.slug);
   body = body.replace(/^(#{2,6})\s+(.*?)(?:\s*\{#([^}]+)\})?\s*$/gm, (_, hashes, text, id) =>
     `${hashes} ${text} {#${here}--${id ?? slugger(text.replace(/[*_`]/g, ''))}}`);
+  body = body.replace(/\]\{#(qs-\d+)\}/g, `]{#${here}--$1}`); // the rows of the quality scenarios
   return body.replace(/(?<!!)\[([^\]]+)\]\((\/[^)\s#]*)?(?:#([^)\s]+))?\)/g, (all, label, target, anchor) => {
     if (!target && !anchor) return all;
     const slug = target ? target.replace(/\/$/, '') || '/' : page.data.slug;
@@ -310,6 +333,7 @@ const reference = (text) => `[${text.replace(/[[\]]/g, (c) => `\\${c}`)}]{custom
 
 // Pandoc gives every column of a Markdown table the same width. Here each column gets a width
 // that follows the length of its text, so that short columns don't waste space.
+const invisible = /\{#[^}]*\}|`[^`]*`\{=openxml\}/g; // anchors and line breaks take no width
 function fitTables(text) {
   return text.replace(/((?:^\|.*\|[ \t]*\n){1})(^\|[ \t:|-]+\|[ \t]*\n)((?:^\|.*\|[ \t]*(?:\n|$))+)/gm, (all, head, sep, body) => {
     const cells = (line) => line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/);
@@ -317,7 +341,7 @@ function fitTables(text) {
     const n = cells(sep).length;
     if (rows.some((r) => r.length !== n)) return all;
     const weight = Array.from({length: n}, (_, i) =>
-      Math.sqrt(Math.max(8, rows.reduce((sum, r) => sum + r[i].trim().length, 0) / rows.length)));
+      Math.sqrt(Math.max(8, rows.reduce((sum, r) => sum + r[i].replace(invisible, '').trim().length, 0) / rows.length)));
     const total = weight.reduce((a, b) => a + b, 0);
     const dashes = weight.map((w) => '-'.repeat(Math.max(10, Math.round((w / total) * 100))));
     return head + '|' + dashes.join('|') + '|\n' + body;
@@ -389,6 +413,7 @@ function toMarkdown(page) {
     `| Acronym | Meaning |\n|---|---|\n${acronyms.map((a) => `| ${a.id} | ${a.meaning} |`).join('\n')}`);
   body = body.replace(/<([A-Z]\w+)\s*\/>/g, (_, name) => `*[${name}: generated table, see the website]*`);
   body = websiteOnly(body);
+  body = body.replace(/<br\s*\/?>/g, '`<w:r><w:br/></w:r>`{=openxml}'); // Pandoc drops HTML line breaks
   body = crossReferences(page, body);
   body = body.replace(/<Diagram\s+src="([^"]+)"[^>]*\/>/g, (_, src) => `![](${diagram(src)}){width=100%}`);
   body = body.replace(/\b(chapter 11)(?:(?:,| and) chapter 11)+/g, '$1');

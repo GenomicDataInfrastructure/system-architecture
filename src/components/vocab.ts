@@ -36,6 +36,16 @@ export const CHAPTERS: Record<string, {label: string; to: string}> = {
   quality: {label: 'chapter 10', to: '/quality'},
 };
 
+/** Where a quality goal of 1.2 may be addressed (decision D-053). */
+export const GOAL_PLACES: Record<string, {label: string; to: string}> = {
+  'solution-strategy': {label: 'chapter 4', to: '/solution-strategy'},
+  'building-blocks': CHAPTERS['building-blocks'],
+  runtime: CHAPTERS.runtime,
+  deployment: CHAPTERS.deployment,
+  concepts: CHAPTERS.concepts,
+  'national-profile': {label: 'national implementation profile', to: '/appendix/national-profile-template'},
+};
+
 /**
  * Glossary terms that tables generated from data link on their first mention (decisions D-022, D-051):
  * the words as written, and the anchor of the term in the glossary. The list is in
