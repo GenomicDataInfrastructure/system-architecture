@@ -28,19 +28,3 @@ last_reviewed:
 - [2.4 Technical constraints](/constraints/technical): which technical constraints, such as mandatory standards, limit the design.
 
 What is inside and outside the system, and who is responsible for what, is in [chapter 3](/context).
-
-## How the pages map to arc42
-
-arc42, the documentation template this architecture follows, suggests, where it helps, three types of constraint: organisational and political, technical, and conventions (section 2, *Form*, and FAQ C-2-2) <Cite id="arc42" />. This chapter has one page each for the constraints from the law and from the governance principles, and one each for organisational and technical constraints. Each page holds mainly one type; some pages also hold constraints of another type, and the table names examples.
-
-| arc42 type | Where it is |
-|---|---|
-| Organisational and political | 2.1, 2.2 and 2.3 |
-| Technical | 2.4, and some constraints on the other pages, such as the EHDS security measures for secure processing environments and the technical documentation of HealthData@EU in 2.1, the governance principles *Federated* (analysis only in secure processing environments) and *EHDS-proof* (formats and interfaces that fit the EHDS) in 2.2, and the national link between a data subject's identity and their [key-coded identifiers](/glossary#key-coded-identifier) in 2.3 |
-| Conventions | The [taskforce handbook](/handbook), for how the documentation is written; conventions for building the system, such as mandatory standards, are technical constraints (2.4) |
-
-The writing conventions, in short:
-
-- **Terms:** governance terms are used word for word and linked to the [glossary](/glossary) on first mention; the glossary marks architecture terms, legal terms and summaries ([self-check](/handbook/choreography#8-self-check)).
-- **Diagrams:** a standard notation for structure (C4), one for runtime steps (UML sequence diagrams), or another where it explains better, named in each diagram's legend ([Diagrams](/handbook/diagrams)).
-- **Architecture decisions:** open questions and risks are recorded first, in [chapter 11](/risks). An architecture decision record (<Acronym id="ADR" />) is written in [chapter 9](/decisions) only when the answer changes the architecture ([page recipes](/handbook/recipes#architecture-decision-record)), with the [ADR template](/decisions/template).
