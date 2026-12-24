@@ -14,8 +14,6 @@ last_reviewed: 2026-12-11
 <InShort>
 
 - The countries of the 1+ Million Genomes initiative (1+MG) share human genomic data under the 1+MG Data Governance. The stakeholders are, first, the organisations and people that the governance gives a role, such as Users and data subjects. What each expects follows from its role, its responsibilities or its rights. The public, the European Commission, auditors and the GDI project (the Genomic Data Infrastructure project, which builds the first version of the system) are stakeholders too, without a role in the governance.
-- This documentation targets six kinds of readers: policy makers, legal experts, specialists in ethical, legal and societal implications (ELSI), security advisors, data protection officers and implementers. Each has a reader guide.
-- The body that decides the principles, the minimum requirements and the rules for making genomic and related health data available for secondary use is the Genome EDIC Assembly of Members, the decision-making body of the Genome EDIC. The Genome EDIC and its Member Countries implement the system this architecture describes.
 
 </InShort>
 
@@ -25,7 +23,7 @@ The [Genome EDIC](/glossary#genome-edic) is a European Digital Infrastructure Co
 
 The governance allows four types of use of the data made available through the infrastructure: [research](/glossary#research), [policy development](/glossary#policy-development), [quality management in healthcare](/glossary#quality-management-in-healthcare) and [healthcare reuse](/glossary#healthcare-reuse) <GovRef id="II.3" />. Some expectations differ per type of use. The governance has three types of dataset: [1+MG compliant datasets](/glossary#1mg-compliant-datasets), [1+MG cohort datasets](/glossary#1mg-cohort-datasets) and [externally governed datasets](/glossary#externally-governed-datasets) <GovRef id="III" />. When a User requests access to data, who decides depends on the type of dataset: the 1+MG Data Holder for 1+MG compliant datasets, the Genome EDIC CC for 1+MG cohort datasets, and the provider of the data, outside the 1+MG Data Governance, for externally governed datasets <GovRef id="VII.3.1" /> <GovRef id="VII.5.4" /> <GovRef id="VII.5.5" />. It also depends on the type of use: for healthcare reuse there is no access decision per request <GovRef id="VII.5.4" />. [Chapter 8](/concepts) describes the decisions in detail.
 
-The table below lists each stakeholder and what it expects from the architecture. The expectations follow from each stakeholder's responsibilities in the governance, or, for data subjects, from their rights. The brackets after a stakeholder's name give the [responsible party](/glossary#responsible-party) it belongs to: the Genome EDIC, a Member Country or the User Organisation. Where each stakeholder stands among the responsible parties, and what it exchanges with the system, is described in [chapter 3](/context). Which questions this documentation answers for each kind of reader is in *Readers of this documentation*, below the table.
+The table below lists each stakeholder and what it expects from the architecture. The expectations follow from each stakeholder's responsibilities in the governance, or, for data subjects, from their rights. The brackets after a stakeholder's name give the [responsible party](/glossary#responsible-party) it belongs to: the Genome EDIC, a Member Country or the User Organisation. Where each stakeholder stands among the responsible parties, and what it exchanges with the system, is described in [chapter 3](/context).
 
 | Stakeholder | Role in the governance | What the stakeholder expects from the architecture |
 |---|---|---|
@@ -69,26 +67,6 @@ Data subjects may already be deceased <GovRef id="III" />, and they include mino
 | The architecture taskforce | Writes and maintains this documentation. | Agreed rules for writing, and a record of its decisions. |
 
 Some of them, such as the data protection authorities and the HDABs, also exchange information with the system: [chapter 3](/context) shows what.
-
-## Readers of this documentation
-
-Each kind of reader has a guide that lists their usual questions, and links to the page that answers each one.
-
-| Reader | What they need from this documentation | Guide |
-|---|---|---|
-| Policy makers | What the system delivers, what their country must provide, and whether it respects the commitments of the 1+MG Declaration, which the countries of the 1+MG initiative signed. | [Policy makers](/readers/policy-makers) |
-| Legal experts | That the system respects the GDPR, the EHDS and the governance, and that responsibilities are clearly allocated. | [Legal experts](/readers/legal-experts) |
-| ELSI specialists | That the system respects the ethical, legal and societal commitments of the governance: transparency, purpose limitation, fair access and respect for data subjects. | [ELSI specialists](/readers/elsi-specialists) |
-| Security advisors | The security design: risk management, identity and access, logging, SPEs and incident handling. | [Security advisors](/readers/security-advisors) |
-| Data protection officers | That the system applies data protection by design and by default, and supports DPIAs and data subjects' rights. | [Data protection officers](/readers/data-protection-officers) |
-| Implementers | What each component must provide, for anyone who builds or operates one: a Genome EDIC service, a national node, an SPE, a 1+MG Data Host, or a User Organisation's connection. | [Implementers](/readers/implementers) |
-
-## Who decides on the architecture
-
-- **The Genome EDIC Assembly of Members** decides on the principles and sets the minimum requirements <GovRef id="I" />. It adopts the policies <GovRef id="V.1.1" />, and the data models and technical and organisational measures <GovRef id="VI.1.1" />. The Genome EDIC CC prepares its decisions, with advice from committees and advisory boards <GovRef id="V.1.2" />.
-- **Committees and working groups** turn the principles into implementation rules and technical requirements <GovRef id="II.1" />. For example, the Genome EDIC CC coordinates the definition of data models and ontologies through the Genome EDIC committees <GovRef id="VI.1.2" />.
-- **Each Member Country** decides how it implements the system nationally, within the common requirements <GovRef id="II.2" />. It records its choices in its national implementation profile.
-- **This documentation** is a working draft of the Genome EDIC system architecture taskforce, not an adopted document. The taskforce records its architecture decisions in [chapter 9](/decisions).
 
 :::caution[Open points]
 - Who informs data subjects after an access decision: the 1+MG NCP, or another national body <GovRef id="VII.5.3" />. See [chapter 11](/risks#national-information-flow).
