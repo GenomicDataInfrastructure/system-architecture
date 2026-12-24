@@ -359,7 +359,7 @@ open_questions:
   - id: healthdata-eu-platform-role
     title: Role of the Genome EDIC for personal data exchanged through the central platform of HealthData@EU
     group: architecture
-    affects: []
+    affects: [/appendix/requirements, /building-blocks/genome-edic/ehds-connector, /concepts/ehds-integration, /concepts/logging-and-audit, /concepts/roles, /constraints/legal, /runtime/security-incident]
     issue: 307
     what_is_open: |-
       for the processing operations carried out in [HealthData@EU](/glossary#healthdataeu), the national contact points for secondary use are joint controllers, and the Commission is their processor (EHDS Art. 75(10)) <Cite id="ehds" />. The EHDS names authorised participants as joint controllers only for the secure processing environment of the Commission (EHDS Art. 75(9)). The draft HealthData@EU implementing act limits the personal data on the central platform to data in access applications and health data requests, enforcement information and data on the platform's users. It gives the duties of joint controllers to the national contact points only: logging of the exchanges of personal data, information to data subjects, handling of requests and notification of breaches (draft Art. 17, 18) <Cite id="hdeu-ia-draft" />. Neither text says which role the Genome EDIC, as [authorised participant in HealthData@EU](/glossary#authorised-participant-in-healthdataeu), has for the personal data of applicants that it receives and sends through the central platform, or on which contract or other legal act the Commission would process them for it.
@@ -642,7 +642,7 @@ open_questions:
   - id: digital-omnibus
     title: Pending changes to EU data law
     group: dependencies
-    affects: []
+    affects: [/concepts/data-protection-by-design, /concepts/identifiers-and-linkage, /concepts/output-control, /constraints/legal, /glossary]
     issue: 308
     what_is_open: |-
       the Commission proposed on 19 November 2025 to amend several acts this architecture relies on (COM(2025) 837). According to the European Parliament's Legislative Train page, updated on 20 November 2026, the proposal amends the GDPR, including the definition of personal data, and merges the provisions of the Data Governance Act into a restructured Data Act; it was not adopted then <Cite id="digital-omnibus-proposal" />. A separate act, Regulation (EU) 2026/1744, already amended the Artificial Intelligence Act: the duties for high-risk AI systems apply from 2 December 2027 or 2 August 2028 (AI Act Art. 113, as amended by Regulation (EU) 2026/1744) <Cite id="ai-act" />.
