@@ -96,10 +96,6 @@ An entity that makes an IT environment on the central, national and local level,
 
 _In plain words: an organisation that runs IT for the Genome EDIC system, such as platforms and secure processing environments, centrally, in a country or at a single site._
 
-:::caution[Open point]
-The details of the 1+MG IT infrastructure, including how it is accredited, are still to be defined, jointly with 1+MG Working Group 5 and GDI Pillar II.
-:::
-
 ### Local DAC
 
 Group of natural or legal persons that reviews the access requests and the opinion by the 1+MG DAC relevant for the datasets for which it is in charge to come to a recommendation on the access request for the data it oversees.

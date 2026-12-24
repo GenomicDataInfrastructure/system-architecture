@@ -67,13 +67,3 @@ Data subjects may already be deceased <GovRef id="III" />, and they include mino
 | The architecture taskforce | Writes and maintains this documentation. | Agreed rules for writing, and a record of its decisions. |
 
 Some of them, such as the data protection authorities and the HDABs, also exchange information with the system: [chapter 3](/context) shows what.
-
-:::caution[Open points]
-- Who informs data subjects after an access decision: the 1+MG NCP, or another national body <GovRef id="VII.5.3" />.
-- Whether the Genome EDIC is joint controller with the 1+MG Data Holder for 1+MG compliant datasets.
-- When a national veto applies to 1+MG cohort datasets: the governance gives Local DACs and 1+MG Data Providers a veto, but doesn't say in which cases it applies <GovRef id="VII.4.7" /> <GovRef id="VII.5.1" />.
-- The accreditation of 1+MG IT infrastructure providers is still to be defined, and so is how it relates to audits and certification.
-- Who signs the data use agreement for 1+MG compliant datasets: whether the Genome EDIC is mandated to sign on behalf of the 1+MG Data Holders <GovRef id="VII.5.5" />.
-- How a User's status as a licensed healthcare professional is checked, for healthcare reuse <GovRef id="VII.4.3" />.
-- Access to 1+MG compliant and 1+MG cohort datasets needs an operational Genome EDIC. Until then, only externally governed datasets can be accessed through the system.
-:::
