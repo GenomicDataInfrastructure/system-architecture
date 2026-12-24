@@ -21,6 +21,14 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 GDI project, authors of GDI D2.4 Framework for data governance (https://doi.org/10.5281/zenodo.19096953)"
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# The deliverable template of the GDI project. It embeds four font families: Raleway, Titillium Web, Open Sans and Noto Sans Symbols.
+# TODO: confirm with the GDI project that the template itself is CC BY 4.0, like its deliverables.
+[[annotations]]
+path = ["scripts/gdi-deliverable-template.docx"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 GDI project", "2010 The Raleway Project Authors", "2009-2011 Accademia di Belle Arti di Urbino", "2020 The Open Sans Project Authors", "2022 The Noto Project Authors"]
+SPDX-License-Identifier = "CC-BY-4.0 AND OFL-1.1"
+
 # pdf.js viewer (Mozilla, https://github.com/mozilla/pdf.js, release v6.5.438), used to open the governance PDF at a section.
 [[annotations]]
 path = ["static/pdfjs/**"]
