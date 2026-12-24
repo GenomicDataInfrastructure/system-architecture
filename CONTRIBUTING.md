@@ -36,7 +36,7 @@ last_reviewed: 2026-10-15         # set when approved
 ---
 ```
 
-`owner` and `reviewers` give names and affiliations, not GitHub accounts: not every reviewer uses GitHub, and readers of the site and of the Word exports should see who reviewed a page. Mark a specialist reviewer with `specialist` after the affiliation (decision D-029).
+`owner` and `reviewers` give names and affiliations, not GitHub accounts: not every reviewer uses GitHub, and readers of the site and of the Word exports should see who reviewed a page (the Word files for a review name everybody on the cover, decision D-055). Mark a specialist reviewer with `specialist` after the affiliation (decision D-029).
 
 `npm run check` validates these fields. CI runs it on every pull request.
 
