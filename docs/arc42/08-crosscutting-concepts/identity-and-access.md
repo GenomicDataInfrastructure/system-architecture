@@ -24,7 +24,7 @@ last_reviewed:
 
 ## Sources to start from
 
-- Builds on the answer to the open question [How Users are authenticated and authorised](/risks#identity-and-authorisation) in chapter 11.
+- Builds on the answer to an open question: how Users are authenticated and authorised.
 - Governance: <GovRef id="VII.1.3" />, <GovRef id="VIII.3.1" />
 - Other: <Cite id="gdi-starter-kit" />
 
