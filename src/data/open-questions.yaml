@@ -192,7 +192,7 @@ open_questions:
   - id: ncp-as-hdab
     title: Whether the 1+MG NCP can also be the health data access body
     group: governance
-    affects: []
+    affects: [/appendix/national-profile-template, /building-blocks/member-country/ncp-node, /constraints/legal, /deployment/national]
     issue: 278
     what_is_open: |-
       the [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) is the knowledge repository for nationally relevant conditions, and the one contact point for questions of the 1+MG Data Providers <GovRef id="VI.1.4" />. The governance says the 1+MG NCP "may or may not" be a [health data access body](/glossary#health-data-access-body) (<Acronym id="HDAB" />) under the <Acronym id="EHDS" />, and that joining the functions will make sense for many countries. But "it is not yet clear how much flexibility will be given in the EHDS", so this information role may stay specific to the Genome EDIC <GovRef id="VI.1.4" />.
@@ -299,7 +299,7 @@ open_questions:
   - id: federated-monitoring
     title: How far the Genome EDIC monitors the national nodes
     group: architecture
-    affects: []
+    affects: [/appendix/quality-scenarios, /building-blocks/genome-edic, /concepts/security, /constraints/organisational, /introduction/quality-goals, /quality]
     issue: 297
     what_is_open: |-
       the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) must introduce controls for adherence monitoring beyond audits and certifications where necessary <GovRef id="V.1.2" />. The governance doesn't say which controls, whether they include automated tests or monitoring of a node in production, or how far Member Countries agree to them. B1MG+ proposes central test runs at regular intervals <Cite id="b1mgplus-d2.10" /> and a federated monitoring and feedback system, and notes that the countries need to decide to what extent nodes come under federated monitoring <Cite id="b1mgplus-d2.9" />. These are project proposals, not adopted. The governance doesn't say who takes that decision.
@@ -373,7 +373,7 @@ open_questions:
   - id: reference-genome-and-pipelines
     title: Reference genome and processing pipelines of the included genomic data
     group: architecture
-    affects: []
+    affects: [/appendix/quality-scenarios, /building-blocks/member-country/data-transformation, /concepts/dataset-versioning, /concepts/metadata-and-interoperability, /quality]
     issue: 298
     what_is_open: |-
       the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) adopts the data models and ontologies <GovRef id="VI.1.1" />. The governance doesn't say against which reference genome included genomic data are aligned, with which processing pipelines, who decides when a new reference genome or pipeline version applies, whether data are then processed again, and who pays for it. GDI recommends agreed pipelines and one reference genome, and a technical committee that decides if and when datasets are updated and whether the old data are kept for reproducibility <Cite id="gdi-d6.3" />. This is a project recommendation, not adopted.
@@ -413,7 +413,7 @@ open_questions:
   - id: spe-user-activity-logging
     title: What an SPE logs about the work of Users
     group: architecture
-    affects: []
+    affects: [/appendix/quality-scenarios, /appendix/requirements, /building-blocks/member-country/spe, /concepts/data-protection-by-design, /concepts/logging-and-audit]
     issue: 299
     what_is_open: |-
       which activities of [Users](/glossary#user) a [secure processing environment](/glossary#secure-processing-environment-spe) logs beyond the minimum events: sign-in, access to data, import and export, release of outputs, and administrative changes. Where a [data permit](/glossary#data-permit) applies, the EHDS asks for identifiable logs of access to and activities in the SPE (EHDS Art. 73(1)(e)) <Cite id="ehds" />. TEHDAS2 D7.4, which is guidance, asks SPE operators to avoid unnecessary collection of detailed user behaviour. It reports that a duty to record user activity is contested, and that respondents to its consultation found exhaustive logging infeasible or too costly <Cite id="tehdas2-d7.4" />.
@@ -484,7 +484,7 @@ open_questions:
   - id: cra-applicability
     title: Whether the Cyber Resilience Act applies to the software of the system
     group: architecture
-    affects: []
+    affects: [/appendix/quality-scenarios, /concepts/security, /constraints/legal]
     issue: 300
     what_is_open: |-
       B1MG+ found that the applicability of the Cyber Resilience Act to the 1+MG IT infrastructure can't be determined yet: it depends on whether software is placed on the market, and the analysis has to be repeated before tools are developed or put into use <Cite id="b1mgplus-d2.8" />. B1MG+ worked from the June 2025 version of the governance. No component of the central services or of the [reference implementation](/glossary#reference-implementation) has been assessed.
@@ -524,7 +524,7 @@ open_questions:
   - id: medical-device-tools
     title: Whether tools offered for healthcare reuse are medical devices
     group: architecture
-    affects: []
+    affects: [/building-blocks/member-country/spe, /constraints/legal, /runtime/use/healthcare-reuse]
     issue: 301
     what_is_open: |-
       B1MG+ concluded that the data platform would seem to be outside the scope of the Medical Devices Regulation, with perhaps an exception for tools offered in [healthcare reuse](/glossary#healthcare-reuse) that support the interpretation of the data and influence a clinician's decision <Cite id="b1mgplus-d2.8" />. B1MG+ worked from the June 2025 version of the governance. Which tools the system offers for healthcare reuse is not settled, so no tool has been assessed.
@@ -556,7 +556,7 @@ open_questions:
   - id: working-day-calendar
     title: Which working days count for the review deadlines
     group: architecture
-    affects: []
+    affects: [/appendix/quality-scenarios, /building-blocks/genome-edic/access-request-management, /building-blocks/member-country/access-decision-support, /quality, /runtime/access/review-and-decision]
     issue: 303
     what_is_open: |-
       the governance sets its review deadlines in working days: 5 for the initial assessment of the [1+MG DAC](/glossary#1mg-dac) <GovRef id="VII.4.1" />, 1 to 3 for healthcare reuse <GovRef id="VII.4.3" />, 15 or 25 for the [1+MG Data Holder](/glossary#1mg-data-holder) <GovRef id="VII.4.6" />, and 10 for a national veto <GovRef id="VII.4.7" />. It doesn't define a working day, or say whose calendar counts when the Genome EDIC CC, the 1+MG NCP and the national reviewers are in countries with different public holidays. For healthcare reuse, its justification notes that healthcare professionals sometimes need answers within 24 hours <GovRef id="VII.4.3" />; it doesn't say how this relates to a limit in working days.
@@ -754,7 +754,7 @@ open_questions:
   - id: governance-version-2
     title: Version 2.0 of the 1+MG Data Governance
     group: dependencies
-    affects: []
+    affects: [/appendix/requirements, /constraints/governance-principles, /glossary, /introduction/requirements]
     issue: 284
     what_is_open: |-
       a version 2.0 of the 1+MG Data Governance is being prepared. It is not yet approved or published. The architecture cites the published version 2025-12 <Cite id="dg" /> until version 2.0 is approved and published. Changes in version 2.0 may affect the terms and the responsibilities that the requirements rest on.

@@ -102,7 +102,7 @@ risks:
 
   - id: reference-implementation-readiness
     title: The reference implementation of the national node is not ready for production
-    affects: []
+    affects: [/appendix/national-profile-template, /appendix/quality-scenarios, /building-blocks/member-country, /building-blocks/member-country/spe, /constraints/technical, /deployment/national, /quality, /solution-strategy]
     issue: 304
     what_could_happen: |-
       the architecture names the GDI Starter Kit as the [reference implementation](/glossary#reference-implementation) of a national node. Its maintainers say that its components are for development and testing only, and should be used with synthetic data only (README, read 2026-12-18) <Cite id="gdi-starter-kit" />. It is also not a secure processing environment: it gives building blocks on which a national SPE can be built <Cite id="gdi-d8.1" />. A [Genome EDIC Member Country](/glossary#genome-edic-member-country) that plans its node on the reference implementation alone has no SPE and no components fit for personal data.
@@ -115,7 +115,7 @@ risks:
 
   - id: shared-software-vulnerability
     title: A weakness in shared software is used at every node that runs it
-    affects: []
+    affects: [/appendix/quality-scenarios, /concepts/security, /quality, /runtime/security-incident, /solution-strategy]
     issue: 305
     what_could_happen: |-
       many nodes run the same tools, such as the [reference implementation](/glossary#reference-implementation). Someone who finds a weakness in a tool at one node can use it at the other nodes that run the same tool <Cite id="b1mgplus-d2.9" />. Containment between nodes (QS-68) does not help when each node has the same weakness.
@@ -128,7 +128,7 @@ risks:
 
   - id: spe-workarounds
     title: Users work around an SPE that hinders their work
-    affects: []
+    affects: [/building-blocks/member-country/spe, /building-blocks/user-organisation/user-management, /concepts/output-control, /introduction/quality-goals]
     issue: 306
     what_could_happen: |-
       where working in the SPE is too cumbersome, [Users](/glossary#user) note down what they see on the screen, or discuss the data outside the SPE, instead of using the official ways. No technical measure stops a User from reading the screen. TEHDAS2 calls the screen the weakest link of an SPE, and warns that obstacles lead users to find ways around them <Cite id="tehdas2-d7.4" />; this is guidance.
