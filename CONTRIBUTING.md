@@ -32,7 +32,6 @@ status: draft                     # placeholder | draft | in-review | approved
 wave: 4                           # writing wave 1–6 (see docs/handbook/writing-order.md)
 audience: [elsi, dpo, implementer] # policy | legal | elsi | security | dpo | implementer
 governance_refs: ["VII.2.1", "VII.2.3"]  # section IDs from src/data/governance.json
-open_points: [discovery-filter-list]   # chapter 11 entries the page depends on (optional, decision D-048)
 last_reviewed: 2026-10-15         # set when approved
 ---
 ```
@@ -63,8 +62,8 @@ The full step-by-step version, with who does what and when each step is done, is
 - Link the first use of each acronym on a page with `<Acronym id="SPE" />`: readers see its meaning as a tooltip, and it links to the glossary's acronym table. Add new acronyms to `src/data/acronyms.json` (decision D-021). `<Acronym>` is for acronyms only; an acronym inside a glossary term (*1+MG NCP*) is covered by the term's link.
 - Say which responsible party (the Genome EDIC, the Member Country, the User Organisation) a component or step belongs to (decision D-036). In chapter 7, say at which level (central, national, local) it runs.
 - Prefer a diagram plus a short text over long prose. Diagrams follow the [diagram rules](https://genomicdatainfrastructure.github.io/system-architecture/handbook/diagrams) (decision D-019): draw.io, a white background, and a legend with the section and the date of the last edit. Run `npm run diagrams` after editing one.
-- Record open points and open questions, risks and technical debt in [chapter 11](https://genomicdatainfrastructure.github.io/system-architecture/risks), in the same pull request that raises them: one entry each, with a fixed anchor. List the entries a page depends on in its front matter (`open_points`). Mark a point in a `:::caution[Open point]`, `:::caution[Risk]` or `:::caution[Technical debt]` box only on the page that owns its answer, linking to its entry (`[chapter 11](/risks#dataset-type-choice)`); elsewhere, link inline only where a sentence depends on it. Only the entry links to the GitHub issue. `npm run check` enforces the links (decisions D-023, D-048). The [page recipe](https://genomicdatainfrastructure.github.io/system-architecture/handbook/recipes#risks-and-technical-debt) gives the format of an entry.
-  - If two pull requests add entries at the same place in chapter 11, Git reports a conflict. Keep both entries.
+- Record open questions, risks and technical debt in `src/data/open-questions.yaml`, `src/data/risks.yaml` and `src/data/technical-debt.yaml`, in the same pull request that raises them: one entry each, with the pages it could affect. The metadata box of those pages shows the entry. On the page, say in words what is open, without a link to the open question. Mark a point in a `:::caution[Open point]`, `:::caution[Risk]` or `:::caution[Technical debt]` box only on the page that owns its answer; a risk or technical debt box links to its entry (`[chapter 11](/risks#gdi-end-gap)`). Only the entry links to the GitHub issue. `npm run check` enforces this (decisions D-023, D-048, D-054). The [page recipe](https://genomicdatainfrastructure.github.io/system-architecture/handbook/recipes#risks-and-technical-debt) gives the format of an entry.
+  - If two pull requests add entries at the same place in a data file, Git reports a conflict. Keep both entries.
 - Check each page against the arc42 documentation for its section. The [page recipe](https://genomicdatainfrastructure.github.io/system-architecture/handbook/recipes#fit-with-arc42) lists what arc42 asks and the departures we agreed; explain any other departure in the pull request (decision D-024).
 - Interfaces first: describe a component by its function, interfaces and standards, then name its reference implementation (GDI Starter Kit or GDI central service). A country may use other tools that meet the same interfaces (decisions D-007, D-020).
 
@@ -75,7 +74,7 @@ Every issue title starts with its main label in square brackets, `[label] Title`
 | Kind | Title | Labels | Template |
 |---|---|---|---|
 | A page or an ADR | `[page] <page title>` | `page`, chapter, wave, party | *Page task* |
-| An open point, open question or dependency (chapter 11) | `[open-point] <title>` | `open-point`, `chapter-11` | *Open point* |
+| An open question or dependency (appendix page *Open questions*) | `[open-point] <title>` | `open-point`, `chapter-11` | *Open point* |
 | A risk (chapter 11) | `[risk] <title>` | `risk`, `chapter-11` | *Risk* |
 | An action point from a taskforce meeting | `[action] <title>` | `action` | *Action point* |
 | A question from a reader | `[reader-question] <title>` | `reader-question` | *Reader question* |
@@ -94,7 +93,7 @@ Every page has one GitHub issue, titled `[page] <page title>`. Its labels give t
 | Your review tasks | `is:issue is:open label:review assignee:@me` |
 | The pages of a wave | `is:issue is:open label:page label:wave-1` |
 | The pages of a chapter | `is:issue label:page label:chapter-06` |
-| The pages of a responsible party | `is:issue label:page label:scope-national` |
+| The pages of a responsible party | `is:issue label:page label:party-member-country` |
 | Pages waiting for a DPO review | `is:issue is:open label:needs-dpo` |
 
 The issue's assignees are the owner and the reviewers of the page; its *Review assignment* section says who is who (decision D-032). The [taskforce board](https://github.com/orgs/GenomicDataInfrastructure/projects/12) shows the pages of the active waves, the pull requests and the action points.
@@ -103,7 +102,7 @@ When pages are added, the architecture lead creates their issues with `scripts/g
 
 - **In the same pull request.** A pull request that adds a page creates its issue, so that no page is ever without one. This includes every ADR.
 - **Renamed pages.** The script finds an issue by its title, `[page] <page title>`. When a page's title changes, rename its issue first, or the script creates a second one.
-- **In the pull request description.** List each page with its issue (`#123`). Pages themselves don't link to issues; only chapter 11 does (decision D-023).
+- **In the pull request description.** List each page with its issue (`#123`). Pages themselves don't link to issues; only the entries of the open questions, risks and technical debt do (decision D-023).
 
 ```bash
 DRY_RUN=1 node scripts/github/setup.mjs issues   # preview: prints the gh commands
