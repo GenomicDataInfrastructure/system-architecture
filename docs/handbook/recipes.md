@@ -324,7 +324,7 @@ The central services may have no operator between the end of GDI and the start o
 :::
 ```
 
-Pages written before decision D-054 still link to open questions. These links come out page by page. Until then, the old address of a question (`/risks#dataset-type-choice`) opens it in the appendix.
+The old address of a question (`/risks#dataset-type-choice`) still opens it in the appendix, for bookmarks and GitHub issues. Don't use it on a page: `npm run check` warns about each link to an open question.
 
 **Rules:**
 
@@ -332,7 +332,7 @@ Pages written before decision D-054 still link to open questions. These links co
 - Only the entry links to the GitHub issue, not the pages.
 - When a point is settled (an ADR, a new governance version, or a finished piece of work), remove its entry, and update the pages that it lists. `npm run check` and `npm run build` fail while a page still links to a removed entry.
 - If two pull requests add entries at the same place, Git reports a conflict: keep both entries.
-- `npm run check` rejects an entry with a missing or unknown field, a page address that doesn't exist, and a box whose point has no entry. It warns when a page names an entry that doesn't list the page, and when a risk or a piece of technical debt is boxed on more than one page.
+- `npm run check` rejects an entry with a missing or unknown field, a page address that doesn't exist, and a box whose point has no entry. It warns when a page links to an open question, when a page names an entry that doesn't list the page, and when a risk or a piece of technical debt is boxed on more than one page.
 
 ## Reference pages
 
