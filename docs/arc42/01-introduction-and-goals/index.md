@@ -16,7 +16,7 @@ last_reviewed:
 <InShort>
 
 - The Genome EDIC system lets authorised Users across Europe find genomic and health data from many countries, and analyse them, as far as possible, as if they were one dataset. As a rule, the data stay in the country they come from. Users can download only non-personal results.
-- It serves four types of use only: research, policy development, quality management in healthcare, and healthcare reuse.
+- It serves the four types of use that the governance allows: research, policy development, quality management in healthcare, and healthcare reuse.
 - Its goals are efficient access to data across borders, personalised medicine, the trust of the public and of the people the data are about, and readiness for the European Health Data Space.
 
 </InShort>
@@ -40,26 +40,26 @@ How the system must reach these goals is set by the governance principles descri
 
 ## Three types of dataset
 
-There are three types of dataset ([chapter 8](/concepts)). The type decides who takes the access decision, and who is [controller](/glossary#controller) for the disclosure <GovRef id="III" />:
+There are three types of dataset ([chapter 8](/concepts)). Who takes the access decision, and who is [controller](/glossary#controller) for the disclosure, depends on the type of dataset <GovRef id="III" />:
 
 - for **[1+MG compliant datasets](/glossary#1mg-compliant-datasets)**, a [1+MG Data Holder](/glossary#1mg-data-holder) in the Member Country decides, as controller <GovRef id="VII.5.4" />;
-- for **[1+MG cohort datasets](/glossary#1mg-cohort-datasets)**, the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) decides, and the Genome EDIC is controller <GovRef id="VII.5.5" /> <GovRef id="III" />;
+- for **[1+MG cohort datasets](/glossary#1mg-cohort-datasets)**, the [Genome EDIC Central Coordination (Genome EDIC CC)](/glossary#genome-edic-central-coordination-genome-edic-cc) decides, and the Genome EDIC is controller <GovRef id="VII.5.5" /> <GovRef id="III" />;
 - **[externally governed datasets](/glossary#externally-governed-datasets)** can be found in the catalogue, but access follows the dataset's own rules, not the 1+MG Data Governance: the data provider decides, or a [health data access body](/glossary#health-data-access-body) under the EHDS <GovRef id="VII.3.1" />.
 
 Access to 1+MG compliant and 1+MG cohort datasets needs an operational Genome EDIC.
 
 ## Four types of use
 
-The system gives access to data only for these four types of secondary use <GovRef id="II.3" />. Not every requirement applies to all four: [1.1](/introduction/requirements) says which types of use each of its requirements applies to.
+The governance allows four types of secondary use, and the system serves all of them <GovRef id="II.3" />. Not every requirement applies to all four: [1.1](/introduction/requirements) says which types of use each of its requirements applies to.
 
 | Type of use | What it is for |
 |---|---|
 | [Research](/glossary#research) | Better understanding of diseases, or new products, to improve prevention, diagnosis and treatment. Includes recruiting participants into clinical studies <GovRef id="II.3" />. |
 | [Policy development](/glossary#policy-development) | Information that helps public authorities improve the health system. The processing is expected to be limited to statistics. A project that needs more, such as training a model, follows the rules for research <GovRef id="II.3" />. |
 | [Quality management in healthcare](/glossary#quality-management-in-healthcare) (<Acronym id="QM" />) | A healthcare provider compares its outcomes with those of others, to improve its care for groups of patients, not for an individual patient <GovRef id="II.3" />. |
-| [Healthcare reuse](/glossary#healthcare-reuse) | A healthcare professional (the User) compares a current patient with similar patients in the data, to find evidence for the care of the current patient <GovRef id="II.3" />. If statistics are not enough, the User can ask to see individual records, de-identified as much as possible, and then to put questions to the healthcare professional who treats a similar patient <GovRef id="VII.3.4" />. Both need the approval of the [1+MG DAC](/glossary#1mg-dac). Questions also need the consent of that patient and the agreement of that professional <GovRef id="VIII.5.1" />. The User never learns who they are <GovRef id="VIII.4.1" />. |
+| [Healthcare reuse](/glossary#healthcare-reuse) | A healthcare professional (the User) compares a current patient with similar patients in the data, to find evidence for the care of the current patient <GovRef id="II.3" />. If statistics are not enough, the User can ask to see individual records, de-identified as much as possible, and then to put questions to the healthcare professional who treats a similar patient <GovRef id="VII.3.4" />. Both need the approval of the [1+MG Data Access Committee (1+MG DAC)](/glossary#1mg-dac). Questions also need the consent of that patient and the agreement of that professional <GovRef id="VIII.5.1" />. The User never learns who they are <GovRef id="VIII.4.1" />. |
 
-Healthcare reuse follows a shorter procedure: each request is reviewed, but needs no formal access decision <GovRef id="VII.4.3" /> <GovRef id="VII.5.4" />. [1.1](/introduction/requirements) describes it.
+Healthcare reuse follows a shorter procedure: each request is reviewed, but needs no formal access decision <GovRef id="VII.4.3" /> <GovRef id="VII.5.4" />. [1.1](/introduction/requirements) describes it. For now, the governance foresees healthcare reuse only for Users in Genome EDIC Member Countries <GovRef id="VII.4.3" />.
 
 In all four types of use, Users never contact data subjects directly <GovRef id="VIII.5.1" />.
 
