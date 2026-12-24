@@ -1,7 +1,7 @@
 ---
 title: Document status
 slug: /appendix/document-status
-sidebar_position: 3
+sidebar_position: 6
 hide_page_meta: true
 ---
 
