@@ -2,6 +2,14 @@
 
 Newest first. Keep each entry to a few lines: what was done, what is next, where things are.
 
+## 2026-12-24 — Open questions in an appendix; open questions, risks and technical debt as data (B. Pacheco with Claude)
+- Asked by the architecture lead: move the open questions to an appendix page, keep risks and technical debt in chapter 11, and keep all three as data files. Decided D-054 (refines D-023 and D-048).
+- Moved without a change of words: 60 open questions (22 in the governance, 24 in the architecture, 14 dependencies) and 6 risks, compared entry by entry with the old page, in the source and on the built site. No technical debt is recorded yet; its file and its format are ready.
+- Each entry now lists the pages it could affect. The first lists come from what the pages said: their links to chapter 11 and their `open_points`. No page names 26 of the open questions and 3 of the risks yet; `npm run check` lists them. Some get their pages with the open pull requests of wave 2.
+- Old addresses (`/risks#…`) still work, on pages, in the data files and in GitHub issues: chapter 11 sends the reader on to the question. 71 links to open questions are still on 12 pages; they come out page by page after the Word review of the draft (comments until 15 January 2027).
+- Next: merge `main` into the open pull requests. Six of them (#249, #251, #252, #253, #257, #259) change chapter 11 in the old format. A script carries their entries into the data files (`exports/open-questions-1224/update-branches.sh`, not committed); in a rehearsal, all ten pass the check and the build.
+- Next: the architecture lead goes through the entries without a page and adds the pages they could affect.
+
 ## 2026-12-18 — Review round 2 of #251, #252 and #253: every claim checked against its source (B. Pacheco with Claude)
 - Asked by the architecture lead: validate every claim against an official source, fix gaps, add missing requirements, quality goals and constraints. Sources: the governance (2025-12), EHDS, GDPR, NIS2, Decision (EU) 2022/2481, ISO/IEC TS 27560 (the architecture lead's copy), TEHDAS2 D4.2 and the other TEHDAS2 guidelines, B1MG, B1MG+ and GDI deliverables, other EU acts.
 - How: 75 first-pass reviewers (rows, scenarios and page claims; gap analyses per source); a second reviewer per batch tried to refute each finding (350 confirmed, 29 refuted); consolidation and application; an independent check of every change (73 problems, 70 fixed). Rules for the round: standards and guidelines that bind nobody never give a "shall"; DPbDD, inventory and governance v2.0 material stays held back; no row splits; drafts cited as drafts.

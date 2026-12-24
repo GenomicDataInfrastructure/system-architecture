@@ -1,0 +1,24 @@
+# Technical debt (decisions D-023, D-054): shortcuts taken on purpose, to be paid back later. Chapter 11 shows
+# them. How to write an entry: docs/handbook/recipes.md, "Risks, technical debt and open questions".
+# After editing, run `npm run meta` (or restart `npm start`); `npm run check` validates the file.
+#
+# technical_debt:             one entry per piece of debt, highest priority first
+#   - id: short-id                   never changed: links to the entry, on pages and in issues, use it
+#     title: The shortcut, in a few words
+#     affects: [/solution-strategy]  addresses of the pages it could affect; [] if none is known yet
+#     issue: 123                     number of its GitHub issue; none if it has no issue yet
+#     related_issues: [124]          optional: other issues about it
+#     what_we_owe: |-
+#       the shortcut, and what the target design asks for instead
+#     why_we_took_it: |-
+#       the reason, and what we gained
+#     impact: |-
+#       low, medium or high, and why
+#     how_to_pay_it_back: |-
+#       what has to be done, and when
+#
+# The page shows each text after its label ("What we owe: …"), so it starts in lower case and ends with a
+# full stop. Texts are Markdown, and may hold <GovRef id="…" />, <Cite id="…" /> and <Acronym id="…" />.
+# A link to another open question, risk or piece of technical debt is its id only: [its title](#penalties).
+
+technical_debt: []
