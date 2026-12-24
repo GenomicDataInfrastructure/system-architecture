@@ -41,9 +41,9 @@ Why this works for the governance: the governance assigns rights and duties per 
 | 8 Crosscutting concepts | DPbDD, security/ISMS, AAI, logging and audit, consent and legal basis, key-coded identifiers, output control, dataset versioning, metadata, controller/processor map | DPO, security, ELSI |
 | 9 Architecture decisions | ADRs (e.g. decentralised access decision, consent as legal basis, federation vs pooling) | Policy, implementers |
 | 10 Quality requirements | Quality tree and scenarios (privacy, security, interoperability, scalability) | Security, implementers |
-| 11 Risks and technical debt | Open DG items, EHDS dependencies, national readiness | Policy, all |
+| 11 Risks and technical debt | Risks (e.g. national readiness) and technical debt; what is still open (DG items, EHDS dependencies) is in the appendices | Policy, all |
 | 12 Glossary | DG definitions reused | All |
-| Appendices | Traceability matrix, source register, national profile template | Legal, DPO, NCPs |
+| Appendices | Traceability matrix, open questions, source register, national profile template | Legal, DPO, NCPs |
 
 ## 4. Sources (candidates, to confirm)
 
