@@ -46,7 +46,7 @@ There are three types of dataset ([chapter 8](/concepts)). The type decides who 
 - for **[1+MG cohort datasets](/glossary#1mg-cohort-datasets)**, the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) decides, and the Genome EDIC is controller <GovRef id="VII.5.5" /> <GovRef id="III" />;
 - **[externally governed datasets](/glossary#externally-governed-datasets)** can be found in the catalogue, but access follows the dataset's own rules, not the 1+MG Data Governance: the data provider decides, or a [health data access body](/glossary#health-data-access-body) under the EHDS <GovRef id="VII.3.1" />.
 
-Access to 1+MG compliant and 1+MG cohort datasets needs an operational Genome EDIC ([chapter 11](/risks#genome-edic-operational)).
+Access to 1+MG compliant and 1+MG cohort datasets needs an operational Genome EDIC.
 
 ## Four types of use
 
