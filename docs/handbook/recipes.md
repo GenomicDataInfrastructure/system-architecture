@@ -77,7 +77,7 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 
 **Purpose:** say what the system must do (1.1) and who cares about it (1.3).
 
-**1.1 headings:** how to read the page (the keywords); the 3 to 5 most important requirements, in *shall* form and in the order of the headings (arc42 FAQ C-1-1); then requirements by lifecycle phase (inclusion, access, use) and those across the lifecycle, as a table *ID · requirement · type of use · source · detail*; then the requirements from the EHDS. 1.1 shows its rows from the data file with `<Requirements ids="REQ-IN-1 REQ-AC-4 …" columns="short" />` (decision D-051; 1.1 switches to it after #251 is merged). Retired IDs are listed only on the appendix page *Requirements*.
+**1.1 headings:** how to read the page (the keywords); the 3 to 5 most important requirements, each in a few plain words, with the rows that hold the binding text in brackets (arc42 FAQ C-1-1); then requirements by lifecycle phase (inclusion, access, use), as a table *ID · requirement · type of use · source · detail*; then the requirements from the EHDS. The requirements that apply in every phase are only in the complete list. 1.1 shows its rows from the data file with `<Requirements ids="REQ-IN-1 REQ-AC-4 …" columns="short" />` (decision D-051; 1.1 switches to it after #251 is merged). Retired IDs are listed only on the appendix page *Requirements*.
 
 **1.1 rows:** a short extract that *refers to* the requirements documents (the 1+MG Data Governance and the EHDS), not a copy of them. About 15 to 25 essential rows, one requirement per row, with the system as subject, in one of four patterns (ISO/IEC/IEEE 29148, EARS):
 

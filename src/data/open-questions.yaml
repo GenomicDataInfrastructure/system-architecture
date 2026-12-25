@@ -108,7 +108,7 @@ open_questions:
   - id: peer-reviewer-access
     title: Legal framework for the access of peer reviewers
     group: governance
-    affects: []
+    affects: [/constraints/organisational]
     issue: 293
     what_is_open: |-
       [Users](/glossary#user) are permitted to extend their [data use agreement](/glossary#data-use-agreement) so that peer reviewers from outside the [User Organisation](/glossary#user-organisation) get access, where a publication needs it <GovRef id="VIII.7.1" />. The [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) must adopt a legal framework that allows this access "as required by the respective journal" <GovRef id="VIII.7.2" />. The governance notes that reviewers often re-run or slightly change the analysis. It doesn't say whether peer reviewers are registered and vetted like Users, which organisation answers for them, what they may do in the SPE, or for how long.
@@ -396,7 +396,7 @@ open_questions:
   - id: data-streaming
     title: What data streaming means
     group: architecture
-    affects: [/concepts/data-protection-by-design, /concepts/dataset-types, /constraints/governance-principles, /introduction/requirements, /solution-strategy]
+    affects: [/concepts/data-protection-by-design, /concepts/dataset-types, /constraints/governance-principles, /constraints/organisational, /introduction, /introduction/requirements, /solution-strategy]
     issue: 295
     what_is_open: |-
       for research, a [Genome EDIC Member Country](/glossary#genome-edic-member-country) that does not keep its data to federated use only may allow "data streaming and/or enable temporary data pooling" <GovRef id="VIII.3.4" />. The governance doesn't define data streaming: what is streamed, from where to where, and whether a copy is kept. It asks for certification of an SPE that is used to temporarily pool data from other Member Countries <GovRef id="V.1.3" />; it doesn't say whether this also applies to an SPE that receives streamed data.

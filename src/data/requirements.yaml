@@ -1437,13 +1437,13 @@ requirements:
 
   - id: REQ-US-5a
     heading: Data use > Processing in the SPE
-    requirement: Where the Genome EDIC Member Country allows it, the system shall let Users stream or temporarily pool data for research that federated analysis cannot serve.
+    requirement: Where the Genome EDIC Member Country allows it, the system shall let Users stream or temporarily pool data for research, where other ways cannot achieve the purpose or would be too complicated.
     actor: [Genome EDIC Member Country]
     type_of_use: research
     type_of_dataset: All
     building_block: [Secure processing environment (SPE)]
     sources: {governance: [V.1.3, VIII.3.4]}
-    detail: 'pooling and streaming: only where the purpose cannot be achieved with federated analysis, or only in a way that is too complicated; pooling only in a certified SPE'
+    detail: 'otherwise the data stay federated; pooling only in a certified SPE'
     chapters: [constraints, runtime, concepts]
     open_points: [pooling-decision, data-streaming]
 

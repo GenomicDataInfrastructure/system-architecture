@@ -45,7 +45,7 @@ The requirements come from the <Acronym id="1+MG" /> Data Governance, version 20
 - *Type of dataset*: the types of dataset the row applies to: [1+MG cohort datasets](/glossary#1mg-cohort-datasets), [1+MG compliant datasets](/glossary#1mg-compliant-datasets) and [externally governed datasets](/glossary#externally-governed-datasets).
 - *Building block*: the building blocks in [chapter 5](/building-blocks) that deliver the row.
 - *Source*: the governance section, the EHDS article, or the article of the Commission's draft implementing act on HealthData@EU, that the row comes from. A draft article is always marked "draft implementing act". For a row that comes from the architecture itself, it is the section the row builds on.
-- *Detail*: what the row covers, the chapters that describe it, and the open points it depends on. Most rows point to the lifecycle scenarios of chapter 6 for the steps, or to [chapter 8](/concepts) for the concepts. A link to chapter 2 or chapter 10 leads to the constraint or the quality scenario that goes with the row. Each open point links its entry in chapter 11.
+- *Detail*: what the row covers, the chapters that describe it, and the open points it depends on. Most rows point to the lifecycle scenarios of chapter 6 for the steps, or to [chapter 8](/concepts) for the concepts. A link to chapter 2 or chapter 10 leads to the constraint or the quality scenario that goes with the row. Each open point links to its entry.
 
 ## Data inclusion
 
