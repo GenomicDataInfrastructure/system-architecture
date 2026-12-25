@@ -14,17 +14,18 @@ last_reviewed:
 
 <InShort>
 
-- Constraints are what limits the freedom of the design: laws, the rules of the 1+MG Data Governance, how the countries and the Genome EDIC are organised, and technical requirements. The pages list them in tables. Most tables also say what each constraint means for the architecture.
-- The chapter has four pages: legal (2.1), governance principles (2.2), organisational (2.3) and technical (2.4, still to be written).
-- How this documentation itself is written (terms, diagrams, decision records) is described in the handbook of the taskforce that writes it.
+- Constraints are what limits the freedom of the design: laws, the rules of the 1+MG Data Governance, how the countries and the Genome EDIC are organised, and technical requirements.
+- Each constraint comes with its source and with what it means for the architecture. Pages 2.1 and 2.3 also say who is bound by it.
+- Many constraints differ per country. Some are not final: several implementing acts of the European Health Data Space are still drafts, and the governance leaves some points open.
 
 </InShort>
 
 ## Pages in this chapter
 
-- [2.1 Legal and regulatory constraints](/constraints/legal): which laws apply or may apply, such as the <Acronym id="GDPR" />, the <Acronym id="EHDS" /> and, for some national nodes, the NIS2 Directive on cybersecurity, and what each requires from the architecture.
-- [2.2 Governance principles](/constraints/governance-principles): what the eight principles of the 1+MG Data Governance, the recommendations for cross-border access to harmonised genomic and health data for secondary use, require from the design, and what they rule out <GovRef id="II.1" /> <GovRef id="II.2" />.
-- [2.3 Organisational constraints](/constraints/organisational): what each [Genome EDIC Member Country](/glossary#genome-edic-member-country) must put in place, what must be in place before data are included, what the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) decides for all countries and each Member Country for itself, and the audit, certification and accreditation that apply to [1+MG IT infrastructure providers](/glossary#1mg-it-infrastructure-provider). It also covers which countries and data the system serves, and decisions taken outside the [Genome EDIC](/glossary#genome-edic).
+- [2.1 Legal and regulatory constraints](/constraints/legal): which laws apply or may apply, such as the <Acronym id="GDPR" />, the <Acronym id="EHDS" /> and the NIS2 Directive on cybersecurity, and what each requires from the design.
+- [2.2 Governance principles](/constraints/governance-principles): what the design must do, and can't do, under the eight principles of the <Acronym id="1+MG" /> Data Governance, the recommendations for cross-border access to harmonised genomic and health data for secondary use <GovRef id="II.1" /> <GovRef id="II.2" />.
+- [2.3 Organisational constraints](/constraints/organisational): what each [Genome EDIC Member Country](/glossary#genome-edic-member-country) must put in place, what must be in place before data are included, who decides what, which countries and data the system serves, and the audit, certification and accreditation of [1+MG IT infrastructure providers](/glossary#1mg-it-infrastructure-provider).
 - [2.4 Technical constraints](/constraints/technical): which technical constraints, such as mandatory standards, limit the design (page still to be written).
+- [Legal and organisational analysis](/appendix/legal-and-organisational-analysis), in the appendix: the longer analysis behind 2.1 and 2.3. The pages of this chapter can be used without it.
 
-What is inside and outside the system, and who is responsible for what, is in [chapter 3](/context).
+The organisations and roles that the constraints name, such as [1+MG Data Provider](/glossary#1mg-data-provider) and [health data access body](/glossary#health-data-access-body), are defined in the [glossary](/glossary). Who is responsible for what, and what is inside and outside the system, is in [chapter 3](/context).

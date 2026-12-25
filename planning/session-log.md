@@ -2,6 +2,13 @@
 
 Newest first. Keep each entry to a few lines: what was done, what is next, where things are.
 
+## 2026-12-25 — Shorter chapters 1, 2, 3 and 10; the analysis of chapter 2 in an appendix (B. Pacheco with Claude)
+- Asked by the architecture lead, before the Word review of the draft opens: less duplication, complexity and length, also on approved pages, and the longer legal and organisational analysis of chapter 2 in an appendix. Decided D-056; D-053 changed (one table on 1.2, three scenarios for each goal in chapter 10).
+- The chapters went from 43,800 to 29,200 words, 2.1 from 11,400 to 5,300. Each rule has one home, and the other pages point to it: who decides on access is on 3.1, pooling on 2.2, audit and certification on 2.3, the procedure for healthcare reuse on 1.1. Chapters 11 and 12 did not change.
+- Checked by agents in the review roles: governance, legal, data protection, architecture with the tips of arc42, and two reader tests. The corrections of content are in the descriptions of the pull requests.
+- In #250, #251, #252, #253 and #256, and in a new pull request for the approved pages 1.3, 2.2 and 3.1, which are in review again.
+- Next: build the Word files again, with the new pull request and the new appendix page. Pages grew most in review rounds, when explanations went into the rows; think about a limit of words per page in `npm run check`.
+
 ## 2026-12-24 — Word files for a review, built from one branch (B. Pacheco with Claude)
 - Asked by the architecture lead: the system architecture as a Word file with the contents of the website, and the appendices as files of their own, for reviewers who don't use GitHub. They hold the open pull requests that are ready (#250, #251, #252, #253, #256). The builder takes the branch that is checked out, and is part of the code. Decided D-055 (refines D-028).
 - New: `npm run review-docx`. The files hold the architecture only; the instructions for the reviewers go into the message that the lead sends with them. No new dependency.

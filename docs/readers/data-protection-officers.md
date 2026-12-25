@@ -17,6 +17,7 @@ You check that the system applies data protection by design and by default, and 
 
 | Question | Answer |
 |---|---|
+| What does the GDPR require of the design? | [2.1 Legal and regulatory constraints](/constraints/legal#gdpr); in detail: [Legal and organisational analysis](/appendix/legal-and-organisational-analysis#gdpr) |
 | How is each GDPR principle implemented? | [8.1 Data protection by design and by default](/concepts/data-protection-by-design) |
 | Who is controller or processor for each processing operation? | [8.2 Controllers, processors and responsibilities](/concepts/roles) |
 | Which personal data are processed where? | [5. Building block view (level 1)](/building-blocks) |

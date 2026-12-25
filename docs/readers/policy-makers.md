@@ -19,7 +19,7 @@ You represent a ministry or public body backing the Genome EDIC. You want to kno
 |---|---|
 | What is the system for, and which uses does it support? | [1. Introduction and goals](/introduction) |
 | Who are the stakeholders, and what does each expect from the architecture? | [1.3 Stakeholders](/introduction/stakeholders) |
-| What must my country put in place (organisation, infrastructure, people)? | [2.3 Organisational constraints](/constraints/organisational) |
+| What must my country put in place (organisation, infrastructure, people)? | [2.3 Organisational constraints](/constraints/organisational); in detail: [Legal and organisational analysis](/appendix/legal-and-organisational-analysis#member-country) |
 | What stays under national control, and what is done at European level? | [3.1 Business context](/context/business#responsible-parties-and-the-system-boundary) |
 | Who in my country exchanges information with the system, and what? | [3.1 Business context](/context/business#stakeholders-external-systems-and-what-they-exchange) |
 | Who decides on access to which data: my country or the Genome EDIC? | [3.1 Business context](/context/business#who-decides-on-access), [8.12 Types of dataset](/concepts/dataset-types); who chooses the type of a dataset is still open |
