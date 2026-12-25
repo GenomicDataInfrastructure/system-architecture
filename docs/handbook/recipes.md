@@ -171,7 +171,7 @@ Example row: *"Personal data may not be downloaded by Users" · <GovRef id="II.2
 **Headings:**
 
 1. **Context diagram** (a C4 system context diagram, see [Diagrams](/handbook/diagrams)): the system in the middle as one box, the people, organisations and external systems around it, one arrow per exchange. For 3.1, also a diagram of the responsible parties and who belongs to each.
-2. **Table of partners:** *actor or external system · responsible party it talks to · what it sends · what it receives · governance section*.
+2. **Table of partners:** *stakeholder or external system · the part of the system it talks to · what it sends · what it receives*. A cell names each exchange in a few words, with its source. Keep a condition only where it decides whether the exchange exists, or who may see the data. How, when and under which other conditions is in chapter 6 and the list of requirements.
 3. For 3.2 only: **channels and protocols** per interface.
 4. For 3.1 only: **which governance actor belongs to which responsible party**, and where the system boundary cuts across them.
 

@@ -108,7 +108,7 @@ open_questions:
   - id: penalties
     title: Penalties for breaches of the data use agreement
     group: governance
-    affects: [/constraints/governance-principles]
+    affects: [/constraints/governance-principles, /context/business]
     issue: 232
     what_is_open: |-
       the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) has the power to revoke access legally if the conditions of the [data use agreement](/glossary#data-use-agreement) were violated, and to prohibit future access by the User and/or the User Organisation for a period that depends on the infringement. The details on potential penalties "will be worked out as part of the EDIC contractual and procedural framework" <GovRef id="VIII.3.2" />.
@@ -138,7 +138,7 @@ open_questions:
   - id: healthcare-review-time
     title: Review times of the 1+MG DAC
     group: governance
-    affects: [/context/business]
+    affects: [/introduction/stakeholders]
     issue: 100
     what_is_open: |-
       the [1+MG DAC](/glossary#1mg-dac) should finish its first assessment of a healthcare reuse request within 1 working day, or up to 3 working days in justified cases. The governance says that this timeframe must be reviewed once there is experience with the process <GovRef id="VII.4.3" />. For research, policy development and quality management in healthcare, the 1+MG DAC should finish its initial assessment in principle within 5 working days. This timeframe, too, must be reviewed once there is experience with the review process. The review may be paused while the technical feasibility of the request is checked <GovRef id="VII.4.1" />.
@@ -273,7 +273,7 @@ open_questions:
   - id: healthdata-eu-connection
     title: How the system connects to HealthData@EU
     group: architecture
-    affects: [/concepts/ehds-integration]
+    affects: [/concepts/ehds-integration, /context/business]
     issue: 156
     what_is_open: |-
       the governance expects the Genome EDIC to take part in the European Health Data Space (<Acronym id="EHDS" />) as one authorised participant, with a central catalogue that is interoperable with the EU dataset catalogue <GovRef id="VII.2.1" />. Access applications for data made available under the EHDS go through the EU dataset catalogue <GovRef id="VII.3.1" />. It doesn't say through which part of the system these exchanges run, or whether a country's 1+MG NCP node and its national contact point for secondary use under the EHDS are the same node <Cite id="ehds" />.
@@ -303,7 +303,7 @@ open_questions:
   - id: additional-data-legal-basis
     title: Legal basis for sharing additional data on data subjects
     group: architecture
-    affects: []
+    affects: [/context/business]
     issue: 275
     what_is_open: |-
       Users may ask [1+MG Data Providers](/glossary#1mg-data-provider) for additional data on [data subjects](/glossary#data-subject) beyond the data available in the Genome EDIC, if the providers agree: updated or new data, or clarifications <GovRef id="VIII.5.1" /> <GovRef id="VIII.5.2" />. Generating such data, for example from biosamples, "needs its own legal basis" and must be transparent to data subjects, with a possibility to object where applicable <GovRef id="VIII.5.1" />. Sharing data that a data subject didn't know could be shared requires informing the data subject again, and probably their consent, as the legal basis for this sharing <GovRef id="VIII.5.2" />. The governance doesn't settle the legal basis.
@@ -333,7 +333,7 @@ open_questions:
   - id: unassigned-roles
     title: Roles the governance doesn't assign to supporting services
     group: architecture
-    affects: []
+    affects: [/constraints/governance-principles, /context/business]
     issue: 147
     what_is_open: |-
       the governance doesn't give a GDPR role to some actors for some processing operations: the [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) when it checks data before inclusion <GovRef id="VI.4.4" />, and its role in the national information chain when it informs data subjects after an access decision, where the controller for the disclosure carries the transparency duty <GovRef id="VII.5.3" /> <GovRef id="VIII.1.2" /> (who informs is itself open: see [Who informs data subjects after an access decision](#national-information-flow)); the Genome EDIC when it registers and vets User Organisations and their Users <GovRef id="VII.1.1" /> <GovRef id="VII.1.2" />; the central information database and portal components <GovRef id="V.2.2" />; reaching back to data subjects to recruit them into research <GovRef id="VIII.5.1" /> <GovRef id="VIII.5.2" />; and the national service that links key-coded identifiers to identities. An expert workshop of B1MG+ proposed roles for some of them: the 1+MG NCP as processor of the 1+MG Data Provider for the check, and the identity link service as processor for the controller(s) for the disclosure, unless a law gives it that task, in which case it would be joint controller <Cite id="b1mgplus-ms17" />.
@@ -444,7 +444,7 @@ open_questions:
   - id: nis2-applicability
     title: Which national nodes fall under NIS2
     group: architecture
-    affects: []
+    affects: [/constraints/governance-principles, /context/business, /introduction/stakeholders]
     issue: 148
     what_is_open: |-
       the NIS2 Directive, as transposed in each Member State, applies per organisation: to entities of the types listed in its annexes that are medium-sized or larger, and, regardless of size, to entities a Member State identifies and to public administration entities. Member States identify essential and important entities (NIS2 Art. 2, 3, 41) <Cite id="nis2" />. B1MG+ found that the Genome EDIC itself is not likely to be in scope, but that national nodes may be, because of a healthcare role or the IT services they provide, and recommended a node-by-node analysis <Cite id="b1mgplus-d2.8" />. That analysis has not been done. It must check each node's sector and size, whether it is a public body, and whether its Member State has listed it.
@@ -484,7 +484,7 @@ open_questions:
   - id: yearly-access-confirmation
     title: Who confirms each year that access is still needed
     group: architecture
-    affects: [/constraints/governance-principles]
+    affects: [/constraints/governance-principles, /context/business]
     issue: 230
     what_is_open: |-
       [Users](/glossary#user) must agree to an access scheme that requires a yearly confirmation that access is still needed <GovRef id="VIII.3.1" />. The governance doesn't say who confirms (the User, the [User Organisation](/glossary#user-organisation), or both), through which tool, or what happens when the confirmation is missed: a [sleeping period](/glossary#sleeping-period), suspension or revocation. The User Organisation confirms each access request <GovRef id="VII.3.5" />, and the 1+MG User Portal handles requests for sleeping periods <GovRef id="VIII.3.2" />. Sleeping periods and reconfirmation don't apply under the <Acronym id="EHDS" /> <GovRef id="VIII.3.1" />.
@@ -494,7 +494,7 @@ open_questions:
   - id: external-inclusion-criteria
     title: Who sets and checks the inclusion criteria for externally governed datasets
     group: architecture
-    affects: [/context/business]
+    affects: [/context/business, /introduction/stakeholders]
     issue: 139
     what_is_open: |-
       [externally governed datasets](/concepts/dataset-types) "should meet certain inclusion criteria on quality and ELSI" to be listed in the catalogue <GovRef id="III" />. Listing a dataset is the Genome EDIC CC's decision, as it runs the catalogue <GovRef id="VII.2.1" />, but the governance doesn't define the criteria, or say who sets and checks them, or who removes a listing. Nor is it clear whether Genome of Europe data, which GDI frames as primary use <Cite id="gdi-d3.4" />, fit them.
