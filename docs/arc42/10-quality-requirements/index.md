@@ -36,7 +36,7 @@ The tree shows the qualities under each goal, most of them named after the ISO/I
 
 ## Selected quality scenarios
 
-Under each heading below, a table shows three scenarios in short form: the situation (*source and stimulus*) and the test (*measure*). The [complete list](/appendix/quality-scenarios) has the full scenario under the same identifier, names the source of each figure, and says where that source is only a proposal, or a Commission implementing act that is still a draft, not law <Cite id="hdeu-ia-draft" /> <Cite id="ehds-spe-ia-draft" /> <Cite id="ehds-label-ia-draft" /> <Cite id="ehds-templates-ia-draft" />. The priority of a scenario (high, medium or low) ranks it within its goal only.
+A *national node* is what a Member Country runs for the system, at one or several organisations: its catalogue, discovery, access request handling and SPEs. Under each heading below, a table shows three scenarios in short form: the situation (*source and stimulus*) and the test (*measure*). The [complete list](/appendix/quality-scenarios) has the full scenario under the same identifier, names the source of each figure, and says where that source is only a proposal, or a Commission implementing act that is still a draft, not law <Cite id="hdeu-ia-draft" /> <Cite id="ehds-spe-ia-draft" /> <Cite id="ehds-label-ia-draft" /> <Cite id="ehds-templates-ia-draft" />. The priority of a scenario (high, medium or low) ranks it within its goal only.
 
 ### QG-1 Protection of data subjects, by design and by default
 

@@ -27,7 +27,7 @@ goals:
 
   - id: QG-1
     name: Protection of data subjects, by design and by default
-    characteristics: security (confidentiality, integrity, resistance), reliability, functional suitability
+    characteristics: security (confidentiality, integrity, resistance), reliability (faultlessness, fault tolerance), functional suitability
     meaning: As a rule, personal data stay with the 1+MG Data Hosts in their country. Users take only non-personal results out of a [secure processing environment](/glossary#secure-processing-environment-spe) (SPE). Each actor gets only the personal data its task needs, and every search, count and release respects the consent preferences and objections of data subjects <GovRef id="VI.1.5" />. When a protective check can't run, the system discloses nothing.
     tests: In a test, no record is released that has an objection, lacks the consent or opt-in it needs, or has no readable information on the data subject's choice ([QS-32](/appendix/quality-scenarios#qs-32)).
     motivation:

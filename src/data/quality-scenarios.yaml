@@ -147,7 +147,7 @@ scenarios:
     environment: Normal operation; research
     response: The SPEs and the data provision workflow refuse the transfer; the data stay with the national 1+MG SPE provider. Where the recorded choice allows pooling, data go only to a certified SPE.
     measure: '0 such transfers found in each audit of transfer logs. Audit interval: target to be agreed.'
-    basis: <GovRef id="VIII.3.4" /> (the Member Country may choose federated use only, recorded as ELSI metadata; research only); <GovRef id="V.1.3" /> (certification for an SPE that pools data). The 0 follows from these rules. Who takes this choice for 1+MG compliant datasets is open.
+    basis: <GovRef id="VIII.3.4" /> (the Member Country may choose federated use only, recorded as ELSI metadata; research only); <GovRef id="V.1.3" /> (certification for an SPE that pools data). The 0 follows from these rules. For 1+MG compliant datasets, the 1+MG Data Holder now makes this choice; whether it moves to the country is open.
     open_points: [pooling-decision]
 
   - id: QS-15
@@ -565,7 +565,7 @@ scenarios:
     environment: Admission, before the node handles any production request
     response: The central conformance test suite runs against every interface the node exposes towards other nodes (for example the catalogue feed, subject-level data discovery, the SPE and the access request exchange), and runs the agreed reference analyses (QS-83). Requirements that cannot be tested automatically are shown with documented manual evidence. The Genome EDIC CC admits the node only when it passes, and its datasets appear in the central Genome EDIC data catalogue only then. The tests run again at regular intervals (QS-52).
     measure: '100 % of the mandatory automated checks pass, and manual evidence exists for every other mandatory requirement, before the node gets production traffic. Target to be agreed: the list of mandatory checks and of the manual evidence.'
-    basis: '<Cite id="b1mgplus-d2.10" /> (AC6, AC7, AC11: testable interfaces, a central test suite run before admission, documented manual evidence where automation is not feasible; a proposal, not adopted). <GovRef id="II.2" /> (a secure, coherent federation), <GovRef id="V.1.2" /> (the Genome EDIC CC sets the minimum requirements), <GovRef id="VIII.3.3" /> (the same minimum requirements for every 1+MG SPE, ''to provide a coherent service''). These figures follow from the rule itself. How 1+MG IT infrastructure providers are accredited is open, and so is whether a Member Country may add requirements beyond the common minimum.'
+    basis: '<Cite id="b1mgplus-d2.10" /> (AC6, AC7, AC11: testable interfaces, a central test suite run before admission, documented manual evidence where automation is not feasible; a proposal, not adopted). <GovRef id="II.2" /> (a secure, coherent federation), <GovRef id="V.1.2" /> (the Genome EDIC CC provides the minimum requirements for audit and certification), <GovRef id="VIII.3.3" /> (the same minimum requirements for every 1+MG SPE, ''to provide a coherent service''). These figures follow from the rule itself. How 1+MG IT infrastructure providers are accredited is open, and so is whether a Member Country may add requirements beyond the common minimum.'
     open_points: [accreditation, national-extra-requirements]
 
   - id: QS-52
@@ -603,7 +603,7 @@ scenarios:
     environment: Research only, before the data are pooled; and at audit
     response: The system checks the certification of the SPE's provider as it stands on the day of pooling. It refuses to pool into an SPE without a valid certification, so the data stay federated. It records each pooling with the certification it relied on.
     measure: '0 poolings into an SPE without a valid certification, in tests with an expired and a withdrawn certificate; 100 % of sampled pooling records show a certification valid on the day of pooling. Target to be agreed: which certifications count (V.1.3 names ISO 27001, NIST or similar).'
-    basis: <GovRef id="V.1.3" /> (certification is a must for a provider whose SPE temporarily pools data from other Member Countries), <GovRef id="VIII.3.4" /> (pooling is a country's choice, research only). These figures follow from the rule itself. How 1+MG IT infrastructure providers are accredited is open, and so is who decides on pooling for 1+MG compliant datasets.
+    basis: <GovRef id="V.1.3" /> (certification is a must for a provider whose SPE temporarily pools data from other Member Countries), <GovRef id="VIII.3.4" /> (pooling is a country's choice, research only). These figures follow from the rule itself. How 1+MG IT infrastructure providers are accredited is open. For 1+MG compliant datasets, the 1+MG Data Holder now decides on pooling; whether this moves to the country is open.
     open_points: [accreditation, pooling-decision]
 
   - id: QS-56
@@ -976,7 +976,7 @@ scenarios:
     environment: Data discovery, before any access request
     response: 'The central Genome EDIC data catalogue, in the 1+MG User Portal, shows every entry in the same structure: data types (for example whole genome or whole exome), quality label, ELSI conditions (including whether data may be streamed or temporarily pooled), dataset type, any national procedure that affects the review, and with whom the application is shared for the access approval procedure (stated by the 1+MG NCP for 1+MG cohort datasets, and by the 1+MG Data Holder for 1+MG compliant datasets). Country differences appear as described properties, not as extra steps.'
     measure: 'Entries missing one of these elements: target to be agreed. Share of access requests withdrawn or refused because the data did not fit the purpose: target to be agreed.'
-    basis: 'Users should be able to judge the usefulness of the data before applying: <GovRef id="VII.2.1" /> (justification). Quality label, ELSI metadata and special procedures that affect the review: <GovRef id="VI.3.2" /> items 2 and 4. With whom a data access application is shared: <GovRef id="VI.4.4" /> item 3 (1+MG cohort datasets, from the 1+MG NCP) and <GovRef id="VI.4.5" /> item 3 (1+MG compliant datasets, from the 1+MG Data Holder). The choice on streaming or pooling, given as ELSI metadata: <GovRef id="VIII.3.4" /> item 2. Whole genome or whole exome visible in the search: <Cite id="gdi-d6.3" /> section 4.1.1. No figures in the sources. Open: the metadata standard of the catalogues, who decides on pooling for 1+MG compliant datasets, and who chooses the type of a dataset.'
+    basis: 'Users should be able to judge the usefulness of the data before applying: <GovRef id="VII.2.1" /> (justification). Quality label, ELSI metadata and special procedures that affect the review: <GovRef id="VI.3.2" /> items 2 and 4. With whom a data access application is shared: <GovRef id="VI.4.4" /> item 3 (1+MG cohort datasets, from the 1+MG NCP) and <GovRef id="VI.4.5" /> item 3 (1+MG compliant datasets, from the 1+MG Data Holder). The choice on streaming or pooling, given as ELSI metadata: <GovRef id="VIII.3.4" /> item 2. Whole genome or whole exome visible in the search: <Cite id="gdi-d6.3" /> section 4.1.1. No figures in the sources. Open: the metadata standard of the catalogues, whether the decision on pooling for 1+MG compliant datasets moves to the country, and who chooses the type of a dataset.'
     open_points: [catalogue-metadata, pooling-decision, dataset-type-choice]
 
   - id: QS-90
@@ -1063,7 +1063,7 @@ scenarios:
     environment: Normal operation; a request for research, policy development or QM in healthcare that covers both 1+MG cohort datasets and 1+MG compliant datasets
     response: Access request management sends one decision from the Genome EDIC CC, through the 1+MG User Portal, to the User and the User Organisation, with the outcome per dataset and the reasons for any rejection. If approved, after approval by the 1+MG Data Holders for 1+MG compliant datasets, one data use agreement covers all data sources. No data source answers the User separately.
     measure: 'Decision notifications per request: 1. Data use agreements per approved request: 1, covering all data sources. Separate answers from data sources to the User: 0.'
-    basis: 'The Genome EDIC CC notifies the User and the User Organisation of the decision, with the reasons for a rejection, and issues a data use agreement covering all data sources: <GovRef id="VII.5.5" /> items 5 and 6. "A plethora of different feedback from different sources should be avoided": <GovRef id="VII.5.5" /> (justification). The figures follow from these. Healthcare reuse is not covered here: it runs under a framework data use agreement, and no additional contracts need to be signed for each access request: <GovRef id="VII.1.2" /> item 2, <GovRef id="VII.5.4" /> (justification). Who signs the data use agreement for 1+MG compliant datasets is open.'
+    basis: 'The Genome EDIC CC notifies the User and the User Organisation of the decision, with the reasons for a rejection, and issues a data use agreement covering all data sources: <GovRef id="VII.5.5" /> items 5 and 6. "A plethora of different feedback from different sources should be avoided": <GovRef id="VII.5.5" /> (justification). The figures follow from these. Healthcare reuse is not covered here: it runs under a framework data use agreement, and no additional contracts need to be signed for each access request: <GovRef id="VII.1.2" /> item 2, <GovRef id="VII.5.4" /> (justification). Whether the Genome EDIC may sign the data use agreement on behalf of the 1+MG Data Holders is open.'
     open_points: [data-use-agreement-signatory]
 
   - id: QS-97
@@ -1379,8 +1379,8 @@ scenarios:
     stimulus: Asks a health data holder that uses the system (a 1+MG Data Holder or a 1+MG Data Provider) for data under a data permit or an approved health data request.
     environment: The Member Country uses its national part for EHDS tasks.
     response: The national components for preparing and transferring data let the health data holder prepare the data and put them at the disposal of the health data access body.
-    measure: The data are at the disposal of the health data access body no later than 3 months from the receipt of the request by the health data access body or, where it extends that period, by the end of the extension (at most 3 further months).
-    basis: '<Cite id="ehds" /> Art. 60(1) and 60(2) (3 months, extendable by at most 3 months); <GovRef id="III" /> (a 1+MG Data Provider may also be a health data holder in the EHDS); <GovRef id="VI.1.3" /> (where the data are also to be made available under the EHDS, the 1+MG Data Holder should be chosen so that it can also become a health data holder in the EHDS). Our reading: the request is the one the health data access body sends to the health data holder after it issues the permit (Art. 68(7)); the English text of Art. 60(2) can be read either way.'
+    measure: The data are at the disposal of the health data access body no later than 3 months after the health data holder receives the request of the health data access body or, where that body extends the period, by the end of the extension (at most 3 further months).
+    basis: '<Cite id="ehds" /> Art. 60(1) and 60(2) (3 months, extendable by at most 3 months); <GovRef id="III" /> (a 1+MG Data Provider may also be a health data holder in the EHDS); <GovRef id="VI.1.3" /> (where the data are also to be made available under the EHDS, the 1+MG Data Holder should be chosen so that it can also become a health data holder in the EHDS). The request is the one the health data access body sends to the health data holder after it issues the permit (Art. 68(7)). The English text of Art. 60(2) can be read either way, the French text only like this.'
 
   - id: QS-125
     goal: QG-4
@@ -1527,7 +1527,7 @@ scenarios:
     stimulus: The number of access requests per month grows well beyond the level at which the procedures started
     environment: Production
     response: Access request management, central and national (1+MG User Portal, completeness checks, routing, review support, record keeping), runs intake, checks, routing and record keeping with no added manual step. Structured information in the request lets the system detect missing elements and obvious mistakes. Staff of the Genome EDIC CC, the 1+MG DAC and the 1+MG NCPs spend their time on the assessment, not on administration.
-    measure: '0 manual steps added per access request as volume grows. Staff effort is monitored as FTE per node per operation class (GDI D5.5 metric 2.18). Target to be agreed: the growth factor and request volume to test, and the allowed staff effort per request.'
+    measure: '0 manual steps added per access request as volume grows. Staff effort is monitored in full-time equivalents (FTE) per node per operation class (GDI D5.5 metric 2.18). Target to be agreed: the growth factor and request volume to test, and the allowed staff effort per request.'
     basis: 'IT tools are strongly recommended to make the operations of the Genome EDIC scale; structured information is vital for scalability; the 1+MG User Portal detects missing or wrong values: <GovRef id="VII.3.1" />. Operations scale to high numbers of users: <GovRef id="II.2" />. Metric 2.18, without value: <Cite id="gdi-d5.5" />.'
 
   - id: QS-139
@@ -1638,7 +1638,7 @@ scenarios:
     environment: Normal operation, repeated as more countries and more data join
     response: Analysis across 1+MG SPEs runs where the data are when it can be federated. When it cannot, and only where pooling is allowed for the data concerned, the data are pooled for a time in a certified 1+MG SPE (research only). Either way, the User downloads only non-personal results and gets one result, as if from one cohort. Run time grows in the agreed, predictable way as countries are added.
     measure: 'Run time of the reference analysis, measured at each growth step. Target to be agreed: the reference analysis, and the allowed growth of its run time with the number of countries and the data volume.'
-    basis: 'SPEs should allow efficient analysis of data from multiple 1+MG Data Providers and Member Countries, ideally federated across national SPEs: <GovRef id="VIII.3.3" />. An SPE that pools data from other Member Countries, where federated use is not possible, must be certified: <GovRef id="V.1.3" />. Each Member Country may keep to federated data use only, or allow data streaming or temporary pooling where the purpose cannot be achieved otherwise or would be too complicated to implement (research only): <GovRef id="VIII.3.4" />. For 1+MG compliant datasets the decision rests with the 1+MG Data Holder, and could be taken at country level instead: <GovRef id="VIII.3.4" /> (justification); who decides is open. Scalable, Federated (only non-personal results downloaded) and A Virtual Cohort: <GovRef id="II.2" />. No source gives a figure.'
+    basis: 'SPEs should allow efficient analysis of data from multiple 1+MG Data Providers and Member Countries, ideally federated across national SPEs: <GovRef id="VIII.3.3" />. An SPE that pools data from other Member Countries, where federated use is not possible, must be certified: <GovRef id="V.1.3" />. Each Member Country may keep to federated data use only, or allow data streaming or temporary pooling where the purpose cannot be achieved otherwise or would be too complicated to implement (research only): <GovRef id="VIII.3.4" />. For 1+MG compliant datasets the decision rests with the 1+MG Data Holder, and could be taken at country level instead: <GovRef id="VIII.3.4" /> (justification); whether it moves is open. Scalable, Federated (only non-personal results downloaded) and A Virtual Cohort: <GovRef id="II.2" />. No source gives a figure.'
     open_points: [pooling-decision]
 
   - id: QS-149
@@ -1670,7 +1670,7 @@ scenarios:
     refinement: 'Reliability: availability, fault tolerance and recovery'
     title: An outage at one national node does not stop the others
     priority: high
-    source: A failure, maintenance window or security containment at one national node (of a 1+MG Data Host or a 1+MG NCP)
+    source: A failure, maintenance window or security containment in one national node (for example at a 1+MG Data Host or a 1+MG NCP)
     stimulus: The node stops answering
     environment: Normal operation of all other nodes; Users run discovery queries and work in SPEs
     response: All other national nodes keep serving their Users and data. Federated discovery returns the results of the nodes that answered and names those that did not. A failure or compromise at the node does not spread to other nodes. Requests for the failed node wait and are delivered when it is back.
@@ -2145,7 +2145,7 @@ scenarios:
     environment: Normal operation, project ongoing
     response: The system lists every entity that provides the federated 1+MG IT infrastructure for the project, each with its (sub)processing agreement with the Genome EDIC CC, and shows that the project's data processing agreement names each of them as subprocessor.
     measure: '100 % of the entities that process data of the sampled projects hold a (sub)processing agreement in force and are named in the project''s data processing agreement. Target to be agreed: the sample size and the audit interval.'
-    basis: <GovRef id="VIII.2.1" /> ((sub)processing agreements with all entities providing the federated 1+MG IT infrastructure for data use; a data processing agreement 'with the User', which we read as the User Organisation, that specifies the relevant subprocessors). GDPR Art. 28(2) to 28(4) <Cite id="gdpr" />. The 100 % follows from 'all entities'. The role of 1+MG IT infrastructure providers is open.
+    basis: <GovRef id="VIII.2.1" /> ((sub)processing agreements with all entities providing the federated 1+MG IT infrastructure for data use; a data processing agreement 'with the User', which we read as the User Organisation, that specifies the relevant subprocessors). GDPR Art. 28(2) to 28(4) <Cite id="gdpr" />. The 100 % follows from 'all entities'. Whether the 1+MG IT infrastructure providers are also controllers is open.
     open_points: [it-provider-role]
 
   - id: QS-193
