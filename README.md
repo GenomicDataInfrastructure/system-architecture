@@ -29,7 +29,7 @@ The site shows each page's last author and date from Git history, so it needs at
 | `docs/readers/` | Reader guides: questions per audience, linked to the answering sections. |
 | `docs/handbook/` | Taskforce handbook: writing order, page choreography, recipes, diagrams, sources, review checklists. |
 | `static/diagrams/` | Diagrams, drawn in draw.io and saved as `.drawio.svg` (see the handbook page *Diagrams*). |
-| `docs/appendix/` | Governance traceability, complete lists of requirements and of quality scenarios, open questions, sources, document status, national profile template. |
+| `docs/appendix/` | Governance traceability, complete lists of requirements and of quality scenarios, the legal and organisational analysis behind chapter 2, open questions, sources, document status, national profile template. |
 | `src/data/governance.json` | Catalogue of the governance document's sections (IDs used in `governance_refs` and `<GovRef>`). |
 | `src/data/sources.json` | Source register (cited with `<Cite>`). |
 | `src/data/open-questions.yaml`, `risks.yaml`, `technical-debt.yaml` | Open questions (shown in the appendix), risks and technical debt (shown in chapter 11). |

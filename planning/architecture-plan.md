@@ -43,7 +43,7 @@ Why this works for the governance: the governance assigns rights and duties per 
 | 10 Quality requirements | Overview: quality tree and a selection of scenarios (privacy, security, interoperability, scalability); the complete list is in the appendices | Security, implementers |
 | 11 Risks and technical debt | Risks (e.g. national readiness) and technical debt; what is still open (DG items, EHDS dependencies) is in the appendices | Policy, all |
 | 12 Glossary | DG definitions reused | All |
-| Appendices | Traceability matrix, complete lists of requirements and of quality scenarios, open questions, source register, national profile template | Legal, DPO, NCPs, implementers, security |
+| Appendices | Traceability matrix, complete lists of requirements and of quality scenarios, the legal and organisational analysis behind chapter 2, open questions, source register, national profile template | Legal, DPO, NCPs, implementers, security |
 
 ## 4. Sources (candidates, to confirm)
 

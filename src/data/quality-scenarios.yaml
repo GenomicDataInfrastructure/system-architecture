@@ -367,7 +367,7 @@ scenarios:
     stimulus: Objects to a disclosure that is based on legislation, or does not consent where consent is the legal basis
     environment: Normal operation; research (except recruitment into clinical studies), policy development or quality management in healthcare; access approved, data being prepared. The same test runs for healthcare reuse and recruitment into clinical studies, with the choices recorded at inclusion and without the 12 working days
     response: Data provision for the approved project leaves the data subject's records out before data are made available in the SPE. It also leaves out every record whose metadata on the choice are missing or can't be read. Where the metadata say that an opt-out applies and that the data subject has not objected, the record is included.
-    measure: '100 % of objections received within the window of 12 working days are applied; 0 test records released that have an objection, lack the consent or opt-in they need, or have metadata on the choice that are missing or can''t be read. Objections received after the window are applied to every later release. Where the data are already released, the User gets a new version of the dataset without the data subject''s records (QS-87). Both rules hold unless a recorded exception under GDPR Art. 21 applies. Target to be agreed: the start of the 12 working days, and how long a data subject has to answer a consent request.'
+    measure: '100 % of objections received within the window of 12 working days for objecting are applied; 0 test records are released with an objection, without the consent or opt-in they need, or with metadata on the choice that are missing or can''t be read. Objections received after the window are applied to every later release. Where the data are already released, the User gets a new version of the dataset without the data subject''s records (QS-87). The last two rules hold unless a recorded exception that the GDPR allows applies. Target to be agreed: the start of the 12 working days, and how long a data subject has to answer a consent request.'
     basis: <GovRef id="VII.5.2" /> (objections 'should be communicated within 12 working days'; for consent there 'may be a limited time window', with no figure); <GovRef id="VII.5.1" /> (the 1+MG DAC integrates consents and objections). GDPR Art. 21 <Cite id="gdpr" /> (a later objection still stops further processing, unless an exception applies); <GovRef id="V.2.6" /> (dataset versioning after an objection). The 0 follows from these rules; that every objection within the window is applied is our reading of VII.5.2. For metadata that are missing or can't be read, the 0 is our own design rule, as in QS-6.
 
   - id: QS-33
@@ -912,8 +912,8 @@ scenarios:
     stimulus: Runs one federated analysis, written against the common data models, on datasets from at least two Genome EDIC Member Countries
     environment: Normal operation; access approved; analysis in the 1+MG SPEs, using only the variables in the data use agreement
     response: The national 1+MG SPEs and 1+MG Data Hosts run the same code without change. Variables, codes, units and reference genome mean the same at every node. The partial results combine into one result, as for one cohort. The agreed reference analyses also run when a node is admitted (QS-51) and at regular intervals.
-    measure: 'For each agreed reference analysis, at admission of each node and at each regular run: changes to the User''s code per country: none. Which analyses are in the set, and the run interval: target to be agreed.'
-    basis: 'The data should behave "as much as possible" as one cohort: <GovRef id="II.2" />. The ''none'' follows from this goal, not from a figure in a source. Common data models: <GovRef id="VI.1.1" /> item 3, <GovRef id="VI.1.2" /> item 2, <GovRef id="VI.2.2" /> item 1. Federated analysis across national SPEs: <GovRef id="VIII.3.3" /> items 7 and 8. Same reference genome, or lifted over, recommended for the variant frequency lookup use case: <Cite id="gdi-d6.3" /> section 4.1.2. Which data and metadata models the Genome EDIC Assembly of Members adopts is open; GDI D8.2 describes a candidate, the 1+MG Harmonised Minimal Data model <Cite id="gdi-d8.2" />.'
+    measure: 'Each agreed reference analysis runs with no change to the User''s code for any country, at admission of each node and at each regular run. Which analyses are in the set, and the run interval: target to be agreed.'
+    basis: 'The data should behave "as much as possible" as one cohort: <GovRef id="II.2" />. ''No change'' follows from this goal, not from a figure in a source. Common data models: <GovRef id="VI.1.1" /> item 3, <GovRef id="VI.1.2" /> item 2, <GovRef id="VI.2.2" /> item 1. Federated analysis across national SPEs: <GovRef id="VIII.3.3" /> items 7 and 8. Same reference genome, or lifted over, recommended for the variant frequency lookup use case: <Cite id="gdi-d6.3" /> section 4.1.2. Which data and metadata models the Genome EDIC Assembly of Members adopts is open; GDI D8.2 describes a candidate, the 1+MG Harmonised Minimal Data model <Cite id="gdi-d8.2" />.'
     open_points: [data-models]
 
   - id: QS-84
@@ -962,7 +962,7 @@ scenarios:
     stimulus: Submits a new or changed dataset description for the central Genome EDIC data catalogue
     environment: Data inclusion, normal operation
     response: The 1+MG NCP node checks the description against the adopted scientific metadata, quality label and ELSI metadata models. Only a description that passes reaches the central Genome EDIC data catalogue; one that fails goes back with the reasons. Failed submissions and files without the necessary metadata are counted per node.
-    measure: 'Published descriptions of 1+MG compliant and 1+MG cohort datasets that validate against the adopted metadata models: 100 %. Files failing submission checks and files without necessary metadata (GDI D5.5 metrics 4.28 and 4.31), per node: target to be agreed.'
+    measure: '100 % of the published descriptions of 1+MG compliant and 1+MG cohort datasets validate against the adopted metadata models. Files failing submission checks and files without necessary metadata (GDI D5.5 metrics 4.28 and 4.31), per node: target to be agreed.'
     basis: 'Adopted data, metadata, quality label and ELSI metadata models: <GovRef id="VI.1.1" /> items 3 and 4; produced in the adopted format: <GovRef id="VI.3.2" /> items 1 and 2. The 1+MG NCP checks completeness and correctness of the metadata: <GovRef id="VI.4.4" /> item 1. Only datasets that fulfil the requirements are published: <GovRef id="VI.4.2" />; the 100 % follows from this. Metrics 4.28 and 4.31 come without target values: <Cite id="gdi-d5.5" />. The metadata standard of the catalogues is open, and so is which data and metadata models the Genome EDIC Assembly of Members adopts; GDI D8.2 describes a candidate, the 1+MG Harmonised Minimal Data model <Cite id="gdi-d8.2" />.'
     open_points: [catalogue-metadata, data-models]
 
@@ -997,7 +997,7 @@ scenarios:
     title: From discovery to analysis with no country-specific step
     priority: high
     source: A first-time User for each type of use (research, policy development, QM in healthcare, healthcare reuse), as test participant
-    stimulus: Goes from discovery to one access request, one decision and an analysis on data from at least two Genome EDIC Member Countries
+    stimulus: Goes from discovery to one access request, one answer and an analysis on data from at least two Genome EDIC Member Countries
     environment: Usability test on a test environment with test data; support only from the online information, tutorials and help desk
     response: The User completes the path through the 1+MG User Portal, on the one access request form for that type of use, which covers all 1+MG data. There is no national portal, national form or separate national sign-in. Task success and time per task are recorded.
     measure: 'Country-specific steps on the path: none. Task success rate and time per task: target to be agreed.'
@@ -1030,7 +1030,7 @@ scenarios:
 
   - id: QS-94
     goal: QG-3
-    refinement: 'Interaction capability: operability, user error protection (register once, apply once, one decision)'
+    refinement: 'Interaction capability: operability, user error protection (register once, apply once, one answer)'
     title: Obvious mistakes are stopped before submission
     priority: medium
     source: A User
@@ -1043,7 +1043,7 @@ scenarios:
 
   - id: QS-95
     goal: QG-3
-    refinement: 'Interaction capability: operability, user error protection (register once, apply once, one decision)'
+    refinement: 'Interaction capability: operability, user error protection (register once, apply once, one answer)'
     title: No new registration when a 1+MG Data Holder joins
     priority: medium
     source: A new 1+MG Data Holder
@@ -1055,7 +1055,7 @@ scenarios:
 
   - id: QS-96
     goal: QG-3
-    refinement: 'Interaction capability: operability, user error protection (register once, apply once, one decision)'
+    refinement: 'Interaction capability: operability, user error protection (register once, apply once, one answer)'
     title: One consolidated decision and one data use agreement
     priority: high
     source: The 1+MG DAC, Local DACs and 1+MG Data Holders concerned
@@ -1127,7 +1127,7 @@ scenarios:
     environment: Onboarding, before the node goes into operation.
     response: The national node is installed from the published reference implementation and its documentation, set up for the country through its national implementation profile, and admitted as in QS-51. The central services and the other national nodes need no change to admit it (QS-133).
     measure: 'Target to be agreed: the time and effort for a new Member Country to install the reference implementation and pass the admission tests of QS-51.'
-    basis: 'Other Member States may become members of an EDIC at any time: Decision (EU) 2022/2481, Art. 15(2) <Cite id="dddp" />. <GovRef id="II.2" /> (''Implementation freedom''); <Cite id="b1mgplus-d2.10" /> AC7 (test suite run centrally before a node is admitted). No source gives a figure. Member Countries may not be ready in time, or may find the common requirements too costly; a node that is easy to install lowers this risk ([chapter 11](/risks#national-readiness)).'
+    basis: 'Once an EDIC is set up, other Member States may become members at any time, on the terms of its Statutes: Decision (EU) 2022/2481, Art. 15(2) <Cite id="dddp" />. <GovRef id="II.2" /> (''Implementation freedom''); <Cite id="b1mgplus-d2.10" /> AC7 (test suite run centrally before a node is admitted). No source gives a figure. Member Countries may not be ready in time, or may find the common requirements too costly; a node that is easy to install lowers this risk ([chapter 11](/risks#national-readiness)).'
 
   - id: QS-103
     goal: QG-4
@@ -1340,7 +1340,7 @@ scenarios:
     stimulus: Connects to the central data catalogue and reads its dataset descriptions.
     environment: The Genome EDIC is an authorised participant in HealthData@EU; normal operation.
     response: The central data catalogue maps each description to the EHDS dataset description, with no loss and no change of content. Elements beyond the EHDS description (for example ELSI metadata and mock datasets) stay in the central data catalogue and do not break the mapping.
-    measure: 'Every dataset description that the central data catalogue provides to the EU dataset catalogue holds at least the information the EU dataset catalogue holds, including the minimum metadata elements of Implementing Regulation (EU) 2026/2098 that apply to it, expressed in HealthDCAT-AP with its controlled vocabularies, and passes validation against the HealthData@EU metadata model. The values the EU dataset catalogue reads equal those in the central data catalogue. Target to be agreed: the 1+MG profile on top of HealthDCAT-AP, once the HealthData@EU technical documentation is set.'
+    measure: 'Every dataset description that the central data catalogue provides to the EU dataset catalogue holds at least the information that the EU dataset catalogue holds, including the minimum metadata elements of Implementing Regulation (EU) 2026/2098 that apply to it, in HealthDCAT-AP with its controlled vocabularies. It passes validation against the HealthData@EU metadata model. The values the EU dataset catalogue reads equal those in the central data catalogue. Target to be agreed: the 1+MG profile on top of HealthDCAT-AP, once the HealthData@EU technical documentation is set.'
     basis: <GovRef id="VII.2.1" /> (interoperable with the EU dataset catalogue, with at least the same information); <GovRef id="VI.1.1" /> (ELSI metadata integrate into the EHDS catalogue and may go beyond); <Cite id="ehds" /> Art. 77 and 79; <Cite id="ehds-ia-2026-2098" /> Art. 1(2) and 3 (minimum metadata elements in HealthDCAT-AP; also for authorised participants in HealthData@EU, where relevant) and Art. 4 (applies from 26 March 2029); <Cite id="hdeu-ia-draft" /> Art. 5(3)(d) (a Commission draft). The metadata standard of the catalogues is open, the reference catalogue software may not follow the common metadata models, and how the system connects to HealthData@EU is open.
     open_points: [catalogue-metadata, starter-kit-fdp-schemas, healthdata-eu-connection]
 
@@ -1492,7 +1492,7 @@ scenarios:
     environment: 'Production: central services and the other national nodes are running, with access requests in progress'
     response: The central services admit the new node once it passes the admission tests of QS-51. The node then takes part in discovery, access and analysis through the same common interfaces. The central services and the other national nodes keep running; only configuration is added, such as registering the node. User Organisations already registered can request the new node's datasets with no new registration or agreement.
     measure: 'The node passes the admission tests of QS-51. 0 changes to the software or interfaces of the central services and the other national nodes. 0 new registrations or agreements for User Organisations already registered. Target to be agreed: time from request to admission, and the central effort or cost per Member Country added.'
-    basis: 'Other Member States may become members of an EDIC at any time: Decision (EU) 2022/2481, Art. 15(2) <Cite id="dddp" />. Interface tests run centrally before a node is admitted and again at regular, predefined intervals: <Cite id="b1mgplus-d2.10" /> (acceptance criteria AC6 to AC8). Common functionalities with implementation freedom, and operations that scale: <GovRef id="II.2" />. A User Organisation should not have to sign agreements again with each new 1+MG Data Holder: <GovRef id="VII.1.1" />. No source gives a figure for admission time or cost.'
+    basis: 'Once an EDIC is set up, other Member States may become members at any time, on the terms of its Statutes: Decision (EU) 2022/2481, Art. 15(2) <Cite id="dddp" />. Interface tests run centrally before a node is admitted and again at regular, predefined intervals: <Cite id="b1mgplus-d2.10" /> (acceptance criteria AC6 to AC8). Common functionalities with implementation freedom, and operations that scale: <GovRef id="II.2" />. A User Organisation should not have to sign agreements again with each new 1+MG Data Holder: <GovRef id="VII.1.1" />. No source gives a figure for admission time or cost.'
 
   - id: QS-135
     goal: QG-5
@@ -2298,7 +2298,7 @@ scenarios:
 
   - id: QS-205
     goal: QG-3
-    refinement: 'Interaction capability: operability, user error protection (register once, apply once, one decision)'
+    refinement: 'Interaction capability: operability, user error protection (register once, apply once, one answer)'
     title: One request and one review for a joint project
     priority: medium
     source: A User of a User Organisation that runs a project with other User Organisations as joint controllers
@@ -2394,7 +2394,7 @@ scenarios:
     stimulus: Datasets held for the Genome EDIC Secondary Use Framework, their ELSI metadata, or the national link between identity and key-coded identifiers are lost, damaged or cannot be reached
     environment: Degraded operation; any national node, whether or not it falls under NIS2; datasets published in the catalogue, some in use under data use agreements
     response: The 1+MG Data Host restores the datasets with their dataset versions, and the ELSI metadata with the consent preferences and objections. The national service that holds the link restores the link. Changes from data subjects' rights recorded before the incident are in force after the restore; then discovery and data provision resume. Restore is tested at planned intervals.
-    measure: '0 dataset versions and 0 identity links lost or changed, and 0 consent preferences, objections or erasures recorded before the incident missing, in a restore test. Target to be agreed: the recovery time (the GDPR says ''in a timely manner'', with no figure), the largest loss of data, and the interval of the restore tests (the GDPR says ''regularly'').'
+    measure: 'In a restore test, 0 dataset versions and 0 identity links are lost or changed, and 0 consent preferences, objections or erasures recorded before the incident are missing. Target to be agreed: the recovery time (the GDPR says ''in a timely manner'', with no figure), the largest loss of data, and the interval of the restore tests (the GDPR says ''regularly'').'
     basis: GDPR Art. 32(1)(b), (c) and (d) <Cite id="gdpr" /> (security measures appropriate to the risk, including, as appropriate, availability and resilience, timely restoration of access to personal data after a physical or technical incident, and regular testing of the measures). <GovRef id="V.1.3" /> (measures that reflect the high risk, including secure storage); <GovRef id="V.2.6" /> and <GovRef id="VIII.8.4" /> (dataset versioning that keeps track of the datasets used, so the restore test passes only with 0 dataset versions lost); <GovRef id="V.2.4" /> and <GovRef id="VII.5.2" /> (the possibility to re-establish, and a reliable link between, key-coded identifiers and identity); <GovRef id="V.1.1" /> (the framework should guide business continuity). No source gives a figure. The 0 for identity links, and that no consent preference, objection or erasure recorded before the incident is lost and that they stay in force after a restore, are the architecture's proposal.
     open_points: [quality-targets]
 

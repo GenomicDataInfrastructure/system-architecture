@@ -102,9 +102,6 @@ const WEBSITE_ONLY = [
   [/(and which|, and the) pages (it could affect)/g, '$1 parts $2'],
   [/([Ss]earch) this page for/g, '$1 for'],
   [/ See the \[template\]\(\/appendix\/national-profile-template\)\./g, ''],
-  [/This chapter links to every scenario from the quality tree, and shows a selection\./g, 'In this chapter, the quality tree names every scenario by its identifier, and the tables show a selection.'],
-  [/Each identifier links to its scenario in the complete list\./g, 'To read a scenario, search for its identifier in the file *Quality scenarios*.'],
-  [/Each identifier links to the full scenario in the complete list, which also names/g, 'The full scenario is under the same identifier in the complete list, which also names'],
   [/(shows all qualities in a tree, with) links to their scenarios/g, '$1 the identifiers of their scenarios'],
   [/the first use of each acronym links to this table, with its meaning as a tooltip\./g, 'the first use of an acronym is followed by its meaning, where that fits in the sentence.'],
   [/The law itself is in the act linked under \*source\*;/g, 'The law itself is in the act named under *source*; the references at the end give its address.'],
@@ -115,7 +112,7 @@ const WEBSITE_ONLY = [
   [/Each table holds the scenarios for one quality,/g, 'Each heading below a goal holds the scenarios for one quality,'],
   [/This is not the source of a figure: that is under \*Measure\*\./g, 'This is not the source of a figure: that is under *Basis*.'],
   [/( how a test or an audit checks the response)\. After it comes its \*basis\*: (where the figure comes from[^\n]*)/g, '$1.\n- **Basis:** $2'],
-  [/\*\*Labels\.\*\*\n\n- \*ID\*: the identifier of the row\.\n- \*Requirement\*: ([^\n]*)\n([\s\S]*?)- \*Detail\*: what the row covers, the chapters that describe it, and the open points it depends on\. (Most rows point [^\n]*?) A link to chapter 2 or chapter 10 leads to the constraint or the quality scenario that goes with the row\. Each open point links its entry in chapter 11\./g,
+  [/\*\*Labels\.\*\*\n\n- \*ID\*: the identifier of the row\.\n- \*Requirement\*: ([^\n]*)\n([\s\S]*?)- \*Detail\*: what the row covers, the chapters that describe it, and the open points it depends on\. (Most rows point [^\n]*?) A link to chapter 2 or chapter 10 leads to the constraint or the quality scenario that goes with the row\. Each open point links (?:its entry in chapter 11|to its entry)\./g,
     '**Labels.** In this file, each row is a block of text:\n\n- First line: the identifier of the row, then the requirement: $1 To find a row, search for its identifier.\n- *Detail*: what the row covers, partly in key words.\n$2- *Described in*: the chapters that describe the row, or will when they are written. $3 Chapter 2 stands for the constraint, and chapter 10 for the quality scenario, that goes with the row. The file *Quality scenarios* holds every scenario.\n- *Open questions* and *Risks*: what is still open for the row, or could go wrong, by title. The file *Open questions* describes the open questions, and chapter 11 the risks.'],
   [/- \*\*Scenario:\*\* a short title, and its priority: high, medium or low\./g, '- **First line:** the number, a short title, and the priority in brackets: high, medium or low.'],
 ];
@@ -188,8 +185,8 @@ export function markdownWriter({read, pages, parts, inFiles, diagram, width}) {
   function scenarioList({goal, ids, columns}, level) {
     const list = ids ? byId(ids, (id) => scenariosOf(goal).find((s) => s.id === id)) : scenariosOf(goal);
     if (columns === 'short') {
-      return table(['ID', 'Scenario', 'Source and stimulus', 'Response', 'Measure'], list.map((s) =>
-        [scenarioLink(s), `**${s.title}** (${s.priority})<br/>*${s.refinement}*`, `*${s.source}*<br/>${s.stimulus}`, s.response, s.measure]));
+      return table(['ID', 'Scenario', 'Source and stimulus', 'Measure'], list.map((s) =>
+        [scenarioLink(s), `**${s.title}** (${s.priority})`, `*${s.source}*<br/>${s.stimulus}`, s.measure]));
     }
     return byQuality(list).map(([quality, group]) => [`${'#'.repeat(level + 2)} ${quality} {#${goal.toLowerCase()}-${slugger(quality)}}`, ...group.map((s) => [
       styled('Entry', `[**${s.id}**]{#${s.id.toLowerCase()}}${TAB}**${oneLine(s.title)}** (${s.priority})`),
@@ -200,20 +197,17 @@ export function markdownWriter({read, pages, parts, inFiles, diagram, width}) {
   }
   const qualityTree = () => goalGroups.map((g) => [`- **${goalName(g)}**`,
     ...byQuality(scenariosOf(g.id)).map(([quality, list]) => `    - ${quality}: ${list.map(scenarioLink).join(', ')}`)].join('\n')).join('\n');
-  const PLACES = {'solution-strategy': ['Chapter 4', '/solution-strategy'], 'building-blocks': ['Chapter 5', '/building-blocks'], runtime: ['Chapter 6', '/runtime'],
-    deployment: ['Chapter 7', '/deployment'], concepts: ['Chapter 8', '/concepts'], 'national-profile': ['National implementation profile', '/appendix/national-profile-template']};
-  const goalTable = () => table(['ID', 'Quality goal', 'What it means', 'Motivation (governance principle)', 'Where it is addressed'],
-    (goals.goals ?? []).map((g) => [`[${g.id}]{#${g.id.toLowerCase()}}`, `**${g.name}**<br/>*ISO/IEC 25010: ${g.characteristics}*`, g.meaning, (g.motivation ?? []).flatMap((part) => Object.values(part)).join(' '),
-      asList(g.addressed_in).map((p) => PLACES[p]).filter(Boolean).map(([label, to], i) => `[${i ? label[0].toLowerCase() + label.slice(1) : label}](${to})`).join(', ')]));
-  const goalTestTable = () => table(['Quality goal', 'Examples of what chapter 10 tests', 'Where the targets come from'],
-    (goals.goals ?? []).map((g) => [`${g.id} ${g.short_name ?? g.name}`, g.tests, g.targets]));
+  /** The parts of the motivation stand one below the other, as on the website. */
+  const goalTable = () => table(['Quality goal', 'What it means', 'Example of a test', 'Why it is a goal'],
+    (goals.goals ?? []).map((g) => [`[**${g.id} ${g.name}**]{#${g.id.toLowerCase()}}<br/>*ISO/IEC 25010: ${g.characteristics}*`, g.meaning, g.tests,
+      (g.motivation ?? []).flatMap((part) => Object.values(part)).join('<br/>')]));
   const retired = (list) => (list ?? []).map((r) => `- **${r.id}**: ${oneLine(r.note)}`).join('\n');
 
   /** What stands for a component of the website, given its attributes and the level of the heading above it. */
   const COMPONENTS = {
     Requirements: requirementList, RetiredRequirements: () => retired(requirements.retired),
     QualityScenarios: scenarioList, RetiredScenarios: () => retired(scenarios.retired), QualityTree: qualityTree,
-    QualityGoals: goalTable, QualityGoalTests: goalTestTable,
+    QualityGoals: goalTable,
     AcronymTable: () => table(['Acronym', 'Meaning'], [...acronyms.values()].map((a) => [a.id, a.meaning])),
   };
   const COMPONENT = new RegExp(`^(#{2,5}) .*$|<(${Object.keys(COMPONENTS).join('|')})\\b((?:\\s+\\w+="[^"]*")*)\\s*/>`, 'gm');

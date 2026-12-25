@@ -159,19 +159,11 @@ const retiredList = (list) => (list ?? []).map((r) => `- **${r.id}**: ${tableCel
 const markdownTable = (head, rows) =>
   [head, head.map(() => '---'), ...rows.map((r) => r.map(tableCell))].map((cells) => `| ${cells.join(' | ')} |`).join('\n');
 
-// The two tables of quality goals on 1.2.
-const GOAL_PLACES = {'solution-strategy': ['Chapter 4', '/solution-strategy'], 'building-blocks': ['Chapter 5', '/building-blocks'],
-  runtime: ['Chapter 6', '/runtime'], deployment: ['Chapter 7', '/deployment'], concepts: ['Chapter 8', '/concepts'],
-  'national-profile': ['National implementation profile', '/appendix/national-profile-template']};
+// The table of quality goals on 1.2. The parts of the motivation stand one below the other, as on the website.
 const goalTable = () => markdownTable(
-  ['ID', 'Quality goal', 'What it means', 'Motivation (governance principle)', 'Where it is addressed'],
-  (qgData.goals ?? []).map((g) => [g.id, `**${g.name}**<br/>*ISO/IEC 25010: ${g.characteristics}*`, g.meaning,
-    (g.motivation ?? []).flatMap((part) => Object.values(part)).join(' '),
-    asList(g.addressed_in).map((p) => GOAL_PLACES[p]).filter(Boolean)
-      .map(([label, to], i) => `[${i ? label[0].toLowerCase() + label.slice(1) : label}](${to})`).join(', ')]));
-const goalTestTable = () => markdownTable(
-  ['Quality goal', 'Examples of what chapter 10 tests', 'Where the targets come from'],
-  (qgData.goals ?? []).map((g) => [`${g.id} ${g.short_name ?? g.name}`, g.tests, g.targets]));
+  ['Quality goal', 'What it means', 'Example of a test', 'Why it is a goal'],
+  (qgData.goals ?? []).map((g) => [`**${g.id} ${g.name}**<br/>*ISO/IEC 25010: ${g.characteristics}*`, g.meaning, g.tests,
+    (g.motivation ?? []).flatMap((part) => Object.values(part)).join('<br/>')]));
 
 // The quality tree and the scenarios. An ID links to the row of the scenario on the appendix page.
 const SCENARIO_PAGE = '/appendix/quality-scenarios';
@@ -193,8 +185,8 @@ function scenarioTables(attrs) {
   const all = scenariosOf(a.goal);
   const list = a.ids ? a.ids.split(/\s+/).filter(Boolean).map((id) => all.find((s) => s.id === id)).filter(Boolean) : all;
   if (a.columns === 'short') {
-    return markdownTable(['ID', 'Scenario', 'Source and stimulus', 'Response', 'Measure'], list.map((s) =>
-      [scenarioLink(s), `**${s.title}** (${s.priority})<br/>*${s.refinement}*`, `*${s.source}*<br/>${s.stimulus}`, s.response, s.measure]));
+    return markdownTable(['ID', 'Scenario', 'Source and stimulus', 'Measure'], list.map((s) =>
+      [scenarioLink(s), `**${s.title}** (${s.priority})`, `*${s.source}*<br/>${s.stimulus}`, s.measure]));
   }
   return byRefinement(list).map(([ref, rows]) => `**${ref}**\n\n${markdownTable(
     ['ID', 'Scenario', 'Source', 'Stimulus', 'Environment', 'Response', 'Measure'],
@@ -233,7 +225,7 @@ function markAcronyms(text, seen) {
 }
 
 // The tags are replaced in the order of the page, but not inside code, where the handbook shows them.
-const DATA_TAG = /<(Requirements|RetiredRequirements|RetiredScenarios|QualityGoals|QualityGoalTests|QualityTree|QualityScenarios)\b((?:\s+\w+="[^"]*")*)\s*\/>/g;
+const DATA_TAG = /<(Requirements|RetiredRequirements|RetiredScenarios|QualityGoals|QualityTree|QualityScenarios)\b((?:\s+\w+="[^"]*")*)\s*\/>/g;
 function expandDataTables(body) {
   const seen = new Set();
   const expand = (_, name, attrs) => {
@@ -242,7 +234,6 @@ function expandDataTables(body) {
       RetiredRequirements: () => retiredList(reqData.retired),
       RetiredScenarios: () => retiredList(qsData.retired),
       QualityGoals: goalTable,
-      QualityGoalTests: goalTestTable,
       QualityTree: qualityTree,
       QualityScenarios: () => scenarioTables(attrs),
     }[name]();

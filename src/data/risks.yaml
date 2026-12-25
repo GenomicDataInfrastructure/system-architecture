@@ -102,7 +102,7 @@ risks:
 
   - id: identity-federation-dependency
     title: All sign-in depends on one identity federation
-    affects: [/context/business, /introduction/quality-goals, /quality]
+    affects: [/context/business, /quality]
     issue: 163
     what_could_happen: |-
       Users sign in through an identity federation ([3.1](/context/business)). If it is unavailable, or its assurance is too weak, no User can work in the system, or the system can't trust who a User is.

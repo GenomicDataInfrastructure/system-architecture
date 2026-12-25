@@ -8,7 +8,7 @@ import risks from '@site/src/data/risks.json';
 import GovRef from './GovRef';
 import Cite from './Cite';
 import Acronym from './Acronym';
-import {CHAPTERS, GLOSSARY_TERMS, GOAL_PLACES, TABLE_ACRONYMS} from './vocab';
+import {CHAPTERS, GLOSSARY_TERMS, TABLE_ACRONYMS} from './vocab';
 
 // Tables generated from src/data/requirements.yaml, quality-goals.yaml and quality-scenarios.yaml
 // (decisions D-051 and D-053). `npm run meta` checks the YAML files and writes the JSON files read here.
@@ -30,13 +30,10 @@ type Retired = {id: string; note: string};
 type Goal = {
   id: string;
   name: string;
-  short_name?: string;
   characteristics: string;
   meaning: string;
+  tests: string; // one example of a test: a scenario that chapter 10 shows
   motivation: Record<string, string>[]; // each part: {kind: text}, e.g. {principle: '…'}
-  addressed_in: string[];
-  tests: string;
-  targets: string;
 };
 type Scenario = {
   id: string;
@@ -299,7 +296,11 @@ export function RetiredScenarios() {
 
 export const goalAnchor = (id: string) => id.toLowerCase();
 
-/** The quality goals, for the first table of 1.2: <QualityGoals /> (decision D-053). */
+/**
+ * The quality goals, for the table of 1.2: <QualityGoals /> (decision D-053). One row for each goal, in order
+ * of priority. The parts of the motivation stand one below the other: the governance principle first, and a
+ * proposal or a design rule of our own in a sentence that starts by saying so (`npm run check` sees to both).
+ */
 export function QualityGoals() {
   const brokenLinks = useBrokenLinks();
   GOALS.forEach((g) => brokenLinks.collectAnchor(goalAnchor(g.id)));
@@ -308,64 +309,32 @@ export function QualityGoals() {
     <table className="goals-table">
       <thead>
         <tr>
-          <th>ID</th>
           <th>Quality goal</th>
           <th>What it means</th>
-          <th>Motivation (governance principle)</th>
-          <th>Where it is addressed</th>
+          <th>Example of a test</th>
+          <th>Why it is a goal</th>
         </tr>
       </thead>
       <tbody>
         {GOALS.map((g) => (
           <tr key={g.id} id={goalAnchor(g.id)}>
-            <td className="nowrap">
-              <a href={`#${goalAnchor(g.id)}`}>{g.id}</a>
-            </td>
             <td>
-              <strong>{acronyms(String(g.name ?? ''), seen, `${g.id}-n`)}</strong>
+              <strong>
+                <a href={`#${goalAnchor(g.id)}`}>{g.id}</a> {acronyms(String(g.name ?? ''), seen, `${g.id}-n`)}
+              </strong>
               <br />
               <em>ISO/IEC 25010: {g.characteristics}</em>
             </td>
             <td>{linkText(g.meaning, seen, `${g.id}-w`)}</td>
-            <td>{linkText(g.motivation.flatMap((part) => Object.values(part)).join(' '), seen, `${g.id}-y`)}</td>
-            <td>
-              {g.addressed_in.filter((p) => GOAL_PLACES[p]).map((p, i) => {
-                const {label, to} = GOAL_PLACES[p];
-                return (
-                  <React.Fragment key={p}>
-                    {i > 0 && ', '}
-                    <Link to={to}>{i ? label : label[0].toUpperCase() + label.slice(1)}</Link>
-                  </React.Fragment>
-                );
-              })}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-/** How we will know a goal is met, for the second table of 1.2: <QualityGoalTests /> (decision D-053). */
-export function QualityGoalTests() {
-  const seen = newSeen();
-  return (
-    <table className="goals-table">
-      <thead>
-        <tr>
-          <th>Quality goal</th>
-          <th>Examples of what chapter 10 tests</th>
-          <th>Where the targets come from</th>
-        </tr>
-      </thead>
-      <tbody>
-        {GOALS.map((g) => (
-          <tr key={g.id}>
-            <td>
-              {g.id} {acronyms(String(g.short_name ?? g.name ?? ''), seen, `${g.id}-n`)}
-            </td>
             <td>{linkText(g.tests, seen, `${g.id}-t`)}</td>
-            <td>{linkText(g.targets, seen, `${g.id}-g`)}</td>
+            <td>
+              {g.motivation.map((part, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && <br />}
+                  {linkText(Object.values(part)[0], seen, `${g.id}-y${i}`)}
+                </React.Fragment>
+              ))}
+            </td>
           </tr>
         ))}
       </tbody>
@@ -416,8 +385,10 @@ export function QualityTree() {
  * - All of them, one table per refinement, on the appendix page: <QualityScenarios goal="QG-1" />
  * - Chosen ones, in the order given, in one short table, for chapter 10:
  *   <QualityScenarios goal="QG-1" ids="QS-4 QS-10" columns="short" />
- * columns="short" shows ID · Scenario · Source and stimulus · Response · Measure (without its basis); each ID
- * links to the full row on the appendix page. The default shows all columns.
+ * columns="short" shows ID · Scenario (title and priority) · Source and stimulus · Measure: the short form of
+ * a scenario in arc42 (section 10.2). It leaves out the quality, which the tree shows, the environment, the
+ * response and the basis of the measure; each ID links to the full row on the appendix page. The default shows
+ * all columns.
  */
 export function QualityScenarios({goal, ids, columns}: {goal: string; ids?: string; columns?: string}) {
   const brokenLinks = useBrokenLinks();
@@ -500,7 +471,6 @@ function ShortScenarios({rows}: {rows: Scenario[]}) {
           <th>ID</th>
           <th>Scenario</th>
           <th>Source and stimulus</th>
-          <th>Response</th>
           <th>Measure</th>
         </tr>
       </thead>
@@ -512,15 +482,12 @@ function ShortScenarios({rows}: {rows: Scenario[]}) {
             </td>
             <td>
               <strong>{s.title}</strong> ({s.priority})
-              <br />
-              <em>{s.refinement}</em>
             </td>
             <td>
               <em>{linkText(s.source, seen, `${s.id}-s`)}</em>
               <br />
               {linkText(s.stimulus, seen, `${s.id}-st`)}
             </td>
-            <td>{linkText(s.response, seen, `${s.id}-r`)}</td>
             <td>{linkText(s.measure, seen, `${s.id}-m`)}</td>
           </tr>
         ))}

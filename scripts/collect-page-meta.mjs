@@ -107,12 +107,9 @@ const reqText = (r) => [r.requirement, r.detail, r.type_of_use, r.type_of_datase
 const joinText = (texts) => texts.map((t) => String(t ?? '')).join(' ');
 /** The texts of a scenario that the full and the short table show. */
 const qsText = (s) => joinText(Object.values(s));
-const qsShortText = (s) => joinText([s.title, s.source, s.stimulus, s.response, s.measure]);
-/** The texts of a quality goal that each of the two tables of 1.2 shows. */
-const GOAL_TABLES = {
-  QualityGoals: (g) => joinText([g.name, g.meaning, ...g.motivation.flatMap((p) => Object.values(p))]),
-  QualityGoalTests: (g) => joinText([g.short_name ?? g.name, g.tests, g.targets]),
-};
+const qsShortText = (s) => joinText([s.title, s.source, s.stimulus, s.measure]);
+/** The texts of a quality goal that the table of 1.2 shows. */
+const goalText = (g) => joinText([g.name, g.meaning, g.tests, ...g.motivation.flatMap((p) => Object.values(p))]);
 
 // Requirements, quality goals and quality scenarios (decisions D-051 and D-053): YAML files are the
 // source; the tables read JSON.
@@ -149,7 +146,6 @@ for (const r of REQ.requirements) {
 const MOTIVATION_KINDS = ['principle', 'governance', 'law', 'proposal', 'design_rule'];
 for (const g of QG.goals) {
   const at = `${QG_WHERE}: ${g.id ?? '(no id)'}`;
-  g.addressed_in = asList(g.addressed_in, at, 'addressed_in');
   g.motivation = (Array.isArray(g.motivation) ? g.motivation : [g.motivation ?? {}]).filter((p) => {
     const [[kind, text] = [], ...more] = isEntry(p) ? Object.entries(p) : [];
     const ok = !more.length && MOTIVATION_KINDS.includes(kind) && typeof text === 'string' && text.trim();
@@ -166,8 +162,9 @@ const isGoal = (id) => id === 'other' || GOAL_BY_ID.has(id); // what a scenario 
 const QS_BY_ID = new Map(QS.scenarios.map((s) => [s.id, s]));
 const QS_RETIRED = new Set(QS.retired.map((r) => r.id));
 const shownHeadings = new Map(); // heading -> pages that show it
-const shownGoalTables = new Set(); // the tables of quality goals that a page shows
+let goalTableShown = false; // whether a page shows the table of the quality goals
 const shownGoals = new Set(); // goals whose scenarios a page shows in full
+const selectedScenarios = new Set(); // scenarios that a page shows in a selection: <QualityScenarios … ids="…" />
 const attrs = (s) => Object.fromEntries([...s.matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
 
 // Glossary terms linked in generated tables (src/data/glossary-terms.json) must point to a heading
@@ -282,11 +279,12 @@ for (const file of walk(DOCS).sort()) {
       dataPoints.push(...markupPoints(String(r.note ?? '')));
     }
   }
-  for (const m of prose.matchAll(/<(QualityGoals|QualityGoalTests)\s*\/>/g)) {
-    shownGoalTables.add(m[1]);
+  if (/<QualityGoalTests\b/.test(prose)) errors.push(`${rel}: <QualityGoalTests /> is gone; <QualityGoals /> shows one example of a test for each goal`);
+  if (/<QualityGoals\s*\/>/.test(prose)) {
+    goalTableShown = true;
     for (const g of QG.goals) {
-      dataRefs.push(...markupRefs(GOAL_TABLES[m[1]](g)));
-      dataPoints.push(...markupPoints(GOAL_TABLES[m[1]](g)));
+      dataRefs.push(...markupRefs(goalText(g)));
+      dataPoints.push(...markupPoints(goalText(g)));
     }
   }
   for (const m of prose.matchAll(/<QualityScenarios\b((?:\s+\w+="[^"]*")*)\s*\/>/g)) {
@@ -307,6 +305,7 @@ for (const file of walk(DOCS).sort()) {
         errors.push(`${rel}: <QualityScenarios goal="${a.goal}" ids="…"> names ${id}, which ${why}`);
       }
       rows = rows.filter((s) => ids.includes(s.id));
+      for (const s of rows) selectedScenarios.add(s.id);
     }
     for (const s of rows) {
       dataRefs.push(...markupRefs((short ? qsShortText : qsText)(s)));
@@ -521,28 +520,36 @@ if (approved.length) {
 // Quality goals (decision D-053; recipe "Quality goals and quality scenarios"). The id is the priority.
 {
   const where = QG_WHERE;
-  // Keep in sync with GOAL_PLACES in src/components/vocab.ts
-  const PLACES = ['solution-strategy', 'building-blocks', 'runtime', 'deployment', 'concepts', 'national-profile'];
-  const FIELDS = ['id', 'name', 'short_name', 'characteristics', 'meaning', 'motivation', 'addressed_in', 'tests', 'targets'];
+  const FIELDS = ['id', 'name', 'characteristics', 'meaning', 'tests', 'motivation'];
+  // How a part of the motivation starts when it is not from the governance or the law, so that readers see it at once.
+  const SAYS_SO = {proposal: 'A proposal', design_rule: 'Our own design rule'};
   QG.goals.forEach((g, i) => {
     const at = `${where}: ${g.id ?? '(no id)'}`;
-    // "short_name" is optional, so a misspelt field would otherwise go unnoticed.
+    // A field that is misspelt, or that the table no longer shows (short_name, addressed_in, targets), would otherwise go unnoticed.
     for (const k of Object.keys(g)) if (!FIELDS.includes(k)) errors.push(`${at}: unknown field "${k}"; the fields are ${FIELDS.join(', ')}`);
     if (g.id !== `QG-${i + 1}`) errors.push(`${at}: goal number ${i + 1} must have the id QG-${i + 1}; the goals are in order of priority, without gaps`);
-    for (const k of ['name', 'characteristics', 'meaning', 'tests', 'targets', ...('short_name' in g ? ['short_name'] : [])]) {
+    for (const k of ['name', 'characteristics', 'meaning', 'tests']) {
       if (typeof g[k] !== 'string' || !g[k].trim()) errors.push(`${at}: missing "${k}"`);
     }
-    if (!g.motivation.some((p) => 'principle' in p)) errors.push(`${at}: "motivation" names no governance principle ("- principle: …")`);
-    if (!g.addressed_in.length) errors.push(`${at}: missing "addressed_in"`);
-    for (const p of g.addressed_in) if (!PLACES.includes(p)) errors.push(`${at}: addressed_in "${p}" is not one of ${PLACES.join(', ')}`);
-    if (new Set(g.addressed_in).size !== g.addressed_in.length) errors.push(`${at}: "addressed_in" lists an item twice`);
-    for (const text of Object.values(GOAL_TABLES)) {
-      checkMarkup(at, text(g));
-      noQuestionLinks(at, text(g));
+    if (!('principle' in (g.motivation[0] ?? {}))) errors.push(`${at}: "motivation" must start with the governance principle ("- principle: …")`);
+    for (const part of g.motivation) {
+      const [[kind, text]] = Object.entries(part);
+      if (SAYS_SO[kind] && !text.startsWith(SAYS_SO[kind])) errors.push(`${at}: a "${kind}" part of "motivation" must start with "${SAYS_SO[kind]}", so that readers see what the governance doesn't ask for`);
     }
+    // The example of a test is one scenario of the goal, which a page shows in a selection (chapter 10).
+    const named = [...new Set(String(g.tests ?? '').match(/\bQS-\d+\b/g) ?? [])];
+    if (named.length !== 1) errors.push(`${at}: "tests" must name one scenario by its number, e.g. (QS-32)`);
+    for (const id of named) {
+      const scenario = QS_BY_ID.get(id);
+      if (!scenario) errors.push(`${at}: "tests" names ${id}, which ${QS_RETIRED.has(id) ? 'is retired' : `is not a scenario of ${QS_WHERE}`}`);
+      else if (scenario.goal !== g.id) errors.push(`${at}: "tests" names ${id}, which belongs to ${scenario.goal}`);
+      else if (!selectedScenarios.has(id)) errors.push(`${at}: "tests" names ${id}, which no page shows in a selection; add it to <QualityScenarios goal="${g.id}" ids="…" columns="short" /> in chapter 10`);
+    }
+    checkMarkup(at, goalText(g));
+    noQuestionLinks(at, goalText(g));
   });
   if (typeof QG.other?.name !== 'string' || !QG.other.name.trim()) errors.push(`${where}: "other" needs a "name", for the scenarios of qualities that are not top goals`);
-  for (const tag of Object.keys(GOAL_TABLES)) if (!shownGoalTables.has(tag)) errors.push(`${where}: no page shows <${tag} />, so readers miss part of the quality goals`);
+  if (!goalTableShown) errors.push(`${where}: no page shows <QualityGoals />, so readers miss the quality goals`);
 }
 
 // Quality scenarios (decision D-051; recipe "Quality goals and quality scenarios").

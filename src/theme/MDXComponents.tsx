@@ -8,7 +8,6 @@ import Requirements, {
   RetiredRequirements,
   RetiredScenarios,
   QualityGoals,
-  QualityGoalTests,
   QualityTree,
   QualityScenarios,
 } from '@site/src/components/Requirements';
@@ -31,7 +30,6 @@ export default {
   RetiredRequirements,
   RetiredScenarios,
   QualityGoals,
-  QualityGoalTests,
   QualityTree,
   QualityScenarios,
 };

@@ -139,7 +139,8 @@ main [id] {
 
 /* Tables generated from src/data/*.yaml (decisions D-051, D-053): many columns, so a smaller font. */
 .requirements-table,
-.scenario-table {
+.scenario-table,
+.goals-table {
   font-size: 0.82rem;
 }
 .requirements-table td,

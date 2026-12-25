@@ -142,7 +142,7 @@ open_questions:
   - id: healthcare-review-time
     title: Review times of the 1+MG DAC
     group: governance
-    affects: [/context/business, /introduction/quality-goals]
+    affects: [/context/business]
     issue: 100
     what_is_open: |-
       the [1+MG DAC](/glossary#1mg-dac) should finish its first assessment of a healthcare reuse request within 1 working day, or up to 3 working days in justified cases. The governance says that this timeframe must be reviewed once there is experience with the process <GovRef id="VII.4.3" />. For research, policy development and quality management in healthcare, the 1+MG DAC should finish its initial assessment in principle within 5 working days. This timeframe, too, must be reviewed once there is experience with the review process. The review may be paused while the technical feasibility of the request is checked <GovRef id="VII.4.1" />.
@@ -534,7 +534,7 @@ open_questions:
   - id: nis2-applicability
     title: Which national nodes fall under NIS2
     group: architecture
-    affects: [/introduction/quality-goals]
+    affects: [/quality]
     issue: 148
     what_is_open: |-
       the NIS2 Directive, as transposed in each Member State, applies per organisation: to entities of the types listed in its annexes that are medium-sized or larger, and, regardless of size, to entities a Member State identifies and to public administration entities. Member States identify essential and important entities (NIS2 Art. 2, 3, 41) <Cite id="nis2" />. B1MG+ found that the Genome EDIC itself is not likely to be in scope, but that national nodes may be, because of a healthcare role or the IT services they provide, and recommended a node-by-node analysis <Cite id="b1mgplus-d2.8" />. That analysis has not been done. It must check each node's sector and size, whether it is a public body, and whether its Member State has listed it.

@@ -28,7 +28,7 @@ The box with owner, reviewers, audiences and governance references is generated 
 | Chapter overview pages (`index.md` of each chapter or responsible party) | [Chapter overview](#chapter-overview) |
 | 1.1, 1.3 | [Requirements and stakeholders](#requirements-and-stakeholders) |
 | 1.2, 10, and the appendix page *Quality scenarios* | [Quality goals and quality scenarios](#quality-goals-and-quality-scenarios) |
-| 2.x | [Constraints](#constraints) |
+| 2.x, and the appendix page *Legal and organisational analysis* | [Constraints](#constraints) |
 | 3.1, 3.2 | [Context](#context) |
 | 4 | [Solution strategy](#solution-strategy) |
 | 5.x.y | [Building block](#building-block) |
@@ -134,30 +134,28 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 
 **1.2 headings:**
 
-1. **The quality goals:** a table *ID · quality goal · what it means · motivation (governance principle) · where it is addressed*, shown with `<QualityGoals />`.
-2. **When goals conflict:** which goal wins, with examples.
-3. **How we will know a goal is met:** a table *quality goal · examples of what chapter 10 tests · where the targets come from*, shown with `<QualityGoalTests />`.
-4. **Other qualities that matter**, but are not top goals.
+1. **The top five quality goals:** a table *quality goal · what it means · example of a test · why it is a goal*, shown with `<QualityGoals />`. Below it, one sentence names the qualities that matter but are not top goals, and sends readers to chapter 10.
+2. **When goals conflict:** one short rule per conflict. The title says which goal wins; then the conflict in one sentence, and one example, with its scenario where there is one. About 500 words at most.
 
 **Quality goal IDs:** `QG-<n>`, in order of priority: QG-1 wins over QG-2 when they conflict. Chapter 4 names the goal each approach serves by its ID, and chapter 10 groups its scenarios under the goals.
 
-**Quality goals, data** (decision D-053): the goals live in `src/data/quality-goals.yaml`, not in the pages. The two tables of 1.2 and the names of the goals in the quality tree come from it. Each goal has these fields:
+**Quality goals, data** (decision D-053): the goals live in `src/data/quality-goals.yaml`, not in the pages. The table of 1.2 and the names of the goals in the quality tree come from it. Each goal has these fields:
 
-- `id` and `name`, and `short_name` only where the second table of 1.2 needs a shorter name.
+- `id` and `name`.
 - `characteristics`: the characteristics of ISO/IEC 25010 that the goal belongs to.
-- `meaning`: what the goal means for the system.
-- `motivation`: why it is a goal, in parts that the table shows one after another. The label of each part says what it is: `principle` (a governance principle; at least one), `governance` (what else the governance asks for), `law`, `proposal` (of a project deliverable, not adopted by the Genome EDIC) or `design_rule` (our own). The table doesn't show the labels. They are there so that authors and reviewers never mistake our own rules for the governance.
-- `addressed_in`: `solution-strategy`, `building-blocks`, `runtime`, `deployment`, `concepts` (chapters 4 to 8) or `national-profile` (the appendix).
-- `tests`: examples of what the scenarios test; `targets`: where the targets come from.
+- `meaning`: what the goal means for the system, in two or three short sentences.
+- `tests`: one example of a test, in one sentence that names its scenario. Chapter 10 shows that scenario first among those of the goal.
+- `motivation`: why it is a goal, in parts that the table shows one after another. The label of each part says what it is: `principle` (a governance principle; always the first part), `governance` (what else the governance asks for), `law`, `proposal` (of a project deliverable, not adopted by the Genome EDIC) or `design_rule` (our own). The table doesn't show the labels. So the text of a proposal starts with "A proposal", and that of a design rule with "Our own design rule": readers must never mistake our own rules for the governance.
 
 When you rename a goal, change its headings in chapter 10 and in the complete list too. `npm run check` rejects a heading that doesn't match.
 
 **10 headings:**
 
 1. **Quality tree:** from the quality goals down to the qualities under each (the branches of the tree), with a link to every scenario in the complete list, shown with `<QualityTree />`.
-2. **Selected quality scenarios:** under one heading per quality goal, and one for the other qualities: what the scenarios of the goal test, a table with a few of them, and a link to all of them in the complete list. The table has the columns *ID · scenario (title, priority, quality) · source and stimulus · response · measure*, and is shown with `<QualityScenarios goal="QG-1" ids="QS-4 QS-10" columns="short" />`. It leaves out the environment and the basis of the measure. So the text above the tables tells readers that the complete list names the source of each measure, and says where it is only a draft or a proposal.
+2. **Selected quality scenarios:** under one heading per quality goal, and one for the other qualities: in a few sentences, what the scenarios of the goal test, then a table with three of them. The table follows the short form of arc42 (docs.arc42.org/section-10), without the context: *ID · scenario (title, priority) · source and stimulus · measure*, shown with `<QualityScenarios goal="QG-1" ids="QS-32 QS-4 QS-10" columns="short" />`. It leaves out the environment, the response and the basis of the measure. So the text above the tables tells readers that the complete list has the full scenario, names the source of each measure, and says where it is only a draft or a proposal.
+3. **Other qualities**, under the same heading as the scenarios: one line for each quality that is not a top goal, with the reason and the place of its scenarios. Then a table with three of these scenarios.
 
-**Which scenarios chapter 10 shows:** those behind the examples that 1.2 gives for the goal (the field `tests`), and under *Other qualities* those behind what 1.2 says about them. Four per goal at most. When 1.2 changes its examples, change the selection in the same pull request.
+**Which scenarios chapter 10 shows:** three for each goal, and three for the other qualities. The first is the example that 1.2 gives for the goal (the field `tests`); the others show another side of the goal, for example a change or a failure. When 1.2 changes its example, change the selection in the same pull request: `npm run check` rejects an example that chapter 10 doesn't show.
 
 **Complete list** (the appendix page *Quality scenarios*): under one heading per quality goal, and one for the other qualities, one table per refinement (branch of the quality tree), with the columns *ID · scenario (title, priority) · source · stimulus · environment · response · measure (with its basis)*, shown with `<QualityScenarios goal="QG-1" />`. Then the retired IDs, shown with `<RetiredScenarios />`. A scenario shown in chapter 10 is the same scenario as in the complete list: same identifier, same text.
 
