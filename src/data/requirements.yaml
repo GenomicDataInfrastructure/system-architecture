@@ -1293,7 +1293,7 @@ requirements:
 
   - id: REQ-US-17
     heading: Data use > Making data available under the data use agreement
-    requirement: Where access rests on a data use agreement, the system shall let a User pause a project for a sleeping period, without access to the data, and resume it.
+    requirement: Where access rests on a data use agreement, the system shall let a User request a sleeping period for a project, without access to the data, and request to resume access.
     actor: [Genome EDIC CC, User]
     type_of_use: All
     type_of_dataset: All
@@ -1437,7 +1437,7 @@ requirements:
 
   - id: REQ-US-5a
     heading: Data use > Processing in the SPE
-    requirement: Where the Genome EDIC Member Country allows it, the system shall let Users stream or temporarily pool data for research, where other ways cannot achieve the purpose or would be too complicated.
+    requirement: Where the Genome EDIC Member Country or, for pooling 1+MG compliant datasets, the 1+MG Data Holder allows it, the system shall let Users stream or temporarily pool data for research, where other ways cannot achieve the purpose or would be too complicated.
     actor: [Genome EDIC Member Country]
     type_of_use: research
     type_of_dataset: All
@@ -1455,7 +1455,7 @@ requirements:
     type_of_dataset: All
     building_block: [1+MG User Portal and central data catalogue, 1+MG NCP node and national catalogue]
     sources: {governance: [VIII.3.4]}
-    detail: ELSI metadata; the choice of the Genome EDIC Member Country
+    detail: ELSI metadata; the choice of the Genome EDIC Member Country or, for pooling 1+MG compliant datasets, of the 1+MG Data Holder
     chapters: [concepts]
     open_points: [pooling-decision, catalogue-metadata, data-streaming]
 
