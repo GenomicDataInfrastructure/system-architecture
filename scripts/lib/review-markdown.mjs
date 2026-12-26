@@ -18,7 +18,9 @@ import {PARTS, REGISTERS, entryMarkdown, loadRegisters} from './registers.mjs';
 
 export const SITE = 'https://genomicdatainfrastructure.github.io/system-architecture';
 export const OPEN_QUESTIONS = '/appendix/open-questions';
-const REFERENCES = '“DG VII.5.4” is section VII.5.4 of the 1+MG Data Governance, not of a Directorate-General. The other sources have their short name in square brackets.';
+/** What belongs together stays on one line: "Art. 5", "DG VII.5.4", "95 %". */
+const together = (text) => text.replace(/\b(Art\.|DG) (?=[\dIVX(])/g, '$1\u00a0').replace(/(\d) %/g, '$1\u00a0%').replace(/→ /g, '→\u00a0');
+const REFERENCES = '“DG\u00a0VII.5.4” is section VII.5.4 of the 1+MG Data Governance, not of a Directorate-General. The other sources have their short name in square brackets.';
 const RISKS = '/risks';
 
 const asList = (v) => (Array.isArray(v) ? v : v == null ? [] : [v]).map(String);
@@ -35,7 +37,7 @@ export const styled = (style, text) => `::: {custom-style="${style}"}\n${text}\n
 // Word draws one frame around two boxes in a row. A paragraph 3 points high keeps them apart.
 const GAP = '```{=openxml}\n<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="60" w:lineRule="exact"/></w:pPr></w:p>\n```';
 const field = (label, text) => (text ? `**${label}:** ${text}` : '');
-const SEP = ' · ';
+const SEP = '\u00a0· '; // the dot stays at the end of a line
 const table = (head, rows) => [head, head.map(() => '---'), ...rows.map((r) => r.map((c) => oneLine(c).replace(/\|/g, '\\|')))]
   .map((cells) => `| ${cells.join(' | ')} |`).join('\n');
 
@@ -88,6 +90,44 @@ function fitTables(text, full) {
   });
 }
 
+// "page" means a page of the website. In Word it is a part of a file, or a file.
+const PAGES = [
+  [/ On other pages, the first mention of each term links to its entry here\./g, ''],
+  [/Then come the \*assumptions\* that the scenario rests on, if any\./g, 'Then come the *assumptions* that the scenario rests on, if any, by title. The file *Open questions and assumptions* describes them.'],
+  [/\bOn these pages, "the governance" means this document\./g, 'In this documentation, "the governance" means that master document.'],
+  [/\bThis page looks at (the Genome EDIC system [^.\n]*)\. It has/g, 'This section looks at $1. The system has'],
+  [/\bPages (2\.1 and 2\.3 also say)/g, 'Parts $1'],
+  [/\bThese two pages give\b/g, 'Parts 2.1 and 2.3 give'],
+  [/\bWhat the page says about them\b/g, 'What the text says about them'],
+  [/\bThe page cites its sections\b/g, 'The text cites its sections'],
+  [/\bOther pages call\b/g, 'Other parts call'],
+  [/which these pages call ("[^"]+") and cite as/g, 'which this documentation calls $1 and cites as'],
+  [/\bOn these pages\b/g, 'In this documentation'],
+  [/\bTerms that these pages need\b/g, 'Terms that this documentation needs'],
+  [/\b(?:These|The) pages use (them|these terms)\b/g, 'This documentation uses $1'],
+  [/(This documentation uses them [^.\n]*) that they mention often/g, '$1 that it mentions often'],
+  [/\bthe other pages of this documentation\b/g, 'the rest of this documentation'],
+  [/\bOn other pages, /g, 'Elsewhere, '],
+  [/\bon other pages\b/g, 'elsewhere'],
+  [/\bso that other pages can\b/g, 'so that other parts can'],
+  [/^## Pages in this chapter$/gm, '## Sections in this chapter'],
+  [/\bThe pages of this chapter\b/g, 'The sections of this chapter'],
+  [/\(page still to be written\)/g, '(still to be written)'],
+  [/\bis on the \[?(\*?)Requirements\*?(?:\]\([^)]*\))? page, in the appendix\b/g, 'is in the file *Requirements*'],
+  [/\bis on its own page in the appendix, /g, 'is in a file of its own, '],
+  [/\b([Oo]n) the appendix pages? /g, (_, on) => `${on === 'On' ? 'In' : 'in'} the file${/s /.test(_) ? 's' : ''} `],
+  [/\b([Tt])he appendix page /g, '$1he file '],
+  [/\bThe page (?=\[?\*?Quality scenarios)/g, 'The file '],
+  [/\bthe pages use it like any other rule\b/g, 'the text uses it like any other rule'],
+  [/\bthe pages and the rows that depend on it change\b/g, 'the text and the rows that depend on it change'],
+  [/\bThe pages follow the published version\b/g, 'The text follows the published version'],
+  [/\bthe pages that cite a changed section\b/g, 'the parts that cite a changed section'],
+  [/\bthe review rounds of the pages\b/g, 'the review rounds of the text'],
+  [/\bOn this page\b/g, 'In this part'],
+  [/\bon this page\b/g, 'in this part'],
+  [/(?<![Ss]earch )\b([Tt])his page\b(?! is completed)/g, '$1his part'],
+];
+
 // ---------- sentences about the website ----------
 const WEBSITE_ONLY = [
   [/\s*\(select it to open it full size\)/g, ''],
@@ -131,6 +171,10 @@ export function markdownWriter({read, pages, parts, inFiles, diagram, width}) {
   const data = (name) => yaml.load(read(`src/data/${name}.yaml`) ?? '') ?? {};
   const [governance, sources, acronyms] = [json('governance').sections, json('sources'), json('acronyms').acronyms].map((list) => new Map((list.sources ?? list).map((x) => [x.id, x])));
   const [requirements, goals, scenarios] = ['requirements', 'quality-goals', 'quality-scenarios'].map(data);
+  // the retired identifiers in the order of the groups of the list, so that a reader can find one
+  const GROUPS = ['IN', 'AC', 'US', 'GN', 'EH'];
+  const place = ({id}) => GROUPS.indexOf(id.split('-')[1]) * 1000 + Number(/\d+/.exec(id)?.[0]);
+  for (const {retired: list} of [requirements, scenarios]) list?.sort((a, b) => place(a) - place(b) || a.id.localeCompare(b.id));
   const errors = [];
   const entries = loadRegisters(read, errors);
   if (errors.length) throw new Error(errors.join('\n'));
@@ -284,11 +328,22 @@ export function markdownWriter({read, pages, parts, inFiles, diagram, width}) {
   const reference = (text) => `[${text.replace(/[[\]]/g, (c) => `\\${c}`)}]{custom-style="Reference"}`;
   let explained = false;
   const explain = () => (explained ? '' : (explained = true, `^[${REFERENCES} The list at the end gives all of them in full.]`));
-  function references(body, page) {
+  /** "TEHDAS2 D7.1 [TEHDAS2 D7.1]" says it twice, and so does "(GDI D4.4, section 5) [GDI D4.4]": the name in square brackets is enough. */
+  function namedOnce(body) {
+    for (const id of new Set([...body.matchAll(/<Cite id="([^"]+)"/g)].map((m) => m[1]))) {
+      const short = sources.get(id)?.short ?? '';
+      if (!/\d|^(?:eIDAS|GDI Starter Kit)$/.test(short)) continue;
+      const [name, cite] = [escapeRe(short), `(<Cite id="${escapeRe(id)}"\\s*\\/>)`];
+      body = body.replace(new RegExp(`(^|[^\\w.-])${name} ${cite}`, 'gm'), '$1$2').replace(new RegExp(`\\(${name}\\) ${cite}`, 'g'), '$1').replace(new RegExp(`\\(${name}, ((?:[^()]|\\([^()]*\\))+)\\) ${cite}`, 'g'), '($1) $2');
+    }
+    return body;
+  }
+  function references(text, page) {
+    const body = namedOnce(text);
     return body
       .replace(/(\bchapter ([IVX]+)) <GovRef id="\2"\s*\/>/g, (_, words) => { cited.add('dg'); return words; })
-      .replace(/<GovRef id="([^"]+)"\s+long\s*\/>/g, (_, id) => { cited.add('dg'); return `DG ${id} — ${governance.get(id)?.title ?? ''}`; })
-      .replace(/<GovRef id="[^"]+"\s*\/>(?:\s*<GovRef id="[^"]+"\s*\/>)*/g, (run) => { cited.add('dg'); return reference(`DG ${[...run.matchAll(/id="([^"]+)"/g)].map((m) => m[1]).join(', ')}`) + explain(); })
+      .replace(/<GovRef id="([^"]+)"\s+long\s*\/>/g, (_, id) => { cited.add('dg'); return `DG\u00a0${id} — ${governance.get(id)?.title ?? ''}`; })
+      .replace(/<GovRef id="[^"]+"\s*\/>(?:\s*<GovRef id="[^"]+"\s*\/>)*/g, (run) => { cited.add('dg'); return reference(`DG\u00a0${[...run.matchAll(/id="([^"]+)"/g)].map((m) => m[1]).join(', ')}`) + explain(); })
       .replace(/<Cite id="([^"]+)"\s*\/>/g, (_, id) => {
         if (!sources.has(id)) throw new Error(`${page.file}: unknown source "${id}"`);
         cited.add(id);
@@ -303,8 +358,9 @@ export function markdownWriter({read, pages, parts, inFiles, diagram, width}) {
   }
   /** The first use of an acronym on a page gets its meaning, unless that would break up a name ("SPE providers"), a reference in brackets or a link. */
   const MAY_FOLLOW = /^(?:[.,;:]|\s+(?:and|or|of|in|on|to|for|by|with|that|which|from|as|at|is|are|must|may|can|shall|should|has|have|does|do|asks?|says?)\b|\s*(?:\||\n|$))/;
-  function acronymMeanings(body) {
-    const seen = new Set();
+  function acronymMeanings(body, page) {
+    // The glossary quotes the governance word for word, and has the list of the acronyms: nothing is added there.
+    const seen = new Set(page.data.slug === '/glossary' ? acronyms.keys() : []);
     return body.replace(/<Acronym id="([^"]+)"\s*(?:\/>|>([^<]*)<\/Acronym>)/g, (tag, id, text, at, whole) => {
       const shown = text ?? id;
       if (!acronyms.has(id) || seen.has(id)) return shown;
@@ -323,7 +379,17 @@ export function markdownWriter({read, pages, parts, inFiles, diagram, width}) {
   function footnotes(body) {
     const seen = new Set();
     const note = (url) => (seen.has(url) ? '' : (seen.add(url), `^[<${url}>]`));
-    return body.replace(/(?<!!)\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, label, url) => label + note(url)).replace(/(?<!\^\[)<(https?:\/\/[^>\s]+)>/g, (_, url) => `this website${note(url)}`);
+    // the number of an issue always has its address
+    const issue = (at, whole) => /\*\*Tracked in:\*\*[^\n]*$/.test(whole.slice(0, at));
+    return body.replace(/(?<!!)\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, label, url, at, whole) => label + (issue(at, whole) ? (seen.add(url), `^[<${url}>]`) : note(url))).replace(/(?<!\^\[)<(https?:\/\/[^>\s]+)>/g, (_, url) => `this website${note(url)}`);
+  }
+  /** The heading of a page with this anchor, or the title of the page. */
+  const headings = new Map();
+  function titleOf(to, anchor) {
+    if (!anchor) return to.data.title;
+    const plain = (words) => words.replace(/[*_`]/g, '');
+    if (!headings.has(to)) headings.set(to, new Map([...to.content.matchAll(/^#{2,6}\s+(.*?)(?:\s*\{#([^}]+)\})?\s*$/gm)].map(([, words, id]) => [id ?? slugger(plain(words)), plain(words)])));
+    return headings.get(to).get(anchor);
   }
   /** Where a link leads: to a place in this file, or nowhere (then only its text stays). */
   function links(body, page) {
@@ -338,12 +404,16 @@ export function markdownWriter({read, pages, parts, inFiles, diagram, width}) {
         if (entry) {
           // "chapter 11" stands for the title; open questions left chapter 11 with decision D-054. "[=title]" is from a list of titles.
           const place = slug === OPEN_QUESTIONS ? 'Open questions' : 'chapter 11';
-          if (/^chapter 11$/i.test(label)) text = `${slug === OPEN_QUESTIONS ? place : label}: ${entry.title}`;
+          if (/^chapter 11$/i.test(label)) text = `${slug === OPEN_QUESTIONS ? place : label}: “${entry.title}”`;
           else if (label.startsWith('=')) text = label.slice(1);
           else if (!parts.has(slug)) text = inBrackets(whole, at) ? `“${entry.title}”, in ${place}` : `“${entry.title}” (${place})`;
         } else if (to && !inFiles.has(slug) && to.data.status && to.data.status !== 'approved' && /^\d+(?:\.\d+)+$/.test(label)) {
           text = `${to.data.title}${inBrackets(whole, at) ? ', still being written' : ' (still being written)'}`; // a number alone, such as 6.3.8, says nothing about a part that isn't there
         }
+        // On the website a link has a colour. Here its text looks like the words around it, so the name of an entry, a heading or
+        // an appendix gets quotation marks, unless it has a number, is marked already, or starts a cell or an item of a list.
+        if (text === label && slug !== '/glossary' && !/^\d/.test(label) && (entry ? [entry.title] : to ? [to.data.title, titleOf(to, anchor)] : []).includes(label)
+          && !/(?:[*_“‘"']|(?:^|\||\n)\s*(?:[-*]\s+|\d+\.\s+)?)$/.test(whole.slice(0, at))) text = `“${label}”`;
         return parts.has(slug) && slug !== '/glossary' ? `[${text}](#${parts.get(slug).id}${anchor ? `--${anchor}` : ''})` : text;
       });
   }
@@ -352,36 +422,38 @@ export function markdownWriter({read, pages, parts, inFiles, diagram, width}) {
     const before = whole.slice(whole.lastIndexOf('\n', at - 1) + 1, at).replace(/\]\([^)]*\)/g, ']');
     return before.split('(').length > before.split(')').length;
   }
-  const websiteOnly = (text) => WEBSITE_ONLY.reduce((t, [from, to]) => t.replace(from, to), text);
+  const websiteOnly = (text) => [...WEBSITE_ONLY, ...PAGES].reduce((t, [from, to]) => t.replace(from, to), text);
 
   /** One page as Pandoc Markdown, without its title. */
   function pageText(page) {
     const {id, lower} = parts.get(page.data.slug);
     let body = websiteOnly(expandImports(page.content.replace(/\{\/\*[\s\S]*?\*\/\}/g, '')));
     if (/<Requirements\b|<QualityScenarios\b(?![^>]*\bcolumns="short")/.test(page.content) && /\b(columns?|tables?)\b/i.test(body)) console.warn(`review-docx: ${page.file} speaks of columns or tables, but its lists are blocks in Word: see WEBSITE_ONLY in scripts/lib/review-markdown.mjs`);
+    const left = body.replace(/\]\([^)]*\)|<[^>]+>|`[^`]*`/g, ' ').match(/[^.\n]{0,40}(?<!contact |tax |Train )\bpages?\b[^.\n]{0,30}/gi);
+    if (left) console.warn(`review-docx: ${page.file} still speaks of a page of the website: see PAGES in scripts/lib/review-markdown.mjs: ${left.map((x) => x.trim()).join(' | ')}`);
     body = body.replace(/<InShort>\s*([\s\S]*?)\s*<\/InShort>/g, (_, text) => styled('In short', `**In short**\n\n${boxText(text, page.file)}`));
     body = body.replace(/^:::(\w+)(?:\[([^\]]*)\])?\s*$([\s\S]*?)^:::\s*$/gm, (_, type, title, text) => styled('Box', `**${title || type[0].toUpperCase() + type.slice(1)}**\n\n${boxText(text, page.file)}`))
       .replace(/^:::\n+(?=::: \{custom-style="Box"\})/gm, `$&${GAP}\n\n`);
     body = outsideCode(body, (text) => {
       // headings: an anchor that holds the part, and as many levels lower as the part needs
-      const headed = acronymMeanings(references(expandComponents(text), page)).replace(/^(#{2,6})\s+(.*?)(?:\s*\{#([^}]+)\})?\s*$/gm, (_, hashes, words, anchor) =>
+      const headed = acronymMeanings(references(expandComponents(text), page), page).replace(/^(#{2,6})\s+(.*?)(?:\s*\{#([^}]+)\})?\s*$/gm, (_, hashes, words, anchor) =>
         `${'#'.repeat(hashes.length + lower)} ${words} {#${id}--${anchor ?? slugger(words.replace(/[*_`]/g, ''))}}`);
       return footnotes(links(headed.replace(/\]\{#(qs-|req-|qg-)/g, `]{#${id}--$1`), page)).replace(/\s*<br\s*\/?>\s*/g, BREAK);
     });
     body = body.replace(/<Diagram\s+src="([^"]+)"([^>]*)\/>/g, (_, src, rest) => `![${(rest.match(/alt="([^"]*)"/)?.[1] ?? '').replace(/[[\]]/g, '')}](${diagram(src)}){width=100%}`);
     const unknown = body.replace(/`[^`]*`/g, '').match(/<\/?[A-Za-z][A-Za-z0-9]*(?:\s[^>]*)?\/?>/g);
     if (unknown) throw new Error(`${page.file} uses something that scripts/lib/review-markdown.mjs can't write in Word yet: ${[...new Set(unknown)].join(' ')}`);
-    return fitTables(body.trim(), width);
+    return fitTables(together(body.trim()), width);
   }
 
   return {
     pageText,
     /** The acronyms that a text uses, with their full meaning. */
-    acronymList: (text) => [...acronyms.values()].filter((a) => new RegExp(`(^|[^\\w+])${escapeRe(a.id)}s?(?![\\w+])`).test(text)).map((a) => `- **${a.id}**: ${a.meaning}`).join('\n'),
+    acronymList: (text) => together([...acronyms.values()].filter((a) => new RegExp(`(^|[^\\w+])${escapeRe(a.id)}s?(?![\\w+])`).test(text)).map((a) => `- **${a.id}**: ${a.meaning}`).join('\n')),
     /** The sources that the text cites, and how it writes a reference. */
-    referenceList: () => (cited.has('dg') ? `${REFERENCES}\n\n` : '')
+    referenceList: () => together((cited.has('dg') ? `${REFERENCES}\n\n` : '')
       + [...cited].map((id) => sources.get(id)).sort((a, b) => a.short.localeCompare(b.short, 'en', {numeric: true}))
-      .map((s) => `- **[${s.short}]** ${s.title}.${s.url ? ` [${s.url}](${s.url})` : ''}`).join('\n'),
+      .map((s) => `- **[${s.short}]** ${s.title}.${s.url ? ` [${s.url}](${s.url})` : ''}`).join('\n')),
   };
 }
 
