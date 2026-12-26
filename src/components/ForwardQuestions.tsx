@@ -4,12 +4,12 @@ import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import {useHistory, useLocation} from '@docusaurus/router';
 import risks from '@site/src/data/risks.json';
 
-/** What moved from chapter 11 to the appendix page Open questions (decision D-054): three sections and every question. */
+/** What moved from chapter 11 to the appendix page with the open questions (decision D-054): three sections and every question. The assumptions stand there too (decision D-057). */
 const MOVED = [
   'open-in-the-governance',
   'open-in-the-architecture',
   'dependencies',
-  ...(risks as {id: string; kind: string}[]).filter((e) => e.kind === 'Open question').map((e) => e.id),
+  ...(risks as {id: string; href: string}[]).filter((e) => e.href.startsWith('/appendix/open-questions')).map((e) => e.id),
 ];
 
 /**

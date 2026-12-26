@@ -28,7 +28,7 @@ You represent a ministry or public body backing the Genome EDIC. You want to kno
 | Must my country use specific products, and what can it decide itself? | [2.2 Governance principles](/constraints/governance-principles#implementation-freedom) |
 | How does this fit the European Health Data Space (EHDS)? | [8.11 EHDS integration](/concepts/ehds-integration) |
 | Which options does my country have to organise its national node? | [7.2 National deployment patterns](/deployment/national) |
-| What are the main risks and open issues? | [11. Risks and technical debt](/risks), [Open questions](/appendix/open-questions) |
+| What are the main risks and open issues? | [11. Risks and technical debt](/risks), [Open questions and assumptions](/appendix/open-questions) |
 | Which key decisions were taken, and why? | [9. Architecture decisions](/decisions) |
 | How is my country’s implementation described? | [National implementation profile (template)](/appendix/national-profile-template) |
 
