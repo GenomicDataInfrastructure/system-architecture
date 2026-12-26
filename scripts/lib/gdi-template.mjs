@@ -53,7 +53,7 @@ const text = (name, options = {}) => style('paragraph', name, true, {based: 'Bod
 const wordStyle = (name, options = {}) => style('paragraph', name, false, {based: 'Normal', ...options});
 
 function extraStyles(width) {
-  const box = {layout: `${lines(SIDES, 'single', 6, 6)}${spacing(60, 60, 250)}<w:ind w:left="140" w:right="140"/>`};
+  const box = {layout: `<w:keepLines/>${lines(SIDES, 'single', 6, 6)}${spacing(60, 60, 250)}<w:ind w:left="140" w:right="140"/>`};
   return [
     // those that Pandoc uses
     wordStyle('Body Text'), text('First Paragraph', {next: 'BodyText'}),
