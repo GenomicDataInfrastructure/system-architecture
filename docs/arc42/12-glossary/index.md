@@ -40,13 +40,13 @@ Support staff in the Genome EDIC; the Genome EDIC CC is responsible for operatio
 
 Datasets that can be disclosed to Users by the Genome EDIC as controller in accordance with the 1+MG data governance.
 
-_The Genome EDIC CC decides on access: it adopts and documents the decision, and the Genome EDIC is controller <GovRef id="VII.5.5" />. See [8.12 Types of dataset](/concepts/dataset-types)._
+_The Genome EDIC CC decides on access: it adopts and documents the decision, and the Genome EDIC is controller <GovRef id="VII.5.5" />. See [8.12](/concepts/dataset-types)._
 
 ### 1+MG compliant datasets
 
 Datasets that can be disclosed to Users by 1+MG Data Holders as controllers in accordance with the 1+MG data governance.
 
-_A 1+MG Data Holder in the Member Country decides on access <GovRef id="VII.5.4" />. See [8.12 Types of dataset](/concepts/dataset-types)._
+_A 1+MG Data Holder in the Member Country decides on access <GovRef id="VII.5.4" />. See [8.12](/concepts/dataset-types)._
 
 ### 1+MG compliant local IT infrastructure
 
@@ -82,7 +82,7 @@ A natural person whose data are made available in the Genome EDIC. By principle,
 
 Datasets that should meet certain inclusion criteria on quality and <Acronym id="ELSI" />, based on which they are made findable in the [catalogue] and will be made available to Users in the 1+MG IT infrastructure but not according to the 1+MG data governance.
 
-_Access follows the dataset's own rules, set by its data provider or by a health data access body under the EHDS; the Genome EDIC doesn't decide on access <GovRef id="VII.3.1" />. See [8.12 Types of dataset](/concepts/dataset-types). By definition, a 1+MG Data Provider makes data available in accordance with the 1+MG Data Governance <GovRef id="III" />. So an organisation that provides an externally governed dataset doesn't act as 1+MG Data Provider for it, even where <GovRef id="VII.2.1" /> and <GovRef id="VII.3.1" /> use that name; see [3.1](/context/business)._
+_Access follows the dataset's own rules, set by its data provider or by a health data access body under the EHDS; the Genome EDIC doesn't decide on access <GovRef id="VII.3.1" />. See [8.12](/concepts/dataset-types). By definition, a 1+MG Data Provider makes data available in accordance with the 1+MG Data Governance <GovRef id="III" />. So an organisation that provides an externally governed dataset doesn't act as 1+MG Data Provider for it, even where <GovRef id="VII.2.1" /> and <GovRef id="VII.3.1" /> use that name; see [3.1](/context/business)._
 
 ### Genome EDIC
 
@@ -138,7 +138,7 @@ _The definitions write "User organisation"; the sections of the governance, and 
 
 ## Types of use
 
-The governance names four types of use, in its scope of secondary use <GovRef id="II.3" />, but doesn't define them among its definitions. The entries below summarise them. These are the types of use the system serves. _Summary._
+The governance names four types of use, in its scope of secondary use <GovRef id="II.3" />, but doesn't define them among its definitions. The entries below summarise them. These are the types of use the system serves.
 
 ### Research
 
@@ -196,11 +196,11 @@ _The governance uses "subject-level". Genome of Europe now says "individual-leve
 
 ## Architecture terms
 
-The governance doesn't use these terms. These pages use them to say who is responsible for what, and to name parts of the system that they mention often. [3.1 Business context](/context/business#responsible-parties-and-the-system-boundary) explains the responsible parties in more depth, with a diagram of which actor belongs to which. Two actors are not tied to one responsible party. A 1+MG IT infrastructure provider can work for the Genome EDIC or for a Member Country, at central, national or local level. Data subjects are the people the data are about. They are other actors: they have rights, not responsibilities, in the system, and its rules exist to protect them. The responsible party and the other actor come first; the other terms follow in alphabetical order.
+The governance doesn't use these terms. These pages use them to say who is responsible for what, and to name parts of the system that they mention often. [3.1 Business context](/context/business#responsible-parties-and-the-system-boundary) explains the responsible parties in more depth, with a diagram of which actor belongs to which. Of the actors that the governance defines, two are not tied to one responsible party. A 1+MG IT infrastructure provider can work for the Genome EDIC or for a Member Country, at central, national or local level. Data subjects are the people the data are about. They are other actors: they have rights, not responsibilities, in the system, and its rules exist to protect them. The responsible party and the other actor come first; the other terms follow in alphabetical order.
 
 ### Responsible party
 
-One of the three parties that answer for a part of the system:
+One of the three parties that each answer for their own part:
 
 - the **Genome EDIC**: its bodies (the Genome EDIC Assembly of Members, the Genome EDIC Central Coordination and the 1+MG DAC), the common rules, and the services the Genome EDIC Central Coordination runs for all Member Countries;
 - each **Genome EDIC Member Country**: its 1+MG NCP, 1+MG Data Holders, 1+MG Data Providers, 1+MG Data Hosts, Local DACs and other Genome EDIC national entities, and the building blocks they run. The Member Country decides which organisations take these roles;
@@ -226,7 +226,7 @@ The document in which a Genome EDIC Member Country records how it implements the
 
 ### Reference implementation
 
-Software that implements a component's interfaces and that Member Countries may use: the GDI Starter Kit component for national nodes, or the GDI central service for the Genome EDIC. A Member Country may use other tools that meet the same interfaces <GovRef id="II.2" />. See [4. Solution strategy](/solution-strategy). _Architecture term._
+Software that implements a component's interfaces and that Member Countries may use: the GDI Starter Kit component for national nodes, or the GDI central service for the Genome EDIC. A Member Country may use other tools that meet the same interfaces <GovRef id="II.2" />. See [chapter 4](/solution-strategy). _Architecture term._
 
 ### Trust boundary
 
@@ -234,7 +234,7 @@ A line between two operators, or two responsible parties, that data or requests 
 
 ## Legal terms from the GDPR and the EHDS
 
-The pages use these terms as the law defines them. Each entry gives the meaning in a few words, and the article to read. The GDPR terms come first, then the EHDS terms, each in the order of the articles that define them. _Legal term._
+The pages use these terms as the law defines them. Each entry gives the meaning in a few words, and the article to read. The GDPR terms come first, then the EHDS terms, each in the order of the articles that define them.
 
 ### Controller
 

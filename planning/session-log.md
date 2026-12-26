@@ -2,6 +2,14 @@
 
 Newest first. Keep each entry to a few lines: what was done, what is next, where things are.
 
+## 2026-12-26 — Second pass before the Word review, and a last look at the files (B. Pacheco with Claude)
+- Asked by the architecture lead: no texts between the tables of 1.1; a text that implements the governance, without "we" and "ours"; Word files that run on, without the line in italics under the titles; a proposed target for each quality scenario that had none. Decided D-057, D-058 (#324) and D-059 (#252). The changes are on #250 to #253 and #323.
+- New: the register of assumptions (`src/data/assumptions.yaml`, 26 entries), on the appendix page *Open questions and assumptions*. Requirements and scenarios name the assumptions that they rest on.
+- The proposed targets: 163 scenarios, 40 of the values shared (*Common targets* on the page of the scenarios). The taskforce validates them.
+- The Word files were read as Word draws them, all 373 pages, before they go to the reviewers. Nothing had to stop them. The corrections are in this pull request (builder, glossary, the meaning of QM) and on #250 to #253 and #323.
+- The review comments of 24 December on #252 and #253 are answered. New open question: whether the EHDS replaces further national conditions (`national-conditions-ehds`, on #253).
+- Next: the reviewers get the Word files; the taskforce looks at the proposed targets; somebody has to be named for the assumptions; legal experts for 2.1 and the open legal questions.
+
 ## 2026-12-25 — Shorter chapters 1, 2, 3 and 10; the analysis of chapter 2 in an appendix (B. Pacheco with Claude)
 - Asked by the architecture lead, before the Word review of the draft opens: less duplication, complexity and length, also on approved pages, and the longer legal and organisational analysis of chapter 2 in an appendix. Decided D-056; D-053 changed (one table on 1.2, three scenarios for each goal in chapter 10).
 - The chapters went from 43,800 to 29,200 words, 2.1 from 11,400 to 5,300. Each rule has one home, and the other pages point to it: who decides on access is on 3.1, pooling on 2.2, audit and certification on 2.3, the procedure for healthcare reuse on 1.1. Chapters 11 and 12 did not change.

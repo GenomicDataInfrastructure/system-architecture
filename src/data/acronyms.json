@@ -20,7 +20,7 @@
     {"id": "IP", "meaning": "Intellectual property"},
     {"id": "ISMS", "meaning": "Information security management system"},
     {"id": "NCP", "meaning": "National Coordination Point (1+MG NCP)"},
-    {"id": "QM", "meaning": "Quality management in healthcare"},
+    {"id": "QM", "meaning": "Quality management"},
     {"id": "SPE", "meaning": "Secure processing environment"},
     {"id": "TOM", "meaning": "Technical and organisational measures (GDPR Art. 24, 25 and 32)"},
     {"id": "TRL", "meaning": "Technology readiness level"},
