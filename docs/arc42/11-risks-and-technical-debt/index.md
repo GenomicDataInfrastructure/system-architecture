@@ -28,7 +28,7 @@ import ForwardQuestions from '@site/src/components/ForwardQuestions';
 
 ## Risks {#risks}
 
-A risk is something that could go wrong and harm the system or its users: for example, a Member Country not ready in time. Each risk gets an entry here, in the format of the [page recipe](/handbook/recipes#risks-and-technical-debt), highest priority first.
+A risk is something that could go wrong and harm the system or its users: for example, a Member Country not ready in time. Each risk gets an entry here, in the format of the [page recipe](/handbook/recipes#risks-and-technical-debt), highest priority first: by impact, then by probability.
 
 <Risks />
 

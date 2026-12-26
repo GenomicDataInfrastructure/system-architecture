@@ -23,7 +23,7 @@ You assess the security design: risk management, identity and access, logging, s
 | What is logged and monitored, and who can see it? | [8.5 Logging, monitoring and audit](/concepts/logging-and-audit) |
 | How is the secure processing environment protected? | [5.2.3 Secure processing environment (SPE)](/building-blocks/member-country/spe) |
 | What happens during a security incident or data breach? | [6.5 Security incident and personal data breach](/runtime/security-incident) |
-| Which quality scenarios test security? | [10. Quality requirements](/quality) |
+| Which quality scenarios test security? | [10. Quality requirements](/quality), under *Security* in the quality tree |
 | Which security risks are open? | [11. Risks and technical debt](/risks) |
 
 :::tip
