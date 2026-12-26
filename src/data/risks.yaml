@@ -76,7 +76,7 @@ risks:
 
   - id: revocation-sharing
     title: Sharing reports of suspected breaches and bars of Users
-    affects: [/constraints/governance-principles]
+    affects: [/concepts/roles, /constraints/governance-principles]
     issue: 233
     what_could_happen: |-
       a 1+MG SPE provider that suspects a breach by a User informs the Genome EDIC CC and the other affected SPE providers <GovRef id="VIII.3.3" />, and the Genome EDIC CC can bar a User from future access <GovRef id="VIII.3.2" />. Reporting suspected breaches and keeping a record of barred Users is processing of personal data about Users. It may need a data protection impact assessment and, if high risk remains, prior consultation of the supervisory authority (GDPR Art. 35, 36) <Cite id="gdpr" />.
