@@ -519,9 +519,9 @@ requirements:
     type_of_dataset: externally governed datasets
     building_block: [Access request management and 1+MG DAC support, 1+MG User Portal and central data catalogue]
     sources: {governance: [VII.3.1]}
-    detail: the data access request; types of dataset; the dataset's provider, or the EU dataset catalogue where the data come through a health data access body; that the address works
+    detail: the data access request; types of dataset; the dataset's provider, or the EU dataset catalogue where the data come through a health data access body; a check that the address works
     chapters: [runtime, concepts, quality]
-    open_points: [catalogue-metadata]
+    open_points: [catalogue-metadata, catalogue-upkeep]
 
   - id: REQ-AC-3
     heading: Data access > Subject-level data discovery
@@ -1227,7 +1227,7 @@ requirements:
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Access request management and 1+MG DAC support, 1+MG compliant local IT infrastructure (Data Host)]
     sources: {governance: [VI.1.5, VII.5.1, VII.5.2, VII.5.3]}
-    detail: consent and objection applied to disclosure; where consent or an opt-in is needed, a data subject who has not given it is left out; where the metadata say that an opt-out applies and that the data subject has not objected, the record is included; a record whose metadata on the choice are missing or can't be read is left out, to meet the principle 'If in doubt, no data should be disclosed' (VII.5.1); so is a data subject who could not be reached with a notice (QS-3); for research, policy development and QM in healthcare, only the consent given for that project counts (REQ-AC-116); for healthcare reuse and recruitment into clinical studies, the choices recorded at inclusion (whether data subjects must be asked again, or can object again, for each project is open)
+    detail: consent and objection applied to disclosure; where consent or an opt-in is needed, a data subject who has not given it is left out; where the metadata say that an opt-out applies and that the data subject has not objected, the record is included; a record whose metadata on the choice are missing or can't be read is left out, to meet the principle 'If in doubt, no data should be disclosed' (VII.5.1); so is a data subject who could not be reached with a notice (quality scenario QS-3); for research, policy development and QM in healthcare, only the consent given for that project counts (REQ-AC-116); for healthcare reuse and recruitment into clinical studies, the choices recorded at inclusion (whether data subjects must be asked again, or can object again, for each project is open)
     chapters: [concepts]
     open_points: [doubt-means-no-disclosure, objections-scope, opt-out-counted, repeated-consent]
 
@@ -1647,7 +1647,7 @@ requirements:
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [1+MG NCP node and national catalogue]
     sources: {governance: [VIII.5.1, VIII.5.2, VIII.5.4]}
-    detail: updated data, new data or clarifications; also, where applicable, from the original data collector; identifier linking; through the 1+MG NCP, also the questions that national law obliges either of them to answer
+    detail: updated data, new data or clarifications; also, where applicable, from the original data collector; identifier linking; through the 1+MG NCP, also the questions that national law obliges the 1+MG Data Provider or the original data collector to answer
     chapters: [runtime, concepts]
     open_points: [identity-link-interfaces, additional-data-legal-basis]
 
@@ -2277,7 +2277,7 @@ requirements:
 
   - id: REQ-GN-33
     heading: 'Across the lifecycle > Data subjects: information and rights'
-    requirement: The system shall let 1+MG NCPs provide the information for data subjects in the official languages of the country, and may include other relevant languages of the country.
+    requirement: The system shall let each 1+MG NCP provide the information for data subjects in the official languages of its country and, if the 1+MG NCP decides to offer them, in other relevant languages.
     actor: [1+MG NCP]
     type_of_use: All
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
@@ -2427,7 +2427,7 @@ requirements:
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [Data transformation and documentation, 1+MG NCP node and national catalogue]
     sources: {governance: [VI.3.2, VI.3.3], ehds: [Art. 51(1), Art. 60(3), Art. 77(1), Art. 77(4)]}
-    detail: metadata; EHDS integration; Implementing Regulation (EU) 2026/2098 <Cite id="ehds-ia-2026-2098" />, from 26 March 2029; the same description serves the Genome EDIC
+    detail: metadata; HealthDCAT-AP, the standard for describing health datasets; EHDS integration; Implementing Regulation (EU) 2026/2098 <Cite id="ehds-ia-2026-2098" />, from 26 March 2029; the same description serves the Genome EDIC
     chapters: [constraints, concepts]
     open_points: [catalogue-metadata]
 
@@ -2559,7 +2559,7 @@ requirements:
     type_of_dataset: 1+MG cohort datasets, 1+MG compliant datasets
     building_block: [User Organisation registry, Access request management and 1+MG DAC support]
     sources: {governance: [VIII.3.2], ehds: [Art. 2(2)(u), Art. 61(1), Art. 63(3), Art. 68(5)]}
-    detail: exclusions of up to five years under EHDS Art. 63(3), of a person or an organisation (VIII.3.2 bases these exclusions on the User Organisation only); an exclusion covers any access within the EHDS, so the Genome EDIC gives an excluded User or User Organisation no access approval until the exclusion ends; access requests made in the 1+MG User Portal are not covered; whether an exclusion binds the Genome EDIC, and how it learns of one, is open; a bar by the Genome EDIC CC itself is REQ-US-33
+    detail: exclusions of up to five years under EHDS Art. 63(3), of a person or an organisation (VIII.3.2 bases these exclusions on the User Organisation only); whether an exclusion binds the Genome EDIC, and how it learns of one, is open; it is assumed that an excluded User or User Organisation gets no access approval until the exclusion ends, because an exclusion covers any access within the EHDS; access requests made in the 1+MG User Portal are not covered; a bar by the Genome EDIC CC itself is REQ-US-33
     chapters: [constraints, runtime, concepts]
     open_points: [authorised-participant-duties, healthdata-eu-act, revocation-sharing]
 
@@ -2773,7 +2773,7 @@ retired:
     note: merged into REQ-AC-2.
 
   - id: REQ-IN-6
-    note: 'data stay with 1+MG Data Hosts, and SPEs are at national level: [chapter 2](/constraints), [chapter 5](/building-blocks).'
+    note: 'data stay with 1+MG Data Hosts, and SPEs are at national level: [chapter 2](/constraints) and [chapter 5](/building-blocks).'
 
   - id: REQ-AC-6
     note: 'the healthcare reuse fast track: [chapter 6](/runtime). Healthcare reuse requests have their own rows under Data access.'

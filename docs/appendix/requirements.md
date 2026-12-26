@@ -69,7 +69,7 @@ These rows cover how data enter the Genome EDIC, mostly from governance chapter 
 
 ## Data access
 
-These rows cover how Users find data and obtain access, mostly from governance chapter VII <GovRef id="VII" />: the registration of [User Organisations](/glossary#user-organisation) and Users, the central data catalogue, [subject-level data discovery](/glossary#subject-level-data-discovery), the access request, its review by the [1+MG DAC](/glossary#1mg-dac) and the national reviewers, the decision and the [data use agreement](/glossary#data-use-agreement), and informing data subjects. Healthcare reuse requests have their own sub-heading, because they need no formal access decision and no new contract for each request: access rests on the framework data use agreement that the User Organisation signs when it registers, and the 1+MG DAC still checks each request <GovRef id="VII.1.3" /> <GovRef id="VII.4.3" /> <GovRef id="VII.5.4" />.
+These rows cover how Users find data and obtain access, mostly from governance chapter VII <GovRef id="VII" />: the registration of [User Organisations](/glossary#user-organisation) and Users, information and support for Users, the central data catalogue, [subject-level data discovery](/glossary#subject-level-data-discovery), the access request, its review by the [1+MG DAC](/glossary#1mg-dac) and the national reviewers, the decision and the [data use agreement](/glossary#data-use-agreement), and informing data subjects. Healthcare reuse requests have their own sub-heading, because they need no formal access decision and no new contract for each request: access rests on the framework data use agreement that the User Organisation signs when it registers, and the 1+MG DAC still checks each request <GovRef id="VII.1.3" /> <GovRef id="VII.4.3" /> <GovRef id="VII.5.4" />.
 
 ### Registration of User Organisations and Users
 
@@ -113,7 +113,7 @@ These rows cover how Users find data and obtain access, mostly from governance c
 
 ## Data use
 
-These rows cover what happens once access is granted, mostly from governance chapter VIII <GovRef id="VIII" />: making data available under the data use agreement, processing in the secure processing environment (<Acronym id="SPE" />), changes to data in use, healthcare reuse with the treating healthcare professional, reaching back to data subjects and 1+MG Data Providers, transparency, results, archiving and [incidental findings](/glossary#incidental-findings). Most rows support the Users, the Genome EDIC CC and the [1+MG IT infrastructure provider](/glossary#1mg-it-infrastructure-provider).
+These rows cover what happens once access is granted, mostly from governance chapter VIII <GovRef id="VIII" />: making data available under the data use agreement, processing in the secure processing environment (<Acronym id="SPE" />), breaches and the end of access, changes to data in use, healthcare reuse with the treating healthcare professional, reaching back to data subjects and 1+MG Data Providers, transparency, results, archiving and [incidental findings](/glossary#incidental-findings). Most rows support the Users, the Genome EDIC CC and the [1+MG IT infrastructure provider](/glossary#1mg-it-infrastructure-provider).
 
 ### Making data available under the data use agreement
 
@@ -203,7 +203,7 @@ These rows apply where a 1+MG SPE serves a health data access body or a trusted 
 
 ### The SPE of the Commission
 
-These rows apply where the Genome EDIC, as an authorised participant in HealthData@EU that issued an access approval, puts data in the secure processing environment provided by the Commission, where it is a joint controller and the Commission is processor (EHDS Art. 68(8) and 75(9)) <Cite id="ehds" />.
+This row applies where the Genome EDIC, as an authorised participant in HealthData@EU that issued an access approval, puts data in the secure processing environment provided by the Commission, where it is a joint controller and the Commission is processor (EHDS Art. 68(8) and 75(9)) <Cite id="ehds" />.
 
 <Requirements heading="Requirements from the EHDS > The SPE of the Commission" />
 
