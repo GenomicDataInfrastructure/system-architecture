@@ -82,8 +82,8 @@ const listSigns = (numbering) => numbering.replace(/<w:abstractNum w:abstractNum
 
 const BLOCKS = [['Box'], ['Inshort'], ['Entry', 'Entrytext', 'Entrydetail']]; // paragraphs that belong together, by their styles
 
-/** Turns the Word file of Pandoc into the review document. `first`: the filled-in first pages of the template; `newPage`: the anchors of the parts that start on a new page. */
-export function finish(pandocFile, {template, first, title, author, version, date, newPage}) {
+/** Turns the Word file of Pandoc into the review document. `first`: the filled-in first pages of the template; `start`: the anchor of the first part, which starts on a new page. */
+export function finish(pandocFile, {template, first, title, author, version, date, start}) {
   const files = unzip(pandocFile);
   const root = parseXml(files.get('word/document.xml').toString());
   const body = child(root, 'w:body');
@@ -98,7 +98,7 @@ export function finish(pandocFile, {template, first, title, author, version, dat
     const before = body.children.slice(0, i).findLast((c) => ['w:p', 'w:tbl'].includes(c.name));
     // Pandoc puts the anchor of a heading before it, and the anchor of another paragraph inside it
     const [anchor, p] = node.name === 'w:bookmarkStart' ? [node, next] : node.name === 'w:p' ? [child(node, 'w:bookmarkStart'), node] : [];
-    if (newPage.has(anchor?.attrs['w:name'])) afterStyle(layout(p), el('w:pageBreakBefore'));
+    if (anchor?.attrs['w:name'] === start) afterStyle(layout(p), el('w:pageBreakBefore'));
     // A heading stays on the page of what follows it. A planned part has no text to stay with: without this, a long list of such
     // parts moves to the next page as one piece, and leaves most of a page empty.
     if (level(node) >= level(next) && body.children.slice(i + 1).find((c) => ['w:p', 'w:tbl'].includes(c.name)) === next) afterStyle(layout(node), el('w:keepNext', {'w:val': 0}));
