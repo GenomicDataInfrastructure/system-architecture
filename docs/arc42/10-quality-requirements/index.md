@@ -15,17 +15,17 @@ last_reviewed:
 <InShort>
 
 - This chapter shows how the quality goals of chapter 1 are tested: a quality tree of all quality scenarios, and three scenarios for each goal. The complete list is the appendix page *Quality scenarios*.
-- A scenario is one situation, with the test or audit that checks what the system must do. Most targets are still to be agreed.
+- A scenario is one situation, with the test or audit that checks what the system must do. Where the governance and the law give no figure, it has a proposed target, which is not agreed yet.
 - Other qualities, such as availability, matter but are not top goals: the chapter says why.
 
 </InShort>
 
 **Tests, not promises.** Most quality scenarios <Cite id="arc42" /> are written as tests that can be run again, with test records, faults caused on purpose (*fault injection*) or an audit sample. The tests look at the interfaces, so they apply equally to the [reference implementation](/glossary#reference-implementation) and to any other tool a [Genome EDIC Member Country](/glossary#genome-edic-member-country) chooses.
 
-**Targets.** Figures come from a source. Where a source gives a rule but no figure, the pass mark turns the rule into a test: "never" becomes 0 and "always" becomes 100 %.
+**Targets.** Where the governance or the law gives a figure, the scenario uses it. Where a source gives only a rule, "never" becomes 0 and "always" becomes 100 %: these pass marks are an assumption. Where the governance and the law leave a figure open, the scenario has a *proposed target*. It comes from a guideline of an EU project or body, from an EU rule for another system, from a recognised standard or from the practice of a comparable service, or it is a judgement; the complete list says which. A name in brackets, such as *common sample*, is one of the [common targets](/appendix/quality-scenarios#common-targets) that several scenarios share.
 
 :::caution[Open point]
-Most measures say *Target to be agreed*, because no source sets a figure. The [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) must adopt a risk and quality management policy framework, which should also guide how risks to business continuity and to the performance of the services are handled <GovRef id="V.1.1" />. The targets belong in this framework and in service level agreements, informed by quality of service metrics and stress tests <Cite id="gdi-d5.5" />.
+The proposed targets are not agreed yet: the architecture taskforce validates them first. The [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) must adopt a risk and quality management policy framework, which should also guide how risks to business continuity and to the performance of the services are handled <GovRef id="V.1.1" />. Who sets the targets is open. It is assumed that they are set in this framework and in service level agreements, informed by quality of service metrics and stress tests <Cite id="gdi-d5.5" />.
 :::
 
 ## Quality tree

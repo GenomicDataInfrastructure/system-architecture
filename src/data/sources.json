@@ -41,6 +41,17 @@
       "note": "Draft, not adopted. Published for feedback on the Commission's Have your say portal (initiative 16155, feedback period 1–29 September 2026). Cited as a draft (decisions D-008, D-017). Do not reproduce its text in this repository; link to it."
     },
     {
+      "id": "hdeu-platform-r8",
+      "short": "HealthData@EU platform, release 8",
+      "title": "HealthData@EU central platform. Open-source release 8: architecture model and technical specification",
+      "publisher": "European Commission, Directorate-General for Health and Food Safety",
+      "date": "2026-09-18",
+      "doi": "10.2875/9822142",
+      "url": "https://op.europa.eu/en/publication-detail/-/publication/c360dce0-b62b-11f1-81de-01aa75ed71a1",
+      "status": "published",
+      "note": "Describes one software release of the central platform; the Publications Office lists a newer edition. Not the technical documentation that the draft implementing act asks for, and not binding."
+    },
+    {
       "id": "ehds-ia-2026-2098",
       "short": "EHDS IR 2026/2098",
       "title": "Commission Implementing Regulation (EU) 2026/2098 on the minimum metadata elements for dataset descriptions for the secondary use of electronic health data (EHDS Art. 77(4))",
@@ -61,6 +72,16 @@
       "note": "Draft, not adopted. Published for feedback on the Commission's Have your say portal (initiative 18853, feedback until 4 January 2027). Cited as a draft (decisions D-008, D-017). Do not reproduce its text in this repository; link to it."
     },
     {
+      "id": "hdeu-test-framework-r8",
+      "short": "HealthData@EU test framework, release 8",
+      "title": "HealthData@EU Central Platform. Open-source Release 8: test framework for end-to-end tests between National Contact Point for secondary use and HealthData@EU Central Platform",
+      "publisher": "European Commission, Directorate-General for Health and Food Safety",
+      "date": "2026-09",
+      "doi": "10.2875/2231735",
+      "url": "https://op.europa.eu/en/publication-detail/-/publication/9891d90b-b62b-11f1-81de-01aa75ed71a1",
+      "status": "candidate"
+    },
+    {
       "id": "nis2",
       "short": "NIS2",
       "title": "Directive (EU) 2022/2555 (NIS2 Directive)",
@@ -68,6 +89,16 @@
       "date": "2022-12-14",
       "url": "http://data.europa.eu/eli/dir/2022/2555/oj",
       "status": "adopted"
+    },
+    {
+      "id": "gdi-d2.2",
+      "short": "GDI D2.2",
+      "title": "GDI D2.2 Infrastructure cost report",
+      "publisher": "GDI project",
+      "date": "2025-01-30",
+      "doi": "10.5281/zenodo.14884001",
+      "url": "https://zenodo.org/records/14884001",
+      "status": "candidate"
     },
     {
       "id": "gdi-d3.4",
@@ -194,6 +225,16 @@
       "url": "https://docs.arc42.org",
       "status": "published",
       "note": "Sections 1 to 12 with tips at docs.arc42.org; FAQ at faq.arc42.org (for example J-1, documenting large systems)."
+    },
+    {
+      "id": "aarc-g081",
+      "short": "AARC-G081",
+      "title": "Recommendations for Token Lifetimes (AARC-G081)",
+      "publisher": "AARC Community",
+      "date": "2026-03-09",
+      "doi": "10.5281/zenodo.16737674",
+      "url": "https://zenodo.org/records/16737674",
+      "status": "candidate"
     },
     {
       "id": "dddp",
@@ -337,6 +378,33 @@
       "status": "candidate"
     },
     {
+      "id": "enisa-nis2-guidance",
+      "short": "ENISA guidance on NIS2",
+      "title": "Technical implementation guidance on Commission Implementing Regulation (EU) 2024/2690 (cybersecurity risk-management measures under NIS2), version 1.0",
+      "publisher": "European Union Agency for Cybersecurity (ENISA)",
+      "date": "2025-06",
+      "url": "https://www.enisa.europa.eu/sites/default/files/2025-06/ENISA_Technical_implementation_guidance_on_cybersecurity_risk_management_measures_version_1.0.pdf",
+      "status": "candidate",
+      "note": "Not binding. Written for the kinds of entities that the implementing regulation lists."
+    },
+    {
+      "id": "cis-controls",
+      "short": "CIS Controls",
+      "title": "CIS Controls Assessment Specification for Controls v8.1",
+      "publisher": "Center for Internet Security",
+      "url": "https://cas.docs.cisecurity.org/en/latest/",
+      "status": "candidate"
+    },
+    {
+      "id": "cyber-essentials",
+      "short": "Cyber Essentials",
+      "title": "Cyber Essentials: Requirements for IT Infrastructure, version 3.3",
+      "publisher": "National Cyber Security Centre, United Kingdom",
+      "date": "2026-04",
+      "url": "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf",
+      "status": "candidate"
+    },
+    {
       "id": "edpb-gl-07-2020",
       "short": "EDPB Guidelines 07/2020",
       "title": "Guidelines 07/2020 on the concepts of controller and processor in the GDPR, version 2.0",
@@ -355,6 +423,36 @@
       "status": "candidate"
     },
     {
+      "id": "myhealth-eu-ia-2026-2083",
+      "short": "Implementing Regulation (EU) 2026/2083",
+      "title": "Commission Implementing Regulation (EU) 2026/2083 of 18 September 2026 on MyHealth@EU",
+      "publisher": "European Commission",
+      "date": "2026-09-18",
+      "url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2083/oj/eng",
+      "status": "candidate",
+      "note": "Primary use of health data: national contact points for digital health. It doesn't apply to the Genome EDIC; used as a comparison only."
+    },
+    {
+      "id": "once-only-ia-2022-1463",
+      "short": "Implementing Regulation (EU) 2022/1463",
+      "title": "Commission Implementing Regulation (EU) 2022/1463 setting out technical and operational specifications of the technical system for the cross-border automated exchange of evidence and application of the 'once-only' principle",
+      "publisher": "European Commission",
+      "date": "2022-08-05",
+      "url": "https://eur-lex.europa.eu/eli/reg_impl/2022/1463/oj/eng",
+      "status": "candidate",
+      "note": "Exchange of official documents between authorities. It doesn't apply to the Genome EDIC; used as a comparison only."
+    },
+    {
+      "id": "ec-good-administration",
+      "short": "Decision (EU) 2024/3083",
+      "title": "Commission Decision (EU) 2024/3083 establishing the Code of Good Administrative Behaviour for Staff of the European Commission in their relations with the public",
+      "publisher": "European Commission",
+      "date": "2024-12-04",
+      "url": "https://eur-lex.europa.eu/eli/dec/2024/3083/oj/eng",
+      "status": "candidate",
+      "note": "Binds the staff of the Commission only; used as a comparison."
+    },
+    {
       "id": "nygard-adr",
       "short": "Nygard 2011",
       "title": "Documenting Architecture Decisions (Michael Nygard)",
@@ -371,6 +469,16 @@
       "url": "https://genomicdatainfrastructure.github.io/gdi-userportal-frontend/",
       "status": "candidate",
       "note": "Linked from GDI MS12. Describes sign-in and data access applications as the GDI MVP works today."
+    },
+    {
+      "id": "eosc-entrust-d14.3",
+      "short": "EOSC-ENTRUST D14.3",
+      "title": "EOSC-ENTRUST D14.3 Year two version of EOSC-ENTRUST Blueprint & Interoperability Framework",
+      "publisher": "EOSC-ENTRUST project",
+      "date": "2026-01-19",
+      "doi": "10.5281/zenodo.18299343",
+      "url": "https://zenodo.org/records/18299343",
+      "status": "candidate"
     },
     {
       "id": "gdi-ms13",

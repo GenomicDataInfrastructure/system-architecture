@@ -15,7 +15,7 @@ last_reviewed:
 
 - Five quality goals matter most for the architecture, in this order: protection of data subjects; verifiable trust across the federation; homogeneity towards the User; fit with national and EHDS infrastructures; and scalability, which means growth without redesign.
 - Each goal follows from one or more principles of the governance. When two goals conflict, the earlier one wins. Legal duties are constraints: no goal is weighed against them.
-- Each goal has one example of a test. Chapter 10 has more tests, most with a target still to be agreed, and the qualities that are not top goals.
+- Each goal has one example of a test. Chapter 10 has more tests, with a proposed target where the governance and the law give no figure, and the qualities that are not top goals.
 
 </InShort>
 
