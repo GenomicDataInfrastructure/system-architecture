@@ -47,6 +47,7 @@ type Scenario = {
   response: string;
   measure: string;
   basis: string;
+  open_points?: string[];
 };
 
 const REQS = (requirements as {requirements: Requirement[]}).requirements ?? [];
@@ -302,8 +303,8 @@ export const goalAnchor = (id: string) => id.toLowerCase();
 
 /**
  * The quality goals, for the table of 1.2: <QualityGoals /> (decision D-053). One row for each goal, in order
- * of priority. The parts of the motivation stand one below the other: the governance principle first, and a
- * proposal or a design rule of our own in a sentence that starts by saying so (`npm run check` sees to both).
+ * of priority. The parts of the motivation stand one below the other: the governance principle first, and the
+ * proposal of a project in a sentence that starts by saying so (`npm run check` sees to both).
  */
 export function QualityGoals() {
   const brokenLinks = useBrokenLinks();
@@ -354,6 +355,24 @@ const SCENARIO_PAGE = '/appendix/quality-scenarios';
 /** What the scenarios are grouped by: the quality goals, then the qualities that are not top goals. */
 const GROUPS = [...GOALS.map((g) => ({id: g.id, name: `${g.id} ${g.name}`})), {id: 'other', name: OTHER_QUALITIES}];
 const refinements = (goal: string) => [...new Set(SCENARIOS.filter((s) => s.goal === goal).map((s) => s.refinement))];
+
+/** The assumptions that a scenario rests on, below its basis (decision D-057). Its open questions are in its text, in words. */
+function Assumptions({ids}: {ids: string[]}) {
+  const list = ids.filter(isAssumption);
+  if (!list.length) return null;
+  return (
+    <>
+      <br />
+      {list.length > 1 ? 'Assumptions: ' : 'Assumption: '}
+      {list.map((id, i) => (
+        <React.Fragment key={id}>
+          {i > 0 && '; '}
+          <Link to={`/risks#${id}`}>{ENTRY.get(id)!.title}</Link>
+        </React.Fragment>
+      ))}
+    </>
+  );
+}
 
 /** The quality tree of chapter 10: quality goals, the qualities under each, and links to the scenarios that test them. */
 export function QualityTree() {
@@ -454,6 +473,7 @@ export function QualityScenarios({goal, ids, columns}: {goal: string; ids?: stri
                         {linkText(s.measure, seen, `${s.id}-m`)}
                         <br />
                         Basis: {linkText(s.basis, seen, `${s.id}-b`)}
+                        <Assumptions ids={s.open_points ?? []} />
                       </td>
                     </tr>
                   ))}

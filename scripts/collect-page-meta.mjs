@@ -143,7 +143,7 @@ for (const r of REQ.requirements) {
   for (const k of ['governance', 'ehds', 'draft_act']) if (r.sources[k] != null) r.sources[k] = asList(r.sources[k], `${at}: sources`, k);
 }
 // The motivation of a goal is a list of parts, each one text with its kind: "- principle: …".
-const MOTIVATION_KINDS = ['principle', 'governance', 'law', 'proposal', 'design_rule'];
+const MOTIVATION_KINDS = ['principle', 'governance', 'law', 'proposal'];
 for (const g of QG.goals) {
   const at = `${QG_WHERE}: ${g.id ?? '(no id)'}`;
   g.motivation = (Array.isArray(g.motivation) ? g.motivation : [g.motivation ?? {}]).filter((p) => {
@@ -522,7 +522,7 @@ if (approved.length) {
   const where = QG_WHERE;
   const FIELDS = ['id', 'name', 'characteristics', 'meaning', 'tests', 'motivation'];
   // How a part of the motivation starts when it is not from the governance or the law, so that readers see it at once.
-  const SAYS_SO = {proposal: 'A proposal', design_rule: 'Our own design rule'};
+  const SAYS_SO = {proposal: 'A proposal'};
   QG.goals.forEach((g, i) => {
     const at = `${where}: ${g.id ?? '(no id)'}`;
     // A field that is misspelt, or that the table no longer shows (short_name, addressed_in, targets), would otherwise go unnoticed.

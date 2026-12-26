@@ -11,14 +11,14 @@
 #     meaning: …            what the goal means for the system, in two or three short sentences
 #     tests: …              one example of a test, in one sentence: a scenario of the goal that chapter 10
 #                           shows, named by its number, e.g. ([QS-32](/appendix/quality-scenarios#qs-32))
-#     motivation:           why it is a goal, in parts that are shown one below the other. Each part says
-#                           what kind of reason it is, so that our own rules never pass for governance:
-#       - principle: …      the governance principle the goal rests on: always the first part
-#       - governance: …     what the governance asks for, beyond the principle
+#     motivation:           why it is a goal, in parts that are shown one below the other, in this order.
+#                           What is assumed beyond these sources is not a part: it is recorded in
+#                           src/data/assumptions.yaml, with /introduction/quality-goals in "affects".
+#       - principle: …      the governance principle the goal follows from: always the first part
+#       - governance: …     what else the governance asks for, and what the system does to meet it
 #       - law: …            what the law says
 #       - proposal: …       a proposal of a project deliverable, not adopted by the Genome EDIC: the text
 #                           starts with "A proposal"
-#       - design_rule: …    a design rule of our own: the text starts with "Our own design rule"
 #
 # other:                    the group of scenarios for qualities that are not top goals; chapter 10 describes them
 #   name: …
@@ -32,8 +32,7 @@ goals:
     tests: In a test, no record is released that has an objection, lacks the consent or opt-in it needs, or has no readable information on the data subject's choice ([QS-32](/appendix/quality-scenarios#qs-32)).
     motivation:
       - principle: Principles *<Acronym id="GDPR" />-compliant* and *federated* <GovRef id="II.2" />.
-      - governance: 'When the reviewers of a request for [research](/glossary#research), policy development or quality management in healthcare can''t agree on a disclosure, the protection of data subjects has the highest priority: "If in doubt, no data should be disclosed" <GovRef id="VII.5.1" />.'
-      - design_rule: 'Our own design rules: this goal comes first for all four uses, and nothing is disclosed when a protective check can''t run.'
+      - governance: 'When the reviewers of a request for [research](/glossary#research), policy development or quality management in healthcare can''t agree on a disclosure, the protection of data subjects has the highest priority: "If in doubt, no data should be disclosed" <GovRef id="VII.5.1" />. The system implements this principle for all four uses, also when a protective check can''t run.'
 
   - id: QG-2
     name: Verifiable trust across the federation
@@ -42,8 +41,8 @@ goals:
     tests: 'An auditor takes a sample of SPE sessions and data accesses: every one traces to a person and a User Organisation ([QS-62](/appendix/quality-scenarios#qs-62)).'
     motivation:
       - principle: 'Principle *secure*: IT infrastructure and processes are vetted for security, so that the infrastructure of the countries can "form a coherent federation" <GovRef id="II.2" />.'
+      - governance: 'A 1+MG Data Host must ensure that only the data covered by the data use agreement are made available to authorised Users <GovRef id="VIII.3.3" />. To meet this, it checks that the access decision is authentic and current before it releases data.'
       - proposal: 'A proposal of the B1MG+ project: no part is trusted by default, and the interfaces of each part are tested before it joins and at regular intervals <Cite id="b1mgplus-d2.10" />.'
-      - design_rule: 'Our own design rule: the 1+MG Data Host checks the decision, so that it releases only the data that the data use agreement covers <GovRef id="VIII.3.3" />.'
 
   - id: QG-3
     name: Homogeneity towards the User
@@ -60,8 +59,8 @@ goals:
     tests: 'A Member Country replaces a component of the [reference implementation](/glossary#reference-implementation) with its own tool: the tool passes the same conformance tests, and nothing changes in the central services or in other countries ([QS-100](/appendix/quality-scenarios#qs-100)).'
     motivation:
       - principle: Principles *implementation freedom*, *continuous improvement* and *EHDS-proof* <GovRef id="II.2" />.
+      - governance: 'The Member Countries together "continue to define the scope, conditions, minimum requirements and workflows of the Framework" <GovRef id="II.2" />. The system follows these changes without rebuilding components, unless a new version brings breaking changes.'
       - proposal: 'A proposal of B1MG+: tests of the interfaces show that a tool meets the requirements <Cite id="b1mgplus-d2.10" />.'
-      - design_rule: 'Our own design rule: a new version needs no rebuilding of components, unless it brings breaking changes.'
 
   - id: QG-5
     name: 'Scalability: grow without redesign'
@@ -70,8 +69,8 @@ goals:
     tests: The number of access requests per month grows well beyond the starting level, and no manual step is added per request ([QS-137](/appendix/quality-scenarios#qs-137)).
     motivation:
       - principle: 'Principle *scalable*: operations should scale to large data volumes and many users <GovRef id="II.2" />.'
+      - governance: 'Requests and decisions are documented in "integrated workflows that do not need manual interactions to allow scaling of operations" <GovRef id="VII.5.5" />, and IT tools reduce the manual work on access requests <GovRef id="VII.3.1" />. So no manual work is added per access request as volume grows.'
       - law: Once an EDIC is set up, other Member States may become members at any time, on the terms of its Statutes (Decision (EU) 2022/2481, Art. 15(2)) <Cite id="dddp" />.
-      - design_rule: 'Our own design rule: no added manual work per access request as volume grows. The governance asks this for the records of requests and decisions <GovRef id="VII.5.5" />.'
 
 other:
   name: Other qualities

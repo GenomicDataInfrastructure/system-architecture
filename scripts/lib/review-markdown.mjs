@@ -110,8 +110,8 @@ const WEBSITE_ONLY = [
   [/Each table holds the scenarios for one quality,/g, 'Each heading below a goal holds the scenarios for one quality,'],
   [/This is not the source of a figure: that is under \*Measure\*\./g, 'This is not the source of a figure: that is under *Basis*.'],
   [/( how a test or an audit checks the response)\. After it comes its \*basis\*: (where the figure comes from[^\n]*)/g, '$1.\n- **Basis:** $2'],
-  [/\*\*Labels\.\*\*\n\n- \*ID\*: the identifier of the row\.\n- \*Requirement\*: ([^\n]*)\n([\s\S]*?)- \*Detail\*: what the row covers, the chapters that describe it, and the open points it depends on\. (Most rows point [^\n]*?) A link to chapter 2 or chapter 10 leads to the constraint or the quality scenario that goes with the row\. Each open point links (?:its entry in chapter 11|to its entry)\./g,
-    '**Labels.** In this file, each row is a block of text:\n\n- First line: the identifier of the row, then the requirement: $1 To find a row, search for its identifier.\n- *Detail*: what the row covers, partly in key words.\n$2- *Described in*: the chapters that describe the row, or will when they are written. $3 Chapter 2 stands for the constraint, and chapter 10 for the quality scenario, that goes with the row. The file *Quality scenarios* holds every scenario.\n- *Open questions* and *Risks*: what is still open for the row, or could go wrong, by title. The file *Open questions* describes the open questions, and chapter 11 the risks.'],
+  [/\*\*Labels\.\*\*\n\n- \*ID\*: the identifier of the row\.\n- \*Requirement\*: ([^\n]*)\n([\s\S]*?)- \*Detail\*: what the row covers, the chapters that describe it, and the open points(?: and assumptions)? it depends on\. (Most rows point [^\n]*?) A link to chapter 2 or chapter 10 leads to the constraint or the quality scenario that goes with the row\. Each open point(?: and each assumption)? links (?:its entry in chapter 11|to its entry)\./g,
+    '**Labels.** In this file, each row is a block of text:\n\n- First line: the identifier of the row, then the requirement: $1 To find a row, search for its identifier.\n- *Detail*: what the row covers, partly in key words.\n$2- *Described in*: the chapters that describe the row, or will when they are written. $3 Chapter 2 stands for the constraint, and chapter 10 for the quality scenario, that goes with the row. The file *Quality scenarios* holds every scenario.\n- *Open questions*, *Assumptions* and *Risks*: what is still open for the row, what is assumed, and what could go wrong, by title. The file *Open questions and assumptions* describes the first two, and chapter 11 the risks.'],
   [/- \*\*Scenario:\*\* a short title, and its priority: high, medium or low\./g, '- **First line:** the number, a short title, and the priority in brackets: high, medium or low.'],
 ];
 
@@ -190,6 +190,7 @@ export function markdownWriter({read, pages, parts, inFiles, diagram, width}) {
       styled('Entry detail', [field('Source', oneLine(s.source)), field('Environment', oneLine(s.environment))].join(SEP)),
       ...[['Stimulus', s.stimulus], ['Response', s.response], ['Measure', s.measure]].map(([label, text]) => styled('Entry text', field(label, oneLine(text)))),
       styled('Entry detail', field('Basis', oneLine(s.basis))),
+      ...byKind(asList(s.open_points).filter((id) => kindOf(id) === 'Assumption')).map((k) => styled('Entry detail', field(k.name, k.titles))),
     ].join('\n\n'))].join('\n\n')).join('\n\n');
   }
   const qualityTree = () => goalGroups.map((g) => [`- **${goalName(g)}**`,

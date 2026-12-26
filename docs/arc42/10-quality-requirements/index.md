@@ -8,7 +8,7 @@ reviewers: ["Jonas Hagberg (SU)", "Alexandru Mahmoud (UL)", "Kjell Petersen (UiB
 status: draft
 wave: 2
 audience: [policy, security, implementer]
-governance_refs: ["II.2", "II.3", "V.1.1", "VI.1.1", "VII.4.1", "VII.4.3", "VII.5.3", "VII.5.5", "VIII.1.3", "VIII.8.4"]
+governance_refs: ["II.2", "II.3", "V.1.1", "VI.1.1", "VII.4.1", "VII.4.3", "VII.5.1", "VII.5.3", "VII.5.5", "VIII.1.3", "VIII.8.4"]
 last_reviewed:
 ---
 
@@ -20,12 +20,12 @@ last_reviewed:
 
 </InShort>
 
-**Tests, not promises.** Most quality scenarios <Cite id="arc42" /> are written as tests that can be run again, with test records, injected faults or an audit sample. The tests look at the interfaces, so they apply equally to the [reference implementation](/glossary#reference-implementation) and to any other tool a [Genome EDIC Member Country](/glossary#genome-edic-member-country) chooses.
+**Tests, not promises.** Most quality scenarios <Cite id="arc42" /> are written as tests that can be run again, with test records, faults caused on purpose (*fault injection*) or an audit sample. The tests look at the interfaces, so they apply equally to the [reference implementation](/glossary#reference-implementation) and to any other tool a [Genome EDIC Member Country](/glossary#genome-edic-member-country) chooses.
 
-**Targets.** Figures come from a source. The only ones we add are pass marks, which turn a rule, or a design choice of our own, into a test: "never" becomes 0 and "always" becomes 100 %.
+**Targets.** Figures come from a source. Where a source gives a rule but no figure, the pass mark turns the rule into a test: "never" becomes 0 and "always" becomes 100 %.
 
 :::caution[Open point]
-Most measures say *Target to be agreed*, because no source sets a figure. We expect the targets to be set in the risk and quality management policy framework that the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) must adopt <GovRef id="V.1.1" />, and in service level agreements, informed by quality of service metrics and stress tests <Cite id="gdi-d5.5" />.
+Most measures say *Target to be agreed*, because no source sets a figure. The [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) must adopt a risk and quality management policy framework, which should also guide how risks to business continuity and to the performance of the services are handled <GovRef id="V.1.1" />. The targets belong in this framework and in service level agreements, informed by quality of service metrics and stress tests <Cite id="gdi-d5.5" />.
 :::
 
 ## Quality tree
@@ -36,11 +36,11 @@ The tree shows the qualities under each goal, most of them named after the ISO/I
 
 ## Selected quality scenarios
 
-A *national node* is what a Member Country runs for the system, at one or several organisations: its catalogue, discovery, access request handling and SPEs. Under each heading below, a table shows three scenarios in short form: the situation (*source and stimulus*) and the test (*measure*). The [complete list](/appendix/quality-scenarios) has the full scenario under the same identifier, names the source of each figure, and says where that source is only a proposal, or a Commission implementing act that is still a draft, not law <Cite id="hdeu-ia-draft" /> <Cite id="ehds-spe-ia-draft" /> <Cite id="ehds-label-ia-draft" /> <Cite id="ehds-templates-ia-draft" />. The priority of a scenario (high, medium or low) ranks it within its goal only.
+A *national node* is what a Member Country runs for the system, at one or several organisations: its catalogue, discovery, access request handling and SPEs. Under each heading below, a table shows three scenarios in short form: the situation (*source and stimulus*) and the test (*measure*). The [complete list](/appendix/quality-scenarios) has the full scenario under the same identifier, names its assumptions and where each figure comes from, and says where a source is only a proposal, or a Commission implementing act that is still a draft, not law <Cite id="hdeu-ia-draft" /> <Cite id="ehds-spe-ia-draft" /> <Cite id="ehds-label-ia-draft" /> <Cite id="ehds-templates-ia-draft" />. The priority of a scenario (high, medium or low) ranks it within its goal only.
 
 ### QG-1 Protection of data subjects, by design and by default
 
-The scenarios of this goal test where personal data are processed, what leaves a [secure processing environment (SPE)](/glossary#secure-processing-environment-spe), what each actor gets to see, and whether the choices and rights of [data subjects](/glossary#data-subject) apply every time. They also test our own design rule of chapter 1: when a protective check can't run, nothing is disclosed; a record without readable information on the data subject's choice is left out. Where an opt-out applies, a record that says "no objection" can be used.
+The scenarios of this goal test where personal data are processed, what leaves a [secure processing environment (SPE)](/glossary#secure-processing-environment-spe), what each actor gets to see, and whether the choices and rights of [data subjects](/glossary#data-subject) apply every time. They also test how the system implements the principle "If in doubt, no data should be disclosed" <GovRef id="VII.5.1" />: when a protective check can't run, nothing is disclosed; a record without readable information on the data subject's choice is left out. Where an opt-out applies, a record that says "no objection" can be used.
 
 <QualityScenarios goal="QG-1" ids="QS-32 QS-4 QS-10" columns="short" />
 
@@ -72,13 +72,13 @@ The scenarios of this goal test that the federation grows in countries, datasets
 
 These qualities matter, but are not top goals. Each line says why, and names its scenarios or their group in the quality tree.
 
-- **Availability and recovery.** We assume that most secondary use can tolerate a short outage. The scenarios focus where an outage costs most: [healthcare reuse](/glossary#healthcare-reuse), where time may be critical <GovRef id="VII.4.3" />, and sign-in, which depends on one [identity federation](/glossary#identity-federation), a risk ([chapter 11](/risks#identity-federation-dependency)). They also test that discovery results say which parts did not answer, and that a failure loses no access request, decision or dataset version. Which organisations fall under the NIS2 Directive is open. Group: *Reliability: availability, fault tolerance and recovery*.
+- **Availability and recovery.** In [healthcare reuse](/glossary#healthcare-reuse), time may be critical <GovRef id="VII.4.3" />; most other secondary use can tolerate a short outage. So the scenarios focus where an outage costs most: healthcare reuse, and sign-in, which depends on one [identity federation](/glossary#identity-federation), a risk ([chapter 11](/risks#identity-federation-dependency)). They also test that discovery results say which parts did not answer, and that a failure loses no access request, decision or dataset version. Which organisations fall under the NIS2 Directive is open. Group: *Reliability: availability, fault tolerance and recovery*.
 - **Timeliness of procedures.** People, not the system, meet the deadlines of the governance <GovRef id="VII.4.1" /> <GovRef id="VII.5.3" /> and of the <Acronym id="GDPR" /> (Art. 12(3)) <Cite id="gdpr" />; the system tracks them and adds no manual delay. Scenarios: [QS-44](/appendix/quality-scenarios#qs-44) and [QS-45](/appendix/quality-scenarios#qs-45) under QG-1, [QS-140](/appendix/quality-scenarios#qs-140) under QG-5.
 - **Long-term reproducibility.** It concerns [research](/glossary#research) and healthcare reuse only, after a project has ended: analyses can then be re-run with the same software for up to 10 years <GovRef id="VIII.8.4" />. Group of the same name.
-- **Data quality.** It is a property of the data, not of the system: for [quality management in healthcare](/glossary#quality-management-in-healthcare), for example, the clinical and phenotypic data must be of the highest quality <GovRef id="II.3" />. The architecture carries the quality labels <GovRef id="VI.1.1" /> and the dataset versions. Scenarios: [QS-88](/appendix/quality-scenarios#qs-88) and [QS-202](/appendix/quality-scenarios#qs-202) under QG-3.
+- **Data quality.** It is a property of the data, not of the system: for [quality management in healthcare](/glossary#quality-management-in-healthcare), for example, the clinical and phenotypic data must be of the highest quality <GovRef id="II.3" />. The system carries the quality labels <GovRef id="VI.1.1" /> and the dataset versions. Scenarios: [QS-88](/appendix/quality-scenarios#qs-88) and [QS-202](/appendix/quality-scenarios#qs-202) under QG-3.
 - **Transparency and inclusivity.** The governance asks for them as specific functions, which the list of [requirements](/appendix/requirements) covers, such as a register of access requests and approvals <GovRef id="VII.5.5" />, and information for data subjects in their country's official languages <GovRef id="VIII.1.3" />. Groups: *Interaction capability: transparency to the public* and *inclusivity*.
 - **Software and metadata quality and maturity.** These are inputs for QG-2, QG-4 and QG-5, not goals of their own. Project deliverables propose how to track them <Cite id="gdi-d5.5" /> <Cite id="b1mgplus-m4.6" />. Group: *Software quality and maturity*.
 - **Confidentiality of access requests.** It protects what Users disclose about their projects and methods in an access request <GovRef id="VII.4.1" />, not data subjects, so it is outside QG-1. Scenario: [QS-216](/appendix/quality-scenarios#qs-216).
-- **Cost of operation.** It matters to ministries, but it is an operations concern. QG-4 (reuse of national and EHDS services) and QG-5 (no added manual work per request) help keep it down. Group: *Cost-efficiency of operation*.
+- **Cost of operation.** It matters to ministries, but no principle of the governance names it <GovRef id="II.2" />. QG-4 (reuse of national and EHDS services) and QG-5 (no added manual work per request) help keep it down. Group: *Cost-efficiency of operation*.
 
 <QualityScenarios goal="other" ids="QS-152 QS-212 QS-161" columns="short" />

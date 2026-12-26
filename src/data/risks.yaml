@@ -28,9 +28,9 @@ risks:
     issue: 304
     what_could_happen: |-
       the architecture names the GDI Starter Kit as the [reference implementation](/glossary#reference-implementation) of a national node. Its maintainers say that its components are for development and testing only, and should be used with synthetic data only (README, read 2026-12-18) <Cite id="gdi-starter-kit" />. It is also not a secure processing environment: it gives building blocks on which a national SPE can be built <Cite id="gdi-d8.1" />. A [Genome EDIC Member Country](/glossary#genome-edic-member-country) that plans its node on the reference implementation alone has no SPE and no components fit for personal data.
-    probability: high, until a production release exists (proposed).
+    probability: high, until a production release exists.
     impact: |-
-      high: no personal data can be hosted or analysed on such a node (proposed).
+      high: no personal data can be hosted or analysed on such a node.
     mitigation: |-
       the common conformance tests apply to every implementation, the reference one included (QS-51, QS-104); each [national implementation profile](/glossary#national-implementation-profile) says which components are fit for production; the SPE follows the minimum requirements <GovRef id="VIII.3.3" /> <GovRef id="V.1.3" />, not the Starter Kit.
     owner: to be named by the architecture taskforce.
@@ -118,7 +118,7 @@ risks:
     affects: []
     issue: 161
     what_could_happen: |-
-      the governance asks for SPEs at national level that all meet the same minimum requirements <GovRef id="VIII.3.3" />, an external audit and/or work towards certification for every 1+MG IT infrastructure provider, certification of every provider whose SPE pools data from other Member Countries <GovRef id="V.1.3" />, and data kept available for reproducibility <GovRef id="VIII.8.1" />. A country may find this too costly, or not be ready in time ([chapter 4](/solution-strategy)). Each national node also waits for prior consultations of its data protection authority: before data inclusion <GovRef id="VI.1.5" />, subject-level data discovery <GovRef id="VII.2.2" />, the first access granted by a 1+MG Data Holder <GovRef id="VII.5.4" />, and the information portal and consenting app <GovRef id="VII.5.5" />. Where the authority finds that the processing would infringe the GDPR, it advises within up to eight weeks, extendable by six, and may suspend these periods until it has the information it asked for (GDPR Art. 36(2)) <Cite id="gdpr" />.
+      the governance asks for SPEs at national level that all meet the same minimum requirements <GovRef id="VIII.3.3" />, an external audit and/or work towards certification for every 1+MG IT infrastructure provider, certification of every provider whose SPE pools data from other Member Countries <GovRef id="V.1.3" />, and data kept available for reproducibility <GovRef id="VIII.8.1" />. A country may find this too costly, or not be ready in time ([chapter 4](/solution-strategy)). Each national node also waits for prior consultations of the data protection authorities: before data inclusion <GovRef id="VI.1.5" />, subject-level data discovery <GovRef id="VII.2.2" /> and the first access granted by a 1+MG Data Holder <GovRef id="VII.5.4" />. A country that uses the information portal and the consenting app of the Genome EDIC CC also waits for the consultation of the Genome EDIC CC on them <GovRef id="VII.5.5" />. Where the authority finds that the processing would infringe the GDPR, it advises within up to eight weeks, extendable by six, and may suspend these periods until it has the information it asked for (GDPR Art. 36(2)) <Cite id="gdpr" />.
     probability: medium.
     impact: |-
       medium: the country joins late or offers fewer data, and Users see an uneven federation.

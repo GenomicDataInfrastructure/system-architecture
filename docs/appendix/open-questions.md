@@ -24,7 +24,7 @@ import Dependencies from '@site/src/data/open-questions.dependencies.mdx';
 
 </InShort>
 
-The box at the top of every page shows the open questions, the assumptions and the risks that could affect it. When a question is settled, its entry is removed, and the pages it could affect are updated. What could go wrong, and what must be paid back later, is in [chapter 11](/risks).
+The box at the top of every page shows the open questions, the assumptions and the risks that could affect it. When a question is settled, its entry is removed, and the pages it could affect are updated. Risks and technical debt are in [chapter 11](/risks). Numbers such as REQ-GN-46 and QS-51 stand for a row on the appendix pages [Requirements](/appendix/requirements) and [Quality scenarios](/appendix/quality-scenarios).
 
 ## Open in the governance {#open-in-the-governance}
 

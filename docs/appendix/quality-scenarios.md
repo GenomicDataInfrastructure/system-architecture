@@ -33,15 +33,15 @@ This is the complete list of the scenarios that test the [Genome EDIC system](/g
 - **Stimulus:** what happens, for example a request, a change, an attack or a fault.
 - **Environment:** the state of the system at that moment, for example normal operation, peak load, degraded operation or a test environment.
 - **Response:** what the system does.
-- **Measure:** how a test or an audit checks the response. After it comes its *basis*: where the figure comes from, or why no figure is set yet.
+- **Measure:** how a test or an audit checks the response. After it comes its *basis*: where the figure comes from, or why no figure is set yet. Then come the *assumptions* that the scenario rests on, if any.
 
 **Figures.** A figure in a measure has one of three origins:
 
 - A source sets it, for example the 12 working days for objections in [QS-32](#qs-32). The basis names the source.
 - It follows from a rule: "never" becomes 0, and "always" becomes 100 %. This is also the reason where the basis doesn't explain a 0 or a 100 %.
-- It is our own choice. The basis then says so, for example with *the architecture's proposal*, *our own design rule* or *our reading*.
+- It rests on an assumption, where no source gives a figure. The figure then implements the section of the governance, or the article of the law, that the basis names. The appendix page [Open questions and assumptions](/appendix/open-questions) lists these assumptions, so that they can be reviewed.
 
-**References.** <Acronym id="DG" /> stands for the 1+MG Data Governance, not for a Directorate-General: *DG VII.1.3* is its section VII.1.3. Codes such as *OPR-7* are the numbers of items in the source named next to them.
+**References.** <Acronym id="DG" /> stands for the 1+MG Data Governance, not for a Directorate-General: *DG VII.1.3* is its section VII.1.3. Codes such as *OPR-7* are the numbers of items in the source named next to them. Some sources are deliverables of projects, such as B1MG+, GDI and TEHDAS2: what a basis takes from them is a proposal or guidance. It is not binding, and the Genome EDIC has not adopted it.
 
 **Targets.** *Target to be agreed* means that the measure is not complete yet. It names what is missing: a figure, a list, a method, or who does the check. How the targets will be set is an open question.
 
