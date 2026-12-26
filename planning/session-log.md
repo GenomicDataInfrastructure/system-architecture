@@ -2,6 +2,14 @@
 
 Newest first. Keep each entry to a few lines: what was done, what is next, where things are.
 
+## 2026-12-26 — Second pass before the Word review, and a last look at the files (B. Pacheco with Claude)
+- Asked by the architecture lead: no texts between the tables of 1.1; a text that implements the governance, without "we" and "ours"; Word files that run on, without the line in italics under the titles; a proposed target for each quality scenario that had none. Decided D-057, D-058 (#324) and D-059 (#252). The changes are on #250 to #253 and #323.
+- New: the register of assumptions (`src/data/assumptions.yaml`, 26 entries), on the appendix page *Open questions and assumptions*. Requirements and scenarios name the assumptions that they rest on.
+- The proposed targets: 163 scenarios, 40 of the values shared (*Common targets* on the page of the scenarios). The taskforce validates them.
+- The Word files were read as Word draws them, all 373 pages, before they go to the reviewers. Nothing had to stop them. The corrections are in this pull request (builder, glossary, the meaning of QM) and on #250 to #253 and #323.
+- The review comments of 24 December on #252 and #253 are answered. New open question: whether the EHDS replaces further national conditions (`national-conditions-ehds`, on #253).
+- Next: the reviewers get the Word files; the taskforce looks at the proposed targets; somebody has to be named for the assumptions; legal experts for 2.1 and the open legal questions.
+
 ## 2026-12-24 — Word files for a review, built from one branch (B. Pacheco with Claude)
 - Asked by the architecture lead: the system architecture as a Word file with the contents of the website, and the appendices as files of their own, for reviewers who don't use GitHub. They hold the open pull requests that are ready (#250, #251, #252, #253, #256). The builder takes the branch that is checked out, and is part of the code. Decided D-055 (refines D-028).
 - New: `npm run review-docx`. The files hold the architecture only; the instructions for the reviewers go into the message that the lead sends with them. No new dependency.
