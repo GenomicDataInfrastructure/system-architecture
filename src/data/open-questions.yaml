@@ -6,7 +6,7 @@
 #   - id: dataset-type-choice        never changed: links to the entry, on pages and in issues, use it
 #     title: Who chooses the type of a dataset
 #     group: architecture            governance: the governance says itself that the point is open
-#                                    architecture: the governance doesn't answer, but we need an answer
+#                                    architecture: the governance doesn't answer, but the design needs an answer
 #                                    dependencies: work outside this architecture that it depends on
 #     affects: [/context/business]   addresses of the pages it could affect; [] if none is known yet
 #     issue: 85                      number of its GitHub issue; none if it has no issue yet

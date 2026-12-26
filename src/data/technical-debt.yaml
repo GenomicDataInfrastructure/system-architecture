@@ -11,13 +11,13 @@
 #     what_we_owe: |-
 #       the shortcut, and what the target design asks for instead
 #     why_we_took_it: |-
-#       the reason, and what we gained
+#       the reason, and what was gained
 #     impact: |-
 #       low, medium or high, and why
 #     how_to_pay_it_back: |-
 #       what has to be done, and when
 #
-# The page shows each text after its label ("What we owe: …"), so it starts in lower case and ends with a
+# The page shows each text after its label ("What is owed: …"), so it starts in lower case and ends with a
 # full stop. Texts are Markdown, and may hold <GovRef id="…" />, <Cite id="…" /> and <Acronym id="…" />.
 # A link to another open question, risk or piece of technical debt is its id only: [its title](#penalties).
 
