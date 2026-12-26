@@ -79,14 +79,14 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 
 **1.1 headings:** how to read the page (the keywords); the 3 to 5 most important requirements, each in a few plain words, with the rows that hold the binding text in brackets (arc42 FAQ C-1-1); then requirements by lifecycle phase (inclusion, access, use), as a table *ID · requirement · type of use · source · detail*; then the requirements from the EHDS. The requirements that apply in every phase are only in the complete list. 1.1 shows its rows from the data file with `<Requirements ids="REQ-IN-1 REQ-AC-4 …" columns="short" />` (decision D-051; 1.1 switches to it after #251 is merged). Retired IDs are listed only on the appendix page *Requirements*.
 
-**1.1 rows:** a short extract that *refers to* the requirements documents (the 1+MG Data Governance and the EHDS), not a copy of them. About 15 to 25 essential rows, one requirement per row, with the system as subject, in one of four patterns (ISO/IEC/IEEE 29148, EARS):
+**1.1 rows:** a short extract that *refers to* the requirements documents (the 1+MG Data Governance and the EHDS), not a copy of them. About 15 to 30 essential rows, one requirement per row, with the system as subject, in one of four patterns (ISO/IEC/IEEE 29148, EARS):
 
 - `The system shall <capability>.`
 - `The system shall let <actor> <action>.`
 - `When <trigger>, the system shall <response>.`
 - `Where <condition>, the system shall <response>.`
 
-*Shall* is mandatory, *should* recommended (only where the governance itself says "should"), *may* optional. The architecture lead may decide on *shall* where the governance says "should"; the *Detail* of the row then says so.
+*Shall* is mandatory, *should* recommended (only where the governance itself says "should"), *may* optional. The architecture lead may decide on *shall* where the governance says "should". The row then names the assumption `should-as-shall` in its `open_points`, and the *Detail* doesn't comment on it (decision D-057).
 
 **Functions only** (decision D-052). A row says what the system does. Before you add a row, check that it is one:
 
@@ -102,6 +102,7 @@ A text that mixes them is split: the function stays as the row, and its *Detail*
 
 **One short sentence per row** (decision D-052):
 
+- No text stands between the tables of 1.1. What such a text says is a row, a constraint in chapter 2 or a quality scenario: look for the one that exists before you add a new one.
 - One function, in about 30 words at most. No second sentence, and no "it should also …": that is another row, a constraint or a quality scenario.
 - No adverb after the verb ("immediately", "automatically", "easily"): it is a quality scenario.
 - Say what the system does, not that it "offers tools", "supports" or "provides an interface".

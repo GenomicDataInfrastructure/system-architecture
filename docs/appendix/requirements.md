@@ -22,7 +22,7 @@ last_reviewed:
 
 ## How to read this page
 
-The requirements come from the <Acronym id="1+MG" /> Data Governance, version 2025-12 <Cite id="dg" />, and the European Health Data Space (<Acronym id="EHDS" />) <Cite id="ehds" />, including the Commission's draft implementing act on HealthData@EU <Cite id="hdeu-ia-draft" />, which is not adopted yet. A few rows go further than these sources, for example with a "shall" where the governance says "should", or come from the architecture itself. Their *Detail* says so.
+The requirements come from the <Acronym id="1+MG" /> Data Governance, version 2025-12 <Cite id="dg" />, and the European Health Data Space (<Acronym id="EHDS" />) <Cite id="ehds" />, including the Commission's draft implementing act on HealthData@EU <Cite id="hdeu-ia-draft" />, which is not adopted yet. Each row implements a section or an article of these sources. Some rows rest on an assumption, for example a "shall" where the governance says "should". Such a row names its assumption. The appendix page [Open questions and assumptions](/appendix/open-questions) lists all of them, so that they can be reviewed.
 
 **What the list holds.** The rows are functional requirements: what the system does. Two kinds of requirement are on other pages. What limits the system is a constraint, in [chapter 2](/constraints): the law, the way the Genome EDIC is organised, and the standards it must use. How well the system must work is a quality scenario, in [chapter 10](/quality): for example how fast, how secure or how easy to use.
 
@@ -44,8 +44,8 @@ The requirements come from the <Acronym id="1+MG" /> Data Governance, version 20
 - *Type of use*: the types of use the row applies to: [research](/glossary#research), [policy development](/glossary#policy-development), [quality management in healthcare](/glossary#quality-management-in-healthcare) (<Acronym id="QM" />) and [healthcare reuse](/glossary#healthcare-reuse). The governance marks rules that apply only to some types of use.
 - *Type of dataset*: the types of dataset the row applies to: [1+MG cohort datasets](/glossary#1mg-cohort-datasets), [1+MG compliant datasets](/glossary#1mg-compliant-datasets) and [externally governed datasets](/glossary#externally-governed-datasets).
 - *Building block*: the building blocks in [chapter 5](/building-blocks) that deliver the row.
-- *Source*: the governance section, the EHDS article, or the article of the Commission's draft implementing act on HealthData@EU, that the row comes from. A draft article is always marked "draft implementing act". For a row that comes from the architecture itself, it is the section the row builds on.
-- *Detail*: what the row covers, the chapters that describe it, and the open points it depends on. Most rows point to the lifecycle scenarios of chapter 6 for the steps, or to [chapter 8](/concepts) for the concepts. A link to chapter 2 or chapter 10 leads to the constraint or the quality scenario that goes with the row. Each open point links to its entry.
+- *Source*: the governance section, the EHDS article, or the article of the Commission's draft implementing act on HealthData@EU, that the row comes from. A draft article is always marked "draft implementing act".
+- *Detail*: what the row covers, the chapters that describe it, and the open points and assumptions it depends on. Most rows point to the lifecycle scenarios of chapter 6 for the steps, or to [chapter 8](/concepts) for the concepts. A link to chapter 2 or chapter 10 leads to the constraint or the quality scenario that goes with the row. Each open point and each assumption links to its entry.
 
 ## Data inclusion
 
