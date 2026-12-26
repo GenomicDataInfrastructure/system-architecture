@@ -146,8 +146,8 @@ export function markdownWriter({read, pages, parts, inFiles, diagram, width}) {
   /** The entries by kind, open questions first: "Open questions" and their titles, "Risks" and theirs. */
   const kindOf = (id) => entryById.get(id)?.register.kind ?? 'Open question';
   const byKind = (ids) => [...new Set(REGISTERS.map((r) => r.kind))].map((kind) => [kind, ids.filter((id) => kindOf(id) === kind)]).filter(([, list]) => list.length).map(([kind, list]) => ({
-    name: list.length > 1 ? kind.replace(/(question|risk)$/i, '$1s') : kind,
-    place: kind === 'Open question' ? '' : ' (chapter 11)',
+    name: list.length > 1 ? kind.replace(/(question|assumption|risk)$/i, '$1s') : kind,
+    place: ['Open question', 'Assumption'].includes(kind) ? '' : ' (chapter 11)',
     count: list.length,
     titles: list.map((id) => `[=${entryById.get(id)?.title ?? id}](${RISKS}#${id})`).join('; '), // "=": see links()
   }));

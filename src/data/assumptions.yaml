@@ -1,0 +1,425 @@
+# Assumptions (decision D-057): rules that the system needs, where the governance or the law gives only the aim, or says
+# "should". The appendix page Open questions and assumptions shows them, so that they can be reviewed together.
+# How to write an entry: docs/handbook/recipes.md, "Risks, technical debt and open questions".
+# After editing, run `npm run meta` (or restart `npm start`); `npm run check` validates the file.
+#
+# assumptions:                one entry per rule, or per group of rules that are confirmed together; in alphabetical order
+#   - id: pass-marks          never changed: rows name the entry with it, in open_points
+#     title: Pass marks of 0 and 100 %     the rule itself, in a few words
+#     affects: [/quality]     addresses of the pages that rest on it, beyond those that show rows that name it
+#     what_is_assumed: |-
+#       the rule that the text uses
+#     what_the_sources_say: |-
+#       what the governance and the law say about it, with the sections: the aim that the rule serves
+#     what_depends_on_it: |-
+#       what changes if it is not confirmed
+#     who_confirms_it: |-
+#       the body or the experts who can confirm it
+#
+# The page shows each text after its label ("What is assumed: …"), so it starts in lower case and ends with a
+# full stop. Texts are Markdown, and may hold <GovRef id="…" />, <Cite id="…" /> and <Acronym id="…" />.
+# A link to another entry is its id only: [its title](#output-control-actor).
+
+assumptions:
+  - id: component-register
+    title: A record of all components, and a check before each release
+    affects: []
+    what_is_assumed: |-
+      changes to the system are controlled like this:
+
+      - Each operator keeps an up-to-date record of its components, their versions and their dependencies, and assesses, tests and approves a change before it goes into operation (QS-107, QS-220).
+      - A release that touches personal data is first checked against the data protection impact assessment, and the check is recorded (QS-48).
+      - A new release of a tool for federated analysis first passes the reference analyses (QS-86).
+    what_the_sources_say: |-
+      a risk and quality management policy framework guides the services, the IT infrastructure and the tools <GovRef id="V.1.1" />. Tools for federated analysis must have guaranteed quality <GovRef id="VIII.3.3" />. Data protection measures are needed when the means of processing are chosen, and during the processing (GDPR Art. 25(1)) <Cite id="gdpr" />. None of them asks for such a record, or for a check of each release.
+    what_depends_on_it: |-
+      the work of the operators with each change, and how fast a vulnerability is traced to the nodes concerned.
+    who_confirms_it: |-
+      security experts, together with the architecture taskforce.
+
+  - id: unidentified-requests
+    title: A request of a data subject reaches the controller with the key-coded identifiers
+    affects: [/constraints/legal]
+    what_is_assumed: |-
+      where a controller holds only data under key-coded identifiers, the national part of the system passes on the request of a data subject together with the identifiers of their records, so that the controller can act on it (REQ-GN-16e, REQ-GN-16f).
+    what_the_sources_say: |-
+      a controller that can't identify a person need not act on their request, unless the person provides more information (GDPR Art. 11(2), 12(2)) <Cite id="gdpr" />. Each Member Country enables data subjects to exercise their rights, and can restore the link between identity and key-coded identifiers <GovRef id="V.2.4" />. The 1+MG NCP collects consents and objections, and passes them on to the national parties concerned and to the 1+MG DAC <GovRef id="VII.5.3" />. How other requests, such as access or erasure, reach a controller is not said.
+    what_depends_on_it: |-
+      whether data subjects can use their rights against a controller in another country.
+    who_confirms_it: |-
+      data protection officers and legal experts.
+
+  - id: access-request-steps
+    title: 'Access requests: steps that the governance leaves open'
+    affects: []
+    what_is_assumed: |-
+      these steps belong to the handling of an access request:
+
+      - A service provider that asks for access for quality management in healthcare names the healthcare provider it acts for (REQ-AC-126).
+      - The review deadlines start again for every resubmitted request, whatever the reason for the rejection (REQ-AC-103).
+      - When an applicant withdraws an application that came through HealthData@EU, the Genome EDIC closes its review without a decision (REQ-EH-100).
+      - A question that the help desk refers to others stays open at the help desk until it is answered (QS-206).
+      - Where a project has no publication, the User says why, and the system records it (REQ-US-65).
+    what_the_sources_say: |-
+      a service provider may ask for access on behalf of a healthcare provider <GovRef id="II.3" />. The clock is reset after a rejection for missing or inconsistent information <GovRef id="VII.3.1" />; for other resubmissions, no deadline is named <GovRef id="VII.5.5" />. The Genome EDIC CC is responsible for finding an answer that it doesn't have <GovRef id="VII.2.1" />. Users must publish, unless there are good reasons not to <GovRef id="VIII.7.1" />. Neither the governance nor the EHDS says that a withdrawal ends a review; EHDS Art. 62(5) only settles its costs <Cite id="ehds" />.
+    what_depends_on_it: |-
+      the fields of the request form, the clock of the review, and what the help desk and the register of projects show.
+    who_confirms_it: |-
+      the authors of the governance.
+
+  - id: alerts-and-logs
+    title: Alerts, and what a log holds
+    affects: [/introduction/quality-goals]
+    what_is_assumed: |-
+      the access logging that the governance asks for has these features:
+
+      - An alert is raised when a protective check can't run (QS-4, QS-5), when somebody tries to move data out of an SPE around output control (QS-11), when a request goes beyond the role of the caller (QS-68), when somebody tries to exploit a vulnerability (QS-71), when a stored record is changed (QS-79), and when an unusual number of identifiers is resolved (QS-168).
+      - Nobody can change the log of their own actions: the log is append-only, and outside the control of the administrator (QS-169).
+      - The log of an SPE holds no record of the content of a User's work, such as keystrokes or screen content (QS-194).
+      - Logs and other evidence stay, as a rule, where they are produced.
+    what_the_sources_say: |-
+      providers take measures that reflect the high risk, among them access logging <GovRef id="V.1.3" />, and it is important that they can act immediately when they detect an anomaly <GovRef id="VIII.3.3" />. The governance names no alert, and doesn't say what a log must not hold or who controls it. Personal data must be limited to what is necessary (GDPR Art. 5(1)(c)) <Cite id="gdpr" />. Documentation should be administered through interfaces instead of parallel book-keeping <GovRef id="VIII.1.2" />.
+    what_depends_on_it: |-
+      the logging and the monitoring of every node and of the central services, and the effort to answer alerts.
+    who_confirms_it: |-
+      security experts and data protection officers, together with the architecture taskforce.
+
+  - id: catalogue-upkeep
+    title: 'Catalogue: what happens to data and descriptions that fail, change or go'
+    affects: []
+    what_is_assumed: |-
+      the check of the data and their descriptions, and the central data catalogue, work like this:
+
+      - Data or a description that fail the check go back to the 1+MG Data Provider with the reasons, whatever tool produced them (QS-88, QS-101, QS-202).
+      - A withdrawn dataset is no longer counted in discovery, and no new access request for it is accepted (QS-204).
+      - An externally governed dataset has an address for requesting access, and the address is checked (QS-218).
+      - A dataset that can be requested through the Genome EDIC and through the EHDS has one entry for each route, and no more than 12 months pass between two checks of a description (QS-119).
+    what_the_sources_say: |-
+      the 1+MG NCP checks the data and the metadata <GovRef id="VI.4.4" />, and the 1+MG Data Provider transforms and cleans the data <GovRef id="VI.2.2" />; what follows when a check fails is not said. A Member Country may withdraw data from future availability <GovRef id="VIII.8.3" />. Users can contact the providers of externally governed datasets directly <GovRef id="VII.3.1" />. The catalogue gives an overview of all the available data, and is interoperable with the EU dataset catalogue <GovRef id="VII.2.1" />. The EHDS asks for a check "at a minimum on an annual basis" (EHDS Art. 60(3)) <Cite id="ehds" />.
+    what_depends_on_it: |-
+      the inclusion workflow, the catalogue and discovery.
+    who_confirms_it: |-
+      the architecture taskforce, with experts on data and metadata.
+
+  - id: common-interfaces
+    title: 'Common interfaces: who decides on them, versions and interruptions'
+    affects: []
+    what_is_assumed: |-
+      the common interfaces between the parts of the system follow these rules:
+
+      - The Genome EDIC CC publishes the common interfaces and their versions, and makes the final decisions on them (QS-112).
+      - Each component supports two successive versions, so that the parts can be upgraded one by one (QS-105, QS-111).
+      - Parts run by different organisations exchange data only through the common interfaces (QS-118).
+      - What an interruption stops is kept, and delivered in order once the connection is back (QS-1, QS-123, QS-152, QS-155).
+    what_the_sources_say: |-
+      the Genome EDIC CC coordinates the activities and ensures quality, and the Genome EDIC Assembly of Members sets the minimum requirements for the harmonisation <GovRef id="I" />. The Member Countries continue to define the requirements <GovRef id="II.2" />. The Genome EDIC CC provides the interfaces between the central information database and the information portals <GovRef id="V.2.2" />; for the other interfaces, no section names who decides. National entities can contribute to a segregation with independent components <GovRef id="V.1.4" />. A framework guides the risks to business continuity <GovRef id="V.1.1" />. B1MG+ proposes that a party with a mandate makes the final decisions on the interfaces <Cite id="b1mgplus-d2.10" />, a proposal that is not adopted.
+    what_depends_on_it: |-
+      how the interfaces are managed, and what every component must support.
+    who_confirms_it: |-
+      the Genome EDIC Assembly of Members for the role of the Genome EDIC CC, because it takes all the decisions on the principles for the operations <GovRef id="I" />; the architecture taskforce for the other rules.
+
+  - id: common-tests
+    title: 'Common tests: each part passes them before it joins'
+    affects: [/introduction/quality-goals, /quality]
+    what_is_assumed: |-
+      the parts of the system prove with tests that they meet the common requirements:
+
+      - The Genome EDIC CC runs the same conformance tests on every national node, SPE and central service, and admits a part only when it passes (QS-51, QS-100, QS-102, QS-133).
+      - The tests run again at regular intervals. A part that fails is corrected, or suspended for a time (QS-52).
+      - The tests are published, so that everybody who builds a component can run them first (QS-104).
+    what_the_sources_say: |-
+      IT infrastructure and processes must be vetted for security <GovRef id="II.2" />. The Genome EDIC determines the minimum requirements under which an SPE can serve <GovRef id="VIII.2.1" />, the IT infrastructure must be accredited <GovRef id="III" />, and the Genome EDIC CC must add controls beyond audits and certifications where necessary <GovRef id="V.1.2" />. No section names such tests, or says who admits or suspends a node. B1MG+ proposes them <Cite id="b1mgplus-d2.10" />, a proposal that is not adopted. How far they run on a node in operation is an open question.
+    what_depends_on_it: |-
+      how a Member Country joins, how it replaces a component, and which evidence audits still have to collect.
+    who_confirms_it: |-
+      the Genome EDIC Assembly of Members, with the experts who define the accreditation <GovRef id="III" />.
+
+  - id: discovery-safeguards
+    title: Discovery returns only a count, and never one below a minimum
+    affects: [/context/business, /introduction/quality-goals, /introduction/requirements]
+    what_is_assumed: |-
+      the safeguards of subject-level data discovery are these:
+
+      - The User gets only the number of matching records, and never a number below a minimum that the data protection impact assessment sets (REQ-AC-3, QS-37, QS-40).
+      - The safeguards also cover the differences between overlapping searches, and Users who act together (QS-38).
+      - The 1+MG User Portal stops and logs a search that doesn't meet the conditions, before it reaches a 1+MG Data Host (QS-196). It also looks for suspicious patterns that spread over several hosts (QS-63).
+    what_the_sources_say: |-
+      the search has built-in safeguards in line with the data protection impact assessment <GovRef id="VII.2.3" />, which should also consider results that add up across several 1+MG Data Hosts <GovRef id="VII.2.2" />. Users determine the number of relevant records, and no personal data are transmitted to them <GovRef id="VII.2.4" />. The 1+MG Data Host logs the searches, and detects suspicious behaviour <GovRef id="VII.2.3" />. No section names a minimum, overlapping searches, or a task of the portal.
+    what_depends_on_it: |-
+      how useful discovery is for rare diseases, where counts are small, and how well it protects the people behind them.
+    who_confirms_it: |-
+      the controllers who carry out the data protection impact assessment of discovery, with data protection authorities.
+
+  - id: component-descriptions
+    title: Each component and each dataset comes with the facts that controllers need
+    affects: [/constraints/legal]
+    what_is_assumed: |-
+      controllers find what they need with the component or the dataset:
+
+      - Each component comes with a description of its processing and its security measures, for the data protection impact assessment of the controllers (REQ-GN-3, REQ-GN-5).
+      - The origin, the collection process and the original purpose of collection are kept with each dataset, so that a User Organisation that later places a high-risk artificial intelligence system on the market has them.
+    what_the_sources_say: |-
+      a 1+MG IT infrastructure provider must document its local operations and its risk management, and must support the data protection impact assessments of the controllers <GovRef id="V.1.3" />. That each component comes with a description is not said. Knowledge that is relevant for the use of the data "is important to be documented" <GovRef id="VI.3.2" />, without a list of facts. The Artificial Intelligence Act puts the duty on the provider of the system (Art. 10), not on those who supply the data.
+    what_depends_on_it: |-
+      the documentation of the components, and the metadata of the datasets.
+    who_confirms_it: |-
+      data protection officers and legal experts.
+
+  - id: national-implementation-profile
+    title: Each country records its choices in one document
+    affects: [/constraints/organisational, /context/business, /glossary, /introduction/stakeholders]
+    what_is_assumed: |-
+      each Genome EDIC Member Country has a national implementation profile. It records the conditions of national law, which organisation takes which role, and how the national part meets the common requirements (QS-102, QS-103, QS-107, QS-108, QS-190).
+    what_the_sources_say: |-
+      the 1+MG NCP is the place where the national conditions are known <GovRef id="VI.1.4" />, each country puts the necessary structures in place <GovRef id="I" />, and it is free in how it implements its part, as long as that satisfies the requirements <GovRef id="II.2" />. No section names a document for this. The choice on pooling is communicated as ELSI metadata <GovRef id="VIII.3.4" />.
+    what_depends_on_it: |-
+      where the other parties look up the choices of a country, and what an audit compares.
+    who_confirms_it: |-
+      the Genome EDIC Member Countries.
+
+  - id: growth-and-change
+    title: Growth and new versions change nothing elsewhere
+    affects: [/constraints/governance-principles, /introduction/quality-goals]
+    what_is_assumed: |-
+      the system scales, and follows changes, under strict conditions:
+
+      - More access requests bring no added manual step and no more staff effort per request (QS-45, QS-50, QS-97, QS-98, QS-137, QS-139, QS-140, QS-141, QS-156, QS-167).
+      - A new Member Country, a national tool or a country's choice of consent changes nothing in the central services, in the common interfaces or in other countries (QS-100, QS-102, QS-103, QS-108, QS-133, QS-136).
+      - New data models, requirements, timeframes and EHDS rules go into operation without rebuilding components, unless they bring breaking changes (QS-105, QS-106, QS-109, QS-110, QS-131, QS-209).
+      - No central service takes away a choice that the governance leaves to the Member Countries.
+    what_the_sources_say: |-
+      operations should scale to large data volumes and many users, and the Member Countries continue to define the requirements <GovRef id="II.2" />. The documentation of requests and decisions needs no manual interactions <GovRef id="VII.5.5" />, and IT tools are strongly recommended <GovRef id="VII.3.1" />. National implementation has as much flexibility as possible, while central coordination does what is more efficient at central level <GovRef id="I" />. No section goes as far as "nothing changes".
+    what_depends_on_it: |-
+      the cost of the first version: interfaces and components must be prepared for change from the start.
+    who_confirms_it: |-
+      the architecture taskforce, with the operators of the nodes.
+
+  - id: spe-import-export-checks
+    title: How imports into an SPE and exports from it are checked
+    affects: []
+    what_is_assumed: |-
+      output control and the review of imports follow these rules:
+
+      - The person who checks an export is not the requester, and doesn't act for the same User Organisation (QS-10).
+      - An export is checked against the earlier exports of the same project (QS-175), and combined results of several SPEs are checked as a whole (QS-13).
+      - A trained model, individual-level results or a synthetic dataset leave an SPE only with a recorded assessment that shows that they hold no personal data (QS-177).
+      - An import without a recorded review is refused, and the refusal is logged (QS-184).
+    what_the_sources_say: |-
+      Users can only download non-personal results <GovRef id="II.2" />, conflicts of interest are mitigated <GovRef id="V.1.4" />, and imports need sufficient documentation and a security review <GovRef id="VIII.3.1" />. For an SPE that serves a data permit, the health data access body reviews each download request (EHDS Art. 73(2)) <Cite id="ehds" />. For all other exports, who checks them, and how, is not said: see [Who checks outputs before they leave an SPE](#output-control-actor).
+    what_depends_on_it: |-
+      the staff and the tools for output control at every SPE, and how long a User waits for a result.
+    who_confirms_it: |-
+      the operators of SPEs and data protection officers, together with the architecture taskforce.
+
+  - id: short-outages
+    title: Most secondary use can tolerate a short outage
+    affects: [/quality]
+    what_is_assumed: |-
+      except for healthcare reuse, a short outage of a service does little harm. So the scenarios on availability look first at healthcare reuse and at sign-in, and a discovery result names the nodes that did not answer (QS-152).
+    what_the_sources_say: |-
+      in healthcare reuse, time may be critical <GovRef id="VII.4.3" />. A framework guides the risks to business continuity and to the performance of the services <GovRef id="V.1.1" />. No section says which outage is tolerable.
+    what_depends_on_it: |-
+      the service levels of the nodes, and with them a large part of the cost of operation.
+    who_confirms_it: |-
+      the architecture taskforce, with Users and the operators of the nodes.
+
+  - id: opt-out-counted
+    title: No objection recorded means that the record can be used
+    affects: [/constraints/organisational, /introduction/requirements, /quality]
+    what_is_assumed: |-
+      where national law gives an opt-out, and the metadata say that the data subject has not objected, the record counts in discovery and is released for an approved project (REQ-AC-34, REQ-AC-111, QS-31, QS-32). So the metadata say for each data subject whether they objected, also where they did not (REQ-IN-3).
+    what_the_sources_say: |-
+      the options are offered in an opt-in or opt-out procedure, and consent to hold and disclose the data is needed where legislation can't be the legal basis <GovRef id="VI.1.2" />. Data subjects can decide not to object <GovRef id="V.2.2" />. But the same governance asks the 1+MG Data Provider to obtain consent for healthcare for other patients, for being found for clinical trials or observational studies, and for subject-level data discovery, and names no exception there <GovRef id="VI.1.5" />. So another reader could say that an opt-out is not enough for these uses. Recording that somebody has not objected is not asked for.
+    what_depends_on_it: |-
+      whether the data of countries with an opt-out show up in discovery at all.
+    who_confirms_it: |-
+      the authors of the governance, and legal experts. This is one of the first assumptions to look at.
+
+  - id: pass-marks
+    title: Pass marks of 0 and 100 %
+    affects: [/quality]
+    what_is_assumed: |-
+      where a source gives a rule but no figure, the test of the rule has a strict pass mark: "never" becomes 0, and "always" becomes 100 %. This also holds where the source only says "reliable", "secure" or "immediately", and for the restore after a failure: no agreement, log entry, identity link, choice of a data subject or erasure may be lost (QS-151, QS-212).
+    what_the_sources_say: |-
+      the principles of the governance still have to be turned into concrete rules and quality measures <GovRef id="II.1" />. No section gives a pass mark for a test.
+    what_depends_on_it: |-
+      the cost of meeting and testing the scenarios. A pass mark of 0 is expensive where people make mistakes.
+    who_confirms_it: |-
+      the architecture taskforce, together with the proposed targets.
+
+  - id: should-as-shall
+    title: Recommendations of the governance are implemented as mandatory
+    affects: [/constraints/governance-principles, /introduction/requirements]
+    what_is_assumed: |-
+      the system must do what the governance recommends ("should") in these places:
+
+      - federated analysis across countries <GovRef id="VIII.3.3" /> (REQ-US-28);
+      - the public register of approved projects, with their results and publications <GovRef id="VIII.1.2" /> <GovRef id="VIII.7.3" /> (REQ-US-11, REQ-US-62, QS-166);
+      - only general information in the register of access requests and approvals <GovRef id="VII.5.5" /> (REQ-US-11, QS-50);
+      - an information portal where data subjects see the projects, and set how they are informed <GovRef id="V.2.2" /> <GovRef id="V.2.4" /> (REQ-AC-121, REQ-GN-32, QS-34, QS-45, QS-213);
+      - rules for handling data that Users accept before a search <GovRef id="VII.2.1" /> <GovRef id="VII.2.4" /> (REQ-AC-41);
+      - new key-coded identifiers in another repository, and genomic data stored apart from clinical data <GovRef id="VI.4.1" /> (REQ-IN-5, REQ-IN-29, QS-19, QS-20);
+      - structured exchanges with treating healthcare professionals <GovRef id="VIII.5.3" /> (QS-23), and the "no return" choice for incidental findings <GovRef id="VIII.11.2" /> (QS-36);
+      - the full trail of a project in one place <GovRef id="VIII.1.2" /> (REQ-GN-13, QS-65), and archives that refer to dataset versions instead of copies <GovRef id="VIII.8.4" /> (REQ-US-83, QS-162);
+      - a copy of the access records for each 1+MG Data Holder <GovRef id="VII.5.5" /> (QS-69, QS-139);
+      - a reminder before the period for publishing results ends <GovRef id="VIII.7.3" /> (QS-129).
+    what_the_sources_say: |-
+      in each of these places, the section named says "should", not "must". Related duties are mandatory: for example, data subjects must be informed <GovRef id="VII.5.3" />, and statistics on access, with a register of access requests and approvals, must be published <GovRef id="VII.5.5" />.
+    what_depends_on_it: |-
+      if one of them stays a recommendation, its requirement says "should", and a country may leave it out.
+    who_confirms_it: |-
+      the Genome EDIC Assembly of Members, which sets the minimum requirements for all countries <GovRef id="I" />, with the advice of the authors of the governance.
+
+  - id: security-measures
+    title: Security measures that the governance names only in general
+    affects: [/glossary, /introduction/quality-goals]
+    what_is_assumed: |-
+      the measures that the governance names in general take this form:
+
+      - Every connection across a trust boundary, and all storage and backups at 1+MG Data Hosts and SPEs, are encrypted (QS-17).
+      - Access decisions are signed with keys held outside the central services, and the 1+MG Data Host checks them before it releases data (QS-69, QS-74).
+      - Privileged accounts always need more than one factor (QS-197), and an SPE locks a session that stays idle (QS-198).
+      - Critical vulnerabilities are fixed within a set time (QS-71).
+      - Key-coded identifiers come from a lookup table, or from a keyed function whose secret is held apart from the data (QS-178). Each project gets new ones (QS-171), and the sender replaces them before data go to another repository (REQ-IN-29, QS-19).
+      - Texts are translated only with a tool that was assessed for privacy, under the control of the sender or under a processing contract (QS-26).
+      - The information security management system of the Genome EDIC covers every central service (QS-193).
+    what_the_sources_say: |-
+      providers take measures that reflect the high risk, among them secure storage, encryption, access logging, and secure and robust authentication <GovRef id="V.1.3" />. The 1+MG Data Host must ensure that only data covered by the data use agreement are made available <GovRef id="VIII.3.3" />. Key-coded identifiers used in a different context should be replaced <GovRef id="VI.4.1" />, and the link to the identity must be reliable <GovRef id="VII.5.2" />, also for project-specific identifiers <GovRef id="VIII.5.2" />. Privacy must be considered when tools support a translation <GovRef id="VIII.1.3" />. The Genome EDIC has an information security management system <GovRef id="V.1.1" />. NIS2 asks for multi-factor authentication "where appropriate" (Art. 21(2)(j)) <Cite id="nis2" />.
+    what_depends_on_it: |-
+      the minimum requirements for every node, and what an audit checks.
+    who_confirms_it: |-
+      the Genome EDIC Assembly of Members, which adopts the security policies <GovRef id="V.1.1" /> and the technical and organisational measures <GovRef id="VI.1.1" />, with the advice of security experts.
+
+  - id: data-subject-services
+    title: 'Services for data subjects: receipts, records and easy use'
+    affects: []
+    what_is_assumed: |-
+      the services for data subjects do more than the governance names:
+
+      - The system keeps every answer of a data subject with its date, its channel and the version of the information shown, not only the current choice (REQ-GN-41, QS-195).
+      - It sends the data subject a receipt when they give, change or withdraw consent (REQ-GN-45, QS-219). Whether receipts and records are signed is an open question.
+      - Genome EDIC Member Countries exchange the information that concerns data subjects with each other, not only with the central database (REQ-GN-22).
+      - The privacy check of information covers all of it, not only what a tool has translated (REQ-GN-44).
+      - Withdrawing consent counts as "as easy" as giving it when it takes no more steps (QS-213).
+      - Portals of public sector bodies are checked against the harmonised standard EN 301 549 at each major release (QS-214).
+    what_the_sources_say: |-
+      controllers must be able to demonstrate the consent, and withdrawing it must be as easy as giving it (GDPR Art. 7(1), 7(3)) <Cite id="gdpr" />. Consent preferences and objections are recorded as machine-readable metadata <GovRef id="VI.1.5" />, and a portal should support the consenting process <GovRef id="V.2.2" />, with interfaces between the central information database and the national portals <GovRef id="V.2.2" />. Privacy must be considered when tools support a translation <GovRef id="VIII.1.3" />. No source asks for a receipt, or for an exchange between countries.
+    what_depends_on_it: |-
+      the consent service and the portal of each Member Country. Without the receipt, REQ-GN-45 and QS-219 go.
+    who_confirms_it: |-
+      the authors of the governance, and data protection officers.
+
+  - id: hdab-support
+    title: Support for the tasks of a health data access body
+    affects: []
+    what_is_assumed: |-
+      where a Genome EDIC Member Country chooses it, the national part of the system also supports tasks of a health data access body, or of a trusted health data holder under the EHDS (QS-117, QS-124, QS-125, QS-126, QS-127, QS-128, QS-183). Then:
+
+      - these components have no shared administration with others (QS-118);
+      - national measures under EHDS Art. 51(4) are recorded with the dataset, and applied (QS-189);
+      - each delivery states the version of the dataset (QS-217).
+    what_the_sources_say: |-
+      the infrastructure should fit seamlessly into the EHDS <GovRef id="II.2" />, the SPEs of 1+MG should be suited to serve health data access bodies too <GovRef id="VIII.3.3" />, national entities can contribute independent components for the tasks of a health data access body <GovRef id="V.1.4" />, and a 1+MG Data Holder can also become a health data holder <GovRef id="VI.1.3" />. The governance gives 1+MG Data Holders no role as trusted health data holder, and the EHDS doesn't ask for dataset versions <GovRef id="V.2.6" />.
+    what_depends_on_it: |-
+      the size of the national part. Without this support, REQ-EH-43, REQ-EH-51, REQ-EH-52, REQ-EH-53 and REQ-EH-105 go, and so do the scenarios named here. Only those on SPEs stay (QS-125, QS-183), because the governance recommends that the SPEs of 1+MG can serve health data access bodies too <GovRef id="VIII.3.3" />.
+    who_confirms_it: |-
+      the Genome EDIC Member Countries, with their health data access bodies.
+
+  - id: discovery-search-log
+    title: The log of a search doesn't say which records matched
+    affects: [/introduction/quality-goals]
+    what_is_assumed: |-
+      the log says who searched, for which purpose and with which criteria, but not which records matched (QS-63). When an access request follows, the 1+MG Data Host runs the search again, to list the records to disclose and the data subjects to inform (REQ-AC-36, REQ-AC-39).
+    what_the_sources_say: |-
+      here the design differs from the words of the governance: the first search "already" gives the national actors the list of data subjects to inform and of records to disclose <GovRef id="VII.2.3" />. Searches must be logged; what the log holds is not said <GovRef id="VII.2.3" />. Personal data must be limited to what is necessary (GDPR Art. 5(1)(c)) <Cite id="gdpr" />, and a search need not lead to an access request <GovRef id="VII.2.3" />.
+    what_depends_on_it: |-
+      if the first search must give the list, each 1+MG Data Host keeps the matches of every search, with their protection and their deletion. If the search is run again, its result can differ from the first one, because data have been added or withdrawn in between.
+    who_confirms_it: |-
+      the authors of the governance, and data protection officers.
+
+  - id: goal-priority
+    title: The order of the quality goals
+    affects: [/introduction/quality-goals]
+    what_is_assumed: |-
+      the quality goals have an order: protection of data subjects, verifiable trust, homogeneity towards the User, fit with national and EHDS infrastructures, scalability. Where two goals conflict, the earlier one wins, for all four types of use.
+    what_the_sources_say: |-
+      the protection of data subjects has "the highest priority" where the reviewers of a request can't agree <GovRef id="VII.5.1" />. Homogeneity towards the user "remains the guiding principle" <GovRef id="I" />; here it comes third. No section ranks the principles <GovRef id="II.2" /> against each other.
+    what_depends_on_it: |-
+      the rules on 1.2 for conflicts between goals, and the design choices that follow them.
+    who_confirms_it: |-
+      the architecture taskforce, and the authors of the governance.
+
+  - id: incident-notices
+    title: The parties tell each other of incidents through the system
+    affects: [/constraints/legal]
+    what_is_assumed: |-
+      the system has its own notices of incidents:
+
+      - A node with a significant security incident or a personal data breach informs the Genome EDIC CC and the other nodes concerned, also where no law asks for it (QS-82).
+      - After a suspected breach by a User, the Genome EDIC CC informs the User and the User Organisation (REQ-US-31b).
+      - The recipients of the services of a node, in the sense of NIS2, are the Genome EDIC CC, the Users and User Organisations with projects in its SPE, and the 1+MG Data Holders whose data it hosts (QS-201).
+    what_the_sources_say: |-
+      an SPE provider informs the Genome EDIC CC and the other affected SPE providers of a suspected breach by a User, ideally automatically, and aligns with the Genome EDIC CC on the message <GovRef id="VIII.3.3" />. Users report data breaches to the Genome EDIC CC <GovRef id="VIII.2.2" />. A processor must tell its controller of a personal data breach without undue delay (GDPR Art. 33(2)) <Cite id="gdpr" />. No rule asks a node to tell the other nodes of such a breach, or to report other security incidents inside the system. NIS2 asks an entity to inform "the recipients of their services" (Art. 23(1), 23(2)) <Cite id="nis2" />, without saying who they are.
+    what_depends_on_it: |-
+      the channel for incidents between all nodes, and the lists of whom to inform.
+    who_confirms_it: |-
+      security experts and legal experts; for NIS2, the national authorities.
+
+  - id: evidence-of-steps
+    title: The system records that a step took place, or why it didn't
+    affects: []
+    what_is_assumed: |-
+      these records exist, so that the parties can show that they follow the rules:
+
+      - when each data subject was given a notice, and each notice that failed (QS-3, QS-6, QS-45);
+      - each copy of a dataset outside its 1+MG Data Host, with its purpose (QS-22), and each pooling (QS-55);
+      - the confirmation of every node that access has ended when a project closes (QS-180);
+      - the reason for a late answer to a health data request under the EHDS (QS-126);
+      - the mitigation of each potential conflict of interest (QS-190), and refused attempts to open an access request without a confidentiality agreement (QS-216);
+      - the time of each step when a question is passed on (QS-93).
+    what_the_sources_say: |-
+      data subjects are informed within 1 working day <GovRef id="VII.5.3" />, unnecessary copies are avoided <GovRef id="VI.4.6" />, conflicts of interest are mitigated <GovRef id="V.1.4" />, reviewers sign a confidentiality agreement <GovRef id="VII.4.1" />, and the documentation of projects must be auditable <GovRef id="VIII.1.2" />. None of these sections asks for the record itself. A controller must be able to demonstrate that it follows the principles (GDPR Art. 5(2)) <Cite id="gdpr" />.
+    what_depends_on_it: |-
+      what an audit can check, and the work of the nodes to keep the records.
+    who_confirms_it: |-
+      data protection officers and auditors, together with the architecture taskforce.
+
+  - id: processing-agreement-signatory
+    title: The User Organisation signs the data processing agreement
+    affects: [/context/business, /introduction/stakeholders]
+    what_is_assumed: |-
+      the User Organisation, not the User, signs the data processing agreement with the Genome EDIC CC (REQ-AC-11, REQ-AC-14, REQ-AC-104, QS-74, QS-192).
+    what_the_sources_say: |-
+      the Genome EDIC CC signs this agreement "with the User" <GovRef id="VIII.2.1" />. The User Organisation is the controller for the use <GovRef id="VII.1.3" />, and the Genome EDIC is its processor <GovRef id="VIII.1.2" />. A contract binds the processor to the controller (GDPR Art. 28(3)) <Cite id="gdpr" />.
+    what_depends_on_it: |-
+      who registers and signs before the first use of an SPE.
+    who_confirms_it: |-
+      the authors of the governance.
+
+  - id: doubt-means-no-disclosure
+    title: When a protective check can't run, nothing is disclosed
+    affects: [/introduction/quality-goals, /introduction/requirements, /quality]
+    what_is_assumed: |-
+      the principle "If in doubt, no data should be disclosed" holds for all four types of use, and also for technical checks:
+
+      - Discovery returns no count when the choices of the data subjects can't be checked (QS-4). A 1+MG Data Host releases no data while it can't verify the decision or the agreement (QS-5), and an SPE starts no session while it can't confirm the authorisation (QS-1). No result leaves an SPE while output control can't run (QS-7).
+      - A record whose information on the choice of the data subject is missing or can't be read is left out (REQ-IN-3, REQ-AC-34, REQ-AC-111, QS-6, QS-31, QS-32). So are the records of data subjects who could not be reached with a notice (REQ-AC-111, QS-3).
+      - After an incident, discovery and data provision start again only once the choices of the data subjects are back in force (QS-212).
+    what_the_sources_say: |-
+      the governance states the principle for research, policy development and quality management in healthcare, where the reviewers of a request can't agree <GovRef id="VII.5.1" />. It doesn't speak of healthcare reuse, of a check that fails, or of missing information. Data subjects must be informed before the processing; the governance names an exemption where this is impossible (GDPR Art. 14) <GovRef id="VII.5.3" />, which the assumption doesn't use. Consent preferences and objections must be recorded and available <GovRef id="VI.1.5" />. Data protection by design and by default is a duty (GDPR Art. 25) <Cite id="gdpr" />, and B1MG+ advises to design so that errors can't happen <Cite id="b1mgplus-d2.9" />.
+    what_depends_on_it: |-
+      the availability of the services: a failed check stops work until it runs again, also in healthcare reuse, where time may be critical. It also decides how complete the data of a project are: people who can't be reached are left out.
+    who_confirms_it: |-
+      the authors of the governance; for healthcare reuse, also treating healthcare professionals.
+
+  - id: objections-scope
+    title: Which objections are applied, and until when
+    affects: []
+    what_is_assumed: |-
+      where the processing rests on a legal basis other than consent, data subjects can object at inclusion, to subject-level data discovery, to a disclosure and to the use in a project (REQ-GN-20b). An objection to a disclosure that arrives within 12 working days is always applied, without weighing it against other interests (REQ-AC-111, QS-32).
+    what_the_sources_say: |-
+      data subjects can object to a disclosure that is based on legislation, and should do so within 12 working days; this right should be ensured "as much as possible" <GovRef id="VII.5.2" />. The governance also speaks of an objection to certain processing <GovRef id="V.2.6" /> and to the processing for a project at a later stage <GovRef id="VII.3.3" />. It names no objection to discovery, but objections must be available "alongside the data to be queried" <GovRef id="VI.1.5" />. A controller may continue where it shows compelling legitimate grounds (GDPR Art. 21(1)) and, for research or statistics, where the processing is necessary for a task in the public interest (GDPR Art. 21(6)) <Cite id="gdpr" />.
+    what_depends_on_it: |-
+      the points at which the system checks for objections.
+    who_confirms_it: |-
+      the authors of the governance, and data protection officers.
