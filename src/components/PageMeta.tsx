@@ -20,7 +20,7 @@ export type PageFrontMatter = {
 /**
  * Header box rendered automatically on every page from its front matter:
  * status, owner, reviewers, last review, audiences, implemented governance sections, and the open
- * questions, risks and technical debt that could affect the page (decisions D-048, D-054).
+ * questions, assumptions, risks and technical debt that could affect the page (decisions D-048, D-054, D-057).
  */
 const ENTRIES = new Map((risks as {id: string; title: string; kind: string; href: string}[]).map((e) => [e.id, e]));
 
@@ -99,7 +99,7 @@ export default function PageMeta({fm}: {fm: PageFrontMatter}) {
         </Folded>
       )}
       {openPoints.length > 0 && (
-        <Folded label="Open questions and risks that could affect this page:" count={openPoints.length} unit="entries">
+        <Folded label="Open questions, assumptions and risks that could affect this page:" count={openPoints.length} unit="entries">
           <ul className="page-meta__list">
             {openPoints.map((id) => (
               <li key={id}>

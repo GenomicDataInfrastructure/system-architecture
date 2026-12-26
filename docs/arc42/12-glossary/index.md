@@ -8,14 +8,14 @@ reviewers: ["Griet De Clercq (VIB)", "Daniel Ciurea (ICDG)"]
 status: approved
 wave: 1
 audience: [policy, legal, elsi, security, dpo, implementer]
-governance_refs: ["I", "II.2", "II.3", "II.4", "III", "V.1.3", "V.2.4", "VI.1.1", "VI.4.6", "VII.1.3", "VII.2.1", "VII.2.3", "VII.3.1", "VII.4.6", "VII.4.7", "VII.5.4", "VII.5.5", "VII.5.6", "VIII.2.2", "VIII.3.3", "VIII.3.4", "VIII.11.1", "VIII.11.2"]
+governance_refs: ["I", "II.2", "II.3", "II.4", "III", "V.1.3", "V.2.4", "VI.1.1", "VI.4.6", "VII.1.3", "VII.2.1", "VII.2.3", "VII.2.4", "VII.3.1", "VII.4.6", "VII.4.7", "VII.5.4", "VII.5.5", "VII.5.6", "VIII.2.2", "VIII.3.3", "VIII.3.4", "VIII.11.1", "VIII.11.2"]
 last_reviewed: 2026-12-12
 ---
 
 <InShort>
 
 - Terms from the 1+MG Data Governance master document are quoted word for word.
-- Summaries of the governance are marked "summary". Where the architecture adds a term, it is marked "architecture term". Terms from the GDPR and the EHDS are marked "legal term".
+- Summaries of the governance are marked "summary". Terms that these pages need, and that the governance doesn't use, are marked "architecture term". Terms from the GDPR and the EHDS are marked "legal term".
 - Acronyms are listed at the end.
 
 </InShort>
@@ -24,7 +24,7 @@ This glossary follows the 1+MG Data Governance master document, version 2025-12,
 
 ## Terms from the governance
 
-The definitions below are quoted word for word from the governance, <GovRef id="III" long />. Words in square brackets are in the original, except "[catalogue]" in the definition of [externally governed datasets](#externally-governed-datasets), which we added where a word is missing. Text in italics after a definition is a note by the architecture taskforce, not part of the governance. If the governance changes a definition, the definition on this page is updated to match. The terms are in alphabetical order, ignoring the prefixes "1+MG" and "Genome EDIC". On other pages, the first mention of each term links to its entry here.
+The definitions below are quoted word for word from the governance, <GovRef id="III" long />. Words in square brackets are in the original, except "[catalogue]" in the definition of [externally governed datasets](#externally-governed-datasets), which is added where a word is missing. Text in italics after a definition is a note that explains it, not part of the governance. If the governance changes a definition, the definition on this page is updated to match. The terms are in alphabetical order, ignoring the prefixes "1+MG" and "Genome EDIC". On other pages, the first mention of each term links to its entry here.
 
 ### Genome EDIC Assembly of Members
 
@@ -40,13 +40,13 @@ Support staff in the Genome EDIC; the Genome EDIC CC is responsible for operatio
 
 Datasets that can be disclosed to Users by the Genome EDIC as controller in accordance with the 1+MG data governance.
 
-_In the architecture: the Genome EDIC CC decides on access: it adopts and documents the decision, and the Genome EDIC is controller <GovRef id="VII.5.5" />. See [8.12 Types of dataset](/concepts/dataset-types)._
+_The Genome EDIC CC decides on access: it adopts and documents the decision, and the Genome EDIC is controller <GovRef id="VII.5.5" />. See [8.12 Types of dataset](/concepts/dataset-types)._
 
 ### 1+MG compliant datasets
 
 Datasets that can be disclosed to Users by 1+MG Data Holders as controllers in accordance with the 1+MG data governance.
 
-_In the architecture: a 1+MG Data Holder in the Member Country decides on access <GovRef id="VII.5.4" />. See [8.12 Types of dataset](/concepts/dataset-types)._
+_A 1+MG Data Holder in the Member Country decides on access <GovRef id="VII.5.4" />. See [8.12 Types of dataset](/concepts/dataset-types)._
 
 ### 1+MG compliant local IT infrastructure
 
@@ -64,7 +64,7 @@ An organisation in a Genome EDIC Member Country that is responsible for the acce
 
 An entity that physically holds 1+MG compliant data or 1+MG cohort datasets in 1+MG compliant local IT infrastructure on behalf of the 1+MG Data Holder or the Genome EDIC who hold the data legally.
 
-_In the architecture: the 1+MG Data Host stores the data; the 1+MG Data Holder or the Genome EDIC is legally responsible for them. The Data Host acts as processor for them under a data processing agreement, unless it is itself the 1+MG Data Holder <GovRef id="VI.4.6" />._
+_The 1+MG Data Host stores the data; the 1+MG Data Holder or the Genome EDIC is legally responsible for them. The Data Host acts as processor for them under a data processing agreement, unless it is itself the 1+MG Data Holder <GovRef id="VI.4.6" />._
 
 ### 1+MG Data Provider
 
@@ -82,7 +82,7 @@ A natural person whose data are made available in the Genome EDIC. By principle,
 
 Datasets that should meet certain inclusion criteria on quality and <Acronym id="ELSI" />, based on which they are made findable in the [catalogue] and will be made available to Users in the 1+MG IT infrastructure but not according to the 1+MG data governance.
 
-_In the architecture: access follows the dataset's own rules, set by its data provider or by a health data access body under the EHDS; the Genome EDIC doesn't decide on access <GovRef id="VII.3.1" />. See [8.12 Types of dataset](/concepts/dataset-types). Their providers don't act as 1+MG Data Providers, although some governance sections call them so <GovRef id="VII.2.1" /> <GovRef id="VII.3.1" />; see [3.1](/context/business)._
+_Access follows the dataset's own rules, set by its data provider or by a health data access body under the EHDS; the Genome EDIC doesn't decide on access <GovRef id="VII.3.1" />. See [8.12 Types of dataset](/concepts/dataset-types). By definition, a 1+MG Data Provider makes data available in accordance with the 1+MG Data Governance <GovRef id="III" />. So an organisation that provides an externally governed dataset doesn't act as 1+MG Data Provider for it, even where <GovRef id="VII.2.1" /> and <GovRef id="VII.3.1" /> use that name; see [3.1](/context/business)._
 
 ### Genome EDIC
 
@@ -134,11 +134,11 @@ The individual that is seeking and achieving access to data in 1+MG.
 
 The legal entity under which the User is operating.
 
-_The definitions write "User organisation"; the sections of the governance, and the other pages of this documentation, write "User Organisation". In the architecture: the User Organisation is controller for the downstream use of the data, and joint controller for subject-level data discovery <GovRef id="VII.1.3" />._
+_The definitions write "User organisation"; the sections of the governance, and the other pages of this documentation, write "User Organisation". The User Organisation is controller for the downstream use of the data, and joint controller for subject-level data discovery <GovRef id="VII.1.3" />._
 
 ## Types of use
 
-The governance names four types of use, in its scope of secondary use <GovRef id="II.3" />, but doesn't define them among its definitions. The entries below summarise them in our own words. These are the types of use the system serves. _Summary._
+The governance names four types of use, in its scope of secondary use <GovRef id="II.3" />, but doesn't define them among its definitions. The entries below summarise them. These are the types of use the system serves. _Summary._
 
 ### Research
 
@@ -182,7 +182,7 @@ A defined minimum set of data, per category of data, that 1+MG Data Providers mu
 
 ### Pooling
 
-Bringing data from several countries together, for a time, in one secure processing environment. For research, each Member Country decides whether its data may be pooled; an SPE that pools data from other Member Countries must be certified <GovRef id="VIII.3.4" /> <GovRef id="V.1.3" />. _Summary._
+Bringing data from several countries together, for a time, in one secure processing environment. For research, each Member Country decides whether its data may be pooled; for 1+MG compliant datasets, the 1+MG Data Holder decides now, and whether this moves to the country is open. An SPE that pools data from other Member Countries must be certified <GovRef id="VIII.3.4" /> <GovRef id="V.1.3" />. _Summary._
 
 ### Secure processing environment (SPE)
 
@@ -190,13 +190,13 @@ A protected IT environment where Users analyse the data without being able to do
 
 ### Subject-level data discovery
 
-A search over the individual records held in the system, which returns to the User only the number of records that match the criteria <GovRef id="VII.2.3" />. It processes personal data, under the joint controllership of the User Organisation and the controller for the disclosure <GovRef id="VII.1.3" />. See [5.2.7](/building-blocks/member-country/subject-level-discovery). _Summary._
+A search over the individual records held in the system, with which a User finds out how many records match the criteria <GovRef id="VII.2.3" />. It processes personal data, under the joint controllership of the User Organisation and the controller for the disclosure <GovRef id="VII.1.3" />, but transmits none to the User <GovRef id="VII.2.4" />. See [5.2.7](/building-blocks/member-country/subject-level-discovery). _Summary._
 
 _The governance uses "subject-level". Genome of Europe now says "individual-level data" for the same kind of data; this documentation keeps the governance's term._
 
 ## Architecture terms
 
-The governance doesn't use these terms. The architecture adds them to say who is responsible for what, and to name parts of its design that the pages use often. [3.1 Business context](/context/business#responsible-parties-and-the-system-boundary) explains the responsible parties in more depth, with a diagram of which actor belongs to which. Two actors are not tied to one responsible party. A 1+MG IT infrastructure provider can work for the Genome EDIC or for a Member Country, at central, national or local level. Data subjects are the people the data are about. They are other actors: they have rights, not responsibilities, in the system, and its rules exist to protect them. The responsible party and the other actor come first; the other terms follow in alphabetical order.
+The governance doesn't use these terms. These pages use them to say who is responsible for what, and to name parts of the system that they mention often. [3.1 Business context](/context/business#responsible-parties-and-the-system-boundary) explains the responsible parties in more depth, with a diagram of which actor belongs to which. Two actors are not tied to one responsible party. A 1+MG IT infrastructure provider can work for the Genome EDIC or for a Member Country, at central, national or local level. Data subjects are the people the data are about. They are other actors: they have rights, not responsibilities, in the system, and its rules exist to protect them. The responsible party and the other actor come first; the other terms follow in alphabetical order.
 
 ### Responsible party
 

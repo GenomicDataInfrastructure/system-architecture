@@ -1,5 +1,5 @@
-// The three registers (decision D-054): open questions, risks and technical debt. Each is a YAML file in
-// src/data/, with one entry per question, risk or debt. This module reads them, checks them, and writes
+// The four registers (decisions D-054, D-057): open questions, assumptions, risks and technical debt. Each is a YAML file
+// in src/data/, with one entry per question, assumption, risk or debt. This module reads them, checks them, and writes
 // each entry as Markdown. It is used by collect-page-meta.mjs (the website) and export-docx.mjs (Word),
 // so that both show the same text.
 //
@@ -12,6 +12,7 @@ const ISSUES = 'https://github.com/GenomicDataInfrastructure/system-architecture
 
 // `fields`: the texts of an entry, in the order the page shows them, with the label the reader sees.
 // `parts`: the page imports one generated file per part: src/data/<part>.mdx.
+// `noIssue`: an entry may do without a GitHub issue.
 export const REGISTERS = [
   {
     file: 'src/data/open-questions.yaml',
@@ -25,6 +26,19 @@ export const REGISTERS = [
       how_it_will_be_explored: 'How it will be explored',
     },
     optional: ['how_it_will_be_explored'],
+  },
+  {
+    file: 'src/data/assumptions.yaml',
+    list: 'assumptions',
+    kind: 'Assumption',
+    page: '/appendix/open-questions',
+    fields: {
+      what_is_assumed: 'What is assumed',
+      what_the_sources_say: 'What the sources say',
+      what_depends_on_it: 'What depends on it',
+      who_confirms_it: 'Who confirms it',
+    },
+    noIssue: true, // the assumptions are reviewed together; one gets a GitHub issue only when it needs a discussion of its own
   },
   {
     file: 'src/data/risks.yaml',
@@ -46,8 +60,8 @@ export const REGISTERS = [
     kind: 'Technical debt',
     page: '/risks',
     fields: {
-      what_we_owe: 'What we owe',
-      why_we_took_it: 'Why we took it',
+      what_we_owe: 'What is owed',
+      why_we_took_it: 'Why it was taken on',
       impact: 'Impact',
       how_to_pay_it_back: 'How to pay it back',
     },
@@ -111,7 +125,7 @@ export function checkRegisters(entries, slugs) {
     const {register: r} = e;
     const at = `${r.file}: ${e.id ?? '(no id)'}`;
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(String(e.id ?? ''))) errors.push(`${at}: the id must be lower-case words with hyphens, like dataset-type-choice`);
-    // The three registers share their ids: /risks#<id> must lead to one entry only.
+    // The registers share their ids: /risks#<id> must lead to one entry only.
     if (byId.has(e.id)) errors.push(`${at}: the id is used twice (also in ${byId.get(e.id).register.file})`);
     byId.set(e.id, e);
     if (typeof e.title !== 'string' || !e.title.trim()) errors.push(`${at}: missing "title"`);
@@ -125,8 +139,8 @@ export function checkRegisters(entries, slugs) {
     }
     const known = ['id', 'title', 'issue', 'related_issues', 'affects', 'register', 'part', ...(r.groups ? ['group'] : []), ...Object.keys(r.fields)];
     for (const k of Object.keys(e)) if (!known.includes(k)) errors.push(`${at}: unknown field "${k}"`);
-    if (e.issue !== 'none' && !Number.isInteger(e.issue)) errors.push(`${at}: "issue" must be the number of its GitHub issue, or none`);
-    if (e.issue === 'none') warnings.push(`${at}: has no GitHub issue yet`);
+    if (e.issue !== 'none' && !Number.isInteger(e.issue) && !(r.noIssue && e.issue === undefined)) errors.push(`${at}: "issue" must be the number of its GitHub issue, or none`);
+    if (e.issue === 'none' && !r.noIssue) warnings.push(`${at}: has no GitHub issue yet`);
     if (Number.isInteger(e.issue)) {
       if (byIssue.has(e.issue)) warnings.push(`${at}: issue #${e.issue} also tracks ${byIssue.get(e.issue)}`);
       byIssue.set(e.issue, e.id);
@@ -140,8 +154,8 @@ export function checkRegisters(entries, slugs) {
       if (!byId.has(m[1])) errors.push(`${e.register.file}: ${e.id}: links to #${m[1]}, which is not an entry of the registers`);
     }
   }
-  // Open questions are in alphabetical order within their group, so that pull requests rarely add entries at the same place.
-  for (const part of PARTS.filter((p) => p.startsWith('open-questions.'))) {
+  // Open questions are in alphabetical order within their group, and assumptions in one order, so that pull requests rarely add entries at the same place.
+  for (const part of PARTS.filter((p) => /^(?:open-questions\.|assumptions$)/.test(p))) {
     const list = entries.filter((e) => e.part === part);
     list.slice(1).forEach((e, i) => {
       if (String(list[i].title).localeCompare(String(e.title), 'en') > 0) warnings.push(`${e.register.file}: ${e.id}: "${e.title}" should come before "${list[i].title}" (alphabetical order within the group)`);
@@ -171,7 +185,7 @@ export function entryMarkdown(entry, {level = 3, pages, resolve = (id) => `#${id
     const text = String(entry[key]).trim().replace(LINK_TO_ENTRY, (_, id) => `](${resolve(id)})`);
     lines.push(bullet(label, text));
   }
-  lines.push(bullet('Tracked in', trackedIn(entry)));
+  if (!entry.register.noIssue || Number.isInteger(entry.issue)) lines.push(bullet('Tracked in', trackedIn(entry)));
   if (pages) {
     const sorted = [...pages].sort((a, b) => String(a.title).localeCompare(String(b.title), 'en', {numeric: true})); // 3.1 before 12
     lines.push(bullet('Pages it could affect', sorted.length ? `${sorted.map((p) => `[${p.title}](${p.slug})`).join(', ')}.` : 'none listed yet.'));
