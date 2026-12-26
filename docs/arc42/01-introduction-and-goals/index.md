@@ -56,7 +56,7 @@ The governance allows four types of secondary use, and the system serves all of 
 | [Quality management in healthcare](/glossary#quality-management-in-healthcare) (<Acronym id="QM" />) | A healthcare provider compares its outcomes with those of others, to improve its care for groups of patients, not for an individual patient <GovRef id="II.3" />. |
 | [Healthcare reuse](/glossary#healthcare-reuse) | A healthcare professional (the User) compares a current patient with similar patients in the data, to find evidence for the care of the current patient <GovRef id="II.3" />. If statistics are not enough, the User can ask to see individual records, de-identified as much as possible, and then to put questions to the healthcare professional who treats a similar patient <GovRef id="VII.3.4" />. Both need the approval of the [1+MG Data Access Committee (1+MG DAC)](/glossary#1mg-dac). Questions also need the consent of that patient and the agreement of that professional <GovRef id="VIII.5.1" />. The User never learns either person's identity <GovRef id="VIII.4.1" />. |
 
-Healthcare reuse follows a shorter procedure: each request is reviewed, but needs no formal access decision <GovRef id="VII.4.3" /> <GovRef id="VII.5.4" />. It is described in [1.1](/introduction/requirements).
+Healthcare reuse follows a shorter procedure: each request is reviewed, but needs no formal access decision <GovRef id="VII.4.3" /> <GovRef id="VII.5.4" />. Its main requirements are in the table *Data access* of [1.1](/introduction/requirements).
 
 ## Pages in this chapter
 
