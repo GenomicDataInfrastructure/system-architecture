@@ -7,7 +7,7 @@ reviewers: ["Kjell Petersen (UiB)", "Iulia Maria Sabau (ICDG)"]
 status: draft
 wave: 2
 audience: [policy, legal, elsi, security, dpo, implementer]
-governance_refs: ["I", "II.4", "III", "V.1.1", "V.1.2", "V.1.3", "V.1.4", "V.2.1", "V.2.3", "V.2.4", "V.2.5", "VI.1.1", "VI.1.2", "VI.1.3", "VI.1.4", "VI.1.5", "VI.2.1", "VI.2.2", "VI.2.3", "VI.3.3", "VI.4.1", "VI.4.2", "VI.4.3", "VI.4.4", "VI.4.5", "VI.4.6", "VII.1.2", "VII.1.3", "VII.1.4", "VII.4.1", "VII.4.3", "VII.4.6", "VII.4.7", "VII.5.2", "VII.5.4", "VII.5.5", "VII.5.6", "VIII.1.3", "VIII.2.1", "VIII.2.2", "VIII.3.2", "VIII.3.3", "VIII.3.4", "VIII.4.1", "VIII.4.4", "VIII.4.5", "VIII.5.1", "VIII.5.2", "VIII.5.4", "VIII.7.2", "VIII.8.3", "VIII.11.3"]
+governance_refs: ["I", "II.4", "III", "V.1.1", "V.1.2", "V.1.3", "V.1.4", "V.2.1", "V.2.3", "V.2.4", "V.2.5", "VI.1.1", "VI.1.2", "VI.1.3", "VI.1.4", "VI.1.5", "VI.2.1", "VI.2.2", "VI.2.3", "VI.3.3", "VI.4.1", "VI.4.2", "VI.4.3", "VI.4.4", "VI.4.5", "VI.4.6", "VII.1.2", "VII.1.3", "VII.1.4", "VII.2.6", "VII.4.1", "VII.4.3", "VII.4.6", "VII.4.7", "VII.5.2", "VII.5.4", "VII.5.5", "VII.5.6", "VIII.1.3", "VIII.2.1", "VIII.2.2", "VIII.3.2", "VIII.3.3", "VIII.3.4", "VIII.4.1", "VIII.4.4", "VIII.4.5", "VIII.5.1", "VIII.5.2", "VIII.5.4", "VIII.7.2", "VIII.8.3", "VIII.11.3"]
 last_reviewed:
 ---
 
@@ -73,8 +73,8 @@ The [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members)
 - Whether 1+MG Data Providers get support for transforming and documenting their data, and from which national entity <GovRef id="VI.2.3" /> <GovRef id="VI.3.3" />.
 - Which organisation takes which national role, including who runs the IT infrastructure and who performs the compliance check <GovRef id="III" /> <GovRef id="VI.4.4" /> <GovRef id="VI.4.6" />. The choice should meet the requirements for data protection by design and by default.
 - Who reviews access requests for [1+MG cohort datasets](/glossary#1mg-cohort-datasets), except for healthcare reuse <GovRef id="VII.4.7" />. For 1+MG compliant datasets, each 1+MG Data Holder determines how its access decision is taken <GovRef id="VII.4.6" />.
-- Whether its data may be streamed or temporarily [pooled](/glossary#pooling) for research <GovRef id="VIII.3.4" />. For 1+MG compliant datasets the decision now rests with the 1+MG Data Holder; whether it moves to country level is open.
-- Whether national law obliges 1+MG Data Providers, or the original collectors of the data, to answer certain questions on the data <GovRef id="VIII.5.4" />. Without such a law, the design can't assume an answer.
+- Whether its data may be streamed or temporarily [pooled](/glossary#pooling) for research <GovRef id="VIII.3.4" />. For 1+MG compliant datasets, the decision on pooling now rests with the 1+MG Data Holder; whether it moves to country level is open.
+- Whether national law obliges 1+MG Data Providers, or the original collectors of the data, to answer certain questions on the data <GovRef id="VIII.5.4" />. Without such a law, the design can't assume an answer from an original collector. A 1+MG Data Provider must respond to its 1+MG NCP when an access procedure needs a clarification <GovRef id="VII.2.6" />.
 
 The governance itself assigns these tasks:
 
