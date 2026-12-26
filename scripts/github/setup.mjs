@@ -103,6 +103,7 @@ function recipeFor(rel, slug) {
     ['/introduction/quality-goals', 'quality-goals-and-quality-scenarios'],
     ['/quality', 'quality-goals-and-quality-scenarios'],
     ['/constraints', 'constraints'],
+    ['/appendix/legal-and-organisational-analysis', 'constraints'],
     ['/context', 'context'],
     ['/solution-strategy', 'solution-strategy'],
     ['/building-blocks', 'building-block'],

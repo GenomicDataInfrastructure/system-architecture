@@ -51,7 +51,7 @@ arc42 may be customised (FAQ K-1). These departures are agreed, and don't need t
 | Every page | Cross-references are free; chapter 4 often points to the decisions behind the strategy | Pages name other chapters, linking the chapter overview, never a single page of another chapter, and never an ADR: links between pages go stale when pages move. Claims cite their source. An ADR names the chapters it changes (decision D-038). |
 | Every page | Only the sections | An *In short* box, and a box with owner, reviewers, status and governance references. These help readers who aren't architects, and make review and traceability visible. |
 | 1.3 | A table *role · contact · expectations* | Contacts are roles, not named people: the Genome EDIC CC and each 1+MG NCP. The site is public. 1.3 covers the stakeholders of the system only. What readers need from the documentation is in the reader guides, and who decides on the architecture is not a section of 1.3. |
-| Chapter 2 | Organisational and political constraints, technical constraints, conventions (FAQ C-2-2) | Pages by source: legal (2.1), governance (2.2), organisational (2.3), technical (2.4). The conventions (terminology, diagram notation, ADRs) are in this handbook, and the chapter overview links to them. |
+| Chapter 2 | Organisational and political constraints, technical constraints, conventions (FAQ C-2-2) | Pages by source: legal (2.1), governance (2.2), organisational (2.3), technical (2.4). The longer legal and organisational analysis is in the appendix (decision D-056). The conventions (terminology, diagram notation, ADRs) are in this handbook. |
 | 3.1 | The system as one black box; no internal components in the context view, except for large heterogeneous systems (FAQ C-3-3) | The system is shown with its European and national parts, so that the diagram shows which responsible party handles each exchange. 3.1 also shows the three responsible parties (the Genome EDIC, the Member Country, the User Organisation) and who belongs to each, because responsibility in the Genome EDIC doesn't follow the system boundary (decisions D-018, D-036, D-037). |
 | 3.2 | Technical context; for information systems, often better in the deployment view (FAQ C-3-2) | Kept short: the channels and standards of each exchange. Hosting and networks are in chapter 7. |
 | Chapter 11 | Risks and technical debt, ordered by priority | The same. We also list what is not decided yet, on the appendix page *Open questions*, alphabetically within each group (decisions D-023, D-054). |
@@ -154,13 +154,29 @@ Example scenario: *"A User runs a subject-level query (stimulus) against the nat
 
 **Purpose:** list what limits our freedom, and what each limit means for the design.
 
-**Headings:** one table per page: *constraint · source (legal act, governance section, standard) · consequence for the architecture*.
+**Headings of 2.1 and 2.3:** one heading per group of constraints, and under it a sentence that says when the group applies, so that readers can skip what doesn't concern them. 2.1 has one group per legal act, and splits the EHDS by the condition that triggers the rows, with one more group for the rules that don't depend on a role. Then a table: *constraint · source (legal act, governance section, standard) · consequence for the architecture*. *Who decides what* on 2.3 is different: one list for the Assembly of Members and one for each Member Country.
+
+**One row per constraint** (decision D-056), in about 90 words, the source included, and 100 at most:
+
+- *Constraint:* its name in bold, with an arrow (→) if it has an entry in the appendix. Then who must do what, in one or two sentences, with the actor as the subject.
+- *Source:* the articles and sections. The other cells don't repeat them.
+- *Consequence:* starts with what the design must do, or can't do or assume. Then only what a reader must know to act on it, and in a few words what is open.
+
+**2.1 lists only what a legal act requires** (decision D-061): its column *Source* names only legal acts and draft acts, marked as drafts. A rule of the governance goes to 2.2 or 2.3, also where it builds on a legal act or goes further.
+
+- A consequence on 2.1 may give a rule of the governance only where it says who holds a legal role, or where it may clash with the law. The `<GovRef>` then stands in that cell. Elsewhere a few words are enough, as a rule a pointer to 2.2 or 2.3.
+- A report, an expert conclusion or a register is not a source of law. Where the law leaves a point open, the consequence says so, and may cite who concluded what.
+- 2.3 is about organisation, whatever the source, so a row there may cite a legal act.
+
+**Headings of 2.2:** the eight principles of the governance, in its three groups, each with bullets that open with the rule in bold. A rule that 2.1 or 2.3 has in full is one sentence with a link.
 
 Example row: *"Personal data may not be downloaded by Users" · <GovRef id="II.2" /> (federated principle) · "Personal data are analysed only in an SPE; Users can download only non-personal results."*
 
 **Constraints only** (decision D-046): say what the design must respect and cite its source, not how the architecture meets it. Mechanisms, components and our own rules go to chapters 4 to 8; note moved text on the page issue of the page that will hold it. Where the source leaves a point open, say so, and record it as an [open question](#risks-and-technical-debt).
 
 **arc42:** anything that limits the freedom of design, implementation or the development process, as a table with explanations (docs.arc42.org/section-2). Types: organisational and political, technical, and conventions (FAQ C-2-2). Say what each constraint costs or rules out (tip 2-2): that is the *consequence* column.
+
+**The analysis** behind the rows of 2.1 and 2.3 is on the appendix page *Legal and organisational analysis* (decision D-056), with the same groups in the same order. A row has an entry there only where there is more to say than the row: the name of the row then has an arrow (→) and links to the entry, which has the same name. The arrow is for readers of the Word files, where the link is gone. An entry says what the source says, what it means for the design and what is still open, and names its source. When a row changes, check its entry, and the other way round. An answer to a review comment that explains a constraint goes into the entry, so that the rows stay short.
 
 **Avoid:** explaining the law; describing the solution. One line per constraint, with a link to the source.
 
