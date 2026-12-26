@@ -497,7 +497,7 @@ open_questions:
     affects: [/context/business, /introduction/stakeholders]
     issue: 139
     what_is_open: |-
-      [externally governed datasets](/concepts/dataset-types) "should meet certain inclusion criteria on quality and ELSI" to be listed in the catalogue <GovRef id="III" />. Listing a dataset is the Genome EDIC CC's decision, as it runs the catalogue <GovRef id="VII.2.1" />, but the governance doesn't define the criteria, or say who sets and checks them, or who removes a listing. Nor is it clear whether Genome of Europe data, which GDI frames as primary use <Cite id="gdi-d3.4" />, fit them.
+      [externally governed datasets](/concepts/dataset-types) "should meet certain inclusion criteria on quality and ELSI" to be listed in the catalogue <GovRef id="III" />. The Genome EDIC CC runs the catalogue <GovRef id="VII.2.1" />, so it is assumed that it also decides which datasets are listed. The governance doesn't say who decides on a listing or removes one, doesn't define the criteria, and doesn't say who sets and checks them. Nor is it clear whether Genome of Europe data, which GDI frames as primary use <Cite id="gdi-d3.4" />, fit them.
     why_it_matters: |-
       until the Genome EDIC is operational, externally governed datasets are the only ones Users can get access to ([The Genome EDIC must be operational](#genome-edic-operational)).
 
