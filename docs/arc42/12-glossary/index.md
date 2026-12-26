@@ -174,7 +174,7 @@ Results about a data subject's health that a User finds by chance, while working
 
 ### Key-coded identifier
 
-The identifier that replaces a data subject's name and other direct identifiers in the data. The link back to the person is held nationally, and each Member Country enables it <GovRef id="V.2.4" />. Data with key-coded identifiers are pseudonymised data under the GDPR (Art. 4(5)), and so still personal data. This documentation uses the governance's term, "key-coded identifier", and not "pseudonym". Where the link is held is a national choice, and its interfaces are open; see [8.7](/concepts/identifiers-and-linkage). _Summary._
+The identifier that replaces a data subject's name and other direct identifiers in the data. The link back to the person is held nationally, and each Member Country enables it <GovRef id="V.2.4" />. Data with key-coded identifiers are pseudonymised data under the GDPR (Art. 4(5)). The system handles them as personal data. This documentation uses the governance's term, "key-coded identifier", and not "pseudonym". Where the link is held is a national choice, and its interfaces are open; see [8.7](/concepts/identifiers-and-linkage). _Summary._
 
 ### 1+MG minimum dataset
 

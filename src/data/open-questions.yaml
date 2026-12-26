@@ -26,7 +26,7 @@ open_questions:
   - id: accreditation
     title: Accreditation of 1+MG IT infrastructure providers
     group: governance
-    affects: [/appendix/legal-and-organisational-analysis, /constraints/governance-principles, /constraints/legal, /constraints/organisational, /context/business, /glossary, /introduction/stakeholders]
+    affects: [/appendix/legal-and-organisational-analysis, /constraints/governance-principles, /constraints/organisational, /context/business, /glossary, /introduction/stakeholders]
     issue: 93
     what_is_open: |-
       the IT infrastructure of a [1+MG IT infrastructure provider](/glossary#1mg-it-infrastructure-provider) must be accredited for service provision in the [Genome EDIC](/glossary#genome-edic). The details are still to be defined, jointly with 1+MG Working Group 5 and <Acronym id="GDI" /> Pillar II <GovRef id="III" />. The governance already asks that each provider is audited by an external body against the minimum requirements of the Genome EDIC CC, and/or works towards certification (ISO 27001, NIST or similar), and that an SPE that pools data from other Member Countries is certified <GovRef id="V.1.3" />. How accreditation relates to them is not settled. Nor does the governance say whether working towards certification, without an external audit, is enough. Nor does it say how the minimum requirements of the Genome EDIC CC relate to ISO 27001 and similar standards: whether they repeat its controls, or only add what it doesn't cover. Nor does it say who checks that SPEs meet the EHDS requirements for authorised participants <GovRef id="VIII.3.3" />. It says only that the Genome EDIC CC must consider the requirements for EHDS participation <GovRef id="V.1.2" />, and that compatibility of technical requirements "will have to be ensured" <GovRef id="V.1.3" />. As input, GDI set up a compliance framework for its nodes, with common standard operating procedures and a Security and Data Protection Committee, and postponed the first compliance assessment until the nodes are operational <Cite id="gdi-ms13" />.
@@ -128,7 +128,7 @@ open_questions:
   - id: enriched-data-return
     title: Returning enriched or improved personal data
     group: governance
-    affects: [/appendix/legal-and-organisational-analysis, /constraints/governance-principles, /constraints/organisational, /context/business]
+    affects: [/appendix/legal-and-organisational-analysis, /constraints/governance-principles, /context/business]
     issue: 135
     what_is_open: |-
       Users must transfer enriched or improved data to the Genome EDIC or the 1+MG Data Holders, if the lawfulness of the transfer can be established. For personal data, the governance calls this "only a hypothetical assumption" so far <GovRef id="VIII.9.1" />.
@@ -158,7 +158,7 @@ open_questions:
   - id: third-country-users
     title: Users and User Organisations from third countries
     group: governance
-    affects: [/appendix/legal-and-organisational-analysis, /constraints/legal, /constraints/organisational]
+    affects: [/appendix/legal-and-organisational-analysis, /constraints/organisational]
     issue: 146
     what_is_open: |-
       the 1+MG initiative is open to third countries beyond the EEA in principle: data could be made available to Users from third countries, subject to suitable safeguards and a thorough risk assessment, if the use is of general interest. But neither Users nor Genome EDIC members from third countries are considered in the governance <GovRef id="II.4" />. The Decision on the Digital Decade policy programme also allows members of an EDIC that are not Member States, as its Statutes specify: associated third countries, international organisations of European interest, and public or private entities (Decision (EU) 2022/2481, Art. 11(3), 15(4)) <Cite id="dddp" />. Whether the Genome EDIC admits them depends on its Statutes.
@@ -247,7 +247,7 @@ open_questions:
   - id: national-information-flow
     title: Who informs data subjects after an access decision
     group: governance
-    affects: [/appendix/legal-and-organisational-analysis, /constraints/legal, /context/business, /introduction/stakeholders]
+    affects: [/appendix/legal-and-organisational-analysis, /constraints/organisational, /context/business, /introduction/stakeholders]
     issue: 101
     what_is_open: |-
       after a positive access decision, the [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) informs the data subjects about the project, and collects consent or objections where needed <GovRef id="VII.5.3" />. The governance says that this information flow may not have to go through the 1+MG NCP, and could be organised otherwise at national level: "to be discussed" <GovRef id="VII.5.3" />.
@@ -257,7 +257,7 @@ open_questions:
   - id: data-use-agreement-signatory
     title: Who signs the data use agreement for 1+MG compliant datasets
     group: governance
-    affects: [/constraints/governance-principles, /context/business, /introduction/stakeholders]
+    affects: [/appendix/legal-and-organisational-analysis, /constraints/governance-principles, /context/business, /introduction/stakeholders]
     issue: 136
     what_is_open: |-
       the Genome EDIC CC issues the [data use agreement](/runtime/use/data-use-agreement) for each approved request, after approval by the 1+MG Data Holders for 1+MG compliant data. The governance says that it should be discussed and decided whether the Genome EDIC will be mandated to sign on behalf of the 1+MG Data Holders <GovRef id="VII.5.5" />.
@@ -457,6 +457,40 @@ open_questions:
     why_it_matters: |-
       a component in scope needs a manufacturer that meets the obligations of the Act, among them the handling of vulnerabilities (Regulation (EU) 2024/2847, Art. 13) <Cite id="cra" />. QS-72 already asks for a software bill of materials, as a B1MG+ proposal <Cite id="b1mgplus-d2.10" />. See also [Which other EU acts apply to which part of the system](#other-eu-acts).
 
+  - id: genome-edic-legal-basis
+    title: Whether the decisions that set up the Genome EDIC can be a legal basis
+    group: architecture
+    affects: [/appendix/legal-and-organisational-analysis, /concepts/legal-basis-and-consent, /concepts/roles, /constraints/legal, /constraints/organisational]
+    issue: none
+    what_is_open: |-
+      whether Decision (EU) 2022/2481 and the Commission decision that sets up the [Genome EDIC](/glossary#genome-edic) can be its legal basis for processing personal data, genetic and health data included.
+
+      *What the law says.* Where the legal basis is a legal obligation or a task in the public interest, it must be laid down by Union law, or by the law of a Member State to which the controller is subject (<Acronym id="GDPR" /> Art. 6(3)). It need not be an act of a parliament, but should be clear, precise and foreseeable (recital 41). For genetic data and data concerning health, such a law must also provide for suitable and specific safeguards (Art. 9(2)(g), (i), (j)); for healthcare, the safeguard is professional secrecy (Art. 9(2)(h), 9(3)) <Cite id="gdpr" />. A decision of the Commission is an act of the Union. But the articles of Decision (EU) 2022/2481 on such consortia (Art. 13 to 21) have no rule on the processing of personal data <Cite id="dddp" />.
+
+      *What experts say.* A workshop in November 2024 concluded that these decisions can't be the legal basis <Cite id="b1mgplus-ms17" />: Decision (EU) 2022/2481 is not a regulation, so an implementing act under it can't create such a basis (M2.11, Annex I, section 4) <Cite id="b1mgplus-m2.11" />. An earlier project report, of 2023, said that the Commission decision can be: it is binding, and recital 41 asks for no act of a parliament (GDI D2.8, sections 4.1.3.6 and 4.2.3). But it still listed "If/How" as a next step (section 6) <Cite id="gdi-d2.8" />. Neither is a ruling.
+
+      *What the governance says.* It asks for consent or legislation <GovRef id="VI.1.2" />, expects consent for the disclosure <GovRef id="VI.1.5" /> <GovRef id="VII.3.2" />, and doesn't assess these decisions. It says that the Genome EDIC is not subject to the law of the Member Countries, "except for the Host Country" <GovRef id="VII.3.2" />, nor to their jurisdiction for the disclosure of 1+MG cohort data <GovRef id="VII.4.4" />. Decision (EU) 2022/2481 names the law of the country of its seat for its setting-up and internal functioning, where Union law leaves gaps, for the competent courts and for insolvency (Art. 19(1)(b), 19(2), 20(2)) <Cite id="dddp" />. So it is also open which national law can bind the Genome EDIC, and for what.
+
+      Legal experts need to answer both questions.
+    why_it_matters: |-
+      if they can be the legal basis, the Genome EDIC needs no consent to hold and disclose data, unless national law asks for it (GDPR Art. 9(4)) <Cite id="gdpr" />. Until this is answered, the design doesn't rely on them: each step needs consent, or another law that provides for it.
+
+  - id: ehds-duty-framework-data
+    title: Whether the EHDS duty covers data held only for the Genome EDIC Secondary Use Framework
+    group: architecture
+    affects: [/appendix/legal-and-organisational-analysis, /concepts/ehds-integration, /constraints/legal]
+    issue: none
+    what_is_open: |-
+      whether an organisation that holds data only for the [Genome EDIC Secondary Use Framework](/glossary#genome-edic-secondary-use-framework-edic-suf) must also make them available under the <Acronym id="EHDS" />, as a [health data holder](/glossary#health-data-holder).
+
+      *What the EHDS says.* A health data holder is, for example, an organisation in healthcare, or in research on health or care, that has the right or the duty to process personal electronic health data, as controller or joint controller, for purposes such as care, public health or research (Art. 2(2)(t)). It must make the data that Art. 51 lists available for secondary use (Art. 60(1)). The EHDS doesn't affect access that is agreed in contracts or administrative arrangements (Art. 1(8)), but it doesn't say whether the duty covers data that are held only for such access. It names the data of authorised participants in HealthData@EU apart from those of health data holders (Art. 67(3)) <Cite id="ehds" />.
+
+      *What the governance says.* Holding data for secondary use through the Framework doesn't create this duty, whoever holds them. Data that are also held for other purposes may fall under it <GovRef id="VI.1.3" />.
+
+      Legal experts need to confirm this reading.
+    why_it_matters: |-
+      it decides whether a [1+MG Data Holder](/glossary#1mg-data-holder) or, for 1+MG cohort datasets, the Genome EDIC must also serve the requests of [health data access bodies](/glossary#health-data-access-body) for data that it holds only for 1+MG, with the deadlines, the dataset descriptions and the label of the EHDS. The design works with both answers if the system can also deliver, describe and label these data as [chapter 2](/constraints) asks of health data holders.
+
   - id: national-conditions-ehds
     title: Whether the EHDS replaces further national conditions on genetic and health data
     group: architecture
@@ -465,7 +499,7 @@ open_questions:
     what_is_open: |-
       whether a Member State can set further conditions on genetic data and data concerning health for access under the <Acronym id="EHDS" />, beyond the stricter measures that EHDS Art. 51(4) allows for some data, such as genomic data and data from biobanks. In general, the <Acronym id="GDPR" /> allows such conditions (Art. 9(4)) <Cite id="gdpr" />.
 
-      *Against further conditions.* Recital 52 of the EHDS concludes that, for secondary use under the EHDS, Member States "should no longer be able to maintain or introduce" them, "specific provisions requesting the consent of natural persons" included, except these stricter measures. Recital 62 adds that the EHDS takes precedence over national ethical rules on consent. Art. 90 expressly allows further conditions, but only for access from, and transfer to, third countries and international organisations <Cite id="ehds" />.
+      *Against further conditions.* Recital 52 of the EHDS concludes that, for secondary use under the EHDS, Member States "should no longer be able to maintain or introduce" them, "specific provisions requesting the consent of natural persons" included, except these stricter measures. Recital 62 adds that the EHDS takes precedence over national ethical rules on consent. Art. 68(3) points the same way: the health data access body "shall grant access" once the criteria of Art. 68(1) are met and the risks of Art. 68(2) are mitigated. Art. 90 expressly allows further conditions, but only for access from, and transfer to, third countries and international organisations <Cite id="ehds" />.
 
       *For further conditions.* No article rules them out in general, and a recital explains an act, but doesn't bind as an article does. An applicant for pseudonymised data must describe how the processing complies with national law on data protection (Art. 67(4)). Uses in conflict with national ethical rules are prohibited, and the article makes no exception for rules on consent (Art. 54(e)) <Cite id="ehds" />.
 
@@ -493,10 +527,26 @@ open_questions:
     why_it_matters: |-
       access request management must know whether it closes such a request or only warns the applicant. For applications that come through HealthData@EU, the EHDS may require asking for the missing information instead: see [Which EHDS rules bind the access decisions of the Genome EDIC as authorised participant](#authorised-participant-duties).
 
+  - id: genome-edic-union-body
+    title: Whether the Genome EDIC is a Union body
+    group: architecture
+    affects: [/appendix/legal-and-organisational-analysis, /concepts/dataset-types, /concepts/legal-basis-and-consent, /concepts/roles, /constraints/governance-principles, /constraints/legal, /constraints/organisational, /context/business, /introduction/stakeholders, /runtime/security-incident]
+    issue: none
+    what_is_open: |-
+      whether the [Genome EDIC](/glossary#genome-edic) is itself a Union body. If it is, Regulation (EU) 2018/1725 applies to its processing of personal data, instead of the <Acronym id="GDPR" />. That Regulation covers the Union institutions, bodies, offices and agencies "set up by, or on the basis of" the EU Treaties (Art. 2(1), 3(10)) <Cite id="eudpr" />.
+
+      *For.* The Commission sets up such a consortium by a decision (Decision (EU) 2022/2481, Art. 14(3)), and Union law comes first for its setting-up and its internal functioning (Art. 19(1)). The Commission can object to changes of its Statutes (Art. 17(4)) <Cite id="dddp" />.
+
+      *Against.* Member States apply for it (Art. 14(1)). They hold the majority of the votes in its assembly of members. The Commission has no vote there, only a veto on decisions about actions that centrally managed Union programmes finance (Art. 15(4), 16(2)). The Union isn't liable for its debts (Art. 18(3)). Where Union law has no rule on its setting-up or its internal functioning, the law of the country of its seat applies; that law also determines the competent courts, and its insolvency rules apply (Art. 19(1)(b), 19(2), 20(2)) <Cite id="dddp" />. In its proposal for this Decision, the Commission wrote that such a consortium "does not involve the actual setting up of a new Union body" (explanatory memorandum, section 3) <Cite id="com-2021-574" />. This isn't binding, and the Decision doesn't repeat it. A project report says that it "is subject to the GDPR", without giving reasons (GDI D2.8, section 4.1.3.6) <Cite id="gdi-d2.8" />.
+
+      The Decision itself doesn't say which of the two applies. The governance names only the GDPR, for example for the Genome EDIC as processor <GovRef id="VIII.2.1" />. Legal experts need to answer the question. Until then, the text uses the GDPR.
+    why_it_matters: |-
+      as a Union body, the Genome EDIC would be supervised by the European Data Protection Supervisor (Art. 52(3)), to which its prior consultations (Art. 40) and its notifications of personal data breaches (Art. 34) would go. Without consent, as a rule only Union law, not national law, could be its legal basis and allow it to process genetic and health data (Art. 5(2), 10(2)). Its agreements with joint controllers, with processors and with the controllers it works for would have to meet both regulations (Art. 28, 29) <Cite id="eudpr" />. Where it is a health data holder, the Commission would take the place of the health data access body (EHDS Art. 56(1)) <Cite id="ehds" />. The Regulation on the cybersecurity of Union bodies would apply to it, with incident reports to their cybersecurity service, CERT-EU (Regulation (EU, Euratom) 2023/2841, Art. 3(1), 21(2)) <Cite id="eu-cyber-2023-2841" />.
+
   - id: joint-controllership
     title: Whether the Genome EDIC is joint controller with the 1+MG Data Holder
     group: architecture
-    affects: [/appendix/legal-and-organisational-analysis, /constraints/governance-principles, /constraints/legal, /context/business, /introduction/stakeholders]
+    affects: [/appendix/legal-and-organisational-analysis, /constraints/governance-principles, /constraints/legal, /constraints/organisational, /context/business, /introduction/stakeholders]
     issue: 138
     what_is_open: |-
       the governance names the [1+MG Data Holder](/glossary#1mg-data-holder) as controller for the disclosure of 1+MG compliant datasets <GovRef id="III" />. It also mentions, twice and conditionally, that the Genome EDIC may be joint controller with it: for subject-level data discovery <GovRef id="VII.2.2" />, and for the data protection impact assessment on disclosure <GovRef id="VII.5.5" />. It doesn't say when that is the case.
@@ -608,7 +658,7 @@ open_questions:
   - id: data-models
     title: Data and metadata models from 1+MG Working Group 3
     group: dependencies
-    affects: [/appendix/legal-and-organisational-analysis, /constraints/governance-principles, /constraints/legal]
+    affects: [/appendix/legal-and-organisational-analysis, /constraints/governance-principles]
     issue: 94
     what_is_open: |-
       the governance requires minimum data and metadata models, but doesn't contain them. 1+MG Working Group 3 defines them <GovRef id="II.1" />, and the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) adopts them, with the <Acronym id="ELSI" /> metadata models <GovRef id="VI.1.1" />. Which models exist, in which version, and where they are published is not yet known.
@@ -628,7 +678,7 @@ open_questions:
   - id: ehds-access-applications
     title: EHDS requirements for health data access applications
     group: dependencies
-    affects: [/appendix/legal-and-organisational-analysis, /constraints/legal, /context/business]
+    affects: [/appendix/legal-and-organisational-analysis, /constraints/governance-principles, /constraints/legal, /context/business]
     issue: 106
     what_is_open: |-
       under the European Health Data Space (<Acronym id="EHDS" />), the requirements for health data access applications are still under discussion. The European Commission will set them in implementing decisions <GovRef id="VII.3.3" />. The access request form of the [1+MG User Portal](/building-blocks/genome-edic/user-portal-and-catalogue) must integrate into the EHDS form, "but may go beyond" it <GovRef id="VII.3.1" />. The governance expects that authorised participants may go beyond the EHDS form where their access decisions need it, and seeks a dialogue with those planning the EHDS on how the Genome EDIC can keep its standards within the EHDS <GovRef id="VII.3.3" />. It holds the Genome EDIC free to assess access requests with IT tools on structured information; whether health data access bodies have the same freedom to collect additional structured information "will have to be verified" with the Commission and the EHDS Board once the implementing acts are adopted <GovRef id="VII.3.1" />. The templates for the access application are due by implementing act by 26 March 2027 (EHDS Art. 70) <Cite id="ehds" />.
@@ -658,12 +708,12 @@ open_questions:
   - id: digital-omnibus
     title: Pending changes to EU data law
     group: dependencies
-    affects: [/appendix/legal-and-organisational-analysis, /concepts/data-protection-by-design, /concepts/identifiers-and-linkage, /concepts/output-control, /constraints/legal, /glossary]
+    affects: [/appendix/legal-and-organisational-analysis, /concepts/data-protection-by-design, /concepts/identifiers-and-linkage, /concepts/output-control, /constraints/governance-principles, /constraints/legal, /constraints/organisational, /glossary]
     issue: 308
     what_is_open: |-
-      the Commission proposed on 19 November 2025 to amend several acts this architecture relies on (COM(2025) 837). According to the European Parliament's Legislative Train page, updated on 20 November 2026, the proposal amends the GDPR, including the definition of personal data, and merges the provisions of the Data Governance Act into a restructured Data Act; it was not adopted then <Cite id="digital-omnibus-proposal" />. A separate act, Regulation (EU) 2026/1744, already amended the Artificial Intelligence Act: the duties for high-risk AI systems apply from 2 December 2027 or 2 August 2028 (AI Act Art. 113, as amended by Regulation (EU) 2026/1744) <Cite id="ai-act" />. On 24 December 2026, the EHDS, the NIS2 Directive and several other acts were not in force under the Agreement on the European Economic Area, so they didn't apply in Iceland, Liechtenstein and Norway <Cite id="eea-lex" />; this can change.
+      the Commission proposed on 19 November 2025 to amend several acts this architecture relies on (COM(2025) 837). According to the European Parliament's Legislative Train page, updated on 20 November 2026, the proposal amends the GDPR, including the definition of personal data, and merges the provisions of the Data Governance Act into a restructured Data Act; it was not adopted then <Cite id="digital-omnibus-proposal" />. It also amends the NIS2 Directive. A second proposal, COM(2026) 13 of 20 January 2026, would amend that Directive further; it was not adopted in December 2026 <Cite id="nis2-proposal-2026" />. A separate act, Regulation (EU) 2026/1744, already amended the Artificial Intelligence Act: the duties for high-risk AI systems apply from 2 December 2027 or 2 August 2028 (AI Act Art. 113, as amended by Regulation (EU) 2026/1744) <Cite id="ai-act" />. On 24 December 2026, the EHDS, the NIS2 Directive and several other acts were not in force under the Agreement on the European Economic Area, so they didn't apply in Iceland, Liechtenstein and Norway <Cite id="eea-lex" />; this can change.
     why_it_matters: |-
-      [chapter 2](/constraints) cites articles of the GDPR, the Data Act and the Data Governance Act that may be renumbered or changed. A changed definition of personal data could change whether data under [key-coded identifiers](/glossary#key-coded-identifier) count as personal data for some recipients, and so what may leave a secure processing environment as non-personal results.
+      [chapter 2](/constraints) cites articles of the GDPR, the Data Act and the Data Governance Act that may be renumbered or changed. A changed definition of personal data could change for which recipients data under [key-coded identifiers](/glossary#key-coded-identifier) count as personal data, and so what may leave a secure processing environment as non-personal results. Today, this depends on the case (Court of Justice, C-413/23 P) <Cite id="cjeu-c-413-23-p" />.
 
   - id: starter-kit-fdp-schemas
     title: Reference catalogue software may not follow the common metadata models
@@ -718,7 +768,7 @@ open_questions:
   - id: genome-edic-operational
     title: The Genome EDIC must be operational
     group: dependencies
-    affects: [/appendix/legal-and-organisational-analysis, /constraints/legal, /context/business, /introduction/stakeholders, /readers/policy-makers]
+    affects: [/appendix/legal-and-organisational-analysis, /constraints/organisational, /context/business, /introduction/stakeholders, /readers/policy-makers]
     issue: 116
     what_is_open: |-
       the paths for [1+MG compliant and 1+MG cohort datasets](/concepts/dataset-types) need the Genome EDIC: the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) is the one-stop shop for Users, and the [1+MG DAC](/glossary#1mg-dac) reviews access requests <GovRef id="III" />. The Genome EDIC can't be assumed to be in place before GDI ends, because of the administrative process to create an EDIC (GDI D3.4, section 1) <Cite id="gdi-d3.4" />. In August 2026, GDI still called it "the prospective Genome EDIC" <Cite id="gdi-d4.4" />. Until it is operational, it is not decided who runs the central User Portal and catalogue; who is controller and processor for the central services and the SPEs; and which security baseline, incident reporting line and authority to revoke access apply, since the governance gives these to the Genome EDIC CC <GovRef id="V.1.2" /> <GovRef id="VIII.2.1" /> <GovRef id="VIII.2.2" /> <GovRef id="VIII.3.2" />.

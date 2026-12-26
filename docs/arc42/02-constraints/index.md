@@ -15,7 +15,7 @@ last_reviewed:
 <InShort>
 
 - Constraints are what limits the freedom of the design: laws, the rules of the 1+MG Data Governance, how the countries and the Genome EDIC are organised, and technical requirements.
-- Each constraint comes with its source and with what it means for the architecture. Pages 2.1 and 2.3 also say who is bound by it.
+- Each constraint comes with its source and with what it means for the architecture. Sections 2.1 and 2.3 also say who is bound by it.
 - Many constraints differ per country. Some are not final: several implementing acts of the European Health Data Space are still drafts, and the governance leaves some points open.
 
 </InShort>

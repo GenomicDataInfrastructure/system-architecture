@@ -7,19 +7,19 @@ reviewers: ["Kjell Petersen (UiB)", "Iulia Maria Sabau (ICDG)"]
 status: draft
 wave: 2
 audience: [policy, legal, elsi, security, dpo, implementer]
-governance_refs: ["I", "II.1", "II.2", "II.3", "II.4", "III", "V.1.1", "V.1.2", "V.1.3", "V.1.4", "V.2.1", "V.2.2", "V.2.3", "V.2.4", "V.2.5", "V.2.6", "V.2.7", "VI.1.1", "VI.1.2", "VI.1.3", "VI.1.4", "VI.1.5", "VI.2.3", "VI.3.2", "VI.3.3", "VI.4.1", "VI.4.2", "VI.4.4", "VI.4.6", "VII.1.3", "VII.2.2", "VII.2.3", "VII.2.6", "VII.3.1", "VII.3.5", "VII.4.6", "VII.4.7", "VII.5.2", "VII.5.3", "VII.5.4", "VII.5.5", "VII.5.6", "VIII.1.1", "VIII.1.2", "VIII.1.3", "VIII.2.1", "VIII.2.2", "VIII.3.2", "VIII.3.3", "VIII.3.4", "VIII.4.1", "VIII.4.4", "VIII.4.5", "VIII.5.1", "VIII.5.2", "VIII.5.3", "VIII.5.4", "VIII.6.2", "VIII.6.3", "VIII.7.2", "VIII.8.1", "VIII.8.2", "VIII.8.3", "VIII.9.1", "VIII.9.2", "VIII.10.2", "VIII.11.1", "VIII.11.2", "VIII.11.3", "VIII.11.4"]
+governance_refs: ["I", "II.1", "II.2", "II.3", "II.4", "III", "V.1.1", "V.1.2", "V.1.3", "V.1.4", "V.2.1", "V.2.2", "V.2.3", "V.2.4", "V.2.5", "V.2.6", "V.2.7", "VI.1.1", "VI.1.2", "VI.1.3", "VI.1.4", "VI.1.5", "VI.2.3", "VI.3.2", "VI.3.3", "VI.4.1", "VI.4.2", "VI.4.4", "VI.4.6", "VII.1.3", "VII.2.2", "VII.2.3", "VII.2.6", "VII.3.1", "VII.3.2", "VII.3.5", "VII.4.4", "VII.4.6", "VII.4.7", "VII.5.2", "VII.5.3", "VII.5.4", "VII.5.5", "VII.5.6", "VIII.1.1", "VIII.1.2", "VIII.1.3", "VIII.2.1", "VIII.2.2", "VIII.3.2", "VIII.3.3", "VIII.3.4", "VIII.4.1", "VIII.4.4", "VIII.4.5", "VIII.5.1", "VIII.5.2", "VIII.5.3", "VIII.5.4", "VIII.6.2", "VIII.6.3", "VIII.7.2", "VIII.8.1", "VIII.8.2", "VIII.8.3", "VIII.9.1", "VIII.9.2", "VIII.10.2", "VIII.11.1", "VIII.11.2", "VIII.11.3", "VIII.11.4"]
 last_reviewed:
 ---
 
 <InShort>
 
-- This page is the long version of the constraints in 2.1 and 2.3. It says what the law or the 1+MG Data Governance requires, what follows for the design, and what is still open.
-- These two pages give each constraint in one table row, and can be read without this one. A constraint has an entry here only where there is more to say than its row: the name of that row then has an arrow (→). The entries have the same names and the same order as the rows.
-- This page is not legal advice, and it doesn't replace the legal acts or the governance.
+- This appendix is the long version of sections 2.1 and 2.3 of the architecture. It says what the law or the 1+MG Data Governance requires, what follows for the design, and what is still open.
+- These two sections give each constraint in one table row, and can be read without this appendix. A constraint has an entry here only where there is more to say than its row: the name of that row then has an arrow (→). The entries have the same names and the same order as the rows.
+- This appendix is not legal advice, and it doesn't replace the legal acts or the governance.
 
 </InShort>
 
-## How to read this page {#how-to-read}
+## How to read this appendix {#how-to-read}
 
 The entries follow [chapter 2](/constraints): first the legal groups of [2.1](/constraints/legal), then the organisational groups of [2.3](/constraints/organisational). Under each group, the heading of an entry is the name of its row in chapter 2. A row whose name has no arrow (→) has no entry: the row is complete. Four entries have no row: they belong to a paragraph or a list there.
 
@@ -30,19 +30,19 @@ An entry has up to three parts, each under a label, and ends with its source:
 - **Still open.** What is not decided, or not assessed yet. The appendix page *Open questions and assumptions* has the complete list. It also has the assumptions that a consequence rests on, so that they can be reviewed.
 - *Source:* the articles and the sections of the governance that the entry rests on.
 
-Some sources are not final. A Commission act that is not adopted yet is marked as a **draft** each time the text uses it, and a proposal as a proposal. What the page says about them may change until they are adopted.
+Some sources are not final. A Commission act that is not adopted yet is marked as a **draft** each time the text uses it, and a proposal as a proposal. What this appendix says about them may change until they are adopted.
 
-"The governance" is the 1+MG Data Governance, version 2025-12 <Cite id="dg" />. The page cites its sections by number.
+"The governance" is the 1+MG Data Governance, version 2025-12 <Cite id="dg" />. This appendix cites its sections by number.
 
 ## GDPR {#gdpr}
 
-These constraints apply to every processing of personal data in the system, whoever the [controller](/glossary#controller) or the [processor](/glossary#processor) is. The exception is a Union institution or body: see [the last entry](#union-bodies) of this group. The source is the General Data Protection Regulation (<Acronym id="GDPR" />) <Cite id="gdpr" />.
+These constraints apply to every processing of personal data in the system, whoever the [controller](/glossary#controller) or the [processor](/glossary#processor) is. The exception is a Union institution or body: see [Union institutions and bodies](#union-bodies), under *Other EU acts*. The source is the General Data Protection Regulation (<Acronym id="GDPR" />) <Cite id="gdpr" />.
 
 ### Controller and records {#controller-and-records}
 
-**What the source says.** Every processing of personal data needs a controller and a legal basis, and must follow the data protection principles. Each controller and each processor keeps a record of its processing activities. The exemption for organisations with fewer than 250 employees doesn't apply where the processing includes special categories of data.
+**What the source says.** Every processing of personal data needs a controller and a legal basis, and must follow the data protection principles. One of them is purpose limitation: data are collected for specified purposes, and not used in a way that is incompatible with them (Art. 5(1)(b)). Further use for research or statistics, with the safeguards of Art. 89(1), does not count as incompatible; for other purposes, Art. 6(4) says how to check it, unless consent or a law allows the new use. Each controller and each processor keeps a record of its processing activities. The exemption for organisations with fewer than 250 employees doesn't apply where the processing includes special categories of data.
 
-**What it means for the design.** Every processing operation in the system needs a named controller and a legal basis. Each controller must be able to demonstrate that its processing complies with the data protection principles and the rest of the GDPR (Art. 5(2), 24(1)). Each processing operation must also be describable in the terms of the record:
+**What it means for the design.** Every processing operation in the system needs a named controller, a specified purpose and a legal basis. Each controller must be able to demonstrate that its processing complies with the data protection principles and the rest of the GDPR (Art. 5(2), 24(1)). Each processing operation must also be describable in the terms of the record:
 
 - the controller and any [joint controller](/glossary#joint-controllers) or processor;
 - the purposes;
@@ -51,15 +51,36 @@ These constraints apply to every processing of personal data in the system, whoe
 - the time limits for erasure, where possible;
 - a general description of the security measures, where possible.
 
-*Source:* GDPR Art. 4(7), 5, 6, 24, 30(1), 30(2), 30(5) <Cite id="gdpr" />.
+*Source:* GDPR Art. 4(7), 5, 6, 24, 30(1), 30(2), 30(5), 89(1) <Cite id="gdpr" />.
 
 ### Personal data {#personal-data}
 
-**What the source says.** The GDPR applies to personal data: information on an identified or identifiable natural person. Where a Union institution or body processes them, Regulation (EU) 2018/1725 applies instead (Art. 2(3)): see [Union institutions and bodies](#union-bodies). The governance assumes, by principle, that the data subjects whose data are made available in the [Genome EDIC](/glossary#genome-edic) are identifiable, even where that may not be true in all cases or the person may be deceased.
+**What the source says.** The GDPR applies to personal data: information on an identified or identifiable natural person. Data under a [key-coded identifier](/glossary#key-coded-identifier) are personal data for everyone who has means reasonably likely to be used to link them to a person (recital 26). For a recipient without the key, it depends on the case, because other information may still identify the person (Court of Justice, C-413/23 P, paragraphs 77, 82 and 86; the ruling is on the same definition in Regulation (EU) 2018/1725) <Cite id="cjeu-c-413-23-p" />. The GDPR doesn't apply to the data of deceased persons; Member States may set rules for them (recital 27). Where a Union institution or body processes personal data, Regulation (EU) 2018/1725 applies instead (Art. 2(3)): see [Union institutions and bodies](#union-bodies).
+
+The governance goes further. It assumes, by principle, that the data subjects whose data are made available in the [Genome EDIC](/glossary#genome-edic) are identifiable, even where that may not be true in all cases or the person may be deceased <GovRef id="III" />.
 
 **What it means for the design.** The system handles all data on data subjects that it holds under the [Genome EDIC Secondary Use Framework](/glossary#genome-edic-secondary-use-framework-edic-suf) as personal data, including data of persons who may be deceased. [Users](/glossary#user) can download only non-personal results of analysis or aggregation from the federated IT infrastructure of [secure processing environments](/glossary#secure-processing-environment-spe) <GovRef id="II.2" /> <GovRef id="VIII.3.3" />.
 
-*Source:* GDPR Art. 2(3), 4(1) <Cite id="gdpr" />; <GovRef id="II.2" /> <GovRef id="VIII.3.3" /> <GovRef id="III" /> (definition of data subject).
+*Source:* GDPR Art. 2(3), 4(1), recitals (26), (27) <Cite id="gdpr" />; Court of Justice, C-413/23 P <Cite id="cjeu-c-413-23-p" />; <GovRef id="II.2" /> <GovRef id="VIII.3.3" /> <GovRef id="III" /> (definition of data subject).
+
+### Legal basis of the Genome EDIC {#edic-decision}
+
+**What the source says.**
+
+- *The law.* Each processing of personal data needs one of the six legal bases of Art. 6(1). Where this is a legal obligation or a task in the public interest, the basis must be laid down by Union law, or by the law of a Member State to which the controller is subject (Art. 6(3)). Genetic data and data concerning health also need a condition of Art. 9(2), such as explicit consent, or research on the basis of Union or national law.
+- *The decisions that set up the Genome EDIC.* These are Decision (EU) 2022/2481 and the Commission decision that it provides for. The articles of Decision (EU) 2022/2481 on such consortia (Art. 13 to 21) have no rule on the processing of personal data <Cite id="dddp" />.
+- *Two views.* A workshop of the 1+MG <Acronym id="ELSI" /> community in November 2024, held under the Chatham House Rule, concluded that these decisions can't provide the legal basis, as the B1MG+ project reports in M2.11 (section i; Annex I, section 4) <Cite id="b1mgplus-m2.11" /> and MS17 (Annex I, section A4) <Cite id="b1mgplus-ms17" />. An earlier project report, <Acronym id="GDI" /> D2.8 of 2023, had said that the Commission decision "can therefore provide the legal basis for data processing" (section 4.1.3.6), but still listed "If/How" as a next step (section 6) <Cite id="gdi-d2.8" />. Neither is a ruling of a court or of a data protection authority.
+
+**What it means for the design.** The design can't treat the decisions that set up the Genome EDIC as a legal basis for processing personal data. Where the Genome EDIC is controller, the system must be able to record, for each dataset, the legal basis it relies on: the Genome EDIC must be able to demonstrate it (Art. 5(2)), and must tell data subjects which one it is (Art. 14(1)(c)).
+
+For two steps, the governance accepts only consent or legislation:
+
+- *Making the data available.* Consent, or a legislative act at country, regional or Union level that gives an explicit mandate for the sharing. Each [1+MG Data Provider](/glossary#1mg-data-provider) must be able to demonstrate its legal basis <GovRef id="III" />. So the system must be able to take in this evidence with each dataset, for the check of the [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) before publication <GovRef id="VI.4.4" />.
+- *Holding the data and disclosing them.* The [1+MG Data Holder](/glossary#1mg-data-holder) or the Genome EDIC also needs consent or legislation. For 1+MG compliant data, that legislation must provide for the Genome EDIC Secondary Use Framework <GovRef id="VI.1.2" />.
+
+**Still open.** Whether the decisions that set up the Genome EDIC can be a legal basis for processing personal data. Also open is which national law can bind the Genome EDIC. The governance says that it is not subject to the law of the Member Countries, "except for the Host Country" <GovRef id="VII.3.2" />, nor to their jurisdiction for the disclosure of 1+MG cohort data <GovRef id="VII.4.4" />. Legal experts still have to answer both.
+
+*Source:* GDPR Art. 5(2), 6(1), 6(3), 9(2), 14(1)(c) <Cite id="gdpr" />; Decision (EU) 2022/2481, Art. 13 to 21 <Cite id="dddp" />; B1MG+ M2.11 (section i; Annex I, section 4) <Cite id="b1mgplus-m2.11" />; B1MG+ MS17 (Annex I, section A4) <Cite id="b1mgplus-ms17" />; GDI D2.8 (sections 4.1.3.6 and 6) <Cite id="gdi-d2.8" />; <GovRef id="III" /> <GovRef id="VI.1.2" /> <GovRef id="VI.4.4" /> <GovRef id="VII.3.2" /> <GovRef id="VII.4.4" />.
 
 ### Data protection by design and by default {#by-design-and-by-default}
 
@@ -83,7 +104,7 @@ In particular, personal data are never made openly accessible, to an open-ended 
 **What it means for the design.** Data subjects must be able to learn about the use of their data and exercise their rights, wherever the data are held.
 
 - *Deadline.* The controller tells the data subject what it did with a request without undue delay and at the latest within one month; it may extend this by two further months where necessary, and must then say so, with the reasons, within the first month (Art. 12(3)). A request that passes through several parties must still meet this deadline.
-- *Recipients.* A rectification, erasure or restriction is passed on to each recipient, including Users who already have access to the data, unless this proves impossible or involves disproportionate effort (Art. 19), and within the limits the policy of the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) sets <GovRef id="V.2.1" />. A User may keep a stable dataset where it can justify one <GovRef id="V.2.7" />. Users are told about each change, and dataset versioning keeps track of which version each User uses <GovRef id="V.2.2" /> <GovRef id="V.2.6" />.
+- *Recipients.* A rectification, erasure or restriction is passed on to each recipient, including Users who already have access to the data, unless this proves impossible or involves disproportionate effort (Art. 19). The policy of the [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) says how this is done, within the limits that the GDPR sets <GovRef id="V.2.1" />. A User may keep a stable dataset where it can justify one <GovRef id="V.2.7" />. Users are told about each change, and dataset versioning keeps track of which version each User uses <GovRef id="V.2.2" /> <GovRef id="V.2.6" />.
 - *Withdrawal.* A channel that takes a consent must also take its withdrawal, as easily.
 - *Objection.* The first notice to a data subject about a disclosure that is open to objection must present the right to object clearly and separately.
 
@@ -93,7 +114,7 @@ In particular, personal data are never made openly accessible, to an open-ended 
 
 **What the source says.** Where processing is based on consent, the controller must be able to demonstrate that the data subject consented.
 
-**What it means for the design.** Wherever consent is the legal basis, for example for the inclusion of data or for a disclosure to a User, the system keeps, for each consent it collects, a record from which the controller of that processing can demonstrate it, also where the consent is collected on the controller's behalf. The record must survive a later withdrawal, because processing before the withdrawal stays lawful (Art. 7(3)). A [1+MG Data Provider](/glossary#1mg-data-provider) must be able to demonstrate the legal basis on which it makes data available <GovRef id="III" />.
+**What it means for the design.** Wherever consent is the legal basis, for example for the inclusion of data or for a disclosure to a User, the system keeps, for each consent it collects, a record from which the controller of that processing can demonstrate it, also where the consent is collected on the controller's behalf. The record must survive a later withdrawal, because processing before the withdrawal stays lawful (Art. 7(3)). A 1+MG Data Provider must be able to demonstrate the legal basis on which it makes data available <GovRef id="III" />.
 
 *Source:* GDPR Art. 7(1), 7(3) <Cite id="gdpr" />; <GovRef id="III" />.
 
@@ -101,19 +122,28 @@ In particular, personal data are never made openly accessible, to an open-ended 
 
 **What the source says.** A controller whose purposes don't require it to identify data subjects need not keep, acquire or process additional information to identify them only to comply with the GDPR (Art. 11(1)). Where it demonstrates that it is not in a position to identify a data subject, it tells the data subject so, if possible. In practice this happens when a person asks to exercise their rights: the controller knows who is asking, but can't find that person in its data. The rights of Art. 15 to 20 then don't apply, unless the person provides additional information that enables their identification (Art. 11(2)). A controller in this position can't refuse to act on a request to exercise a right, unless it demonstrates that it is not in a position to identify the person (Art. 12(2)).
 
-**What it means for the design.** The design doesn't have to give Users, [User Organisations](/glossary#user-organisation) or the central services the identity of data subjects in order to serve their rights. But a controller that holds only data under [key-coded identifiers](/glossary#key-coded-identifier) need not act on a request if it demonstrates that it can't identify the data subject (Art. 11(2), 12(2)). So the request must be able to reach this controller together with what identifies the records of that data subject. Enabling data subjects to exercise their rights is a national task, which includes the link between identity and key-coded identifiers <GovRef id="V.2.4" />.
+**What it means for the design.** The design doesn't have to give Users, [User Organisations](/glossary#user-organisation) or the central services the identity of data subjects in order to serve their rights. But a controller that holds only data under key-coded identifiers need not act on a request if it demonstrates that it can't identify the data subject (Art. 11(2), 12(2)). So the request must be able to reach this controller together with what identifies the records of that data subject. Enabling data subjects to exercise their rights is a national task, which includes the link between identity and key-coded identifiers <GovRef id="V.2.4" />.
 
 *Source:* GDPR Art. 11, 12(2) <Cite id="gdpr" />; <GovRef id="V.2.4" />.
 
 ### Information by the User Organisation {#information-by-the-user-organisation}
 
-**What the source says.** The User Organisation, as controller for its data use, must give data subjects the information of Art. 14, but has no way to contact them itself. The [Genome EDIC Central Coordination (Genome EDIC CC)](/glossary#genome-edic-central-coordination-genome-edic-cc) must let it meet this duty through the communication tools of 1+MG.
+**What the source says.** A controller that didn't get the data from the data subjects gives them the information of Art. 14 within a reasonable period, at the latest within one month (Art. 14(3)(a)). There are exceptions, for example where informing them would involve a disproportionate effort (Art. 14(5)(b)).
+
+The governance adds who does what:
+
+- The User Organisation is the controller for its data use <GovRef id="VII.1.3" />, but Users have no way to contact data subjects themselves <GovRef id="VIII.1.1" />.
+- The User makes the information available through the 1+MG User Portal when it submits the access request <GovRef id="VIII.1.1" />.
+- The [Genome EDIC Central Coordination (Genome EDIC CC)](/glossary#genome-edic-central-coordination-genome-edic-cc) must let the User Organisation meet its duty through the communication tools of 1+MG <GovRef id="VIII.1.2" />.
+- Except for healthcare reuse and recruitment into clinical studies, the 1+MG NCP informs the data subjects about the project, within one working day of a positive access decision <GovRef id="VII.5.3" />.
+
+In the governance's reading, contacting data subjects about the likely use of their data is not a disproportionate effort, because most data are assumed to keep a link to their identity <GovRef id="VII.5.3" />.
 
 **What it means for the design.** The information for data subjects must be available from the User when the access request is submitted, and must be able to reach data subjects through the communication tools of 1+MG. The design can't assume a direct channel between Users and data subjects.
 
-**Still open.** Who informs data subjects at national level. The governance says that this information flow may not have to go through the [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp), and marks the point "to be discussed" <GovRef id="VII.5.3" />.
+**Still open.** Whether another national body can inform the data subjects instead of the 1+MG NCP: the governance marks the point "to be discussed" <GovRef id="VII.5.3" />.
 
-*Source:* GDPR Art. 14 <Cite id="gdpr" />; <GovRef id="VII.5.3" /> <GovRef id="VIII.1.1" /> <GovRef id="VIII.1.2" />.
+*Source:* GDPR Art. 14 <Cite id="gdpr" />; <GovRef id="VII.1.3" /> <GovRef id="VII.5.3" /> <GovRef id="VIII.1.1" /> <GovRef id="VIII.1.2" />.
 
 ### Joint controllers {#joint-controllers}
 
@@ -121,7 +151,7 @@ In particular, personal data are never made openly accessible, to an open-ended 
 
 **What it means for the design.** Every set of joint controllers needs an arrangement, in so far as the law doesn't set their responsibilities. Each joint controller must be able to take in a request of a data subject. The governance sees joint controllership for [subject-level data discovery](/glossary#subject-level-data-discovery) <GovRef id="VII.1.3" /> <GovRef id="VII.2.2" />: the terms of use that a User Organisation accepts when it registers include the joint controller arrangement for subject-level data discovery, made with the controllers for the data disclosure <GovRef id="VII.1.3" />.
 
-**Still open.** Whether the Genome EDIC is joint controller with the [1+MG Data Holder](/glossary#1mg-data-holder) <GovRef id="VII.5.5" />.
+**Still open.** Whether the Genome EDIC is joint controller with the 1+MG Data Holder <GovRef id="VII.5.5" />.
 
 *Source:* GDPR Art. 26(1) to 26(3) <Cite id="gdpr" />; <GovRef id="VII.1.3" /> <GovRef id="VII.2.2" /> <GovRef id="VII.5.5" />.
 
@@ -137,21 +167,19 @@ In particular, personal data are never made openly accessible, to an open-ended 
 - At the end of the service it deletes or returns the personal data, as the controller chooses (Art. 28(3)(g)).
 - It gives the controller the information needed to demonstrate compliance, and allows audits by the controller or an auditor the controller mandates (Art. 28(3)(h)).
 
-**What it means for the design.** In the use phase the governance makes the User Organisation the controller, the Genome EDIC its processor and the providers of secure processing environments (<Acronym id="SPE" />) sub-processors <GovRef id="VIII.2.1" />. So a change of the SPE providers that serve a project needs the authorisation of the User Organisation, or a notice it can object to. A [1+MG Data Host](/glossary#1mg-data-host) that is not a 1+MG Data Holder for the data it holds acts as a processor and must sign a data processing agreement <GovRef id="VI.4.6" />.
+**What it means for the design.** In the use phase the governance makes the User Organisation the controller <GovRef id="VII.1.3" />, the Genome EDIC its processor and the providers of secure processing environments (<Acronym id="SPE" />) sub-processors <GovRef id="VIII.2.1" />. So a change of the SPE providers that serve a project needs the authorisation of the User Organisation, or a notice it can object to. A [1+MG Data Host](/glossary#1mg-data-host) that is not a 1+MG Data Holder for the data it holds acts as a processor and must sign a data processing agreement <GovRef id="VI.4.6" />.
 
 **Still open.** Whether the SPE providers are also controllers for their own platform processing <GovRef id="VIII.3.3" />.
 
-*Source:* GDPR Art. 28(2), 28(3), 28(4) <Cite id="gdpr" />; <GovRef id="VI.4.6" /> <GovRef id="VIII.2.1" /> <GovRef id="VIII.3.3" />.
+*Source:* GDPR Art. 28(2), 28(3), 28(4) <Cite id="gdpr" />; <GovRef id="VI.4.6" /> <GovRef id="VII.1.3" /> <GovRef id="VIII.2.1" /> <GovRef id="VIII.3.3" />.
 
 ### Security of processing {#security-of-processing}
 
 **What the source says.** Controllers and processors take technical and organisational measures that ensure a level of security appropriate to the risk, taking into account the state of the art. These include, as appropriate, a process for regularly testing, assessing and evaluating their effectiveness (Art. 32(1)).
 
-**What it means for the design.** Every part of the system needs security measures appropriate to the risk, and, as appropriate, a process to test them regularly. Adherence to an approved certification mechanism (Art. 42) or code of conduct (Art. 40) may be used as an element to demonstrate compliance with Art. 32(1), and the sufficient guarantees of a processor (Art. 28(5)). The governance adds, for [1+MG IT infrastructure providers](/glossary#1mg-it-infrastructure-provider), an external audit or work towards certification, and requires certification where an SPE temporarily pools data from other Member Countries <GovRef id="V.1.3" />: see [Audit, certification and accreditation](#audit-certification-accreditation) further down.
+**What it means for the design.** Every part of the system needs security measures appropriate to the risk, and, as appropriate, a process to test them regularly. Adherence to an approved certification mechanism (Art. 42) or code of conduct (Art. 40) may be used as an element to demonstrate compliance with Art. 32(1), and the sufficient guarantees of a processor (Art. 28(5)). The governance adds, for [1+MG IT infrastructure providers](/glossary#1mg-it-infrastructure-provider), an external audit or work towards certification, and requires certification where an SPE temporarily pools data from other Member Countries <GovRef id="V.1.3" />: see [Audit, certification and accreditation](#audit-certification-accreditation) further down. An ISO 27001 certificate, which the governance names, is not such a mechanism by itself: a data protection authority or the European Data Protection Board must have approved the criteria (Art. 42(5)).
 
-**Still open.** The governance doesn't say whether the certification it names <GovRef id="V.1.3" /> is such a mechanism.
-
-*Source:* GDPR Art. 28(5), 32(1), 32(3) <Cite id="gdpr" />; <GovRef id="V.1.3" />.
+*Source:* GDPR Art. 28(5), 32(1), 32(3), 42(5) <Cite id="gdpr" />; <GovRef id="V.1.3" />.
 
 ### Personal data breaches {#personal-data-breaches}
 
@@ -170,24 +198,11 @@ In particular, personal data are never made openly accessible, to an open-ended 
 
 **What the source says.** A controller carries out a data protection impact assessment (<Acronym id="DPIA" />) before the processing, where it is likely to result in a high risk. The GDPR names large-scale processing of special categories of data, which include genetic data and data concerning health, as such a case (Art. 35(1), 35(3)(b)). Where the DPIA indicates a high risk that the controller doesn't mitigate, the controller consults the data protection authority before the processing starts (Art. 36(1)).
 
-**What it means for the design.** Each controller, such as the User Organisation for its project <GovRef id="VII.3.5" />, carries out a DPIA where the processing is likely to result in a high risk. 1+MG IT infrastructure providers must support the relevant controllers in performing it <GovRef id="V.1.3" />, and processors assist their controllers (Art. 28(3)(f)). For this support, each component must come with the description that the DPIA of a controller needs (Art. 35(7)).
+**What it means for the design.** Each controller carries out a DPIA where the processing is likely to result in a high risk: also the User Organisation, which the governance makes the controller for its project <GovRef id="VII.3.5" />. Processors assist their controllers (Art. 28(3)(f)). The governance asks every 1+MG IT infrastructure provider to support the relevant controllers <GovRef id="V.1.3" />. For this support, each component must come with the description that the DPIA of a controller needs (Art. 35(7)).
+
+The governance also asks for a consultation in more cases: see [Impact assessments the governance requires](#impact-assessments-of-the-governance).
 
 *Source:* GDPR Art. 28(3)(f), 35(1), 35(3)(b), 35(7), 36(1) <Cite id="gdpr" />; <GovRef id="V.1.3" /> <GovRef id="VII.3.5" />.
-
-### Impact assessments the governance requires {#impact-assessments-of-the-governance}
-
-**What the source says.** The governance treats the disclosure of genomic and health data as high-risk processing <GovRef id="VII.5.4" />. It requires a DPIA with prior consultation of the data protection authorities in these cases:
-
-- by the 1+MG Data Provider, before it includes any data subjects <GovRef id="VI.1.5" />;
-- by the 1+MG Data Holder or the Genome EDIC CC, for the principal procedures of subject-level data discovery <GovRef id="VII.2.2" />;
-- by the 1+MG Data Holder, with the support of the Genome EDIC CC, for the data disclosure procedure of 1+MG compliant data, before the first access is granted, with regular updates <GovRef id="VII.5.4" /> <GovRef id="VII.5.5" />;
-- by the Genome EDIC CC, for the information portal and the consenting app, and for 1+MG cohort data <GovRef id="VII.5.5" />.
-
-Where a single disclosure exhibits a high risk, the 1+MG Data Holder also performs a specific DPIA <GovRef id="VII.5.4" />.
-
-**What it means for the design.** None of this processing can start before the DPIA and the prior consultation that cover it. The safeguards of the discovery search engine follow from its DPIA <GovRef id="VII.2.3" />.
-
-*Source:* <GovRef id="VI.1.5" /> <GovRef id="VII.2.2" /> <GovRef id="VII.2.3" /> <GovRef id="VII.5.4" /> <GovRef id="VII.5.5" />.
 
 ### Research, and limits of rights {#research-and-limits-of-rights}
 
@@ -215,41 +230,31 @@ The governance doesn't cover Users or members from third countries <GovRef id="I
 
 *Source:* GDPR Art. 13(1)(f), 14(1)(f), 15(2), 28(3)(a), 30(1)(e), 30(2)(c), 44, 45(1), 46(1), 48, 49(1) <Cite id="gdpr" />; EHDS Art. 90 <Cite id="ehds" />; <GovRef id="II.4" />.
 
-### Union institutions and bodies {#union-bodies}
+## Decision (EU) 2022/2481: the Genome EDIC as an EDIC {#genome-edic}
 
-**What the source says.** Processing of personal data by Union institutions and bodies, such as the Commission, falls under Regulation (EU) 2018/1725, not the GDPR. That Regulation mirrors the GDPR. Under it:
-
-- joint controllers set out an arrangement, also where only some of them are Union bodies (Art. 28);
-- a processor works under a contract or other legal act (Art. 29(3));
-- a Union body that is controller notifies personal data breaches to the European Data Protection Supervisor (Art. 34).
-
-For Union bodies, the EHDS reads its references to the GDPR as references to that Regulation.
-
-**What it means for the design.** Where the Commission is processor (for the central platform of [HealthData@EU](/glossary#healthdataeu), or for the secure processing environment it provides), its processing falls under Regulation (EU) 2018/1725, while controllers that are not Union bodies stay under the GDPR; the contract or arrangement must meet both. The same holds where a User Organisation is a Union institution or body. Agreements and templates that cite only the GDPR don't fit these parties.
-
-**Still open.** When 1+MG data may be processed in the SPE of the Commission.
-
-*Source:* GDPR Art. 2(3) <Cite id="gdpr" />; Regulation (EU) 2018/1725 Art. 2(1), 3(10), 28, 29, 34, 99 <Cite id="eudpr" />; EHDS Art. 1(4), 75(8), 75(9) <Cite id="ehds" />.
-
-## The Genome EDIC as a legal entity {#genome-edic}
-
-These constraints concern the [Genome EDIC](/glossary#genome-edic) itself: what it is in law, and what it can't do.
+This constraint concerns the [Genome EDIC](/glossary#genome-edic) itself: what it is in law.
 
 ### Legal personality {#legal-personality}
 
 **What the source says.** Decision (EU) 2022/2481, on the Digital Decade Policy Programme 2030, sets the legal form of the Genome EDIC. The Genome EDIC is a European Digital Infrastructure Consortium (<Acronym id="EDIC" />): a legal entity with legal personality from the date the Commission decision that sets it up enters into force, and legal capacity in each Member State. The Commission takes that decision on the application of Member States; at least three Member States are members. The Genome EDIC has an assembly of members and a director, and statutes that set its governance.
 
-**What it means for the design.** The Genome EDIC can sign agreements and act as [controller](/glossary#controller) or [processor](/glossary#processor) only once it has legal personality. Until then, and until its [Genome EDIC Central Coordination (Genome EDIC CC)](/glossary#genome-edic-central-coordination-genome-edic-cc) and [1+MG DAC](/glossary#1mg-dac) are at work, [1+MG compliant](/glossary#1mg-compliant-datasets) and [1+MG cohort datasets](/glossary#1mg-cohort-datasets) can't be offered: the access paths need them <GovRef id="VII.3.1" /> <GovRef id="VII.5.5" />. Other pages call the Genome EDIC *operational* from that point.
+**What it means for the design.** The Genome EDIC can sign agreements and act as [controller](/glossary#controller) or [processor](/glossary#processor) only once it has legal personality. When the system can start to offer data follows from the tasks that the governance gives to the Genome EDIC: see *An operational Genome EDIC* in [2.3](/constraints/organisational).
 
-*Source:* Decision (EU) 2022/2481, Art. 13(3) (legal personality), 13(4) (legal capacity), 14 (application and Commission decision), 15(1) (at least three Member States), 16(1) (bodies), 16(3) and 17 (statutes) <Cite id="dddp" />; <GovRef id="III" /> <GovRef id="VII.3.1" /> <GovRef id="VII.5.5" />.
+*Source:* Decision (EU) 2022/2481, Art. 13(3) (legal personality), 13(4) (legal capacity), 14 (application and Commission decision), 15(1) (at least three Member States), 16(1) (bodies), 16(3) and 17 (statutes) <Cite id="dddp" />; <GovRef id="III" />.
 
-### No legal basis from the EDIC decision {#edic-decision}
+## EHDS: rules that don't depend on a role {#ehds-general}
 
-**What the source says.** Decision (EU) 2022/2481, together with the Commission decision that sets up an EDIC under it, can't provide the legal basis for processing personal data. This is the conclusion of a workshop of the 1+MG <Acronym id="ELSI" /> community in November 2024, held under the Chatham House Rule, as reported by the B1MG+ project in M2.11 (section i; Annex I, section 4) <Cite id="b1mgplus-m2.11" /> and B1MG+ MS17 (Annex I, section A4) <Cite id="b1mgplus-ms17" />. It is an expert conclusion, not a ruling of a court or of a data protection authority.
+These constraints apply where the European Health Data Space (<Acronym id="EHDS" />) <Cite id="ehds" /> is in force, whether or not a part of the system has a role under it. The rule on the national contact point applies from 26 March 2027, the other, *No data permits*, from 26 March 2029 (Art. 105). *No data permits* has no entry: its row in [2.1](/constraints/legal) is complete.
 
-**What it means for the design.** The design can't treat the decisions that set up the Genome EDIC as a legal basis for processing personal data. Data are made available on the basis of consent, or of a legislative act at country, regional or Union level that explicitly mandates the sharing; each [1+MG Data Provider](/glossary#1mg-data-provider) must be able to demonstrate its legal basis <GovRef id="III" />. The [1+MG Data Holder](/glossary#1mg-data-holder) or the Genome EDIC also needs consent or legislation, to hold the data and disclose them. For 1+MG compliant data, that legislation must provide for the [Genome EDIC Secondary Use Framework](/glossary#genome-edic-secondary-use-framework-edic-suf) <GovRef id="VI.1.2" />.
+### National contact point {#national-contact-point}
 
-*Source:* B1MG+ M2.11 (section i; Annex I, section 4) <Cite id="b1mgplus-m2.11" />; B1MG+ MS17 (Annex I, section A4) <Cite id="b1mgplus-ms17" />; <GovRef id="III" /> <GovRef id="VI.1.2" />.
+**What the source says.** Each Member State designates one national contact point for secondary use. It may be the coordinator [health data access body](/glossary#health-data-access-body). The Member State tells the Commission its name and contact details by 26 March 2027 (Art. 75(1)).
+
+**What it means for the design.** The [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) is not, as such, the EHDS national contact point for secondary use: the [Genome EDIC Member Country](/glossary#genome-edic-member-country) mandates the first under the governance <GovRef id="III" />, and the Member State designates the second under the EHDS. So the design can't assume that one organisation holds both roles. It must treat them as two roles, also where one organisation holds both.
+
+**Still open.** Whether a country's 1+MG NCP and its national contact point for secondary use share systems.
+
+*Source:* EHDS Art. 55(1), 75(1) <Cite id="ehds" />; <GovRef id="III" />.
 
 ## EHDS: health data holders {#ehds-health-data-holders}
 
@@ -259,13 +264,15 @@ These constraints apply where a [1+MG Data Provider](/glossary#1mg-data-provider
 
 **What the source says.**
 
-- *Who.* The EHDS duties on secondary use apply to health data holders. Natural persons and microenterprises are exempt unless national law says otherwise (Art. 50). A 1+MG Data Provider may also be a health data holder <GovRef id="III" />, and a 1+MG Data Holder may also become one for the data it makes available <GovRef id="VI.1.3" />.
+- *Who.* The EHDS duty to make data available for secondary use binds health data holders. These are, for example, organisations in healthcare, or in research on health or care, that have the right or the duty to process personal electronic health data as controller, for purposes such as care, public health or research (Art. 2(2)(t)). Natural persons and microenterprises are exempt unless national law says otherwise (Art. 50). A 1+MG Data Provider may also be a health data holder <GovRef id="III" />, and a 1+MG Data Holder may also become one for the data it makes available <GovRef id="VI.1.3" />.
 - *From when.* Most EHDS rules on secondary use apply from 26 March 2029. For five categories of data, the duty to make them available applies from 26 March 2031: genomic data, other molecular data, data on factors that affect health (such as socioeconomic and environmental ones), data from clinical trials and studies, and data from research cohorts and health surveys. Data from biobanks fall under the 2029 date (Art. 51(1), 105).
 - *The governance's reading.* The governance reads the EHDS so that holding data for secondary use through the [Genome EDIC Secondary Use Framework](/glossary#genome-edic-secondary-use-framework-edic-suf) does not, by itself, create the duty under Art. 51 to make them available as a health data holder, whoever holds them <GovRef id="VI.1.3" />.
 
-**What it means for the design.** The same data may be held for other purposes that make them subject to the EHDS <GovRef id="VI.1.3" />, so they may be requested through a [health data access body](/glossary#health-data-access-body) as well as through the 1+MG system. The design can't assume that the 1+MG system is the only route to the data. The same data may then be in use under a [data permit](/glossary#data-permit) and under a [data use agreement](/glossary#data-use-agreement) at the same time, so the system must be able to tell which of the two each access rests on: see [The instrument of each access](#instrument-of-access).
+**What it means for the design.** The same data may be held for other purposes that make them subject to the EHDS <GovRef id="VI.1.3" />, so they may be requested through a [health data access body](/glossary#health-data-access-body) as well as through the 1+MG system. The design can't assume that the 1+MG system is the only route to the data. The same data may then be in use under a [data permit](/glossary#data-permit) and under a [data use agreement](/glossary#data-use-agreement) at the same time, so the system must be able to tell which of the two each access rests on: see [The instrument of each access](#instrument-of-access). The EHDS leaves room for this: it doesn't affect access that is agreed in contracts or administrative arrangements (Art. 1(8)).
 
-*Source:* EHDS Art. 2(2)(t), 50, 51(1)(b), (f), (g), (m), (p), (q), 67(1), 105 <Cite id="ehds" />; <GovRef id="III" /> <GovRef id="VI.1.3" />.
+**Still open.** Whether the duty to make data available covers data that are held only for the Genome EDIC Secondary Use Framework. The EHDS doesn't settle this case, and legal experts still have to confirm the reading of the governance.
+
+*Source:* EHDS Art. 1(8), 2(2)(t), 50, 51(1)(b), (f), (g), (m), (p), (q), 60(1), 61(1), 67(1), 105 <Cite id="ehds" />; <GovRef id="III" /> <GovRef id="VI.1.3" />.
 
 ### Trusted health data holders and intermediation entities {#trusted-health-data-holders}
 
@@ -281,26 +288,28 @@ These constraints apply where a [1+MG Data Provider](/glossary#1mg-data-provider
 
 ### Stricter national measures {#stricter-national-measures}
 
-**What the source says.** Member States may set stricter measures and additional safeguards at national level for some categories of data made available under the EHDS, among them human genetic, epigenomic and genomic data, other human molecular data, and health data from biobanks. They notify the Commission of these measures (Art. 51(4)). For secondary use under the EHDS, these measures replace further national conditions under Art. 9(4) of the General Data Protection Regulation (<Acronym id="GDPR" />). The EHDS says this in a recital (52), not in an article. A recital explains an act; it doesn't bind as an article does.
+**What the source says.** Member States may set stricter measures and additional safeguards at national level for some categories of data made available under the EHDS, among them human genetic, epigenomic and genomic data, other human molecular data, and health data from biobanks. They notify the Commission of these measures (Art. 51(4)). For secondary use under the EHDS, a recital concludes that these measures are the only further national conditions left of those that Art. 9(4) of the General Data Protection Regulation (<Acronym id="GDPR" />) allows (recital 52). Another says that the EHDS takes precedence over national ethical rules on consent (recital 62). No article says so expressly, and a recital explains an act, but doesn't bind as an article does. Art. 68(3) points the same way: the health data access body "shall grant access" once the criteria of the EHDS are met.
 
 **What it means for the design.** The conditions on the same data can differ per country and, within one country, per access path:
 
-- under the EHDS, they are the measures that the country has notified. A country may, for example, require consent for genomic data <GovRef id="VII.5.3" />;
+- under the EHDS, they are at least the measures that the country has notified. The governance assumes that these can include, for example, a duty to ask for consent for genomic data <GovRef id="VII.5.3" />;
 - under 1+MG, they come from its national law: see [National conditions](#national-conditions).
 
 The design must keep the conditions per country and per access path, and apply the right set to each request. It can't assume one set for all countries, nor that the national conditions for 1+MG also apply under the EHDS. This holds whatever the weight of the recital: where a country sets the same conditions for both paths, the two sets are simply the same.
 
-*Source:* EHDS Art. 51(1)(f), (g), (i), (q), 51(4), recital (52) <Cite id="ehds" />; <GovRef id="VII.5.3" />.
+**Still open.** Whether a country can still set further national conditions for access under the EHDS, because only recitals rule them out expressly; and whether the stricter measures can include a duty to ask for consent.
+
+*Source:* EHDS Art. 51(1)(f), (g), (i), (q), 51(4), 68(3), recitals (52), (62) <Cite id="ehds" />; <GovRef id="VII.5.3" />.
 
 ### Dataset descriptions {#dataset-descriptions}
 
 **What the source says.** A health data holder gives the health data access body a description of each dataset, and checks at least once a year that the description in the national dataset catalogue is accurate and up to date (Art. 60(3)). Dataset descriptions for secondary use hold at least the minimum metadata elements the Commission has set, expressed with the definitions, structure, cardinalities and controlled vocabularies of HealthDCAT-AP, the standard for describing health datasets. Health data holders may add elements in the same framework. The act that sets the elements, Implementing Regulation (EU) 2026/2098, also applies, where relevant, to [authorised participants in HealthData@EU](/glossary#authorised-participant-in-healthdataeu). It applies from 26 March 2029.
 
-**What it means for the design.** The descriptions that 1+MG Data Providers and 1+MG Data Holders give to a health data access body as health data holders must hold these elements in HealthDCAT-AP. So must, where relevant, the descriptions the [Genome EDIC](/glossary#genome-edic) provides as authorised participant. The 1+MG metadata models may add elements, but can't leave the minimum out. The descriptions for the national dataset catalogue must be checked every year, next to the descriptions in the central data catalogue.
+**What it means for the design.** The descriptions that 1+MG Data Providers and 1+MG Data Holders give to a health data access body as health data holders must hold these elements in HealthDCAT-AP. So must, where relevant, the descriptions the [Genome EDIC](/glossary#genome-edic) provides as authorised participant. The governance asks that the minimum <Acronym id="ELSI" /> metadata models of 1+MG allow integration into the EHDS data catalogue; they may go beyond it <GovRef id="VI.1.1" />. So the 1+MG models may add elements, but can't leave the minimum out. The descriptions for the national dataset catalogue must be checked every year.
 
 **Still open.** The 1+MG profile on top of HealthDCAT-AP.
 
-*Source:* EHDS Art. 60(3), 77(4) <Cite id="ehds" />; Implementing Regulation (EU) 2026/2098, Art. 1(2), 1(3), 3, 4 and Annex <Cite id="ehds-ia-2026-2098" />.
+*Source:* EHDS Art. 60(3), 77(4) <Cite id="ehds" />; Implementing Regulation (EU) 2026/2098, Art. 1(2), 1(3), 3, 4 and Annex <Cite id="ehds-ia-2026-2098" />; <GovRef id="VI.1.1" />.
 
 ### Data quality and utility label {#quality-label}
 
@@ -343,15 +352,15 @@ These rules apply from 26 March 2029.
 
 ### Findings on a person's health {#health-findings}
 
-**What the source says.** Under a data permit, a [health data user](/glossary#health-data-user) informs the health data access body of a significant finding on the health of a natural person (Art. 61(5)). The health data access body informs the health data holder, which informs the natural person or the treating health professional under the conditions of national law. Natural persons may ask not to be informed (Art. 58(3)).
+**What the source says.** A [health data user](/glossary#health-data-user) informs the health data access body of a significant finding on the health of a natural person (Art. 61(5)). The health data access body informs the health data holder, which informs the natural person or the treating health professional under the conditions of national law. Natural persons may ask not to be informed (Art. 58(3)).
 
 The governance speaks of [incidental findings](/glossary#incidental-findings). It reads the EHDS route as not covering findings made outside a data permit <GovRef id="VIII.11.1" />. Even where a law regulates such findings, the data subject's consent is still needed as legal basis for the [User](/glossary#user) to report <GovRef id="VIII.11.4" />.
 
-**What it means for the design.** For data provided under a data permit, a 1+MG Data Provider or 1+MG Data Holder that is the health data holder must be able to find the data subject behind the key-coded identifier, through the national link between identity and key-coded identifier <GovRef id="V.2.4" />, and to respect a request not to be informed. For use under a data use agreement, the design can't rely on the EHDS route: the Genome EDIC Secondary Use Framework needs its own legal basis and its own reporting channels, which reach only the entity mandated nationally to inform about such findings <GovRef id="VIII.11.2" />.
+**What it means for the design.** A 1+MG Data Provider or 1+MG Data Holder that is the health data holder must be able to find the data subject behind the key-coded identifier, through the national link between identity and key-coded identifier <GovRef id="V.2.4" />, and to respect a request not to be informed. For use under a data use agreement, the design can't rely on the EHDS route: the Genome EDIC Secondary Use Framework needs its own legal basis and its own reporting channels, which reach only the entity mandated nationally to inform about such findings <GovRef id="VIII.11.2" />.
 
-**Still open.** The legal basis for the User to report is "not entirely ensured yet" <GovRef id="VIII.11.1" />.
+**Still open.** Whether the duty to report, and this route, also apply to access under an access approval of the Genome EDIC (Art. 2(2)(u), 61(5)). Also open is the legal basis for the User to report: it is "not entirely ensured yet" <GovRef id="VIII.11.1" />.
 
-*Source:* EHDS Art. 58(3), 61(5) <Cite id="ehds" />; <GovRef id="V.2.4" /> <GovRef id="VIII.11.1" /> <GovRef id="VIII.11.2" /> <GovRef id="VIII.11.4" />.
+*Source:* EHDS Art. 2(2)(u), 58(3), 61(5) <Cite id="ehds" />; <GovRef id="V.2.4" /> <GovRef id="VIII.11.1" /> <GovRef id="VIII.11.2" /> <GovRef id="VIII.11.4" />.
 
 ## EHDS: work for a health data access body {#ehds-data-permits}
 
@@ -370,23 +379,15 @@ These constraints apply where a 1+MG [secure processing environment](/glossary#s
 
 *Source:* EHDS Art. 74(1), 74(2), 74(3), recital (77) <Cite id="ehds" />.
 
-### National contact point {#national-contact-point}
-
-**What the source says.** Each Member State designates one national contact point for secondary use. It may be the coordinator health data access body. The Member State tells the Commission its name and contact details by 26 March 2027 (Art. 75(1)).
-
-**What it means for the design.** The [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) is not, as such, the EHDS national contact point for secondary use: the [Genome EDIC Member Country](/glossary#genome-edic-member-country) mandates the first under the governance <GovRef id="III" />, and the Member State designates the second under the EHDS. So the design can't assume that one organisation holds both roles.
-
-**Still open.** Whether a country's 1+MG NCP and its national contact point for secondary use share systems.
-
-*Source:* EHDS Art. 55(1), 75(1) <Cite id="ehds" />; <GovRef id="III" />.
-
 ### Application templates {#application-templates}
 
 **What the source says.** The Commission sets, by implementing act, the templates for the health data access application, the data permit and the health data request (Art. 70). The act is due by 26 March 2027 and applies from 26 March 2029; it is still a **draft**. The EHDS itself lists what a health data access application must include (Art. 67(2)).
 
-**What it means for the design.** The access request form of the 1+MG User Portal "must integrate into the central data access request form of the EHDS" <GovRef id="VII.3.1" />, so it must be able to follow the templates once they are adopted. This is a rule of the governance for the 1+MG form itself: it applies whether or not a data permit is served.
+**What it means for the design.** Once the templates apply, the system must be able to take in an application that follows them in two cases: [HealthData@EU](/glossary#healthdataeu) forwards it to the Genome EDIC as authorised participant (Art. 67(3)), or a health data access body forwards it to a trusted health data holder (Art. 72(3)). In the second case, this also holds for a health data request.
 
-*Source:* EHDS Art. 67(2), 70, 105 <Cite id="ehds" />; the Commission's draft implementing regulation on templates <Cite id="ehds-templates-ia-draft" />; <GovRef id="VII.3.1" />.
+The governance has a rule for the 1+MG form itself: the access request form of the 1+MG User Portal "must integrate into the central data access request form of the EHDS" <GovRef id="VII.3.1" />. So this form must be able to follow the templates too, whether or not a data permit is served.
+
+*Source:* EHDS Art. 67(2), 67(3), 70, 72(3), 105 <Cite id="ehds" />; the Commission's draft implementing regulation on templates <Cite id="ehds-templates-ia-draft" />; <GovRef id="VII.3.1" />.
 
 ### Purposes {#ehds-purposes}
 
@@ -406,9 +407,9 @@ These constraints apply where a 1+MG [secure processing environment](/glossary#s
 - results or output with only anonymous data, made public within 18 months of the end of the processing or, for a health data request (answered with anonymised statistics only), of the answer; the health data access body may extend this in justified cases, such as a scientific publication (Art. 61(4));
 - measures against unlawful transfers of non-personal data to third countries (Art. 89(1)): see [Transfers of non-personal data](#non-personal-data-transfers).
 
-**What it means for the design.** The design can't treat access that came through an EHDS instrument like access that rests only on a [data use agreement](/glossary#data-use-agreement). It must be able to tell, for each access, the instrument it rests on: a data use agreement, a data permit, an approved health data request or an access approval (Art. 61(1)). Under a data permit, the rights and duties of the health data user come from the EHDS. They take effect through the permit, not through a data use agreement <GovRef id="VIII.2.2" />. What goes with an access approval of the Genome EDIC is under [Applications through HealthData@EU](#forwarded-applications).
+**What it means for the design.** The design can't treat access that came through an EHDS instrument like access that rests only on a [data use agreement](/glossary#data-use-agreement). It must be able to tell, for each access, the instrument it rests on: a data use agreement, a data permit, an approved health data request or an access approval (Art. 61(1)), possibly together with a data use agreement. Under a data permit, the rights and duties of the health data user come from the EHDS. They take effect through the permit, not through a data use agreement <GovRef id="VIII.2.2" />. What goes with an access approval of the Genome EDIC is under [Applications through HealthData@EU](#forwarded-applications).
 
-*Source:* EHDS Art. 2(2)(u), 61(1), 61(3), 61(4), 89(1) <Cite id="ehds" />; <GovRef id="VIII.2.2" />.
+*Source:* EHDS Art. 2(2)(u), 61(1), 61(3), 61(4), 68(10), 68(11), 89(1) <Cite id="ehds" />; <GovRef id="VIII.2.2" />.
 
 ### Anonymised or pseudonymised data {#pseudonymised-data}
 
@@ -446,7 +447,7 @@ The governance has audit rules of its own: at minimum an external audit and/or w
 
 ### Federation of SPEs {#spe-federation}
 
-**What the source says.** In the Commission's **draft** act on SPE requirements, SPEs that work as a federation exchange only queries, code, aggregated results or model parameters: no data placed in an SPE by a health data holder are transmitted between instances. Their operators:
+**What the source says.** In the Commission's **draft** act on SPE requirements, SPEs that work as a federation exchange only queries, code, aggregated results or model parameters: no data placed in an SPE by a health data holder are transmitted between instances (an instance is the separate workspace of one data permit inside an SPE). Their operators:
 
 - publish which SPEs take part;
 - support common data models and metadata standards, interoperable user management and remote execution;
@@ -462,11 +463,11 @@ Within one SPE, no data move between instances unless the data permit authorises
 
 ### Storage and processing in the Union {#storage-in-the-union}
 
-**What the source says.** Health data access bodies and trusted health data holders, and any entity that acts on their behalf, store and process personal electronic health data in the Union when they pseudonymise, anonymise or otherwise process them for data permits and health data requests, through SPEs or [HealthData@EU](/glossary#healthdataeu) (Art. 87(1)). The only exception is a third country, territory or sector covered by an adequacy decision under GDPR Art. 45 (Art. 87(2)). The rule applies from 26 March 2027; the tasks it refers to, from 26 March 2029.
+**What the source says.** Health data access bodies and trusted health data holders, and any entity that acts on their behalf, store and process personal electronic health data in the Union when they pseudonymise, anonymise or otherwise process them for data permits and health data requests, through SPEs or HealthData@EU (Art. 87(1)). The only exception is a third country, territory or sector covered by an adequacy decision under GDPR Art. 45 (Art. 87(2)). The rule applies from 26 March 2027; the tasks it refers to, from 26 March 2029.
 
-**What it means for the design.** A 1+MG SPE or a national component that serves a health data access body, and a [1+MG Data Holder](/glossary#1mg-data-holder) that is a trusted health data holder, must keep these data and their processing in the Union, or where an adequacy decision applies. This limits where such components are hosted and which suppliers may process the data. Art. 87 doesn't name authorised participants in HealthData@EU.
+**What it means for the design.** A 1+MG SPE or a national component that serves a health data access body, and a [1+MG Data Holder](/glossary#1mg-data-holder) that is a trusted health data holder, must keep these data and their processing in the Union, or where an adequacy decision applies. This limits where such components are hosted and which suppliers may process the data. Art. 87 doesn't name authorised participants in HealthData@EU. Iceland, Liechtenstein and Norway are not in the Union: as long as the EHDS is not in force there, the design can't assume that these data may be stored or processed there <Cite id="eea-lex" />.
 
-*Source:* EHDS Art. 87(1), 87(2), 105 <Cite id="ehds" />.
+*Source:* EHDS Art. 87(1), 87(2), 105 <Cite id="ehds" />; <Cite id="eea-lex" />.
 
 ### Transfers of non-personal data {#non-personal-data-transfers}
 
@@ -519,7 +520,7 @@ Whether the Genome EDIC meets the two conditions of Art. 75(4) is checked when i
 
 **Still open.** From which part of the system the connection runs.
 
-*Source:* EHDS Art. 75(4), 75(5), 75(6), 75(12)(b), 75(12)(c), 75(13), 95(2), 96(1)(h), 105, recital (80) <Cite id="ehds" />; the Commission's draft implementing regulation on HealthData@EU, Art. 6(3)(e), 9 to 12, 15 and 16 <Cite id="hdeu-ia-draft" />.
+*Source:* EHDS Art. 75(4), 75(5), 75(6), 75(12)(b), 75(12)(c), 75(13), 95(2), 96(1)(h), 105, recital (80) <Cite id="ehds" />; the Commission's draft implementing regulation on HealthData@EU, Art. 6(3)(c), 6(3)(e), 9 to 12, 15 and 16 <Cite id="hdeu-ia-draft" />.
 
 ### Staying connected {#staying-connected}
 
@@ -575,7 +576,7 @@ It routes information, and takes no decision on an application.
 
 **What it means for the design.** The system must be able to receive applications forwarded through HealthData@EU and to tell the other bodies its decision.
 
-With an access approval of the Genome EDIC, a [data use agreement](/glossary#data-use-agreement) is needed too: the Genome EDIC has its own legal framework, "also as an authorised participant", so data use agreements "should be concluded" <GovRef id="VIII.3.2" />. The data processing agreement is needed in any case where the Genome EDIC is [processor](/glossary#processor) for the [User Organisation](/glossary#user-organisation) (GDPR Art. 28(3)) <Cite id="gdpr" />.
+With an access approval of the Genome EDIC, the governance asks for a [data use agreement](/glossary#data-use-agreement) too: the Genome EDIC has its own legal framework, "also as an authorised participant", so data use agreements "should be concluded" <GovRef id="VIII.3.2" />. The data processing agreement is needed in any case where the Genome EDIC is [processor](/glossary#processor) for the [User Organisation](/glossary#user-organisation) (GDPR Art. 28(3)) <Cite id="gdpr" />.
 
 **Still open.** Whether the Genome EDIC may ask for the data use agreement on top of its access approval.
 
@@ -583,9 +584,9 @@ With an access approval of the Genome EDIC, a [data use agreement](/glossary#dat
 
 ### Excluded health data users {#excluded-health-data-users}
 
-**What the source says.** A [health data access body](/glossary#health-data-access-body) may, under national law, exclude a health data user from any access to electronic health data for secondary use within the EHDS, for up to five years (Art. 63(3)). It notifies the other health data access bodies through an IT tool of HealthData@EU, and makes its measures on non-compliance public (Art. 63(6), 63(7), 57(1)(j)(iv)). In the Commission's **draft**, only health data access bodies, the Union health data access service and the Commission have access to that tool (draft Art. 25(1)).
+**What the source says.** A [health data access body](/glossary#health-data-access-body) may, under national law, exclude a health data user from any access to electronic health data for secondary use within the EHDS, for up to five years (Art. 63(3)). It notifies the other health data access bodies through an IT tool of HealthData@EU (Art. 63(6), 63(7)). In the Commission's **draft**, only health data access bodies, the Union health data access service and the Commission have access to that tool (draft Art. 25(1)). The health data access body makes its measures on non-compliance public (Art. 57(1)(j)(iv)), but for those against a health data user, Art. 63(6) says only that it "may".
 
-**What it means for the design.** An access approval of the Genome EDIC as authorised participant also gives access within the EHDS (Art. 2(2)(u), 61(1)). To respect an exclusion from "any access" within the EHDS, the Genome EDIC gives an excluded health data user no access approval until the exclusion ends. This holds only for applications that come through HealthData@EU, not for access requests made in the 1+MG User Portal.
+**What it means for the design.** An access approval of the Genome EDIC as authorised participant also gives access within the EHDS (Art. 2(2)(u), 61(1)). Whether an exclusion from "any access" within the EHDS binds the Genome EDIC is open. Until this is settled, the design assumes that it does: an excluded health data user gets no access approval until the exclusion ends. This holds only for applications that come through HealthData@EU, not for access requests made in the 1+MG User Portal.
 
 The design can't assume that the Genome EDIC learns of an exclusion through HealthData@EU: it needs its own way to learn of it, and of its end date.
 
@@ -639,13 +640,32 @@ These constraints bind only the organisations that are in scope of the NIS2 Dire
 
 **What it means for the design.** Where a 1+MG IT infrastructure provider or a [1+MG Data Host](/glossary#1mg-data-host) is such a provider, EU law sets its security measures and its thresholds for a reportable incident, the same in every Member State, in addition to the minimum requirements of the [Genome EDIC Central Coordination (Genome EDIC CC)](/glossary#genome-edic-central-coordination-genome-edic-cc) <GovRef id="V.1.2" />.
 
-**Still open.** Whether any organisation that runs a part of the system is such a provider has not been assessed. A <Acronym id="GDI" /> legal analysis quoted by B1MG+ found that an SPE is not likely to be a cloud computing service; managed services were not assessed <Cite id="b1mgplus-d2.8" />.
+**Still open.** Whether any organisation that runs a part of the system is such a provider has not been assessed. A GDI legal analysis quoted by B1MG+ found that an SPE is not likely to be a cloud computing service; managed services were not assessed <Cite id="b1mgplus-d2.8" />.
 
 *Source:* Implementing Regulation (EU) 2024/2690, Art. 1, 2, 3(1), 7, 8, 10, 16 and Annex <Cite id="nis2-ir-2024-2690" />; NIS2 Art. 21(5), 23(11) <Cite id="nis2" />; <GovRef id="V.1.2" />; <Cite id="b1mgplus-d2.8" />.
 
 ## Other EU acts {#other-eu-acts}
 
-Each of these acts applies only where its own condition is met. Each entry names the condition. Which organisations each act binds has not been assessed.
+Each of these acts applies only where its own condition is met. The first six entries name the condition. The first applies to the Commission; which organisations the other acts bind has not been assessed.
+
+### Union institutions and bodies {#union-bodies}
+
+**What the source says.** Processing of personal data by Union institutions and bodies, such as the Commission, falls under Regulation (EU) 2018/1725, not the General Data Protection Regulation (<Acronym id="GDPR" />). That Regulation mirrors the GDPR. Under it:
+
+- [joint controllers](/glossary#joint-controllers) set out an arrangement, also where only some of them are Union bodies (Art. 28);
+- a processor works under a contract or other legal act (Art. 29(3));
+- a Union body that is controller notifies personal data breaches to the European Data Protection Supervisor (Art. 34).
+
+For Union bodies, the European Health Data Space (<Acronym id="EHDS" />) reads its references to the GDPR as references to that Regulation.
+
+**What it means for the design.** Where the Commission is processor (for the central platform of [HealthData@EU](/glossary#healthdataeu), or for the [secure processing environment](/glossary#secure-processing-environment-spe) (<Acronym id="SPE" />) it provides), its processing falls under Regulation (EU) 2018/1725, while controllers that are not Union bodies stay under the GDPR; the contract or arrangement must meet both. The same holds where a [User Organisation](/glossary#user-organisation) is a Union institution or body. Agreements and templates that cite only the GDPR don't fit these parties.
+
+**Still open.**
+
+- Whether the [Genome EDIC](/glossary#genome-edic) is itself a Union body. The Regulation covers the institutions, bodies, offices and agencies set up by, or on the basis of, the EU Treaties (Art. 3(10)), and the Commission sets up the Genome EDIC by a decision. But Member States apply for it and hold the majority of its votes, and the Union isn't liable for its debts (Decision (EU) 2022/2481, Art. 14(1), 15(4), 18(3)). If it is a Union body, the Regulation applies to its processing instead of the GDPR. Legal experts still have to answer this. Until then, chapter 2 and this appendix apply the GDPR to it.
+- When 1+MG data may be processed in the SPE of the Commission.
+
+*Source:* GDPR Art. 2(3) <Cite id="gdpr" />; Regulation (EU) 2018/1725 Art. 2(1), 3(10), 28, 29, 34, 99 <Cite id="eudpr" />; EHDS Art. 1(4), 75(8), 75(9) <Cite id="ehds" />; Decision (EU) 2022/2481, Art. 14(1), 15(4), 18(3) <Cite id="dddp" />.
 
 ### Electronic identification {#electronic-identification}
 
@@ -653,7 +673,7 @@ Each of these acts applies only where its own condition is met. Each entry names
 
 **What it means for the design.** Where a public sector body provides a national information portal for [data subjects](/glossary#data-subject), or another online service of the system, and its Member State requires electronic identification for it, sign-in can't be limited to one national electronic identification scheme. A service that relies on the wallet must be registered as a relying party. Neither sign-in nor the signature on a consent record can depend on the wallet alone. That signature (REQ-GN-46 in the complete list of requirements) helps the controller to demonstrate the consent. The <Acronym id="GDPR" /> doesn't ask for a signature: see [Proof of consent](#proof-of-consent).
 
-**Still open.** Whether the [Genome EDIC](/glossary#genome-edic), and each of the [Genome EDIC national entities](/glossary#genome-edic-national-entities), is a public sector body under Art. 3(7) has not been assessed. Which identity federation signs [Users](/glossary#user) in, and with which level of assurance, is open, and so is how a consent record is signed.
+**Still open.** Whether the Genome EDIC, and each of the [Genome EDIC national entities](/glossary#genome-edic-national-entities), is a public sector body under Art. 3(7) has not been assessed. Which identity federation signs [Users](/glossary#user) in, and with which level of assurance, is open, and so is how a consent record is signed.
 
 *Source:* Regulation (EU) No 910/2014 (eIDAS), as amended by Regulation (EU) 2024/1183, Art. 3(7), 5a(15), 5b(1) to 5b(3), 5f(1), 6(1) <Cite id="eidas" />.
 
@@ -688,11 +708,11 @@ Meeting harmonised standards or common specifications gives a presumption of con
 - it may grant no exclusive rights (except, for a service in the general interest, for at most 12 months);
 - it makes the conditions and the procedure for re-use public through the national single information point;
 - it keeps the conditions non-discriminatory, transparent, proportionate and objectively justified;
-- it may require re-use inside a [secure processing environment](/glossary#secure-processing-environment-spe) it provides or controls, and may then verify the process and results.
+- it may require re-use inside a secure processing environment it provides or controls, and may then verify the process and results.
 
 Re-users may not re-identify data subjects, and notify the public sector body of a data breach that leads to re-identification. Data held by public undertakings or by educational establishments, and data whose supply is outside the body's public task, are outside these rules (Chapter II of the Act).
 
-**What it means for the design.** Where a [1+MG Data Holder](/glossary#1mg-data-holder) is such a public sector body, the design can't give one User or [User Organisation](/glossary#user-organisation) exclusive access to its data, and the conditions and procedure for access must be public and reachable from the national single information point. Users may not re-identify data subjects, and must notify the 1+MG Data Holder of a data breach that leads to re-identification. The Act permits, but does not require, a secure processing environment; the requirement to use one comes from the governance <GovRef id="VIII.3.3" />.
+**What it means for the design.** Where a [1+MG Data Holder](/glossary#1mg-data-holder) is such a public sector body, the design can't give one User or User Organisation exclusive access to its data, and the conditions and procedure for access must be public and reachable from the national single information point. Users may not re-identify data subjects, and must notify the 1+MG Data Holder of a data breach that leads to re-identification. The Act permits, but does not require, a secure processing environment; the requirement to use one comes from the governance <GovRef id="VIII.3.3" />.
 
 **Still open.** Which 1+MG Data Holders are public sector bodies in this sense has not been assessed.
 
@@ -702,9 +722,9 @@ Re-users may not re-identify data subjects, and notify the public sector body of
 
 **What the source says.** The Artificial Intelligence Act does not apply to artificial intelligence systems or models developed and put into service for the sole purpose of scientific research and development, nor to research, testing or development before a system or model is placed on the market or put into service. Such activities must still follow applicable Union law, and testing in real world conditions is not covered by this exception. A provider of a high-risk artificial intelligence system that trains models with data must apply data governance practices that cover, among others, the data collection processes, the origin of the data and, for personal data, the original purpose of the collection. These duties apply from 2 December 2027 for high-risk systems under Annex III, and from 2 August 2028 for those under Annex I, such as medical devices.
 
-**What it means for the design.** Training a model in a 1+MG secure processing environment for research is not, by itself, under the Artificial Intelligence Act; the GDPR and the governance keep applying. The duties of Art. 10 fall on the provider of the high-risk artificial intelligence system, not on whoever supplies the data. A User Organisation that later places such a system on the market needs, for each training dataset, its origin, collection process and original purpose of collection. The design should keep them with the data: the governance says that knowledge relevant for the use of the data, and for ethical and legal compliance throughout their life cycle, "is important to be documented" <GovRef id="VI.3.2" />.
+**What it means for the design.** Training a model in a 1+MG secure processing environment for research is not, by itself, under the Artificial Intelligence Act; the GDPR and the governance keep applying. Art. 16(a) puts the duties of Art. 10 on the provider of the high-risk artificial intelligence system, not on whoever supplies the data. A User Organisation that later places such a system on the market, or puts it into service, needs, for each training dataset, its origin, collection process and original purpose of collection. The design should keep them with the data: the governance says that knowledge relevant for the use of the data, and for ethical and legal compliance throughout their life cycle, "is important to be documented" <GovRef id="VI.3.2" />.
 
-*Source:* Regulation (EU) 2024/1689 (Artificial Intelligence Act), Art. 2(6), 2(8), 10(1), 10(2), 113, as amended by Regulation (EU) 2026/1744 <Cite id="ai-act" />; <GovRef id="II.3" /> <GovRef id="VI.3.2" />.
+*Source:* Regulation (EU) 2024/1689 (Artificial Intelligence Act), Art. 2(6), 2(8), 10(1), 10(2), 16(a), 113, as amended by Regulation (EU) 2026/1744 <Cite id="ai-act" />; <GovRef id="II.3" /> <GovRef id="VI.3.2" />.
 
 ### Further EU acts {#further-eu-acts}
 
@@ -722,11 +742,11 @@ Re-users may not re-identify data subjects, and notify the public sector body of
 
 ### Proposed changes to EU acts {#proposed-changes}
 
-**What the source says.** Some of the acts in chapter 2 may change. On 19 November 2025 the Commission proposed to amend the GDPR and the Data Act, among others, and to merge the Data Governance Act into the Data Act <Cite id="digital-omnibus-proposal" />. In November 2026 the proposal was not yet adopted.
+**What the source says.** Some of the acts in chapter 2 may change. On 19 November 2025 the Commission proposed to amend the GDPR, the Data Act and the NIS2 Directive, among others, and to merge the Data Governance Act into the Data Act <Cite id="digital-omnibus-proposal" />. In November 2026 the proposal was not yet adopted. On 20 January 2026 the Commission proposed further changes to the NIS2 Directive, COM(2026) 13 <Cite id="nis2-proposal-2026" />, and a new act in place of the Cybersecurity Act, COM(2026) 11 <Cite id="csa2-proposal-2026" />. In December 2026 the proposal on the NIS2 Directive was not yet adopted.
 
-**What it means for the design.** Chapter 2 and this page cite these acts as they are in force. Their articles may be renumbered or changed.
+**What it means for the design.** Chapter 2 and this appendix cite these acts as they are in force. Their articles may be renumbered or changed.
 
-*Source:* <Cite id="digital-omnibus-proposal" />.
+*Source:* <Cite id="digital-omnibus-proposal" /> <Cite id="nis2-proposal-2026" /> <Cite id="csa2-proposal-2026" />.
 
 ## National law, and countries outside the EU {#national-law}
 
@@ -739,17 +759,17 @@ These constraints apply in each [Genome EDIC Member Country](/glossary#genome-ed
 **What it means for the design.** Conditions differ per country, and the design can't assume one set for all: the system must be able to apply, to the data of each country, the conditions that hold there.
 
 - *What else can differ.* The limits of the rights of [data subjects](/glossary#data-subject) (GDPR Art. 23, 89(2)), a duty to obtain prior authorisation from the data protection authority for a task in the public interest (GDPR Art. 36(5)), and the conditions for using a national identification number (GDPR Art. 87) can also differ per country.
-- *Where the conditions are known.* The [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) is the knowledge repository for the conditions that national law adds <GovRef id="VI.1.4" />. Each Genome EDIC Member Country also records them in its [national implementation profile](/glossary#national-implementation-profile).
+- *Where the conditions are known.* Under the governance, the [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) must be the knowledge repository for the conditions that national law adds <GovRef id="VI.1.4" />. Each Genome EDIC Member Country also records them in its [national implementation profile](/glossary#national-implementation-profile).
 - *Minors, and adults not able to consent.* National law sets the age of consent to research, the assent procedure, and who consents for an adult not able to consent. A 1+MG recommendation advises asking a minor who comes of age for consent, or at least offering an opt-out <Cite id="b1mg-special-subjects" />. So a choice recorded for a minor may have to be renewed: the design can't treat it as final.
 - *Screening for secondary findings.* The 1+MG Data Governance doesn't cover screening for secondary findings. It can happen only under national healthcare legislation, is limited to national datasets, and needs no cross-border access through 1+MG <GovRef id="II.4" />.
 
-*Source:* GDPR Art. 9(4), 23, 36(5), 87, 89(2) <Cite id="gdpr" />; national law; <GovRef id="VI.1.4" /> <GovRef id="VI.4.1" /> <GovRef id="VII.5.2" /> <GovRef id="II.4" />; <Cite id="b1mg-special-subjects" />.
+*Source:* GDPR Art. 6(2), 9(4), 23, 36(5), 87, 89(2), recital (27) <Cite id="gdpr" />; national law; <GovRef id="VI.1.4" /> <GovRef id="VI.4.1" /> <GovRef id="VII.5.2" /> <GovRef id="II.4" />; <Cite id="b1mg-special-subjects" />.
 
 ### Iceland, Liechtenstein and Norway {#eea-countries}
 
 **What the source says.** An EU act applies in Iceland, Liechtenstein and Norway, the countries of the European Economic Area outside the EU, only once it is in force under the Agreement on the European Economic Area (Art. 7). On 24 December 2026, this was so for the GDPR, but not for the European Health Data Space (<Acronym id="EHDS" />), the NIS2 Directive, Decision (EU) 2022/2481, the Data Act, the Data Governance Act, the Artificial Intelligence Act and some other acts cited in chapter 2 <Cite id="eea-lex" />.
 
-**What it means for the design.** The design can't assume that these acts apply in every Genome EDIC Member Country. For a Member Country outside the EU, each act must be checked.
+**What it means for the design.** The design can't assume that these acts apply in every Genome EDIC Member Country, so the system must also work without what the EHDS or the NIS2 Directive brings, such as a [health data access body](/glossary#health-data-access-body), the opt-out or incident reports. For a Member Country outside the EU, each act must be checked.
 
 *Source:* Agreement on the European Economic Area, Art. 7; <Cite id="eea-lex" />.
 
@@ -765,7 +785,7 @@ These constraints apply to every [Genome EDIC Member Country](/glossary#genome-e
 - A [1+MG Data Holder](/glossary#1mg-data-holder) may have a conflict if it is also an IT infrastructure provider. It may also have one if it is a [1+MG Data Provider](/glossary#1mg-data-provider) that does research with the same data.
 - The [Local DAC](/glossary#local-dac) through which a 1+MG Data Holder reviews access requests, internal or external, must have no conflict of interest: the 1+MG Data Holder must mitigate it <GovRef id="VII.4.6" />.
 
-**What it means for the design.** One organisation may hold several roles <GovRef id="III" />, so the design can't assume one organisation per role.
+**What it means for the design.** One organisation may hold several roles <GovRef id="III" />. The design can't assume one organisation per role: the system must also work where one organisation holds several.
 
 *Source:* <GovRef id="V.1.4" /> <GovRef id="VII.4.6" /> <GovRef id="III" />.
 
@@ -773,15 +793,15 @@ These constraints apply to every [Genome EDIC Member Country](/glossary#genome-e
 
 **What the source says.** Before a dataset is published, a check must show that data and metadata comply with the 1+MG and the national or regional requirements. The 1+MG NCP, or entities acting on its behalf at national or regional level, perform it. The 1+MG NCP confirms compliance to the [Genome EDIC Central Coordination (Genome EDIC CC)](/glossary#genome-edic-central-coordination-genome-edic-cc), which publishes the metadata only after this confirmation.
 
-**What it means for the design.** The check runs at country level, because the [Genome EDIC](/glossary#genome-edic) has no access to the data. The Genome EDIC CC provides tools that support it, and receives the compliance confirmation, the documentation of the checks performed and the metadata.
+**What it means for the design.** The check runs at country level, because the [Genome EDIC](/glossary#genome-edic) has no access to the data, not even to the 1+MG cohort datasets that it discloses as controller <GovRef id="III" />. It also covers the legal and ethical compliance of making the data available <GovRef id="VI.4.4" />, so the system must be able to take in the evidence of the legal basis with the dataset. The Genome EDIC CC provides tools that support it, and receives the compliance confirmation, the documentation of the checks performed and the metadata.
 
-*Source:* <GovRef id="VI.4.4" /> <GovRef id="VI.4.2" />.
+*Source:* <GovRef id="VI.4.4" /> <GovRef id="VI.4.2" /> <GovRef id="III" />.
 
 ### Tools for data subjects {#tools-for-data-subjects}
 
 **What the source says.** Each Member Country must have tools to inform [data subjects](/glossary#data-subject), to obtain their consent or let them object where applicable, as a rule for each planned project <GovRef id="VII.5.2" />, and, to the extent possible and required, to let them exercise their rights <GovRef id="V.2.4" />: ideally a national information portal.
 
-**What it means for the design.** The design can't assume a portal built only for the Genome EDIC.
+**What it means for the design.** The system must work with the tools that each country uses: the design can't assume a portal built only for the Genome EDIC.
 
 - *National services.* Interaction with data subjects is national, including the information and rights services. Where a country can't serve its data subjects, the Genome EDIC should offer its own information portal, as an exception <GovRef id="V.2.2" />.
 - *Interfaces.* The Genome EDIC CC provides the interfaces between the central information database and the national and local information portals <GovRef id="V.2.2" />.
@@ -790,13 +810,13 @@ These constraints apply to every [Genome EDIC Member Country](/glossary#genome-e
 
 **Still open.** Whether data subjects are asked again for healthcare reuse and for recruitment into clinical studies <GovRef id="VII.5.3" />.
 
-*Source:* <GovRef id="V.2.4" /> <GovRef id="I" /> <GovRef id="V.2.2" /> <GovRef id="VII.5.2" /> <GovRef id="VII.5.3" /> <GovRef id="VII.5.5" />.
+*Source:* <GovRef id="V.2.4" /> <GovRef id="I" /> <GovRef id="V.2.2" /> <GovRef id="VII.5.2" /> <GovRef id="VII.5.3" /> <GovRef id="VII.5.5" />; GDPR Art. 7, 12–22 <Cite id="gdpr" />.
 
 ### Translation {#translation}
 
 **What the source says.** The 1+MG NCP translates the information for data subjects, where applicable, into a language they understand, in addition to the English versions from the Genome EDIC CC. The choice of languages should cover at least the official languages of the country. Automated translation needs quality checks, and must not lead to violations of privacy. 1+MG NCPs may collaborate on this task.
 
-**What it means for the design.** The design can't assume one language for data subjects, or translation done centrally, or an automated translation that reaches data subjects without a quality check.
+**What it means for the design.** The system must be able to show data subjects this information in the languages of their country. The design can't assume one language, or translation done centrally, or an automated translation that reaches data subjects without a quality check.
 
 *Source:* <GovRef id="V.2.5" /> <GovRef id="VIII.1.3" />.
 
@@ -807,7 +827,7 @@ These constraints apply to every [Genome EDIC Member Country](/glossary#genome-e
 **What it means for the design.**
 
 - The link is national. Where it sits is a national choice.
-- The entity that handles the transfer between key-coded identifiers and EHDS identifiers could also keep this link, but only with a national legal basis. The governance asks countries to strive for one <GovRef id="VII.5.2" />; the design can't assume that every country has it.
+- A country may have an entity that converts between key-coded identifiers and the identifiers used under the EHDS. It could also keep this link, but only with a national legal basis. The governance asks countries to strive for one <GovRef id="VII.5.2" />; the design can't assume that every country has it.
 - The governance recommends the separate storage ("should"). The system implements it as mandatory.
 
 **Still open.** The interfaces to the link.
@@ -853,7 +873,7 @@ These constraints apply to every [Genome EDIC Member Country](/glossary#genome-e
 
 ## What must be in place before data are included {#before-inclusion}
 
-A dataset enters the [Genome EDIC Secondary Use Framework](/glossary#genome-edic-secondary-use-framework-edic-suf) only when the conditions in [2.3](/constraints/organisational) are met: signed agreements, a positive ethics assessment, a legal basis to hold the data, and informed [data subjects](/glossary#data-subject). Only the last has an entry here. Two more conditions have an entry further up: the legal basis for making the data available, in [No legal basis from the EDIC decision](#edic-decision), and the data protection impact assessment with prior consultation of the data protection authority, in [Impact assessments the governance requires](#impact-assessments-of-the-governance).
+A dataset enters the [Genome EDIC Secondary Use Framework](/glossary#genome-edic-secondary-use-framework-edic-suf) only when the conditions in [2.3](/constraints/organisational) are met: signed agreements, a positive ethics assessment, a legal basis for making the data available and one for holding them (consent to disclose them to a research, policy or quality management project comes later), informed [data subjects](/glossary#data-subject), and no restrictions from intellectual property. Only *Informed data subjects* has an entry here. Two of the others are explained in the part on the law: the legal bases in [Legal basis of the Genome EDIC](#edic-decision), and intellectual property in [Intellectual property](#intellectual-property). One more condition is further down, in [Impact assessments the governance requires](#impact-assessments-of-the-governance).
 
 ### Informed data subjects {#informed-data-subjects}
 
@@ -867,7 +887,7 @@ A dataset enters the [Genome EDIC Secondary Use Framework](/glossary#genome-edic
 
 **What it means for the design.** The design must keep these preferences and objections alongside the data: later uses depend on them. The way to reach data subjects is set at inclusion, and may differ per 1+MG Data Provider.
 
-*Source:* <GovRef id="VI.1.5" /> <GovRef id="V.2.3" />.
+*Source:* <GovRef id="VI.1.5" /> <GovRef id="V.2.3" />; GDPR Art. 7, 13, 14, 21 <Cite id="gdpr" />.
 
 ## Who decides what {#who-decides-what}
 
@@ -900,13 +920,13 @@ The first two entries give in full what the two lists of [2.3](/constraints/orga
 - *Compliance check.* Which entity performs the compliance check of data and metadata <GovRef id="VI.4.4" />.
 - *National roles.* Which organisation takes which national role, including who runs the IT infrastructure <GovRef id="III" /> <GovRef id="VI.4.6" />. The choice should meet the requirements for data protection by design and by default, which include the quality and risk management framework and avoiding unnecessary copies of the data <GovRef id="VI.4.6" />.
 - *Review of access requests.* Who reviews access requests for [1+MG cohort datasets](/glossary#1mg-cohort-datasets), for [research](/glossary#research), [policy development](/glossary#policy-development) and [quality management in healthcare](/glossary#quality-management-in-healthcare): 1+MG Data Providers, [Local DACs](/glossary#local-dac) or another body that the country finds suitable <GovRef id="VII.4.7" />. For 1+MG compliant datasets it is not the country that decides: each 1+MG Data Holder determines how its access decision is taken at national level <GovRef id="VII.4.6" />.
-- *Pooling.* Whether, for research, its data may be streamed or temporarily [pooled](/glossary#pooling) <GovRef id="VIII.3.4" />. The rule and its conditions are in [2.2](/constraints/governance-principles#federated).
+- *Pooling.* Whether, for research, its data may be streamed or temporarily [pooled](/glossary#pooling) <GovRef id="VIII.3.4" />. For 1+MG compliant datasets, the decision on pooling now rests with the 1+MG Data Holder. The rule and its conditions are in [2.2](/constraints/governance-principles#federated).
 - *Data subjects.* How data subjects are informed, and where the identity link sits <GovRef id="V.2.4" /> <GovRef id="VI.4.1" />.
 - *Questions on the data.* Whether national law obliges 1+MG Data Providers or, where they did not collect the data from the data subjects, the original data collectors to answer certain questions on the data (additional metadata) <GovRef id="VIII.5.4" />.
 
 **What it means for the design.** What a Member Country decides can differ from one country to the next: the design can't assume one answer for all.
 
-- *Questions on the data.* A 1+MG Data Provider must respond, within a reasonable time, when its 1+MG NCP needs a clarification for an access procedure <GovRef id="VII.2.6" />. Only the legislator can create a wider duty: the [Genome EDIC](/glossary#genome-edic) can't oblige third parties such as original data collectors. Without such a law, a 1+MG Data Provider that did not collect the data itself may not have the information, nor any means to oblige the original collector to give it <GovRef id="VIII.5.4" />. So the design can't assume that these questions get an answer.
+*Questions on the data.* A 1+MG Data Provider must respond, within a reasonable time, when its 1+MG NCP needs a clarification for an access procedure <GovRef id="VII.2.6" />. Only the legislator can create a wider duty: the [Genome EDIC](/glossary#genome-edic) can't oblige third parties such as original data collectors. Without such a law, a 1+MG Data Provider that did not collect the data itself may not have the information, nor any means to oblige the original collector to give it <GovRef id="VIII.5.4" />. So the design can't assume that these questions get an answer.
 
 **Still open.**
 
@@ -914,6 +934,27 @@ The first two entries give in full what the two lists of [2.3](/constraints/orga
 - Whether the decision on pooling for 1+MG compliant datasets moves to country level. For now, it rests with the 1+MG Data Holder <GovRef id="VIII.3.4" />.
 
 *Source:* <GovRef id="III" /> <GovRef id="V.2.4" /> <GovRef id="VI.1.3" /> <GovRef id="VI.1.4" /> <GovRef id="VI.2.3" /> <GovRef id="VI.3.3" /> <GovRef id="VI.4.1" /> <GovRef id="VI.4.4" /> <GovRef id="VI.4.6" /> <GovRef id="VII.2.6" /> <GovRef id="VII.4.6" /> <GovRef id="VII.4.7" /> <GovRef id="VIII.3.4" /> <GovRef id="VIII.5.4" />.
+
+### Impact assessments the governance requires {#impact-assessments-of-the-governance}
+
+**What the source says.** The governance treats the disclosure of genomic and health data as high-risk processing <GovRef id="VII.5.4" />. It requires a data protection impact assessment (<Acronym id="DPIA" />), with prior consultation of the data protection authorities, in these cases:
+
+- by the 1+MG Data Provider, before it includes any data subjects <GovRef id="VI.1.5" />;
+- by the 1+MG Data Holder or the Genome EDIC CC, for the principal procedures of [subject-level data discovery](/glossary#subject-level-data-discovery) <GovRef id="VII.2.2" />;
+- by the 1+MG Data Holder, with the support of the Genome EDIC CC, for the data disclosure procedure of 1+MG compliant data, before the first access is granted, with regular updates <GovRef id="VII.5.4" /> <GovRef id="VII.5.5" />;
+- by the Genome EDIC CC, for the information portal and the consenting app, and for 1+MG cohort data <GovRef id="VII.5.5" />.
+
+Where a single disclosure exhibits a high risk, the 1+MG Data Holder also performs a specific DPIA <GovRef id="VII.5.4" />.
+
+So it goes further than the General Data Protection Regulation (<Acronym id="GDPR" />) in three points:
+
+- *Consultation.* The GDPR asks for it only where the controller can't mitigate a high risk (Art. 36(1)): see [Data protection impact assessment](#impact-assessment). The governance asks for it in each case of the list above, also where the risk is mitigated: some authorities expect to be consulted on processing with a very high risk <GovRef id="VI.1.5" />. For the specific DPIA of a single disclosure, it asks for none: there the rule of the GDPR applies.
+- *Inclusion on the basis of a law.* Under the GDPR, a DPIA may not be needed where a law is the legal basis and such an assessment was made when that law was adopted (Art. 35(10)). The governance has no such exception. One DPIA may cover several similar inclusions (Art. 35(1)).
+- *Updates.* The GDPR asks for a review where necessary, at least when the risk changes (Art. 35(11)). The governance asks for regular updates of the DPIAs on the disclosure procedure and on the information portal <GovRef id="VII.5.4" /> <GovRef id="VII.5.5" />.
+
+**What it means for the design.** None of this processing can start before the DPIA and the prior consultation that cover it. The safeguards of the discovery search engine follow from its DPIA <GovRef id="VII.2.3" />.
+
+*Source:* GDPR Art. 35(1), 35(10), 35(11), 36(1) <Cite id="gdpr" />; <GovRef id="VI.1.5" /> <GovRef id="VII.2.2" /> <GovRef id="VII.2.3" /> <GovRef id="VII.5.4" /> <GovRef id="VII.5.5" />.
 
 ### Contracts and data use agreements {#contracts-and-data-use-agreements}
 
@@ -940,7 +981,7 @@ The first two entries give in full what the two lists of [2.3](/constraints/orga
 
 ## Membership and scope {#membership-and-scope}
 
-These constraints limit which countries, which data and which [Users](/glossary#user) the system serves: they follow from who can be a member of the [Genome EDIC](/glossary#genome-edic), and from the scope of the governance.
+These constraints limit from when the system can offer data, and which countries, which data and which [Users](/glossary#user) it serves: they follow from who can be a member of the [Genome EDIC](/glossary#genome-edic), and from the scope of the governance.
 
 ### Membership of the Genome EDIC {#membership-of-the-genome-edic}
 
@@ -949,9 +990,9 @@ These constraints limit which countries, which data and which [Users](/glossary#
 - A Member State can be a member of the Genome EDIC only if it provides a financial or non-financial contribution; it then has voting rights (Decision (EU) 2022/2481, Art. 15(1)).
 - A Member State that provides neither may join as an observer, without voting rights (Art. 15(3)).
 - Once the Genome EDIC is set up, other Member States may become members at any time, on fair and reasonable terms set in the Statutes of the Genome EDIC (Art. 15(2), 17(1)(a)).
-- The Statutes may also allow members that are not Member States: countries outside the EU that are associated to a relevant Union programme, international organisations of European interest, and public or private entities (Art. 11(3), 15(4)).
+- The Statutes may also allow members that are not Member States: countries outside the EU that are associated to a relevant Union programme, international organisations of European interest, and public or private entities (Art. 11(3), 15(4)). As long as the Decision is not in force under the Agreement on the European Economic Area, this is also the only way for Iceland, Liechtenstein and Norway to become members <Cite id="eea-lex" />.
 
-**What it means for the design.** An observer is not a member, so an observer country is not a [Genome EDIC Member Country](/glossary#genome-edic-member-country) <GovRef id="III" />. The set of Member Countries isn't fixed: the design can't assume a fixed set of countries that run national parts of the system.
+**What it means for the design.** An observer is not a member, so an observer country is not a [Genome EDIC Member Country](/glossary#genome-edic-member-country) <GovRef id="III" />. The system must be able to take in further Member Countries at any time: the design can't assume a fixed set of countries that run national parts of the system.
 
 **Still open.** Whether the Genome EDIC will allow members that are not Member States.
 
@@ -1015,8 +1056,9 @@ These constraints apply to the [Genome EDIC Central Coordination (Genome EDIC CC
 
 - *Secure platforms.* Every 1+MG IT infrastructure provider must implement secure platforms in accordance with the risk and quality management policy framework <GovRef id="V.1.3" />, and one that provides a [secure processing environment](/glossary#secure-processing-environment-spe) (<Acronym id="SPE" />) offers an IT platform that complies with it <GovRef id="VIII.3.3" />. The framework should also guide how risks to business continuity and to the performance of the services are handled <GovRef id="V.1.1" />.
 - *Documentation.* Every 1+MG IT infrastructure provider must also document its local operations, including local standard operating procedures and risk management practices, and provide information for the compliance controls of the [Genome EDIC](/glossary#genome-edic) <GovRef id="V.1.3" />.
+- *Support for controllers.* Every 1+MG IT infrastructure provider must support the relevant controllers in performing a data protection impact assessment <GovRef id="V.1.3" />.
 
-**What it means for the design.** The Genome EDIC must be able to obtain this documentation and information from every provider. The governance names no service management standard, so the design can't assume one.
+**What it means for the design.** The Genome EDIC must be able to obtain this documentation and information from every provider, and each controller what its impact assessment needs. The governance names no service management standard, so the design can't assume one.
 
 *Source:* <GovRef id="V.1.1" /> <GovRef id="V.1.3" /> <GovRef id="VIII.3.3" />.
 

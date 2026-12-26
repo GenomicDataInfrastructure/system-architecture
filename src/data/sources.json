@@ -31,6 +31,55 @@
       "status": "adopted"
     },
     {
+      "id": "cjeu-c-413-23-p",
+      "short": "C-413/23 P",
+      "title": "Judgment of the Court of Justice of 4 September 2025, European Data Protection Supervisor v Single Resolution Board, C-413/23 P",
+      "publisher": "Court of Justice of the European Union",
+      "date": "2025-09-04",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023CJ0413",
+      "status": "published",
+      "note": "On when pseudonymised data are personal data. It interprets Regulation (EU) 2018/1725 Art. 3(1), which has the same definition as GDPR Art. 4(1). Cited with the paragraph in prose."
+    },
+    {
+      "id": "com-2021-574",
+      "short": "COM(2021) 574",
+      "title": "Proposal for a Decision establishing the 2030 Policy Programme \"Path to the Digital Decade\", COM(2021) 574",
+      "publisher": "European Commission",
+      "date": "2021-09-15",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0574",
+      "status": "published",
+      "note": "The proposal behind Decision (EU) 2022/2481. Cited only for its explanatory memorandum, which is not binding."
+    },
+    {
+      "id": "csa2-proposal-2026",
+      "short": "COM(2026) 11",
+      "title": "Proposal for a Regulation on ENISA, the European cybersecurity certification framework and ICT supply chain security (Cybersecurity Act 2), COM(2026) 11",
+      "publisher": "European Commission",
+      "date": "2026-01-20",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0011",
+      "status": "draft",
+      "note": "A Commission proposal, cited as a proposal. It would replace the Cybersecurity Act, Regulation (EU) 2019/881."
+    },
+    {
+      "id": "eu-cyber-2023-2841",
+      "short": "Regulation (EU, Euratom) 2023/2841",
+      "title": "Regulation (EU, Euratom) 2023/2841 laying down measures for a high common level of cybersecurity at the institutions, bodies, offices and agencies of the Union",
+      "publisher": "European Parliament and Council",
+      "date": "2023-12-13",
+      "url": "http://data.europa.eu/eli/reg/2023/2841/oj",
+      "status": "adopted"
+    },
+    {
+      "id": "nis2-proposal-2026",
+      "short": "COM(2026) 13",
+      "title": "Proposal for a Directive amending Directive (EU) 2022/2555 as regards simplification measures and alignment with the Cybersecurity Act 2, COM(2026) 13",
+      "publisher": "European Commission",
+      "date": "2026-01-20",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0013",
+      "status": "draft",
+      "note": "A Commission proposal, not adopted in December 2026; cited as a proposal."
+    },
+    {
       "id": "eea-lex",
       "short": "EEA-Lex",
       "title": "EEA-Lex: the status of EU acts in the Agreement on the European Economic Area",
@@ -99,6 +148,16 @@
       "url": "https://zenodo.org/records/17990533",
       "status": "published",
       "note": "Zenodo record 17990533, published 2025-12-19. Cited with the section number in prose, e.g. (GDI D3.4, section 4.3)."
+    },
+    {
+      "id": "gdi-d2.8",
+      "short": "GDI D2.8",
+      "title": "GDI D2.8 Evaluation of the potential legal frameworks for the infrastructure",
+      "publisher": "GDI project",
+      "date": "2023-08-02",
+      "url": "https://zenodo.org/records/8208479",
+      "status": "candidate",
+      "note": "Not to be confused with B1MG+ D2.8 (cybersecurity compliance report, 2025). Cited with the section number in prose, e.g. (GDI D2.8, section 4.1.3.6)."
     },
     {
       "id": "gdi-d4.4",

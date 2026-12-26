@@ -154,13 +154,19 @@ Example scenario: *"A User runs a subject-level query (stimulus) against the nat
 
 **Purpose:** list what limits our freedom, and what each limit means for the design.
 
-**Headings of 2.1 and 2.3:** one heading per group of constraints, and under it a sentence that says when the group applies, so that readers can skip what doesn't concern them. 2.1 has one group per legal act, and splits the EHDS by the condition that triggers the rows. Then a table: *constraint · source (legal act, governance section, standard) · consequence for the architecture*. *Who decides what* on 2.3 is different: one list for the Assembly of Members and one for each Member Country.
+**Headings of 2.1 and 2.3:** one heading per group of constraints, and under it a sentence that says when the group applies, so that readers can skip what doesn't concern them. 2.1 has one group per legal act, and splits the EHDS by the condition that triggers the rows, with one more group for the rules that don't depend on a role. Then a table: *constraint · source (legal act, governance section, standard) · consequence for the architecture*. *Who decides what* on 2.3 is different: one list for the Assembly of Members and one for each Member Country.
 
 **One row per constraint** (decision D-056), in about 90 words, the source included, and 100 at most:
 
 - *Constraint:* its name in bold, with an arrow (→) if it has an entry in the appendix. Then who must do what, in one or two sentences, with the actor as the subject.
 - *Source:* the articles and sections. The other cells don't repeat them.
 - *Consequence:* starts with what the design must do, or can't do or assume. Then only what a reader must know to act on it, and in a few words what is open.
+
+**2.1 lists only what a legal act requires** (decision D-061): its column *Source* names only legal acts and draft acts, marked as drafts. A rule of the governance goes to 2.2 or 2.3, also where it builds on a legal act or goes further.
+
+- A consequence on 2.1 may give a rule of the governance only where it says who holds a legal role, or where it may clash with the law. The `<GovRef>` then stands in that cell. Elsewhere a few words are enough, as a rule a pointer to 2.2 or 2.3.
+- A report, an expert conclusion or a register is not a source of law. Where the law leaves a point open, the consequence says so, and may cite who concluded what.
+- 2.3 is about organisation, whatever the source, so a row there may cite a legal act.
 
 **Headings of 2.2:** the eight principles of the governance, in its three groups, each with bullets that open with the rule in bold. A rule that 2.1 or 2.3 has in full is one sentence with a link.
 
