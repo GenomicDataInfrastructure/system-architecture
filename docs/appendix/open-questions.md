@@ -20,7 +20,6 @@ import Dependencies from '@site/src/data/open-questions.dependencies.mdx';
 
 - This page lists what is still open: points the governance itself leaves open, questions it doesn't answer, and outside work the architecture depends on. It also lists the assumptions: rules that the system needs, where the governance gives only the aim, or says "should".
 - Each open question says what is open, why it matters, where it is tracked, and which pages it could affect. Each assumption says what is assumed, what the sources say, what depends on it, and who confirms it.
-- Risks and technical debt are in chapter 11.
 
 </InShort>
 
@@ -40,9 +39,9 @@ The governance doesn't answer these questions, but the architecture needs an ans
 
 ## Assumptions {#assumptions}
 
-The architecture implements the governance and the law. In some places these give only an aim, or say "should", and the system needs a rule that can be built and tested. There, a rule that serves the aim is assumed. It is not part of the governance: the body or the experts named in its entry have to confirm it. Until then, the pages use it like any other rule. Where a rule differs from the words of the governance, its entry says so. The requirements and the quality scenarios that rest on an assumption name it. Figures that the governance and the law leave open are not in this list: they are the *proposed targets* of the [quality scenarios](/appendix/quality-scenarios). Only the pass marks of 0 and 100 % are in it.
+The architecture implements the governance and the law. In some places these give only an aim, or say "should", and the system needs a rule that can be built and tested. There, a rule that serves the aim is assumed. It is not part of the governance: the body or the experts named in its entry have to confirm it. Until then, the pages use it like any other rule. Where a rule differs from the words of the governance, its entry says so. The requirements and the quality scenarios that rest on an assumption name it. Figures that the governance and the law leave open are not in this list: they are the *proposed targets* of the [quality scenarios](/appendix/quality-scenarios). Only the pass marks of 0 and 100 %, and the rule that a component supports two versions, are in it.
 
-The assumptions stand together, so that they can be reviewed together. An assumption that only fills the gap until an open question is settled stands with that question, on this page, and needs the same review. When an assumption is confirmed, its entry is removed. When it is not, the pages and the rows that depend on it change.
+The assumptions stand together, so that they can be reviewed together. An assumption that only fills the gap until an open question is settled stands with that question, in the other three sections, and needs the same review. When an assumption is confirmed, its entry is removed. When it is not, the pages and the rows that depend on it change.
 
 <Assumptions />
 

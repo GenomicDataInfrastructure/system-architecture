@@ -92,7 +92,7 @@ assumptions:
 
       - Data or a description that fail the check go back to the 1+MG Data Provider with the reasons, whatever tool produced them (QS-88, QS-101, QS-202).
       - A withdrawn dataset is no longer counted in discovery, and no new access request for it is accepted (QS-204).
-      - An externally governed dataset has an address for requesting access, and the address is checked (QS-218).
+      - An externally governed dataset has an address for requesting access, and the address is checked (REQ-AC-31, QS-218).
       - A dataset that can be requested through the Genome EDIC and through the EHDS has one entry for each route, and no more than 12 months pass between two checks of a description (QS-119).
     what_the_sources_say: |-
       the 1+MG NCP checks the data and the metadata <GovRef id="VI.4.4" />, and the 1+MG Data Provider transforms and cleans the data <GovRef id="VI.2.2" />; what follows when a check fails is not said. A Member Country may withdraw data from future availability <GovRef id="VIII.8.3" />. Users can contact the providers of externally governed datasets directly <GovRef id="VII.3.1" />. The catalogue gives an overview of all the available data, and is interoperable with the EU dataset catalogue <GovRef id="VII.2.1" />. The EHDS asks for a check "at a minimum on an annual basis" (EHDS Art. 60(3)) <Cite id="ehds" />.
@@ -108,11 +108,11 @@ assumptions:
       the common interfaces between the parts of the system follow these rules:
 
       - The Genome EDIC CC publishes the common interfaces and their versions, and makes the final decisions on them (QS-112).
-      - Each component supports two successive versions, so that the parts can be upgraded one by one (QS-105, QS-111).
+      - Each component supports two successive versions, so that the parts can be upgraded one by one (QS-105, QS-111, QS-112).
       - Parts run by different organisations exchange data only through the common interfaces (QS-118).
       - What an interruption stops is kept, and delivered in order once the connection is back (QS-1, QS-123, QS-152, QS-155).
     what_the_sources_say: |-
-      the Genome EDIC CC coordinates the activities and ensures quality, and the Genome EDIC Assembly of Members sets the minimum requirements for the harmonisation <GovRef id="I" />. The Member Countries continue to define the requirements <GovRef id="II.2" />. The Genome EDIC CC provides the interfaces between the central information database and the information portals <GovRef id="V.2.2" />; for the other interfaces, no section names who decides. National entities can contribute to a segregation with independent components <GovRef id="V.1.4" />. A framework guides the risks to business continuity <GovRef id="V.1.1" />. B1MG+ proposes that a party with a mandate makes the final decisions on the interfaces <Cite id="b1mgplus-d2.10" />, a proposal that is not adopted.
+      the Genome EDIC CC coordinates the activities and ensures quality, and the Genome EDIC Assembly of Members sets the minimum requirements for the harmonisation <GovRef id="I" />. The Member Countries continue to define the requirements <GovRef id="II.2" />. The Genome EDIC CC provides the interfaces between the central information database and the information portals <GovRef id="V.2.2" />; for the other interfaces, no section names who decides. National entities can provide independent components, which helps to keep the tasks of a health data access body apart <GovRef id="V.1.4" />. The risk and quality management policy framework covers the risks to business continuity <GovRef id="V.1.1" />. B1MG+ proposes that a party with a mandate makes the final decisions on the interfaces <Cite id="b1mgplus-d2.10" />, a proposal that is not adopted.
     what_depends_on_it: |-
       how the interfaces are managed, and what every component must support.
     who_confirms_it: |-
@@ -211,20 +211,8 @@ assumptions:
     who_confirms_it: |-
       the operators of SPEs and data protection officers, together with the architecture taskforce.
 
-  - id: short-outages
-    title: Most secondary use can tolerate a short outage
-    affects: [/quality]
-    what_is_assumed: |-
-      except for healthcare reuse, a short outage of a service does little harm. So the scenarios on availability look first at healthcare reuse and at sign-in, and a discovery result names the nodes that did not answer (QS-152).
-    what_the_sources_say: |-
-      in healthcare reuse, time may be critical <GovRef id="VII.4.3" />. A framework guides the risks to business continuity and to the performance of the services <GovRef id="V.1.1" />. No section says which outage is tolerable.
-    what_depends_on_it: |-
-      the service levels of the nodes, and with them a large part of the cost of operation.
-    who_confirms_it: |-
-      the architecture taskforce, with Users and the operators of the nodes.
-
   - id: opt-out-counted
-    title: No objection recorded means that the record can be used
+    title: 'Opt-out: a recorded "no objection" means that the record can be used'
     affects: [/constraints/organisational, /introduction/requirements, /quality]
     what_is_assumed: |-
       where national law gives an opt-out, and the metadata say that the data subject has not objected, the record counts in discovery and is released for an approved project (REQ-AC-34, REQ-AC-111, QS-31, QS-32). So the metadata say for each data subject whether they objected, also where they did not (REQ-IN-3).
@@ -233,7 +221,19 @@ assumptions:
     what_depends_on_it: |-
       whether the data of countries with an opt-out show up in discovery at all.
     who_confirms_it: |-
-      the authors of the governance, and legal experts. This is one of the first assumptions to look at.
+      the authors of the governance, and legal experts.
+
+  - id: short-outages
+    title: 'Outages: most secondary use can tolerate a short one, and a result names the missing nodes'
+    affects: [/quality]
+    what_is_assumed: |-
+      except for healthcare reuse, a short outage of a service does little harm. So the scenarios on availability look first at healthcare reuse and at sign-in. When a node doesn't answer, the other nodes go on, and the result of a discovery or of an analysis across countries names the nodes that are missing (QS-152).
+    what_the_sources_say: |-
+      in healthcare reuse, time may be critical <GovRef id="VII.4.3" />. The risk and quality management policy framework covers the risks to business continuity and to the performance of the services <GovRef id="V.1.1" />. SPEs should allow an efficient analysis of data from several countries <GovRef id="VIII.3.3" />. No section says which outage is tolerable, or what a result must say when a node is missing.
+    what_depends_on_it: |-
+      the service levels of the nodes, and with them a large part of the cost of operation; and the tools for analysis across countries, which must report the nodes that did not answer.
+    who_confirms_it: |-
+      the architecture taskforce, with Users and the operators of the nodes.
 
   - id: pass-marks
     title: Pass marks of 0 and 100 %
@@ -245,7 +245,7 @@ assumptions:
     what_depends_on_it: |-
       the cost of meeting and testing the scenarios. A pass mark of 0 is expensive where people make mistakes.
     who_confirms_it: |-
-      the architecture taskforce, together with the proposed targets.
+      the architecture taskforce, when it validates the proposed targets.
 
   - id: should-as-shall
     title: Recommendations of the governance are implemented as mandatory
@@ -306,7 +306,7 @@ assumptions:
     what_the_sources_say: |-
       controllers must be able to demonstrate the consent, and withdrawing it must be as easy as giving it (GDPR Art. 7(1), 7(3)) <Cite id="gdpr" />. Consent preferences and objections are recorded as machine-readable metadata <GovRef id="VI.1.5" />, and a portal should support the consenting process <GovRef id="V.2.2" />, with interfaces between the central information database and the national portals <GovRef id="V.2.2" />. Privacy must be considered when tools support a translation <GovRef id="VIII.1.3" />. Websites and mobile applications of public sector bodies must be accessible, and those that meet EN 301 549 are presumed to be (Directive (EU) 2016/2102, Art. 4 and 6(1)) <Cite id="wad" />. No source asks for a receipt, for a signature, for an exchange between countries, or for a check at each release.
     what_depends_on_it: |-
-      the consent service and the portal of each Member Country. Without the receipt and the signatures, REQ-GN-45, REQ-GN-46 and QS-219 go.
+      the consent service and the portal of each Member Country. Without the receipt and the signatures, REQ-GN-45, REQ-GN-46 and QS-219 are removed.
     who_confirms_it: |-
       the authors of the governance, and data protection officers.
 
@@ -322,7 +322,7 @@ assumptions:
     what_the_sources_say: |-
       the infrastructure should fit seamlessly into the EHDS <GovRef id="II.2" />, the SPEs of 1+MG should be suited to serve health data access bodies too <GovRef id="VIII.3.3" />, national entities can contribute independent components for the tasks of a health data access body <GovRef id="V.1.4" />, and a 1+MG Data Holder can also become a health data holder <GovRef id="VI.1.3" />. The governance gives 1+MG Data Holders no role as trusted health data holder, and the EHDS doesn't ask for dataset versions <GovRef id="V.2.6" />.
     what_depends_on_it: |-
-      the size of the national part. Without this support, REQ-EH-43, REQ-EH-51, REQ-EH-52, REQ-EH-53 and REQ-EH-105 go, and so do the scenarios named here. Only those on SPEs stay (QS-125, QS-183), because the governance recommends that the SPEs of 1+MG can serve health data access bodies too <GovRef id="VIII.3.3" />.
+      the size of the national part. Without this support, REQ-EH-43, REQ-EH-51, REQ-EH-52, REQ-EH-53 and REQ-EH-105 are removed, and so are the scenarios named here. Only those on SPEs stay (QS-125, QS-183), because the governance recommends that the SPEs of 1+MG can serve health data access bodies too <GovRef id="VIII.3.3" />.
     who_confirms_it: |-
       the Genome EDIC Member Countries, with their health data access bodies.
 
@@ -346,7 +346,7 @@ assumptions:
     what_the_sources_say: |-
       the protection of data subjects has "the highest priority" where the reviewers of a request can't agree <GovRef id="VII.5.1" />. Homogeneity towards the user "remains the guiding principle" <GovRef id="I" />; here it comes third. No section ranks the principles <GovRef id="II.2" /> against each other.
     what_depends_on_it: |-
-      the rules on 1.2 for conflicts between goals, and the design choices that follow them.
+      the rules in chapter 1 for conflicts between goals, and the design choices that follow them.
     who_confirms_it: |-
       the architecture taskforce, and the authors of the governance.
 

@@ -24,7 +24,7 @@ last_reviewed:
 
 This is the complete list of the scenarios that test the [Genome EDIC system](/glossary#genome-edic-system). [Chapter 10](/quality) says what the scenarios of each goal test, and why they are written as tests.
 
-**Finding a scenario.** Search this page for a number or a word, such as *objection* or *credentials*. The scenarios are grouped by quality goal, QG-1 to QG-5, which [chapter 1](/introduction) describes. Scenarios for qualities that matter but are not top goals come last, under *Other qualities*. Each table holds the scenarios for one quality, for example *Security: confidentiality*. Chapter 10 shows all qualities in a tree, with links to their scenarios.
+**Finding a scenario.** Search this page for a number or a word, such as *objection* or *credentials*. The scenarios are grouped by quality goal, QG-1 to QG-5, which [chapter 1](/introduction) describes. Scenarios for qualities that matter but are not top goals come last, under *Other qualities*. Each table holds the scenarios for one quality, for example *Security: confidentiality*, or for a few that belong together. Chapter 10 shows all qualities in a tree, with links to their scenarios.
 
 **Columns.** They follow arc42, a template for describing software architecture <Cite id="arc42" />.
 
