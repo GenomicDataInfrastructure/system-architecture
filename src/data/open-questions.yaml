@@ -263,7 +263,7 @@ open_questions:
   - id: adr-review-flow
     title: How ADRs are evaluated and reviewed
     group: architecture
-    affects: []
+    affects: [/decisions/0001-record-architecture-decisions]
     issue: none
     what_is_open: |-
       the architecture taskforce decided on 4 November 2026 that ADRs have their own evaluation and review flow, separate from the review rounds of the pages ([ADR-0001](/decisions/0001-record-architecture-decisions)). The flow is not defined yet: who evaluates a proposed ADR, against which criteria, in how many rounds, and how it reaches the GDI Management Board.
