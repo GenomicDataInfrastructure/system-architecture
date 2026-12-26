@@ -35,7 +35,7 @@ function layOutTables(body, width) {
     pr.children.splice(look < 0 ? pr.children.length : look, 0, el('w:tblCellMar', {}, ...[['top', 60], ['left', 100], ['bottom', 60], ['right', 100]].map(([side, w]) => el(`w:${side}`, {'w:w': w, 'w:type': 'dxa'}))));
     for (const row of childrenOf(t, 'w:tr')) {
       const head = Boolean(child(row, 'w:trPr/w:tblHeader'));
-      if (head || wordCount(row) <= 130) {
+      if (head || wordCount(row) <= 170) {
         if (!child(row, 'w:trPr')) row.children.unshift(el('w:trPr'));
         child(row, 'w:trPr').children.unshift(el('w:cantSplit'));
       }
@@ -81,6 +81,8 @@ const listSigns = (numbering) => numbering.replace(/<w:abstractNum w:abstractNum
   ? list.replace(/(<w:lvl w:ilvl="(\d)">.*?<w:lvlText w:val=")[^"]*(".*?)(?:<w:rPr>.*?<\/w:rPr>)?(<\/w:lvl>)/gs, (_, start, level, middle, end) => `${start}${'●○■'[level % 3]}${middle}<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/></w:rPr>${end}`) : list));
 
 const BLOCKS = [['Box'], ['Inshort'], ['Entry', 'Entrytext', 'Entrydetail']]; // paragraphs that belong together, by their styles
+/** How deep a paragraph stands in a list: -1 outside of one. */
+const depth = (p) => (child(p, 'w:pPr/w:numPr') ? Number(child(p, 'w:pPr/w:numPr/w:ilvl')?.attrs['w:val'] ?? 0) : -1);
 
 /** Turns the Word file of Pandoc into the review document. `first`: the filled-in first pages of the template; `start`: the anchor of the first part, which starts on a new page. */
 export function finish(pandocFile, {template, first, title, author, version, date, start}) {
@@ -105,10 +107,16 @@ export function finish(pandocFile, {template, first, title, author, version, dat
     // some room below a table, a box and a block of a list
     if (node.name === 'w:tbl' && next) layout(next).children.push(el('w:spacing', {'w:before': 240}));
     const block = BLOCKS.find((names) => names.includes(styleOf(node)));
-    if (node.name !== 'w:p' || !block) return;
+    if (node.name !== 'w:p') return;
+    const [follows, second] = body.children.slice(i + 1).filter((c) => ['w:p', 'w:tbl'].includes(c.name));
+    // a line that introduces a list or a table stays on its page
+    if (!block && !level(node) && textOf(node).trim() && follows && (follows.name === 'w:tbl' || depth(follows) > depth(node))) afterStyle(layout(node), el('w:keepNext'));
+    if (!block) return;
     if (!next || !block.includes(styleOf(next))) layout(node).children.push(el('w:spacing', {'w:after': 200}));
-    // the title of a box stays on the page of its text
-    else if (styleOf(node) === 'Box' && !block.includes(styleOf(before ?? node))) afterStyle(layout(node), el('w:keepNext'));
+    // A box stays on one page. In a complete list, the title of an entry stays with its first two lines, and the last line of
+    // an entry with the one before it: so no page begins with a line that doesn't say what it belongs to.
+    else if (['Box', 'Inshort'].includes(styleOf(node)) || (styleOf(node) === 'Entrydetail' && styleOf(before ?? node) === 'Entry')
+      || (styleOf(follows) !== 'Entry' && (!second || second.name === 'w:tbl' || !block.includes(styleOf(second)) || styleOf(second) === 'Entry'))) afterStyle(layout(node), el('w:keepNext'));
   });
   body.children.unshift(...first);
   const anchors = new Set([...all(body, 'w:bookmarkStart')].map((b) => b.attrs['w:name']));
