@@ -69,7 +69,6 @@ function extraStyles(width) {
     `<w:style w:type="table" w:customStyle="1" w:styleId="Table"><w:name w:val="Table"/><w:basedOn w:val="TableNormal"/><w:qFormat/><w:tblPr>${writeXml(tableBorders())}</w:tblPr></w:style>`,
     // those of review-markdown.mjs and export-docx.mjs
     text('In short', box), text('Box', box),
-    text('Page info', {layout: `<w:keepNext/>${spacing(60, 140)}`, letters: `${ITALIC}${color(LABEL)}${size(10)}`}),
     text('Table Text', {layout: spacing(0, 0), letters: size(9)}),
     text('Entry', {layout: `<w:keepNext/><w:keepLines/>${lines(['top'], 'dotted', 8, 6)}<w:tabs><w:tab w:val="left" w:pos="1500"/></w:tabs>${spacing(180, 60, 250)}<w:ind w:left="1500" w:hanging="1500"/>`}),
     text('Entry text', {layout: `<w:keepLines/>${spacing(0, 60, 250)}<w:ind w:left="1500"/>`, letters: size(10)}),
@@ -124,6 +123,7 @@ function setLines(cell, list) {
   cell.children = [...cell.children.filter((c) => c.name !== 'w:p'), ...list.map((line) => { const p = structuredClone(pattern); setText(p, line); return p; })];
 }
 const LOG = ['Date', 'Mvm', 'Who', 'Description']; // the columns of the log of changes
+const OWN_PAGE = ['Log of changes', 'Table of contents']; // the titles on the first pages that start a new page
 const isPlaceholder = (content) => /^(?:\[|dd\/mm\/yyyy$)/.test(content);
 
 /**
@@ -182,13 +182,15 @@ export function fillIn({front, width}, {title, subtitle, cover, log, levels}) {
   child(contents, 'w:sdtContent').children = [el('w:p', {}, layout, `${mark('begin', ' w:dirty="true"')}${code(`TOC \\o "1-${levels}" \\h \\z \\u`)}${mark('separate')}${shown(hint)}`), el('w:p', {}, low, mark('end'))];
   for (const n of nodes) n.children = withoutBookmarks(n);
   const pages = nodes.slice(0, nodes.indexOf(contents) + 1);
-  // a title stays on the page of what follows it
-  for (const p of pages) {
-    if (p.name !== 'w:p' || !textOf(p).trim()) continue;
+  // a title stays on the page of what follows it; the log of changes and the contents start on a page of their own
+  const titles = pages.filter((p) => p.name === 'w:p' && textOf(p).trim());
+  const lost = OWN_PAGE.filter((name) => !titles.some((p) => textOf(p).trim() === name));
+  if (lost.length) throw new Error(`the GDI template changed: its first pages have no title "${lost.join('", "')}"`);
+  for (const p of titles) {
     if (!child(p, 'w:pPr')) p.children.unshift(el('w:pPr'));
     const pr = child(p, 'w:pPr');
-    pr.children = pr.children.filter((c) => c.name !== 'w:keepNext');
-    pr.children.splice(child(pr, 'w:pStyle') ? 1 : 0, 0, el('w:keepNext'));
+    const start = [child(pr, 'w:pStyle'), el('w:keepNext'), child(pr, 'w:keepLines'), OWN_PAGE.includes(textOf(p).trim()) && el('w:pageBreakBefore')].filter(Boolean);
+    pr.children = [...start, ...pr.children.filter((c) => !['w:pStyle', 'w:keepNext', 'w:keepLines', 'w:pageBreakBefore'].includes(c.name))];
   }
   return {nodes: pages, missing};
 }
