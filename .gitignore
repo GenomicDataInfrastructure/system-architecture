@@ -13,6 +13,7 @@ src/data/requirements.json
 src/data/quality-goals.json
 src/data/quality-scenarios.json
 src/data/open-questions.*.mdx
+src/data/assumptions.mdx
 src/data/risks.mdx
 src/data/technical-debt.mdx
 

@@ -54,7 +54,7 @@ function readRegister(file) {
 const ENTRIES = loadRegisters(readRegister, errors);
 const ENTRY_IDS = new Set(ENTRIES.map((e) => e.id));
 const isQuestion = (e) => e.register.kind === 'Open question';
-const QUESTION_IDS = new Set(ENTRIES.filter(isQuestion).map((e) => e.id));
+const QUESTION_IDS = new Set(ENTRIES.filter((e) => e.register.page === '/appendix/open-questions').map((e) => e.id)); // the assumptions too (decision D-057)
 const anchorsOf = (page) => [...fs.readFileSync(path.join(DOCS, page), 'utf8').matchAll(/^#+ .*\{#([a-z0-9-]+)\}\s*$/gm)].map((m) => m[1]);
 const QUESTIONS_ANCHORS = new Set([...anchorsOf('appendix/open-questions.md'), ...QUESTION_IDS]);
 const RISKS_ANCHORS = new Set([...anchorsOf('arc42/11-risks-and-technical-debt/index.md'), ...ENTRY_IDS, ...QUESTIONS_ANCHORS]);

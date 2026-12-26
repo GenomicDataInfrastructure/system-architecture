@@ -9,8 +9,7 @@
 // - The GDI template wants no links in the text, but footnotes. So the address of another website becomes a footnote. A link to a
 //   part of the same file jumps there, and looks like the text around it. All other links keep only their text.
 // - The first reference to the governance in a file has a footnote that explains how references are written.
-// - The line under a title names the open questions and risks that could affect the part. As on the website, a long list is only
-//   counted there.
+// - The box at the top of a page is left out. Which open questions could affect a part stands in the file with the open questions.
 // - Sentences about how the website works are reworded or left out (WEBSITE_ONLY).
 
 import matter from 'gray-matter';
@@ -21,7 +20,6 @@ export const SITE = 'https://genomicdatainfrastructure.github.io/system-architec
 export const OPEN_QUESTIONS = '/appendix/open-questions';
 const REFERENCES = '“DG VII.5.4” is section VII.5.4 of the 1+MG Data Governance, not of a Directorate-General. The other sources have their short name in square brackets.';
 const RISKS = '/risks';
-const FOLD_AFTER = 10; // as in src/components/PageMeta.tsx: longer lists are only counted under a title
 
 const asList = (v) => (Array.isArray(v) ? v : v == null ? [] : [v]).map(String);
 const oneLine = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
@@ -98,7 +96,7 @@ const WEBSITE_ONLY = [
   [/ This page is completed in writing wave \d\./g, ''],
   [/^:::note\[To be completed in wave \d\]\n[\s\S]*?^:::\n?/gm, ''],
   [/ decision of wave \d/g, ' decision'],
-  [/The box at the top of every page shows the open questions that could affect it\./g, 'In the architecture, a line under the title of a part says which open questions could affect it, or how many.'],
+  [/The box at the top of every page shows the open questions, the assumptions and the risks that could affect it\. /g, ''],
   [/(and which|, and the) pages (it could affect)/g, '$1 parts $2'],
   [/([Ss]earch) this page for/g, '$1 for'],
   [/ See the \[template\]\(\/appendix\/national-profile-template\)\./g, ''],
@@ -143,9 +141,8 @@ export function markdownWriter({read, pages, parts, inFiles, diagram, width}) {
   /** The entries by kind, open questions first: "Open questions" and their titles, "Risks" and theirs. */
   const kindOf = (id) => entryById.get(id)?.register.kind ?? 'Open question';
   const byKind = (ids) => [...new Set(REGISTERS.map((r) => r.kind))].map((kind) => [kind, ids.filter((id) => kindOf(id) === kind)]).filter(([, list]) => list.length).map(([kind, list]) => ({
-    name: list.length > 1 ? kind.replace(/(question|risk)$/i, '$1s') : kind,
-    place: kind === 'Open question' ? '' : ' (chapter 11)',
-    count: list.length,
+    name: list.length > 1 ? kind.replace(/(question|assumption|risk)$/i, '$1s') : kind,
+    place: ['Open question', 'Assumption'].includes(kind) ? '' : ' (chapter 11)',
     titles: list.map((id) => `[=${entryById.get(id)?.title ?? id}](${RISKS}#${id})`).join('; '), // "=": see links()
   }));
   const byId = (ids, find) => ids.split(/\s+/).filter(Boolean).map((id) => {
@@ -277,17 +274,6 @@ export function markdownWriter({read, pages, parts, inFiles, diagram, width}) {
     });
   }
 
-  /** A line with the open questions and risks that could affect a page: those that name the page, and those that it names. */
-  function entryNote(page) {
-    const ids = entries.filter((e) => e.affects.includes(page.data.slug) || named(page).has(e.id)).map((e) => e.id);
-    if (!ids.length) return '';
-    const kinds = byKind(ids);
-    if (ids.length > FOLD_AFTER) {
-      return `${andList(kinds.map((k) => `${k.count} ${k.name[0].toLowerCase()}${k.name.slice(1)}${k.place}`))} could affect this part. In the file *Open questions*, each entry names the parts that it could affect.`;
-    }
-    return links(kinds.map((k, i) => `${k.name}${i ? '' : ' that could affect this part'}${k.place}: ${k.titles}.`).join(' '), page);
-  }
-
   // ---------- text ----------
   const reference = (text) => `[${text.replace(/[[\]]/g, (c) => `\\${c}`)}]{custom-style="Reference"}`;
   let explained = false;
@@ -384,7 +370,6 @@ export function markdownWriter({read, pages, parts, inFiles, diagram, width}) {
 
   return {
     pageText,
-    entryNote,
     /** The acronyms that a text uses, with their full meaning. */
     acronymList: (text) => [...acronyms.values()].filter((a) => new RegExp(`(^|[^\\w+])${escapeRe(a.id)}s?(?![\\w+])`).test(text)).map((a) => `- **${a.id}**: ${a.meaning}`).join('\n'),
     /** The sources that the text cites, and how it writes a reference. */

@@ -36,7 +36,7 @@ The box with owner, reviewers, audiences and governance references is generated 
 | 7.x | [Deployment](#deployment) |
 | 8.x | [Crosscutting concept](#crosscutting-concept) |
 | 9 (ADRs) | [Architecture decision record](#architecture-decision-record) |
-| 11, and the appendix page *Open questions* | [Risks, technical debt and open questions](#risks-and-technical-debt) |
+| 11, and the appendix page *Open questions and assumptions* | [Risks, technical debt and open questions](#risks-and-technical-debt) |
 | 12, reader guides, national profile template | [Reference pages](#reference-pages) |
 
 ## Fit with arc42
@@ -297,7 +297,8 @@ What could go wrong, what we owe, and what is not decided yet are kept as data, 
 |---|---|---|
 | **Risks:** what could go wrong and harm the system or its users, for example national readiness | `src/data/risks.yaml` | [Chapter 11](/risks) |
 | **Technical debt:** shortcuts taken on purpose, to be paid back later | `src/data/technical-debt.yaml` | [Chapter 11](/risks) |
-| **Open questions:** what is not decided yet | `src/data/open-questions.yaml` | The appendix page [Open questions](/appendix/open-questions) |
+| **Open questions:** what is not decided yet | `src/data/open-questions.yaml` | The appendix page [Open questions and assumptions](/appendix/open-questions) |
+| **Assumptions:** rules that the system needs, where the governance gives only the aim (decision D-057) | `src/data/assumptions.yaml` | The same page |
 
 Every pull request that raises a question, a risk or a piece of technical debt adds its entry, and lists the pages it could affect.
 
@@ -324,10 +325,13 @@ Every pull request that raises a question, a risk or a piece of technical debt a
 - **An open question** then has `what_is_open`, `why_it_matters` and, where it helps, `how_it_will_be_explored`.
 - **A risk** has `what_could_happen`, `probability` (low, medium or high), `impact` (low, medium or high, and why), `mitigation` and `owner`.
 - **A piece of technical debt** has `what_we_owe`, `why_we_took_it`, `impact` (low, medium or high, and why) and `how_to_pay_it_back`.
+- **An assumption** has `what_is_assumed`, `what_the_sources_say`, `what_depends_on_it` and `who_confirms_it`. Its title is the rule itself, in a few words. It needs no GitHub issue, because the assumptions are reviewed together.
 
 The comment at the top of each file explains the format. Keep open questions in alphabetical order of their title within their group, so that pull requests rarely add entries at the same place. Order risks and technical debt by priority, highest first. For risks, this means by impact, then by probability; a probability that is still to be assessed counts as lower than medium.
 
 **Its GitHub issue.** Every entry has an issue, opened with the *Open point* or *Risk* template: titled `[open-point] <title>` or `[risk] <title>`, with the label `open-point` or `risk` and `chapter-11`. Dependencies are open points: they use `[open-point]` and the *Dependency* group of the template. Technical debt has no template yet (decision D-032).
+
+**Is it an assumption?** The text implements the governance and the law, and says so by citing them (decision D-057). If the rule follows from the words of the section without another decision, cite the section, and record nothing. If the section gives only the aim, or says "should", or if another reader could decide otherwise, the rule is an assumption. The page or the row still states it as a rule of the system, without "we", "our reading" or "the architecture proposes". The entry in `src/data/assumptions.yaml` says what the section says, and what is assumed on top of it. A row names the entry in its `open_points`. One entry holds the rules that are confirmed together. When an assumption is confirmed, its entry goes; when it is not, the entry says which rows and pages change.
 
 **On the pages, an open question** is said in words, without a link to its entry: the metadata box has the link. On the page that owns the answer (the page whose content changes when the question is settled), mark it in a box:
 

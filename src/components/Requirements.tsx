@@ -57,7 +57,8 @@ const OTHER_QUALITIES = (qualityGoals as {other?: {name: string}}).other?.name ?
 const SCENARIOS = (quality as {scenarios: Scenario[]}).scenarios ?? [];
 const SCENARIO_BY_ID = new Map(SCENARIOS.map((s) => [s.id, s]));
 const RETIRED_SCENARIOS = (quality as {retired?: Retired[]}).retired ?? [];
-const ENTRY = new Map((risks as {id: string; title: string}[]).map((e) => [e.id, e.title]));
+const ENTRY = new Map((risks as {id: string; title: string; kind: string}[]).map((e) => [e.id, e]));
+const isAssumption = (id: string) => ENTRY.get(id)?.kind === 'Assumption';
 
 export const reqAnchor = (id: string) => id.toLowerCase();
 
@@ -190,17 +191,20 @@ function detail(r: Requirement, seen: Seen): React.ReactNode {
           {')'}
         </>
       )}
-      {openPoints.length > 0 && (
-        <>
-          {'; open: '}
-          {openPoints.map((id, i) => (
+      {[
+        {label: '; open: ', ids: openPoints.filter((id) => !isAssumption(id))},
+        {label: '; assumed: ', ids: openPoints.filter(isAssumption)}, // decision D-057
+      ].map(({label, ids}) => ids.length > 0 && (
+        <React.Fragment key={label}>
+          {label}
+          {ids.map((id, i) => (
             <React.Fragment key={i}>
               {i > 0 && '; '}
-              <Link to={`/risks#${id}`}>{ENTRY.get(id) ?? id}</Link>
+              <Link to={`/risks#${id}`}>{ENTRY.get(id)?.title ?? id}</Link>
             </React.Fragment>
           ))}
-        </>
-      )}
+        </React.Fragment>
+      ))}
     </>
   );
 }

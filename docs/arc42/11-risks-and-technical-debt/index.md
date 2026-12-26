@@ -19,7 +19,7 @@ import ForwardQuestions from '@site/src/components/ForwardQuestions';
 <InShort>
 
 - This page records the risks and the technical debt of the architecture: what could go wrong, and what must be paid back later.
-- What is still open is on its own page, *Open questions*, in the appendix.
+- What is still open is on its own page in the appendix, *Open questions and assumptions*.
 - Risks and technical debt are added as they are found. This page is completed in writing wave 6.
 
 </InShort>
@@ -44,4 +44,4 @@ The owner of this page reviews the risks and technical debt in writing wave 6, a
 
 ## Open questions {#open-points}
 
-The appendix page [Open questions](/appendix/open-questions) lists what is still open: points the governance itself leaves open, questions it doesn't answer, and outside work the architecture depends on.
+The appendix page [Open questions and assumptions](/appendix/open-questions) lists what is still open: points the governance itself leaves open, questions it doesn't answer, and outside work the architecture depends on. It also lists the assumptions.
