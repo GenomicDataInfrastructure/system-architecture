@@ -16,6 +16,7 @@
 //
 // The files are the GDI deliverable template (scripts/gdi-deliverable-template.docx), filled in: its cover, log of changes,
 // contents, header, footer, page, fonts and colours. In place of its example chapters stand the chapters of the website.
+// The cover, the log of changes and the contents each have a page of their own. After them the text runs on, without page breaks.
 //
 //   --pages /context,/constraints/legal   the text of these pages only (their address on the website, or their file)
 //   --out <folder>                        another folder than exports/
@@ -33,7 +34,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {parseArgs} from 'node:util';
 import {fillIn, gdiTemplate, pandocReference} from './lib/gdi-template.mjs';
-import {andList, loadPages, markdownWriter, OPEN_QUESTIONS, SITE, styled, wordsOf} from './lib/review-markdown.mjs';
+import {andList, loadPages, markdownWriter, OPEN_QUESTIONS, SITE, wordsOf} from './lib/review-markdown.mjs';
 import {changedSince, finish} from './lib/review-word.mjs';
 
 const TITLE = 'Genome EDIC system architecture';
@@ -159,10 +160,7 @@ function write(document) {
   const parts = list.map((p, i) => ({...p, id: `part${i + 1}`}));
   const withText = parts.filter((p) => chosen.has(p.page));
   const text = markdownWriter({read, pages, parts: new Map(withText.map((p) => [p.page.data.slug, p])), inFiles, diagram, width: template.width});
-  const texts = new Map(withText.map(({page}) => {
-    const info = [page.data.status === APPROVED && 'Approved by its reviewers.', !ALWAYS.includes(page.data.slug) && text.entryNote(page)].filter(Boolean);
-    return [page, [...info.map((l) => styled('Page info', l)), text.pageText(page)].join('\n\n')];
-  }));
+  const texts = new Map(withText.map(({page}) => [page, text.pageText(page)]));
   // A link to a place that this file doesn't have keeps its text only.
   const places = new Set([...parts.flatMap((p) => [p.id, `${p.id}--acronyms`]), ...[...texts.values()].flatMap((t) => [...t.matchAll(/\{#([^\s}]+)/g)].map((m) => m[1]))]);
   for (const [page, body] of texts) {
@@ -196,10 +194,7 @@ function write(document) {
     ...parts.flatMap((p) => [`${'#'.repeat(p.level)} ${p.page.data.sidebar_label ?? p.page.data.title} {#${p.id}}`, textOf(p)]),
     ...(glossary ? [] : [acronyms('#', 'acronyms')]), `# References {#references}\n\n${text.referenceList()}`,
   ].join('\n\n');
-  // Chapters start on a new page, but not after another chapter without text. The pages of a chapter do so too, if they have a text.
-  const chapterStarts = (p, i) => !i || [p, parts[i - 1]].some((x) => written.has(chapter(x.page)));
-  const newPage = new Set([...parts.filter((p, i) => (p.level === 1 ? chapterStarts(p, i) : p.level === 2 && chosen.has(p.page))).map((p) => p.id), 'acronyms', 'references']);
-  return {markdown, first, newPage, author: andList(owners), texts};
+  return {markdown, first, start: parts[0].id, author: andList(owners), texts};
 }
 
 // ---------- the Word files ----------
