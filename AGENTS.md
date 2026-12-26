@@ -24,7 +24,7 @@ Primary audience: implementers. Also read by ministries, legal experts, ELSI spe
 | `src/data/governance.json` | Catalogue of governance sections (IDs for `governance_refs` and `<GovRef>`) | The governance document changes |
 | `src/data/sources.json` | Source register (IDs for `<Cite>`) | A new source is cited |
 | `src/data/acronyms.json` | Acronyms and their meaning (IDs for `<Acronym>`; generates the glossary's acronym table) | A new acronym is used |
-| `src/data/requirements.yaml` | The requirements on the system, the source of the appendix page *Requirements*; 1.1 will show its extract from it (IDs `REQ-…`; shown with `<Requirements>`; decision D-051) | A requirement is added, reworded, moved, split or retired |
+| `src/data/requirements.yaml` | The functional requirements on the system (functions only, one per row: decision D-052), the source of the appendix page *Requirements*; 1.1 will show its extract from it (IDs `REQ-…`; shown with `<Requirements>`; decision D-051) | A requirement is added, reworded, moved, split or retired |
 | `src/data/quality-scenarios.yaml` | The quality scenarios of chapter 10, with the IDs and names of the quality goals (IDs `QS-…`; shown with `<QualityTree>` and `<QualityScenarios>`; decision D-051) | A scenario is added, changed, moved or retired |
 | `src/data/glossary-terms.json` | The glossary terms that tables generated from data link on their first mention (decision D-051) | A glossary term is added or renamed |
 | `src/data/open-questions.yaml` | The open questions, the source of the appendix page *Open questions and assumptions* (decision D-054) | A question is raised, changed or settled |
