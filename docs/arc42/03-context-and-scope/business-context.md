@@ -14,7 +14,7 @@ last_reviewed: 2026-12-12
 <InShort>
 
 - Seen from outside, the Genome EDIC system is a single unit: the services that the Genome EDIC and the Genome EDIC Member Countries run, and the bodies that run them or take decisions in them. Everyone else who exchanges information with it is outside: Users and their organisations, data subjects, the systems of the 1+MG Data Providers, and European infrastructure such as HealthData@EU.
-- Data about data subjects come in mainly from the 1+MG Data Providers. Users work on them only inside secure processing environments, and take out only non-personal results. The few other ways in and out are listed on this page.
+- Data about data subjects come in mainly from the 1+MG Data Providers. Users work on them only inside secure processing environments, and take out only non-personal results. The few other ways in and out are listed below, under "Where data about data subjects come in and go out".
 - Who is responsible and what is inside the system are two different questions. The User Organisation and the 1+MG Data Providers are responsible for their part of the work, but their own systems stay outside the system, and so do treating healthcare professionals (the doctors of the patients concerned).
 
 </InShort>
@@ -57,6 +57,8 @@ The column *Talks to* names the part of the system that handles the exchange. *E
 | **[Health data access bodies](/glossary#health-data-access-body)** (<Acronym id="HDAB">HDABs</Acronym>, other actor) | National | Data made available to a User under an EHDS [data permit](/glossary#data-permit) (EHDS Art. 68), for import into the User's 1+MG SPE <GovRef id="VIII.3.1" /> <GovRef id="VIII.3.3" />. | The use of 1+MG SPEs, which can also serve HDABs <GovRef id="VIII.3.2" />. Where a 1+MG Data Provider or 1+MG Data Holder that is also a [health data holder](/glossary#health-data-holder) uses the system to deliver: dataset descriptions, and the data the HDAB requests (EHDS Art. 60). |
 | **Providers of [externally governed datasets](/glossary#externally-governed-datasets)** (other actor)⁴ | European and national | Dataset descriptions, which the Genome EDIC CC lists in the catalogue, labelled as external, if the dataset meets inclusion criteria on quality and ELSI <GovRef id="III" /> <GovRef id="VII.2.1" />; who sets and checks these criteria is open. Data that Users import into their 1+MG SPE <GovRef id="VIII.3.1" /> <GovRef id="VIII.3.3" />, handled there like the User's own data, under the User Organisation's responsibility <GovRef id="VII.1.3" />: the difference is that the catalogue lists them. On what basis a User gets an SPE for a project that uses only these data is open <GovRef id="VII.5.5" />. | Users who want access: the 1+MG User Portal sends them to the provider or, for data under the EHDS, to the EU dataset catalogue, where they apply <GovRef id="VII.3.1" />. |
 
+Notes to the table:
+
 1. Treating healthcare professionals don't act as [Genome EDIC national entities](/glossary#genome-edic-national-entities): their exchange with the User passes through the system, but is outside the activities of the [Genome EDIC Secondary Use Framework](/glossary#genome-edic-secondary-use-framework-edic-suf) <GovRef id="VIII.5.3" />.
 2. Each Member Country must enable the link between a data subject's identity and their key-coded identifiers <GovRef id="V.2.4" />, and chooses where to hold it: in the national data subject services (inside the system) or in a national service outside it. Where it is held outside, the key-coded identifiers of that data subject also cross the boundary.
 3. Contact with data subjects is national as a rule <GovRef id="I" />. The exceptions: a Genome EDIC information portal where a country can't serve its data subjects <GovRef id="V.2.2" />, and the Genome EDIC CC communicating results to data subjects <GovRef id="VIII.1.2" />.
@@ -69,7 +71,7 @@ The column *Talks to* names the part of the system that handles the exchange. *E
 
 ## Where data about data subjects come in and go out
 
-This section covers data about data subjects; the table gives the details and the sources. It leaves out the administrative data about Users and staff, which each controller handles under the GDPR <Cite id="gdpr" />.
+This section covers data about data subjects; the table gives the details and the sources, except for incidental findings, whose national route is open. It leaves out the administrative data about Users and staff, which each controller handles under the GDPR <Cite id="gdpr" />.
 
 - **In:** mainly from the systems of the 1+MG Data Providers; also from Users, treating healthcare professionals, national identity services and data subjects (their choices and requests). The User's own data, and data from HDABs and providers of externally governed datasets, go only into that User's SPE, after a security review.
 - **Out, to Users:** Users see the data on screen inside an SPE, also one in another Member Country, but can download only non-personal results <GovRef id="II.2" />. Seeing them within the European Economic Area is not a transfer to a third country under the GDPR (Chapter V) <Cite id="gdpr" />. So analysis is not limited to federated analysis.
@@ -104,7 +106,7 @@ Healthcare reuse needs no formal access decision for each request <GovRef id="VI
 
 The [1+MG DAC](/glossary#1mg-dac) reviews each request for the first two types <GovRef id="III" /> <GovRef id="VII.4.3" />, but takes no formal access decision <GovRef id="VII.5.4" /> <GovRef id="VII.5.5" />. Except for healthcare reuse, it also brings the national opinions together and seeks consensus <GovRef id="VII.5.1" />. The controller answers for each decision.
 
-The Member Country decides who is responsible for disclosing its data <GovRef id="VI.1.3" />, and with that the type of dataset; whether it decides once for the country, per 1+MG Data Provider or per dataset is open. [Chapter 8](/concepts) gives the rules for each type, and the controller for each processing operation.
+The Member Country decides who is responsible for disclosing its data <GovRef id="VI.1.3" />, and with that the type of dataset; whether it decides once for the country, per 1+MG Data Provider or per dataset is open. [Chapter 8](/concepts) gives the rules for each type, and will name the controller for each processing operation.
 
 A responsible party is not the same as a controller: for 1+MG cohort datasets, the Genome EDIC is controller for the disclosure, but its [processor](/glossary#processor), the 1+MG Data Host that holds the data, belongs to the Member Country <GovRef id="VIII.3.3" />.
 
@@ -112,11 +114,11 @@ A responsible party is not the same as a controller: for 1+MG cohort datasets, t
 
 A 1+MG IT infrastructure provider runs an IT environment at [central, national or local level](/glossary#central-national-and-local-level), for the Genome EDIC or for a Member Country. Its IT infrastructure must be accredited; how is still to be defined <GovRef id="III" />. The governance defines one kind of actor for several jobs: running the central services, running a 1+MG SPE, and running [1+MG compliant local IT infrastructure](/glossary#1mg-compliant-local-it-infrastructure) for a 1+MG Data Host <GovRef id="III" /> <GovRef id="VIII.3.3" />. One organisation may do one or several of them.
 
-It is a role, not a responsible party: for each building block, [chapter 5](/building-blocks) names the responsible actor and, if another organisation operates it, the job of that organisation. In the use phase, the governance makes the provider a sub-processor <GovRef id="VIII.2.1" />; whether it is also a controller is open <GovRef id="VIII.3.3" />.
+It is a role, not a responsible party: for each building block, [chapter 5](/building-blocks) will name the responsible actor and, if another organisation operates it, the job of that organisation. In the use phase, the governance makes the provider a sub-processor <GovRef id="VIII.2.1" />; whether it is also a controller is open <GovRef id="VIII.3.3" />.
 
 ### The system boundary
 
-The responsible parties show **who answers for what**. The system boundary shows **what runs inside the Genome EDIC system**. The two don't coincide. Where each part runs is a third question, which [chapter 7](/deployment) answers. For the data, the place matters: as a rule, they remain in the Member Country they come from <GovRef id="I" />; [chapter 2](/constraints) gives the exceptions, such as [pooling](/glossary#pooling). 1+MG SPEs must be provided at national level <GovRef id="VIII.3.3" />. For the central services, the governance names no place.
+The responsible parties show **who answers for what**. The system boundary shows **what runs inside the Genome EDIC system**. The two don't coincide. Where each part runs is a third question, which [chapter 7](/deployment) will answer. For the data, the place matters: as a rule, they remain in the Member Country they come from <GovRef id="I" />; [chapter 2](/constraints) gives the exceptions, such as [pooling](/glossary#pooling). 1+MG SPEs must be provided at national level <GovRef id="VIII.3.3" />. For the central services, the governance names no place.
 
 - **The User Organisation is outside the system.** It is controller for the downstream use of the data: what its Users do with the data in the SPE. For subject-level data discovery, it is joint controller with the controller for the disclosure <GovRef id="VII.1.3" />.
 - **Some of what a Member Country is responsible for is outside the system too.** The 1+MG Data Providers are responsible for including their data <GovRef id="VI.2.2" />, but their own systems are outside. So are the registry of healthcare professionals, if a Member Country provides one <GovRef id="VII.4.3" />, and national identity services.
