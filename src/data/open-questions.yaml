@@ -138,7 +138,7 @@ open_questions:
   - id: healthcare-review-time
     title: Review times of the 1+MG DAC
     group: governance
-    affects: [/context/business]
+    affects: [/concepts/dataset-types, /context/business]
     issue: 100
     what_is_open: |-
       the [1+MG DAC](/glossary#1mg-dac) should finish its first assessment of a healthcare reuse request within 1 working day, or up to 3 working days in justified cases. The governance says that this timeframe must be reviewed once there is experience with the process <GovRef id="VII.4.3" />. For research, policy development and quality management in healthcare, the 1+MG DAC should finish its initial assessment in principle within 5 working days. This timeframe, too, must be reviewed once there is experience with the review process. The review may be paused while the technical feasibility of the request is checked <GovRef id="VII.4.1" />.
@@ -198,7 +198,7 @@ open_questions:
   - id: direct-routing-to-data-holders
     title: Whether valid access requests may go straight to 1+MG Data Holders
     group: governance
-    affects: []
+    affects: [/concepts/dataset-types]
     issue: 272
     what_is_open: |-
       the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) sends a valid access request to the [1+MG DAC](/glossary#1mg-dac) and to the affected [1+MG NCPs](/glossary#1mg-national-coordination-point-1mg-ncp). The same task names an option to send it, where applicable, "straight to the responsible 1+MG Data Holders". In the published text this option is followed by the marker "[proposed suggestion: do not include this option]" <GovRef id="VII.3.1" />. The justification leans towards the 1+MG NCP: a [1+MG Data Holder](/glossary#1mg-data-holder) could in theory be contacted directly, but it is likely more efficient and reliable if the 1+MG NCP still organises this <GovRef id="VII.3.1" />, and channelling every request through the 1+MG NCP keeps a national overview <GovRef id="VII.3.2" />. The proposal to drop the option is not confirmed.
@@ -233,7 +233,7 @@ open_questions:
   - id: pooling-decision
     title: Who decides on pooling for 1+MG compliant datasets
     group: governance
-    affects: [/constraints/governance-principles]
+    affects: [/concepts/dataset-types, /constraints/governance-principles]
     issue: 91
     what_is_open: |-
       for research, the governance lets each Member Country choose whether its data may be streamed or temporarily pooled with data from other countries, where the purpose can't be achieved in a federated way <GovRef id="VIII.3.4" />. For [1+MG compliant datasets](/concepts/dataset-types), it says that the decision now rests with each [1+MG Data Holder](/glossary#1mg-data-holder), and that it could be taken at country level instead, to reduce complexity <GovRef id="VIII.3.4" />. Two related questions have no answer in the governance: whether pooling is possible for uses other than research, and who judges that a purpose can't be achieved in a federated way.
@@ -343,7 +343,7 @@ open_questions:
   - id: external-only-projects
     title: SPE access for projects that use only externally governed data
     group: architecture
-    affects: [/context/business]
+    affects: [/concepts/dataset-types, /context/business]
     issue: 181
     what_is_open: |-
       [externally governed datasets](/concepts/dataset-types) "will be made available to Users in the 1+MG IT infrastructure" <GovRef id="III" />, and Users may bring them into a 1+MG secure processing environment (<Acronym id="SPE" />) after a security review <GovRef id="VIII.3.1" /> <GovRef id="VIII.3.3" />. But a User gets an SPE through the data use agreement that the Genome EDIC CC issues for an approved access request <GovRef id="VII.5.5" />. The governance doesn't say on what basis a User gets a 1+MG SPE for a project that uses only externally governed data: which request, which review, which agreement.
@@ -363,7 +363,7 @@ open_questions:
   - id: commission-spe
     title: When 1+MG data may be processed in the SPE of the European Commission
     group: architecture
-    affects: [/constraints/governance-principles, /context/business]
+    affects: [/concepts/dataset-types, /constraints/governance-principles, /context/business]
     issue: 109
     what_is_open: |-
       Users must process 1+MG data in a 1+MG SPE or, "where applicable", in the SPE provided by the European Commission under the EHDS <GovRef id="VIII.2.2" />. The governance doesn't say when that applies. It prefers federation to pooling data in the Commission's SPE <GovRef id="V.1.3" />.
@@ -434,7 +434,7 @@ open_questions:
   - id: joint-controllership
     title: Whether the Genome EDIC is joint controller with the 1+MG Data Holder
     group: architecture
-    affects: [/constraints/governance-principles, /context/business, /introduction/stakeholders]
+    affects: [/concepts/dataset-types, /constraints/governance-principles, /context/business, /introduction/stakeholders]
     issue: 138
     what_is_open: |-
       the governance names the [1+MG Data Holder](/glossary#1mg-data-holder) as controller for the disclosure of 1+MG compliant datasets <GovRef id="III" />. It also mentions, twice and conditionally, that the Genome EDIC may be joint controller with it: for subject-level data discovery <GovRef id="VII.2.2" />, and for the data protection impact assessment on disclosure <GovRef id="VII.5.5" />. It doesn't say when that is the case.
@@ -494,10 +494,10 @@ open_questions:
   - id: external-inclusion-criteria
     title: Who sets and checks the inclusion criteria for externally governed datasets
     group: architecture
-    affects: [/context/business]
+    affects: [/concepts/dataset-types, /context/business]
     issue: 139
     what_is_open: |-
-      [externally governed datasets](/concepts/dataset-types) "should meet certain inclusion criteria on quality and ELSI" to be listed in the catalogue <GovRef id="III" />. Listing a dataset is the Genome EDIC CC's decision, as it runs the catalogue <GovRef id="VII.2.1" />, but the governance doesn't define the criteria, or say who sets and checks them, or who removes a listing. Nor is it clear whether Genome of Europe data, which GDI frames as primary use <Cite id="gdi-d3.4" />, fit them.
+      [externally governed datasets](/concepts/dataset-types) "should meet certain inclusion criteria on quality and ELSI" to be listed in the catalogue <GovRef id="III" />. The Genome EDIC CC runs the catalogue and offers these datasets in it, labelled as external <GovRef id="VII.2.1" />, but the governance doesn't define the criteria, or say who sets and checks them, who decides on a listing, or who removes one. Nor is it clear whether Genome of Europe data, which GDI frames as primary use <Cite id="gdi-d3.4" />, fit them.
     why_it_matters: |-
       until the Genome EDIC is operational, externally governed datasets are the only ones Users can get access to ([The Genome EDIC must be operational](#genome-edic-operational)).
 
@@ -534,7 +534,7 @@ open_questions:
   - id: genome-of-europe-governance
     title: Data governance for data not related to individuals
     group: dependencies
-    affects: []
+    affects: [/concepts/dataset-types]
     issue: 140
     what_is_open: |-
       the governance doesn't cover access to data not related to individuals, such as reference genomes or pre-computed statistics (for example allele frequencies). A separate data governance is expected from the Genome of Europe project <GovRef id="II.4" />.
@@ -624,7 +624,7 @@ open_questions:
   - id: genome-edic-operational
     title: The Genome EDIC must be operational
     group: dependencies
-    affects: [/context/business, /introduction/stakeholders, /readers/policy-makers]
+    affects: [/concepts/dataset-types, /context/business, /introduction/stakeholders, /readers/policy-makers]
     issue: 116
     what_is_open: |-
       the paths for [1+MG compliant and 1+MG cohort datasets](/concepts/dataset-types) need the Genome EDIC: the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) is the one-stop shop for Users, and the [1+MG DAC](/glossary#1mg-dac) reviews access requests <GovRef id="III" />. The Genome EDIC can't be assumed to be in place before GDI ends, because of the administrative process to create an EDIC (GDI D3.4, section 1) <Cite id="gdi-d3.4" />. In August 2026, GDI still called it "the prospective Genome EDIC" <Cite id="gdi-d4.4" />. Until it is operational, it is not decided who runs the central User Portal and catalogue; who is controller and processor for the central services and the SPEs; and which security baseline, incident reporting line and authority to revoke access apply, since the governance gives these to the Genome EDIC CC <GovRef id="V.1.2" /> <GovRef id="VIII.2.1" /> <GovRef id="VIII.2.2" /> <GovRef id="VIII.3.2" />.

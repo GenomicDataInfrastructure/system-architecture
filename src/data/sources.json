@@ -70,6 +70,17 @@
       "status": "adopted"
     },
     {
+      "id": "gdi-d1.6",
+      "short": "GDI D1.6",
+      "title": "GDI D1.6 Genome of Europe plan - evaluation and review",
+      "publisher": "GDI project",
+      "date": "2026-01-28",
+      "doi": "10.5281/zenodo.21642579",
+      "url": "https://zenodo.org/records/21642579",
+      "status": "published",
+      "note": "Zenodo record 21642579, CC BY 4.0. Cited with the section number in prose, e.g. (GDI D1.6, section 1)."
+    },
+    {
       "id": "gdi-d3.4",
       "short": "GDI D3.4",
       "title": "GDI D3.4 Updated infrastructure status report and updated roadmap",
