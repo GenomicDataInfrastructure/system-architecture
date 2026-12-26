@@ -125,13 +125,13 @@ const unwritten = chapters.filter((p) => !hasText(p) && (!above(p) || hasText(ab
 const documents = [
   // The sections of a page are one level below it, and never above the third: the second is for the pages of a chapter.
   {name: 'architecture', title: TITLE, label: TITLE, parts: chapters.map((page) => ({page, level: line(page).length, lower: Math.max(line(page).length, 2) - 1})),
-    subtitle: DRAFT, state: DRAFT, status: [numbers(approved) && `Approved by their reviewers: ${numbers(approved)}.`, numbers(unwritten) && `Still being written: ${numbers(unwritten)}.`]},
+    subtitle: DRAFT, state: DRAFT, status: [numbers(approved) && `Already approved: ${numbers(approved)}.`, numbers(unwritten) && `Still being written: ${numbers(unwritten)}.`]},
   ...appendices.map((page) => ({name: `appendix-${path.posix.basename(page.data.slug)}`, title: page.data.title, label: `${TITLE}, appendix: ${page.data.title}`, parts: [{page, level: 1, lower: 0}],
     subtitle: `Appendix of the ${TITLE}\n${page.data.status === APPROVED ? 'Approved' : DRAFT}`, state: page.data.status === APPROVED ? 'Approved by its reviewers' : DRAFT, status: []})),
 ].filter((d) => d.parts.some((p) => chosen.has(p.page)));
 /** The other files, in the log of changes of each one: the parts point to each other by the number of a chapter, or by the title of an appendix. */
 function otherFiles(d) {
-  const others = documents.filter((x) => x !== d).map((x) => (x.name === 'architecture' ? `the architecture (${numbers(chapters.filter((p) => !above(p)))})` : `“${x.title}”`));
+  const others = documents.filter((x) => x !== d).map((x) => (x.name === 'architecture' ? `the architecture (${numbers(chapters.filter((p) => !above(p)))}, with the glossary)` : `“${x.title}”`));
   if (!others.length) return '';
   const [one, more] = d.name === 'architecture' ? ['appendix', 'appendices'] : ['other part', 'other parts'];
   return `The ${others.length > 1 ? `${more} are files of their own` : `${one} is a file of its own`}: ${andList(others)}.`;
