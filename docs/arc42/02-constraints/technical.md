@@ -3,7 +3,7 @@ title: "2.3 Technical constraints"
 sidebar_position: 3
 slug: /constraints/technical
 owner: "Bruno Pacheco (LNDS)"
-reviewers: ["Rob Hooft (Health-RI)", "Dylan Spalding (CSC)"]
+reviewers: ["Kjell Petersen (UiB)", "Iulia Maria Sabau (ICDG)", "Dylan Spalding (CSC)"]
 status: draft
 wave: 2
 audience: [policy, legal, elsi, security, dpo, implementer]

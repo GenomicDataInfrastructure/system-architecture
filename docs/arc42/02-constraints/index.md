@@ -4,7 +4,7 @@ sidebar_label: "2. Constraints"
 sidebar_position: 2
 slug: /constraints
 owner: "Bruno Pacheco (LNDS)"
-reviewers: ["Kjell Petersen (UiB)", "Iulia Maria Sabau (ICDG)"]
+reviewers: ["Kjell Petersen (UiB)", "Iulia Maria Sabau (ICDG)", "Dylan Spalding (CSC)"]
 status: draft
 wave: 2
 audience: [policy, legal, elsi, security, dpo, implementer]

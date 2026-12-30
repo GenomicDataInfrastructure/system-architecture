@@ -3,7 +3,7 @@ title: "2.1 Legal and regulatory constraints"
 sidebar_position: 1
 slug: /constraints/legal
 owner: "Bruno Pacheco (LNDS)"
-reviewers: ["Kjell Petersen (UiB)", "Iulia Maria Sabau (ICDG)"]
+reviewers: ["Kjell Petersen (UiB)", "Iulia Maria Sabau (ICDG)", "Dylan Spalding (CSC)"]
 status: draft
 wave: 2
 audience: [policy, legal, elsi, security, dpo, implementer]
