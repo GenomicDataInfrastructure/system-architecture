@@ -27,8 +27,8 @@ The box with owner, reviewers, audiences and governance references is generated 
 |---|---|
 | Chapter overview pages (`index.md` of each chapter or responsible party) | [Chapter overview](#chapter-overview) |
 | 1.1, 1.3 | [Requirements and stakeholders](#requirements-and-stakeholders) |
-| 1.2, 10 | [Quality goals and quality scenarios](#quality-goals-and-quality-scenarios) |
-| 2.x | [Constraints](#constraints) |
+| 1.2, 10, and the appendix page *Quality scenarios* | [Quality goals and quality scenarios](#quality-goals-and-quality-scenarios) |
+| 2.x, and the appendix page *Legal and organisational analysis* | [Constraints](#constraints) |
 | 3.1, 3.2 | [Context](#context) |
 | 4 | [Solution strategy](#solution-strategy) |
 | 5.x.y | [Building block](#building-block) |
@@ -54,7 +54,8 @@ arc42 may be customised (FAQ K-1). These departures are agreed, and don't need t
 | Chapter 2 | Organisational and political constraints, technical constraints, conventions (FAQ C-2-2) | Pages by source: legal (2.1), governance (2.2), organisational (2.3), technical (2.4). The conventions (terminology, diagram notation, ADRs) are in this handbook, and the chapter overview links to them. |
 | 3.1 | The system as one black box; no internal components in the context view, except for large heterogeneous systems (FAQ C-3-3) | The system is shown with its European and national parts, so that the diagram shows which responsible party handles each exchange. 3.1 also shows the three responsible parties (the Genome EDIC, the Member Country, the User Organisation) and who belongs to each, because responsibility in the Genome EDIC doesn't follow the system boundary (decisions D-018, D-036, D-037). |
 | 3.2 | Technical context; for information systems, often better in the deployment view (FAQ C-3-2) | Kept short: the channels and standards of each exchange. Hosting and networks are in chapter 7. |
-| Chapter 11 | Risks and technical debt, ordered by priority | The same. We also list what is not decided yet, on the appendix page *Open questions*, alphabetically within each group (decisions D-023, D-054). |
+| Chapter 10 | All quality scenarios in section 10.2, unless they are in written and easily accessible requirements documentation (tip 10-1) | Chapter 10 shows the quality tree and a selection of scenarios. The complete list is on the appendix page *Quality scenarios*, one click away from the tree. We have more than 100 scenarios, "way too many to digest all-at-once" (FAQ C-1-7; decision D-053). |
+| Chapter 11 | Risks and technical debt, ordered by priority | The same. The appendix page *Open questions and assumptions* also lists what is not decided yet and what is assumed, alphabetically within each group (decisions D-023, D-054, D-057). |
 | Chapter 12 | A table *term · definition* | One heading per term, so that each term has a stable anchor for links (decision D-022). The acronyms are a table. |
 
 ---
@@ -129,26 +130,46 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 
 ## Quality goals and quality scenarios
 
-**Purpose:** 1.2 names the 3 to 5 most important quality goals. Chapter 10 makes them measurable.
+**Purpose:** 1.2 names the 3 to 5 most important quality goals. Chapter 10 makes them measurable: it gives the overview, with a selection of quality scenarios. The complete list of scenarios is the appendix page *Quality scenarios* (decision D-053).
 
-**1.2 headings:** a table *ID · quality goal · motivation (governance principle) · where it is addressed*.
+**1.2 headings:**
+
+1. **The top five quality goals:** a table *quality goal · what it means · example of a test · why it is a goal*, shown with `<QualityGoals />`. Below it, one sentence names the qualities that matter but are not top goals, and sends readers to chapter 10.
+2. **When goals conflict:** one short rule per conflict. The title says which goal wins; then the conflict in one sentence, and one example, with its scenario where there is one. About 500 words at most.
 
 **Quality goal IDs:** `QG-<n>`, in order of priority: QG-1 wins over QG-2 when they conflict. Chapter 4 names the goal each approach serves by its ID, and chapter 10 groups its scenarios under the goals.
 
+**Quality goals, data** (decision D-053): the goals live in `src/data/quality-goals.yaml`, not in the pages. The table of 1.2 and the names of the goals in the quality tree come from it. Each goal has these fields:
+
+- `id` and `name`.
+- `characteristics`: the characteristics of ISO/IEC 25010 that the goal belongs to.
+- `meaning`: what the goal means for the system, in two or three short sentences.
+- `tests`: one example of a test, in one sentence that names its scenario. Chapter 10 shows that scenario first among those of the goal.
+- `motivation`: why it is a goal, in parts that the table shows one after another. The label of each part says what it is: `principle` (a governance principle; always the first part), `governance` (what else the governance asks for, and what the system does to meet it), `law` or `proposal` (of a project deliverable, not adopted by the Genome EDIC). The table doesn't show the labels, so the text of a proposal starts with "A proposal". What is assumed beyond these sources is an [assumption](#risks-and-technical-debt) that lists the page in its `affects` (decision D-057).
+
+When you rename a goal, change its headings in chapter 10 and in the complete list too. `npm run check` rejects a heading that doesn't match.
+
 **10 headings:**
 
-1. **Quality tree:** a nested list or a tree diagram, from the quality goals down to scenarios.
-2. **Quality scenarios:** under one heading per quality goal, one table per refinement (branch of the quality tree), with the columns *ID · scenario (title, priority) · source · stimulus · environment · response · measure (with its basis)*. Scenario IDs are `QS-<n>`, never changed and never reused once retired.
+1. **Quality tree:** from the quality goals down to the qualities under each (the branches of the tree), with a link to every scenario in the complete list, shown with `<QualityTree />`.
+2. **Selected quality scenarios:** under one heading per quality goal, and one for the other qualities: in a few sentences, what the scenarios of the goal test, then a table with three of them. The table follows the short form of arc42 (docs.arc42.org/section-10), without the context: *ID · scenario (title, priority) · source and stimulus · measure*, shown with `<QualityScenarios goal="QG-1" ids="QS-32 QS-4 QS-10" columns="short" />`. It leaves out the environment, the response and the basis of the measure. So the text above the tables tells readers that the complete list has the full scenario, names the source of each measure, and says where it is only a draft or a proposal.
+3. **Other qualities**, under the same heading as the scenarios: one line for each quality that is not a top goal, with the reason and the place of its scenarios. Then a table with three of these scenarios.
 
-The scenarios live in `src/data/quality-scenarios.yaml` (decision D-051), with the IDs and names of the quality goals of 1.2. Chapter 10 shows the tree with `<QualityTree />`, and, under one heading per goal, the scenarios with `<QualityScenarios goal="QG-1" />`. Each scenario has the fields `id`, `goal` (the QG ID, or `other`), `refinement` (its branch of the tree), `title`, `priority` (high, medium or low), `source`, `stimulus`, `environment`, `response`, `measure` and `basis`. The basis (the governance section or source the measure comes from) is shown in the measure cell; a measure no source gives says "target to be agreed".
+**Which scenarios chapter 10 shows:** three for each goal, and three for the other qualities. The first is the example that 1.2 gives for the goal (the field `tests`); the others show another side of the goal, for example a change or a failure. When 1.2 changes its example, change the selection in the same pull request: `npm run check` rejects an example that chapter 10 doesn't show.
+
+**Complete list** (the appendix page *Quality scenarios*): how to read the page; then *Common targets*, one table for each kind of value; then, under one heading per quality goal, and one for the other qualities, one table per refinement (branch of the quality tree), with the columns *ID · scenario (title, priority) · source · stimulus · environment · response · measure (with its basis)*, shown with `<QualityScenarios goal="QG-1" />`. Then the retired IDs, shown with `<RetiredScenarios />`. A scenario shown in chapter 10 is the same scenario as in the complete list: same identifier, same text.
+
+**Quality scenario IDs:** `QS-<n>`, never changed and never reused once retired.
+
+**Quality scenarios, data** (decision D-051): the scenarios live in `src/data/quality-scenarios.yaml`. Each scenario has the fields `id`, `goal` (the QG ID, or `other`), `refinement` (its branch of the tree), `title`, `priority` (high, medium or low), `source`, `stimulus`, `environment`, `response`, `measure` and `basis`. The basis (the governance section or source the measure comes from) is shown in the measure cell. What the governance and the law leave open stands at the end of the measure as "Proposed target: …", until the architecture taskforce has validated it; the basis then ends with "Proposed target: …" too, and says where the proposal comes from. "Target to be agreed" is only for a proposal that has to wait for another decision (decision D-059). A value that several scenarios share is a common target: it stands once under *Common targets* on the appendix page, and a scenario gives the figure with the name in brackets, for example "60 exports (common sample)". When it changes, change the table and every scenario that names it. The optional field `open_points` lists the IDs of the [open questions and assumptions](#risks-and-technical-debt) the scenario depends on. The tables show the assumptions (decision D-057), but not the open questions: the text says in words what is open, without a link (decision D-054).
 
 - *Add* a scenario at the end of the file, with the next number (retired numbers are not free).
 - *Move* a scenario to another goal or refinement: change `goal` or `refinement`; the ID stays.
-- *Remove* a scenario: delete it from `scenarios:` and add its ID under `retired:` with a `note` that says where its content went (another QS ID, or why it was dropped). `npm run check` rejects a retired ID that is used again.
+- *Remove* a scenario: delete it from `scenarios:` and add its ID under `retired:` with a `note` that says where its content went (another QS ID, or why it was dropped). `npm run check` rejects a retired ID that is used again, or that chapter 10 still shows.
 
 Example scenario: *"A User runs a subject-level query (stimulus) against the national discovery endpoint in normal operation (environment). The endpoint returns only counts at or above the agreed threshold, and logs the query (response). 100 % of test queries below the threshold return no count (measure)."*
 
-**arc42:** keep 1.2 short: the top 3 to 5 quality goals. Chapter 10 gives a quality overview (a quality tree, using ISO/IEC 25010 or the arc42 quality model) and quality scenarios: usage, change, and failure scenarios, each with a measurable response (docs.arc42.org/section-10).
+**arc42:** keep 1.2 short: the top 3 to 5 quality goals. Chapter 10 gives a quality overview (a quality tree, using ISO/IEC 25010 or the arc42 quality model) and quality scenarios: usage, change, and failure scenarios, each with a measurable response (docs.arc42.org/section-10). It keeps all scenarios in section 10.2; we keep the complete list in the appendix (see [Fit with arc42](#fit-with-arc42)).
 
 ## Constraints
 
@@ -306,7 +327,7 @@ Every pull request that raises a question, a risk or a piece of technical debt a
 - **A piece of technical debt** has `what_we_owe`, `why_we_took_it`, `impact` (low, medium or high, and why) and `how_to_pay_it_back`.
 - **An assumption** has `what_is_assumed`, `what_the_sources_say`, `what_depends_on_it` and `who_confirms_it`. Its title is the rule itself, in a few words. It needs no GitHub issue, because the assumptions are reviewed together.
 
-The comment at the top of each file explains the format. Keep open questions in alphabetical order of their title within their group, so that pull requests rarely add entries at the same place. Order risks and technical debt by priority, highest first.
+The comment at the top of each file explains the format. Keep open questions in alphabetical order of their title within their group, so that pull requests rarely add entries at the same place. Order risks and technical debt by priority, highest first. For risks, this means by impact, then by probability; a probability that is still to be assessed counts as lower than medium.
 
 **Its GitHub issue.** Every entry has an issue, opened with the *Open point* or *Risk* template: titled `[open-point] <title>` or `[risk] <title>`, with the label `open-point` or `risk` and `chapter-11`. Dependencies are open points: they use `[open-point]` and the *Dependency* group of the template. Technical debt has no template yet (decision D-032).
 
