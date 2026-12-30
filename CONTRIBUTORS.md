@@ -11,7 +11,9 @@ Only people who reviewed a page are listed as its reviewers. The full history of
 - **Owner:** Bruno Pacheco (LNDS)
 - **Reviewers:** Griet De Clercq (VIB), Daniel Ciurea (ICDG), Rob Hooft (Health-RI)
 
-### [2.2 Governance principles](https://genomicdatainfrastructure.github.io/system-architecture/constraints/governance-principles)
+### 2.2 Governance principles
+
+Approved in December 2026, and removed as a page of its own on 26 December 2026: its rules moved to [2.2 Organisational constraints](https://genomicdatainfrastructure.github.io/system-architecture/constraints/organisational) and [2.3 Technical constraints](https://genomicdatainfrastructure.github.io/system-architecture/constraints/technical) (decision D-062).
 
 - **Owner:** Bruno Pacheco (LNDS)
 - **Reviewers:** Rob Hooft (Health-RI), Dylan Spalding (CSC)

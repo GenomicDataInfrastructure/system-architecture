@@ -13,7 +13,7 @@ last_reviewed:
 
 <InShort>
 
-- This appendix is the long version of sections 2.1 and 2.3 of the architecture. It says what the law or the 1+MG Data Governance requires, what follows for the design, and what is still open.
+- This appendix is the long version of sections 2.1 and 2.2 of the architecture. It says what the law or the 1+MG Data Governance requires, what follows for the design, and what is still open.
 - These two sections give each constraint in one table row, and can be read without this appendix. A constraint has an entry here only where there is more to say than its row: the name of that row then has an arrow (→). The entries have the same names and the same order as the rows.
 - This appendix is not legal advice, and it doesn't replace the legal acts or the governance.
 
@@ -21,7 +21,7 @@ last_reviewed:
 
 ## How to read this appendix {#how-to-read}
 
-The entries follow [chapter 2](/constraints): first the legal groups of [2.1](/constraints/legal), then the organisational groups of [2.3](/constraints/organisational). Under each group, the heading of an entry is the name of its row in chapter 2. A row whose name has no arrow (→) has no entry: the row is complete. Four entries have no row: they belong to a paragraph or a list there.
+The entries follow [chapter 2](/constraints): first the legal groups of [2.1](/constraints/legal), then the organisational groups of [2.2](/constraints/organisational). Under each group, the heading of an entry is the name of its row in chapter 2. A row whose name has no arrow (→) has no entry: the row is complete. The group *Access and use of data* of 2.2 has no entries for this reason. Four entries have no row: they belong to a paragraph or a list there.
 
 An entry has up to three parts, each under a label, and ends with its source:
 
@@ -238,13 +238,13 @@ This constraint concerns the [Genome EDIC](/glossary#genome-edic) itself: what i
 
 **What the source says.** Decision (EU) 2022/2481, on the Digital Decade Policy Programme 2030, sets the legal form of the Genome EDIC. The Genome EDIC is a European Digital Infrastructure Consortium (<Acronym id="EDIC" />): a legal entity with legal personality from the date the Commission decision that sets it up enters into force, and legal capacity in each Member State. The Commission takes that decision on the application of Member States; at least three Member States are members. The Genome EDIC has an assembly of members and a director, and statutes that set its governance.
 
-**What it means for the design.** The Genome EDIC can sign agreements and act as [controller](/glossary#controller) or [processor](/glossary#processor) only once it has legal personality. When the system can start to offer data follows from the tasks that the governance gives to the Genome EDIC: see *An operational Genome EDIC* in [2.3](/constraints/organisational).
+**What it means for the design.** The Genome EDIC can sign agreements and act as [controller](/glossary#controller) or [processor](/glossary#processor) only once it has legal personality. When the system can start to offer data follows from the tasks that the governance gives to the Genome EDIC: see *An operational Genome EDIC* in [2.2](/constraints/organisational).
 
 *Source:* Decision (EU) 2022/2481, Art. 13(3) (legal personality), 13(4) (legal capacity), 14 (application and Commission decision), 15(1) (at least three Member States), 16(1) (bodies), 16(3) and 17 (statutes) <Cite id="dddp" />; <GovRef id="III" />.
 
 ## EHDS: rules that don't depend on a role {#ehds-general}
 
-These constraints apply where the European Health Data Space (<Acronym id="EHDS" />) <Cite id="ehds" /> is in force, whether or not a part of the system has a role under it. The rule on the national contact point applies from 26 March 2027, the other, *No data permits*, from 26 March 2029 (Art. 105). *No data permits* has no entry: its row in [2.1](/constraints/legal) is complete.
+These constraints apply where the European Health Data Space (<Acronym id="EHDS" />) <Cite id="ehds" /> is in force, whether or not a part of the system has a role under it. The rule on the national contact point applies from 26 March 2027, the other, *Issuers of data permits*, from 26 March 2029 (Art. 105). *Issuers of data permits* has no entry: its row in [2.1](/constraints/legal) is complete.
 
 ### National contact point {#national-contact-point}
 
@@ -364,7 +364,7 @@ The governance speaks of [incidental findings](/glossary#incidental-findings). I
 
 ## EHDS: work for a health data access body {#ehds-data-permits}
 
-These constraints apply where a 1+MG [secure processing environment](/glossary#secure-processing-environment-spe) (<Acronym id="SPE" />), or another part of the system that a country runs, works for a [health data access body](/glossary#health-data-access-body): it serves a [data permit](/glossary#data-permit) or an approved health data request. Most rules of the European Health Data Space (<Acronym id="EHDS" />) on secondary use apply from 26 March 2029 (Art. 105) <Cite id="ehds" />. The [Genome EDIC](/glossary#genome-edic) itself can't issue data permits: see *No data permits* in [2.1](/constraints/legal).
+These constraints apply where a 1+MG [secure processing environment](/glossary#secure-processing-environment-spe) (<Acronym id="SPE" />), or another part of the system that a country runs, works for a [health data access body](/glossary#health-data-access-body): it serves a [data permit](/glossary#data-permit) or an approved health data request. Most rules of the European Health Data Space (<Acronym id="EHDS" />) on secondary use apply from 26 March 2029 (Art. 105) <Cite id="ehds" />. The [Genome EDIC](/glossary#genome-edic) itself can't issue data permits: see *Issuers of data permits* in [2.1](/constraints/legal).
 
 ### Controllers and processors {#data-permit-roles}
 
@@ -873,7 +873,7 @@ These constraints apply to every [Genome EDIC Member Country](/glossary#genome-e
 
 ## What must be in place before data are included {#before-inclusion}
 
-A dataset enters the [Genome EDIC Secondary Use Framework](/glossary#genome-edic-secondary-use-framework-edic-suf) only when the conditions in [2.3](/constraints/organisational) are met: signed agreements, a positive ethics assessment, a legal basis for making the data available and one for holding them (consent to disclose them to a research, policy or quality management project comes later), informed [data subjects](/glossary#data-subject), and no restrictions from intellectual property. Only *Informed data subjects* has an entry here. Two of the others are explained in the part on the law: the legal bases in [Legal basis of the Genome EDIC](#edic-decision), and intellectual property in [Intellectual property](#intellectual-property). One more condition is further down, in [Impact assessments the governance requires](#impact-assessments-of-the-governance).
+A dataset enters the [Genome EDIC Secondary Use Framework](/glossary#genome-edic-secondary-use-framework-edic-suf) only when the conditions in [2.2](/constraints/organisational) are met: signed agreements, a positive ethics assessment, a legal basis for making the data available and one for holding them (consent to disclose them to a research, policy or quality management project comes later), informed [data subjects](/glossary#data-subject), and no restrictions from intellectual property. Only *Informed data subjects* has an entry here. Two of the others are explained in the part on the law: the legal bases in [Legal basis of the Genome EDIC](#edic-decision), and intellectual property in [Intellectual property](#intellectual-property). One more condition is further down, in [Impact assessments the governance requires](#impact-assessments-of-the-governance).
 
 ### Informed data subjects {#informed-data-subjects}
 
@@ -893,7 +893,7 @@ A dataset enters the [Genome EDIC Secondary Use Framework](/glossary#genome-edic
 
 These constraints say who takes which decision, and which tasks the governance itself assigns. The [Genome EDIC Assembly of Members](/glossary#genome-edic-assembly-of-members) is the governing level, and decides on the principles and the minimum requirements <GovRef id="I" />. The [Genome EDIC Central Coordination (Genome EDIC CC)](/glossary#genome-edic-central-coordination-genome-edic-cc) prepares its decisions <GovRef id="V.1.2" />. Committees and working groups turn the principles into technical requirements <GovRef id="II.1" />. Each [Genome EDIC Member Country](/glossary#genome-edic-member-country) decides how it implements the system nationally <GovRef id="I" />.
 
-The first two entries give in full what the two lists of [2.3](/constraints/organisational) give in short.
+The first two entries give in full what the two lists of [2.2](/constraints/organisational) give in short.
 
 ### Decisions of the Assembly of Members {#decisions-of-the-assembly-of-members}
 
@@ -920,7 +920,7 @@ The first two entries give in full what the two lists of [2.3](/constraints/orga
 - *Compliance check.* Which entity performs the compliance check of data and metadata <GovRef id="VI.4.4" />.
 - *National roles.* Which organisation takes which national role, including who runs the IT infrastructure <GovRef id="III" /> <GovRef id="VI.4.6" />. The choice should meet the requirements for data protection by design and by default, which include the quality and risk management framework and avoiding unnecessary copies of the data <GovRef id="VI.4.6" />.
 - *Review of access requests.* Who reviews access requests for [1+MG cohort datasets](/glossary#1mg-cohort-datasets), for [research](/glossary#research), [policy development](/glossary#policy-development) and [quality management in healthcare](/glossary#quality-management-in-healthcare): 1+MG Data Providers, [Local DACs](/glossary#local-dac) or another body that the country finds suitable <GovRef id="VII.4.7" />. For 1+MG compliant datasets it is not the country that decides: each 1+MG Data Holder determines how its access decision is taken at national level <GovRef id="VII.4.6" />.
-- *Pooling.* Whether, for research, its data may be streamed or temporarily [pooled](/glossary#pooling) <GovRef id="VIII.3.4" />. For 1+MG compliant datasets, the decision on pooling now rests with the 1+MG Data Holder. The rule and its conditions are in [2.2](/constraints/governance-principles#federated).
+- *Pooling.* Whether, for research, its data may be streamed or temporarily [pooled](/glossary#pooling) <GovRef id="VIII.3.4" />. For 1+MG compliant datasets, the decision on pooling now rests with the 1+MG Data Holder. The rule and its conditions are in [2.2](/constraints/organisational#access-and-use).
 - *Data subjects.* How data subjects are informed, and where the identity link sits <GovRef id="V.2.4" /> <GovRef id="VI.4.1" />.
 - *Questions on the data.* Whether national law obliges 1+MG Data Providers or, where they did not collect the data from the data subjects, the original data collectors to answer certain questions on the data (additional metadata) <GovRef id="VIII.5.4" />.
 

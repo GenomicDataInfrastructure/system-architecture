@@ -191,7 +191,7 @@ assumptions:
 
   - id: growth-and-change
     title: Growth and new versions change nothing elsewhere
-    affects: [/constraints/governance-principles, /introduction/quality-goals]
+    affects: [/constraints/organisational, /constraints/technical, /introduction/quality-goals]
     what_is_assumed: |-
       the system scales, and follows changes, under strict conditions:
 
@@ -261,7 +261,7 @@ assumptions:
 
   - id: should-as-shall
     title: Recommendations of the governance are implemented as mandatory
-    affects: [/appendix/legal-and-organisational-analysis, /constraints/governance-principles, /introduction/requirements]
+    affects: [/appendix/legal-and-organisational-analysis, /constraints/organisational, /constraints/technical, /introduction/requirements]
     what_is_assumed: |-
       the system must do what the governance recommends ("should") in these places:
 
