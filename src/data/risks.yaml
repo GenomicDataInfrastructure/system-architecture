@@ -63,7 +63,7 @@ risks:
 
   - id: spe-imports
     title: Imports into SPEs bring in malicious code or unexpected data
-    affects: [/context/business]
+    affects: [/context/business, /introduction/requirements]
     issue: 162
     what_could_happen: |-
       Users import their own data and software into an SPE, and data from health data access bodies and providers of externally governed datasets <GovRef id="VIII.3.1" />. An import may carry malicious code, or data the User may not hold or link <GovRef id="VIII.2.2" />.
@@ -79,12 +79,12 @@ risks:
     affects: [/constraints/governance-principles]
     issue: 233
     what_could_happen: |-
-      a 1+MG SPE provider that suspects a breach by a User informs the Genome EDIC CC and the other affected SPE providers <GovRef id="VIII.3.3" />, and the Genome EDIC CC can bar a User from future access <GovRef id="VIII.3.2" />. Reporting suspected breaches and keeping a record of barred Users is processing of personal data about Users. It may need a data protection impact assessment and, if high risk remains, prior consultation of the supervisory authority (GDPR Art. 35, 36) <Cite id="gdpr" />.
+      a 1+MG SPE provider that suspects a breach by a User informs the Genome EDIC CC and the other affected SPE providers <GovRef id="VIII.3.3" />, and the Genome EDIC CC can bar a User from future access <GovRef id="VIII.3.2" />. It also records Users whom a health data access body has excluded from access under the EHDS (REQ-EH-107). Reporting suspected breaches and keeping a record of barred or excluded Users is processing of personal data about Users. It may need a data protection impact assessment and, if high risk remains, prior consultation of the supervisory authority (GDPR Art. 35, 36) <Cite id="gdpr" />.
     probability: medium.
     impact: |-
       medium: the reporting and barring processes are delayed, or must change, before the system can use them.
     mitigation: |-
-      a DPIA for this processing; settle who is controller ([Role of 1+MG IT infrastructure providers in the use phase](#it-provider-role)) and how a bar reaches each SPE ([How Users are authenticated and authorised](#identity-and-authorisation)). See also [Penalties for breaches of the data use agreement](#penalties).
+      a DPIA for this processing; settle its legal basis (GDPR Art. 6(1)) <Cite id="gdpr" />, who is controller ([Role of 1+MG IT infrastructure providers in the use phase](#it-provider-role)) and how a bar reaches each SPE ([How Users are authenticated and authorised](#identity-and-authorisation)). See also [Penalties for breaches of the data use agreement](#penalties).
     owner: to be named by the architecture taskforce.
 
   - id: identity-federation-dependency
