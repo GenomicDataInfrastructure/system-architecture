@@ -94,8 +94,8 @@ For **5, 5.1, 5.2 and 5.3**, also give the reason for the decomposition: arc42 d
 |---|---|---|
 | what the system does, or lets an actor do | a functional requirement | the list of requirements |
 | what the law requires or forbids | a legal constraint | 2.1 |
-| who has a role, signs an agreement, decides, checks or keeps evidence | an organisational constraint | 2.3 |
-| which standard, format, template or infrastructure must be used | a technical constraint | 2.4 |
+| who has a role, signs an agreement, decides, checks or keeps evidence | an organisational constraint | 2.2 |
+| which standard, format, template or infrastructure must be used, or which technical property it must have | a technical constraint | 2.3 |
 | how well, how fast, how securely or how easily | a quality scenario | chapter 10 |
 
 A text that mixes them is split: the function stays as the row, and its *Detail* links chapter 2 or chapter 10 for the rest.
