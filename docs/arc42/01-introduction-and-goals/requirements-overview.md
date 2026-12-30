@@ -3,7 +3,7 @@ title: "1.1 Requirements overview"
 sidebar_position: 1
 slug: /introduction/requirements
 owner: "Bruno Pacheco (LNDS)"
-reviewers: ["Dylan Spalding (CSC)", "Kjell Petersen (UiB)"]
+reviewers: ["Rob Hooft (Health-RI)", "Griet De Clercq (VIB)", "Daniel Ciurea (ICDG)"]
 status: draft
 wave: 2
 audience: [policy, legal, elsi, implementer]
