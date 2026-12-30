@@ -3,7 +3,7 @@ title: "Quality scenarios"
 sidebar_position: 3
 slug: /appendix/quality-scenarios
 owner: "Bruno Pacheco (LNDS)"
-reviewers: ["Jonas Hagberg (SU)", "Alexandru Mahmoud (UL)", "Kjell Petersen (UiB, specialist)"]
+reviewers: ["Alexandru Mahmoud (UL)", "Jonas Hagberg (SU)", "Rob Hooft (Health-RI)", "Jack Broeren (Health-RI)", "Giacinto Donvito (CNR)"]
 status: draft
 wave: 2
 audience: [policy, security, implementer]

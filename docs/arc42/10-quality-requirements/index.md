@@ -4,7 +4,7 @@ sidebar_label: "10. Quality requirements"
 sidebar_position: 10
 slug: /quality
 owner: "Bruno Pacheco (LNDS)"
-reviewers: ["Jonas Hagberg (SU)", "Alexandru Mahmoud (UL)", "Kjell Petersen (UiB, specialist)"]
+reviewers: ["Jonas Hagberg (SU)", "Alexandru Mahmoud (UL)", "Jack Broeren (Health-RI)"]
 status: draft
 wave: 2
 audience: [policy, security, implementer]

@@ -3,7 +3,7 @@ title: "1.2 Quality goals"
 sidebar_position: 2
 slug: /introduction/quality-goals
 owner: "Bruno Pacheco (LNDS)"
-reviewers: ["Jonas Hagberg (SU)", "Alexandru Mahmoud (UL)", "Kjell Petersen (UiB, specialist)"]
+reviewers: ["Rob Hooft (Health-RI)", "Griet De Clercq (VIB)", "Daniel Ciurea (ICDG)"]
 status: draft
 wave: 2
 audience: [policy, legal, elsi, security, dpo, implementer]
