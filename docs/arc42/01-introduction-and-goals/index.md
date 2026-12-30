@@ -4,7 +4,7 @@ sidebar_label: "1. Introduction and goals"
 sidebar_position: 1
 slug: /introduction
 owner: "Bruno Pacheco (LNDS)"
-reviewers: ["Rob Hooft (Health-RI)"]
+reviewers: ["Rob Hooft (Health-RI)", "Griet De Clercq (VIB)", "Daniel Ciurea (ICDG)"]
 status: draft
 wave: 2
 audience: [policy, legal, elsi, security, dpo, implementer]
