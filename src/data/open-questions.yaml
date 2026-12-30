@@ -333,7 +333,7 @@ open_questions:
   - id: unassigned-roles
     title: Roles the governance doesn't assign to supporting services
     group: architecture
-    affects: [/constraints/governance-principles]
+    affects: []
     issue: 147
     what_is_open: |-
       the governance doesn't give a GDPR role to some actors for some processing operations: the [1+MG NCP](/glossary#1mg-national-coordination-point-1mg-ncp) when it checks data before inclusion <GovRef id="VI.4.4" />, and its role in the national information chain when it informs data subjects after an access decision, where the controller for the disclosure carries the transparency duty <GovRef id="VII.5.3" /> <GovRef id="VIII.1.2" /> (who informs is itself open: see [Who informs data subjects after an access decision](#national-information-flow)); the Genome EDIC when it registers and vets User Organisations and their Users <GovRef id="VII.1.1" /> <GovRef id="VII.1.2" />; the central information database and portal components <GovRef id="V.2.2" />; reaching back to data subjects to recruit them into research <GovRef id="VIII.5.1" /> <GovRef id="VIII.5.2" />; and the national service that links key-coded identifiers to identities. An expert workshop of B1MG+ proposed roles for some of them: the 1+MG NCP as processor of the 1+MG Data Provider for the check, and the identity link service as processor for the controller(s) for the disclosure, unless a law gives it that task, in which case it would be joint controller <Cite id="b1mgplus-ms17" />.
@@ -444,7 +444,7 @@ open_questions:
   - id: nis2-applicability
     title: Which national nodes fall under NIS2
     group: architecture
-    affects: [/constraints/governance-principles, /context/business, /introduction/stakeholders]
+    affects: [/context/business, /introduction/stakeholders]
     issue: 148
     what_is_open: |-
       the NIS2 Directive, as transposed in each Member State, applies per organisation: to entities of the types listed in its annexes that are medium-sized or larger, and, regardless of size, to entities a Member State identifies and to public administration entities. Member States identify essential and important entities (NIS2 Art. 2, 3, 41) <Cite id="nis2" />. B1MG+ found that the Genome EDIC itself is not likely to be in scope, but that national nodes may be, because of a healthcare role or the IT services they provide, and recommended a node-by-node analysis <Cite id="b1mgplus-d2.8" />. That analysis has not been done. It must check each node's sector and size, whether it is a public body, and whether its Member State has listed it.
