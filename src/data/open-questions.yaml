@@ -769,7 +769,7 @@ open_questions:
   - id: governance-version-2
     title: Version 2.0 of the 1+MG Data Governance
     group: dependencies
-    affects: [/appendix/requirements, /constraints/governance-principles, /glossary, /introduction/requirements]
+    affects: [/appendix/requirements, /constraints, /constraints/organisational, /constraints/technical, /glossary, /introduction/requirements]
     issue: 284
     what_is_open: |-
       a version 2.0 of the 1+MG Data Governance is being prepared. It is not yet approved or published. The architecture cites the published version 2025-12 <Cite id="dg" /> until version 2.0 is approved and published. Changes in version 2.0 may affect the terms and the responsibilities that the requirements rest on.

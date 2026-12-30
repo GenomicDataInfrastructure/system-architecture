@@ -24,7 +24,7 @@
 risks:
   - id: reference-implementation-readiness
     title: The reference implementation of the national node is not ready for production
-    affects: [/appendix/national-profile-template, /appendix/quality-scenarios, /building-blocks/member-country, /building-blocks/member-country/spe, /constraints/technical, /deployment/national, /quality, /solution-strategy]
+    affects: [/appendix/national-profile-template, /appendix/quality-scenarios, /building-blocks/member-country, /building-blocks/member-country/spe, /deployment/national, /quality, /solution-strategy]
     issue: 304
     what_could_happen: |-
       the architecture names the GDI Starter Kit as the [reference implementation](/glossary#reference-implementation) of a national node. Its maintainers say that its components are for development and testing only, and should be used with synthetic data only (README, read 2026-12-18) <Cite id="gdi-starter-kit" />. It is also not a secure processing environment: it gives building blocks on which a national SPE can be built <Cite id="gdi-d8.1" />. A [Genome EDIC Member Country](/glossary#genome-edic-member-country) that plans its node on the reference implementation alone has no SPE and no components fit for personal data.
