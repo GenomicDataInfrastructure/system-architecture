@@ -32,7 +32,7 @@ Why this works for the governance: the governance assigns rights and duties per 
 | arc42 chapter | Content for Genome EDIC | Main audiences |
 |---|---|---|
 | 1 Introduction and goals | Mission, 4 uses (research, policy, QM, healthcare reuse), top quality goals, stakeholders | All, policy makers |
-| 2 Constraints | GDPR, EHDS (Reg. 2025/327), HealthData@EU implementing act (draft), EDIC decision, NIS2, DG principles, national law | Legal, DPO, policy |
+| 2 Constraints | GDPR, EHDS (Reg. 2025/327), HealthData@EU implementing act (draft), EDIC decision, NIS2, DG principles, national law; the longer analysis is in the appendices | Legal, DPO, policy |
 | 3 Context and scope | Actors from DG, the three scopes, external systems (HealthData@EU, HDABs, LS Login, EHDS catalogue) | All |
 | 4 Solution strategy | Federated, data stays in country, one-stop shop, virtual cohort, no download of personal data, DPbDD strategy | All |
 | 5 Building block view | Level 1 scopes, level 2 components per scope | Implementers, security |
