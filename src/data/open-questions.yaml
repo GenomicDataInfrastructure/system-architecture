@@ -233,7 +233,7 @@ open_questions:
   - id: pooling-decision
     title: Who decides on pooling for 1+MG compliant datasets
     group: governance
-    affects: [/constraints/governance-principles]
+    affects: [/constraints/governance-principles, /introduction]
     issue: 91
     what_is_open: |-
       for research, the governance lets each Member Country choose whether its data may be streamed or temporarily pooled with data from other countries, where the purpose can't be achieved in a federated way <GovRef id="VIII.3.4" />. For [1+MG compliant datasets](/concepts/dataset-types), it says that the decision now rests with each [1+MG Data Holder](/glossary#1mg-data-holder), and that it could be taken at country level instead, to reduce complexity <GovRef id="VIII.3.4" />. Two related questions have no answer in the governance: whether pooling is possible for uses other than research, and who judges that a purpose can't be achieved in a federated way.
@@ -624,7 +624,7 @@ open_questions:
   - id: genome-edic-operational
     title: The Genome EDIC must be operational
     group: dependencies
-    affects: [/context/business, /introduction/stakeholders, /readers/policy-makers]
+    affects: [/context/business, /introduction, /introduction/stakeholders, /readers/policy-makers]
     issue: 116
     what_is_open: |-
       the paths for [1+MG compliant and 1+MG cohort datasets](/concepts/dataset-types) need the Genome EDIC: the [Genome EDIC CC](/glossary#genome-edic-central-coordination-genome-edic-cc) is the one-stop shop for Users, and the [1+MG DAC](/glossary#1mg-dac) reviews access requests <GovRef id="III" />. The Genome EDIC can't be assumed to be in place before GDI ends, because of the administrative process to create an EDIC (GDI D3.4, section 1) <Cite id="gdi-d3.4" />. In August 2026, GDI still called it "the prospective Genome EDIC" <Cite id="gdi-d4.4" />. Until it is operational, it is not decided who runs the central User Portal and catalogue; who is controller and processor for the central services and the SPEs; and which security baseline, incident reporting line and authority to revoke access apply, since the governance gives these to the Genome EDIC CC <GovRef id="V.1.2" /> <GovRef id="VIII.2.1" /> <GovRef id="VIII.2.2" /> <GovRef id="VIII.3.2" />.
